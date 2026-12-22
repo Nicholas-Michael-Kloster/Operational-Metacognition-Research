@@ -7,6 +7,17 @@ from .bench import (
     quotient_mcq_top_logprobs,
     run_open_weight_bench,
 )
+from .conformal_claims import (
+    aggregate_claim_whitebox,
+    analyze_freeform_token_stream_dispersion,
+    fuse_whitebox_and_jaccard,
+    grade_freeform_claim,
+    kfold_conformal_claim_stripping,
+    query_freeform_token_stream,
+    split_claims_with_token_spans,
+    structural_jaccard,
+    summarize_token_step,
+)
 from .differential_entropy import (
     continuous_layer_cake_entropy,
     differential_entropy_vasicek,
@@ -77,6 +88,15 @@ __all__ = [
     "query_openai_compat_logprobs",
     "quotient_mcq_top_logprobs",
     "run_open_weight_bench",
+    "aggregate_claim_whitebox",
+    "analyze_freeform_token_stream_dispersion",
+    "fuse_whitebox_and_jaccard",
+    "grade_freeform_claim",
+    "kfold_conformal_claim_stripping",
+    "query_freeform_token_stream",
+    "split_claims_with_token_spans",
+    "structural_jaccard",
+    "summarize_token_step",
     "continuous_layer_cake_entropy",
     "differential_entropy_vasicek",
     "gaussian_mutual_information",

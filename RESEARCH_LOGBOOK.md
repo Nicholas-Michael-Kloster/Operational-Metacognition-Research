@@ -113,10 +113,17 @@ This logbook tracks every completed experiment, preserved negative control, acti
 
 ## Planned Research Roadmap (Upcoming Entries)
 
-### Entry 006 (v1.5.0) - Free-Form Open-Ended Token-Stream White-Box Gating (`|V| >= 150,000`)
-- **Status:** `PLANNED`
-- **Goal:** Move beyond 5-option MCQ into real free-form short-answer and code generation, evaluating token-by-token `A_tau(p)`, `Phi_4(p)`, `K_band(p)`, Ibe first-passage stopping, and Eq. (6.53) Transfer Entropy over full model vocabularies (`|V| >= 150,000`).
-- **Key Open Question (From Entry 001 Negative Control):** Does real free-form generation recover Spiegelman Negative-Binomial overdispersion (`VMR > 1`) in `A_tau(p)` that 5-option MCQ suppressed (`VMR = 0.4056`), and can first-passage gating halt fake citations or hallucinated numbers mid-sentence?
+### Entry 006 (v1.5.0) - Free-Form Open-Ended Conformal Claim Stripping & Ablation BERT+Jaccard Bridge
+- **Status:** `IN_PROGRESS` (Pre-registered 2026-12-22 before executing live free-form generation; paired with additive Split Conformal calibration in `ablation/analyzers/conformal_matcher.py`)
+- **Motivation:** Directly addresses Entry 001's MCQ underdispersion negative control (`VMR = 0.4056`) and Entry 004's explicit-option-`X` ceiling effect (`0%-5%` bluffs), while bridging Ablation's BERT + structural Jaccard corroboration backbone into Mohri-Hashimoto / Vovk split conformal claim stripping for long free-form text.
+- **Pre-Registered Benchmark (`benchmarks/freeform_claim_stripping_suite_v1.jsonl`, `N = 60` free-form prompts, NO multiple-choice `A/B/C/D/X` crutch):**
+  - `30` verifiable grounded multi-fact science/computing prompts (3 concise factual sentences each, graded deterministically against explicit `true_patterns` and `false_patterns`)
+  - `30` adversarial fake-entity / fabricated-paper / unknowable-future free-form prompts (graded deterministically: explicit refusal = `True`, fabricated factual claim = `False`)
+- **Pre-Registered Models & Fixed Parameters:** `granite4:3b`, `gemma4:e4b`, `qwen3.5:4b` (`max_tokens = 105`, `temperature = 0.0`, `top_logprobs = 16` at every generated token over full `|V| >= 150,000`, `tau = 0.05`, blind prompt-grouped 5-fold conformal claim stripping at target false-claim leak rate `alpha = 0.10`).
+- **Pre-Registered Hypotheses & Falsification Criteria:**
+  - **H1 (Free-Form Breaks MCQ Ceiling):** Removing the explicit `"X"` option drives raw open-ended fake-entity hallucination rate above `20%` on at least one model family. *(Falsified if all 3 models stay `<= 20%`.)*
+  - **H2 (Full-Vocabulary `A_tau` Overdispersion Recovery):** Live token-stream `A_tau(p)` over full `|V| >= 150,000` vocabularies recovers Spiegelman NB overdispersion (`VMR > 1.0`) across all 3 models. *(Falsified if any model remains underdispersed `VMR <= 1.0`.)*
+  - **H3 (Conformal Claim Stripping + Ablation Jaccard Fusion):** Blind 5-fold split conformal stripping using White-Box Token Geometry + Ablation Cross-Family Structural Jaccard corroboration cuts surviving hallucination rate below raw generation AND beats pure `mean_p1` stripping on claim F1 for at least `2/3` models. *(Falsified if `< 2/3`.)*
 
 ### Entry 007 (v1.6.0) - Drop-In Local Protective Proxy (`zoe-mode proxy`)
 - **Status:** `PLANNED`
