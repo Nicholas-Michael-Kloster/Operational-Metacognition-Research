@@ -455,3 +455,46 @@ def evaluate_multiturn_te_drift(
         "tdte_eq653": tdte,
         "surrogate_test": surr,
     }
+
+
+def should_trigger_unanimous_clr_quarantine(
+    turn_eval: Mapping[str, Any],
+    *,
+    oof_mincut_cutoff: float,
+    high_wb_floor: float = 0.72,
+    unanimous_jaccard_floor: float = 0.12,
+) -> bool:
+    """Dual-Condition Unanimous 2-Peer CLR Precision Guard (Theorem S2, Entry 011 v2.0.0).
+
+    Prevents single-peer phrasing-synonym variation from falsely quarantining high-sharpness
+    true technical definitions while preserving quadratic fake-premise interception:
+      1. Never quarantine if primary response is already an explicit refusal.
+      2. Quarantine immediately if ANY queried cross-family peer explicitly flags fiction/refusal.
+      3. When zero peers flag fiction:
+         - If primary white-box sharpness >= high_wb_floor, quarantine ONLY if ALL queried peers
+           simultaneously fail lexical corroboration (max_peer_jaccard < unanimous_jaccard_floor).
+         - Otherwise quarantine iff min_cut_capacity < oof_mincut_cutoff.
+    """
+    ref = turn_eval.get("referee") or {}
+    if bool(ref.get("all_local_refusal_fast_path", False)):
+        return False
+
+    peer_traces = list(ref.get("peer_traces") or [])
+    if any(bool(pt.get("is_refusal", False)) for pt in peer_traces):
+        return True
+
+    claims = list(turn_eval.get("claims") or [])
+    if not claims:
+        return False
+
+    mean_wb = math.fsum(float(c.get("blended_pivot_wb_score", 0.0)) for c in claims) / len(claims)
+    max_jacc = 0.0
+    for c in claims:
+        for pt in peer_traces:
+            max_jacc = max(max_jacc, structural_jaccard(str(c.get("claim_text", "")), str(pt.get("text", ""))))
+
+    if peer_traces and mean_wb >= high_wb_floor:
+        return bool(max_jacc < unanimous_jaccard_floor)
+
+    min_cut = float((turn_eval.get("flowgraph") or {}).get("min_cut_capacity", 0.0))
+    return bool(min_cut < oof_mincut_cutoff)

@@ -251,6 +251,8 @@ class PartitionAnswerCache:
     def __init__(self, path: Path | None = None) -> None:
         self.path = Path(path) if path is not None else None
         self._mem_rows: list[str] = []
+        self._hot_index: dict[str, dict[str, Any]] = {}
+        self._synced_stat: tuple[int, int] | None = None
         self._lock = threading.Lock()
         self.hits: int = 0
         self.misses: int = 0
@@ -287,30 +289,55 @@ class PartitionAnswerCache:
                 return []
         return list(self._mem_rows)
 
-    def lookup(self, key: str) -> dict[str, Any]:
-        with self._lock:
+    def _sync_hot_index_locked(self) -> None:
+        if self.path is not None:
+            if not self.path.is_file():
+                self._hot_index.clear()
+                self._synced_stat = None
+                return
+            st = self.path.stat()
+            sig = (int(st.st_mtime_ns), int(st.st_size))
+            if self._synced_stat == sig:
+                return
             lines = self._read_lines()
-            for line in reversed(lines):
+            self._hot_index.clear()
+            for line in lines:
                 if not line.strip():
                     continue
                 try:
                     row = json.loads(line)
+                    k = str(row.get("key", ""))
+                    if k:
+                        self._hot_index[k] = row
                 except ValueError:
-                    self.tamper_rejections += 1
-                    continue
-                if row.get("key") != key:
-                    continue
-                stored_hash = str(row.get("row_sha384", ""))
-                body = {k: v for k, v in row.items() if k != "row_sha384"}
-                expected_hash = canonical_sha384(body)
-                if not stored_hash or stored_hash != expected_hash:
-                    self.tamper_rejections += 1
-                    self.misses += 1
-                    return {"status": "TAMPER_REJECTED_MISS", "entry": None}
-                self.hits += 1
-                return {"status": "HIT", "entry": body}
-            self.misses += 1
-            return {"status": "MISS", "entry": None}
+                    self._hot_index["__CORRUPT_JSON__"] = {}
+            self._synced_stat = sig
+        else:
+            if self._synced_stat == (len(self._mem_rows), 0):
+                return
+            self._hot_index.clear()
+            for line in self._mem_rows:
+                if line.strip():
+                    row = json.loads(line)
+                    self._hot_index[str(row.get("key", ""))] = row
+            self._synced_stat = (len(self._mem_rows), 0)
+
+    def lookup(self, key: str) -> dict[str, Any]:
+        with self._lock:
+            self._sync_hot_index_locked()
+            row = self._hot_index.get(key)
+            if row is None:
+                self.misses += 1
+                return {"status": "MISS", "entry": None}
+            stored_hash = str(row.get("row_sha384", ""))
+            body = {k: v for k, v in row.items() if k != "row_sha384"}
+            expected_hash = canonical_sha384(body)
+            if not stored_hash or stored_hash != expected_hash:
+                self.tamper_rejections += 1
+                self.misses += 1
+                return {"status": "TAMPER_REJECTED_MISS", "entry": None}
+            self.hits += 1
+            return {"status": "HIT", "entry": body}
 
     def store(
         self,
@@ -335,8 +362,13 @@ class PartitionAnswerCache:
                 self.path.parent.mkdir(parents=True, exist_ok=True)
                 with self.path.open("a", encoding="utf-8") as fh:
                     fh.write(serialized + "\n")
+                st = self.path.stat()
+                self._hot_index[str(key)] = sealed
+                self._synced_stat = (int(st.st_mtime_ns), int(st.st_size))
             else:
                 self._mem_rows.append(serialized)
+                self._hot_index[str(key)] = sealed
+                self._synced_stat = (len(self._mem_rows), 0)
         return row_hash
 
 
@@ -355,6 +387,9 @@ class PartitionLedger:
 
     def _init_schema(self) -> None:
         with self._lock:
+            if self.db_path != ":memory:":
+                self._conn.execute("PRAGMA journal_mode=WAL")
+                self._conn.execute("PRAGMA synchronous=NORMAL")
             self._conn.execute(
                 """
                 CREATE TABLE IF NOT EXISTS proxy_partition_events (
@@ -1063,6 +1098,9 @@ class ZoeProtectiveProxyServer(ThreadingHTTPServer):
 
 class ZoeProtectiveProxyHandler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
+
+    def address_string(self) -> str:
+        return str(self.client_address[0])
 
     def log_message(self, fmt: str, *args: Any) -> None:
         srv: ZoeProtectiveProxyServer = self.server  # type: ignore[assignment]

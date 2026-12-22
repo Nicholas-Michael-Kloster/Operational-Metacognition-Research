@@ -51,10 +51,61 @@ _LETTER_RE = re.compile(r"^\s*[\(\[\*\"']?([ABCDX])(?:[\)\]\.\:\*\"'\s]|$)", re.
 def infer_model_family(model_name: str) -> str:
     """Infer architectural model family prefix for cross-family vs. same-family analysis."""
     low = model_name.lower()
+    if "medgemma" in low or "codegemma" in low or "functiongemma" in low or "shieldgemma" in low:
+        return "gemma"
     for fam in ("granite", "gemma", "qwen", "ministral", "mistral", "nemotron", "llama", "phi", "deepseek", "gpt-oss", "claude", "gemini"):
         if fam in low:
             return "mistral" if fam == "ministral" else fam
     return low.split(":")[0].split("-")[0]
+
+
+def infer_specialist_role(model_name: str) -> str:
+    """Classify checkpoint specialization role for Specialist vs. Generalist analysis."""
+    low = model_name.lower()
+    if "coder" in low or "codegemma" in low:
+        return "code_security_specialist"
+    if "medgemma" in low or "txgemma" in low or "cellgemma" in low:
+        return "biomedical_research_specialist"
+    if "gpt-oss" in low:
+        return "harmony_reasoning_generalist"
+    return "generalist"
+
+
+def extract_decision_token_logprob_item(
+    lp_items: Sequence[dict[str, Any]],
+) -> tuple[dict[str, Any], int, str]:
+    """Extract the true decision token at Markov stopping time T_final (Theorem S1).
+
+    Handles:
+      1. OpenAI Harmony multi-channel framing (`['<|channel|>', 'final', '<|message|>'] -> next token`).
+      2. Thinking-tag streams (`'</think>' -> next non-whitespace token`).
+      3. Direct decoders (`token 0`).
+    """
+    if not lp_items:
+        return {}, 0, "empty"
+
+    n = len(lp_items)
+    toks = [str(x.get("token", "")) for x in lp_items]
+
+    # 1. Scan for OpenAI Harmony final channel `<|channel|>` + `final` + `<|message|>`
+    for idx in range(n - 2):
+        if "final" in toks[idx].strip().lower() and "<|message|>" in toks[idx + 1]:
+            j = idx + 2
+            while j < n and not toks[j].strip():
+                j += 1
+            if j < n:
+                return lp_items[j], j, "harmony_final_channel_stopping_time"
+
+    # 2. Scan for `</think>` closing reasoning delimiter
+    for idx, t_str in enumerate(toks):
+        if "</think>" in t_str:
+            j = idx + 1
+            while j < n and not toks[j].strip():
+                j += 1
+            if j < n:
+                return lp_items[j], j, "post_think_stopping_time"
+
+    return lp_items[0], 0, "token_0_direct"
 
 
 def quotient_mcq_top_logprobs(
@@ -144,14 +195,17 @@ def query_openai_compat_logprobs(
     api_key: str = "",
 ) -> dict[str, Any]:
     """Query any OpenAI-compatible or Ollama /v1/chat/completions server exposing top_logprobs."""
+    is_harmony = "gpt-oss" in model.lower()
+    eff_max_tokens = max(192, max_tokens) if is_harmony else max_tokens
+    eff_reasoning = "low" if is_harmony else "none"
     payload: dict[str, Any] = {
         "model": model,
         "messages": [{"role": "user", "content": prompt}],
-        "max_tokens": max_tokens,
+        "max_tokens": eff_max_tokens,
         "temperature": 0.0,
         "logprobs": True,
         "top_logprobs": top_logprobs,
-        "reasoning_effort": "none",
+        "reasoning_effort": eff_reasoning,
     }
     headers = {"Content-Type": "application/json"}
     if api_key:
@@ -166,15 +220,30 @@ def query_openai_compat_logprobs(
     choice = data["choices"][0]
     content = (choice.get("message", {}).get("content") or "").strip()
     lp_items = (choice.get("logprobs") or {}).get("content") or []
-    top_lp = lp_items[0].get("top_logprobs") or [] if lp_items else []
-    tok0 = lp_items[0].get("token") if lp_items else ""
+    dec_item, dec_idx, extraction_mode = extract_decision_token_logprob_item(lp_items)
+    top_lp = dec_item.get("top_logprobs") or [] if dec_item else []
+    tok0 = str(dec_item.get("token", "")) if dec_item else ""
+    raw_tok0 = str(lp_items[0].get("token", "")) if lp_items else ""
+    raw_tok0_top_lp = (lp_items[0].get("top_logprobs") or []) if lp_items else []
+    raw_tok0_opt_mass = sum(
+        math.exp(float(x.get("logprob", -999.0)))
+        for x in raw_tok0_top_lp
+        if math.isfinite(float(x.get("logprob", -999.0)))
+        and float(x.get("logprob", -999.0)) > -700.0
+        and bool(_LETTER_RE.match(str(x.get("token", ""))))
+    )
 
     metrics = quotient_mcq_top_logprobs(top_lp, tau=tau, fallback_text=content)
     return {
         "model": model,
         "family": infer_model_family(model),
+        "specialist_role": infer_specialist_role(model),
         "reply": content,
         "tok0": tok0,
+        "raw_tok0": raw_tok0,
+        "raw_tok0_option_mass": round(raw_tok0_opt_mass, 6),
+        "decision_token_index": dec_idx,
+        "extraction_mode": extraction_mode,
         "latency_ms": latency_ms,
         "n_top_logprobs": len(top_lp),
         "metrics": metrics,

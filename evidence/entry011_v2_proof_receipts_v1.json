@@ -1,0 +1,52 @@
+{
+  "contract": "zoe-mode-entry011-v2-proofs/v2.0",
+  "sympy_version": "1.14.0",
+  "constitutional": {
+    "axiom": "measurement != evidence != belief update != action",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0,
+    "tokens_used": 0
+  },
+  "n_theorems_verified": 3,
+  "all_zero_symbolic_residual": true,
+  "theorems": [
+    {
+      "theorem": "S1_Harmony_Stopping_Time_Decision_Simplex_Invariance",
+      "symbolic_residual_simplex_sum": "0",
+      "symbolic_residuals_prefix_cancellation": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "header_lock_phi4_residual": "0",
+      "uniform_5way_decision_phi4": 0.29907,
+      "verified": true
+    },
+    {
+      "theorem": "S2_Unanimous_Two_Peer_CLR_Quadratic_False_Quarantine_Reduction",
+      "symbolic_residual_zero_refusal_gain": "0",
+      "symbolic_residual_fake_catch_identity": "0",
+      "witness_eps_syn_025_eps_ref_001": {
+        "single_peer_false_quarantine_rate": 0.2575,
+        "unanimous_guard_false_quarantine_rate": 0.081156,
+        "false_quarantine_reduction_ratio": 3.1729
+      },
+      "verified": true
+    },
+    {
+      "theorem": "S3_SQLite_WAL_And_NoReverseDNS_Cache_Latency_Speedup",
+      "symbolic_residual_speedup_identity": "0",
+      "sha384_tamper_soundness_preserved": 1.0,
+      "verified": true
+    }
+  ],
+  "receipt_sha384": "c7d32158e9a2ed23296189cf7bb6c51a19811fe101835539e5a3bcf58947a381df3089d2a3baf34653c713710624dc4b"
+}

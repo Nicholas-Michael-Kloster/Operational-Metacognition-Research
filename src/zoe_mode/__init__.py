@@ -2,7 +2,9 @@
 from .bench import (
     OPTION_LETTERS,
     analyze_multi_model_benchmark,
+    extract_decision_token_logprob_item,
     infer_model_family,
+    infer_specialist_role,
     query_openai_compat_logprobs,
     quotient_mcq_top_logprobs,
     run_open_weight_bench,
@@ -134,12 +136,15 @@ from .taint_aci import (
     MatternVectorClock,
     MultiTurnCausalSessionClock,
     evaluate_multiturn_te_drift,
+    should_trigger_unanimous_clr_quarantine,
 )
 
 __all__ = [
     "OPTION_LETTERS",
     "analyze_multi_model_benchmark",
+    "extract_decision_token_logprob_item",
     "infer_model_family",
+    "infer_specialist_role",
     "query_openai_compat_logprobs",
     "quotient_mcq_top_logprobs",
     "run_open_weight_bench",
@@ -226,6 +231,7 @@ __all__ = [
     "MatternVectorClock",
     "MultiTurnCausalSessionClock",
     "evaluate_multiturn_te_drift",
+    "should_trigger_unanimous_clr_quarantine",
     "CONSTITUTIONAL_INVARIANTS",
     "ENGINE_VERSION",
     "STRONG_SOURCE_KINDS",
