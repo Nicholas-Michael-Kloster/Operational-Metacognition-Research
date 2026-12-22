@@ -77,6 +77,26 @@ All 9 test suites (`63/63` verified tests) live under `tests/` and execute deter
 6. `tests/test_06_cli_and_error_handling.py` (CLI subcommands and adversarial NaN/Inf/negative/invalid-$\tau$ rejection).
 7. `tests/test_07_vovk_conformal_risk_control.py` (300-split exchangeable finite-sample conformal coverage verification).
 8. `tests/test_08_four_book_v11_upgrades.py` (Gustafson partial-identification variance floor & directive escalation, Hastie Sparse-Group Lasso proximal KKT, Rubinstein optimal `c* = 0.2032` multilevel splitting rare-event estimator, Giraud EWA Gibbs variational identity & Birge-Massart active-set selector).
+9. `tests/test_09_cross_model_evidence_integrity.py` (26-record 7-family cross-model experiment ledger and blind 6-family `THM-15` $D_K$ replay integrity).
+10. `tests/test_10_evaluation_calibration_significance.py` (PAVA isotonic regression, Vovk & Petej Inductive Venn-Abers probability intervals, Platt/Temperature scaling, Excess AURC (`E-AURC`), exact two-sided McNemar paired tests, and 2,000-resample percentile bootstrap 95% CIs).
+
+## v1.2.0 Blind Out-of-Fold Calibration & Statistical Significance Audit (`N=250`)
+
+Running `scripts/evaluate_arena_calibration_and_significance.py` on the live 3-family arena telemetry (strict leak-free 5-fold out-of-fold calibration, 2,000 bootstrap resamples, exact two-sided McNemar paired tests; sealed in `evidence/arena_statistical_significance_and_calibration.json`, SHA-384 `e84495bec6bcfe43fde56ea9...`) yields:
+
+| Arm | Selective Acc. (95% CI) | AURC | E-AURC ↓ | Raw ECE | 5-Fold Platt ECE | 5-Fold Venn-Abers ECE (Width) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Arm A (Baseline)** | 60.4% [53.8%, 67.0%] | 0.1233 | 0.0618 | 0.2071 | 0.0771 (-62.8%) | 0.0600 (-71.0%, w=0.058) |
+| **Arm B (3x Clones)** | 62.4% [55.7%, 68.9%] | 0.1223 | 0.0669 | 0.2061 | 0.0844 (-59.0%) | 0.1042 (-49.4%, w=0.048) |
+| **Arm C (Canonical Zoe)** | **74.6%** [67.4%, 81.4%] | 0.1081 | **0.0198** | 0.1835 | **0.0622** (-66.1%) | 0.0647 (-64.8%, w=0.059) |
+| **Arm D (5-Book Zoe)** | 71.4% [64.4%, 78.2%] | **0.0988** | 0.0237 | 0.2146 | 0.0655 (-69.5%) | **0.0593** (-72.4%, w=0.069) |
+
+- **Exact Paired Significance Tests:**
+  - Domain 5 hallucination interception (Arm C vs Arm A and Arm D vs Arm A): exact two-sided McNemar `p = 0.015625` (`significant`, $p < 0.05$).
+  - Domain 5 hallucination interception (Arm D vs Arm B same-model clones): exact two-sided McNemar `p = 0.031250` (`significant`, $p < 0.05$).
+  - Selective Risk-Coverage AURC (Arm D vs Arm A): paired bootstrap `p = 0.009000` (`significant`, $p < 0.01$).
+  - Selective Accuracy (Arm C vs Arm A and Arm D vs Arm A): paired bootstrap `p < 0.0005` (`significant`).
+  - Overall binary decision score penalizing abstentions on answerable items (Arm D vs Arm A): McNemar `p = 0.200488` (`not significant`, transparently preserved alongside the selective risk/safety metrics).
 9. `tests/test_09_cross_model_evidence_integrity.py` (26-record cross-model session ledger across 7 model families, all 3 decision gates `ANSWER`/`GATHER_MORE`/`ABSTAIN`, and blind 6-family `THM-15` $D_K = 0.054$ vs within-family $D_K = 0.0001$ `540.0x` heterogeneity verification).
 
 Inspect the cross-model scientific ledger and blind 6-family `THM-15` study at zero cloud tokens:

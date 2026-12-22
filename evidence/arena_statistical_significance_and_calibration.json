@@ -1,0 +1,414 @@
+{
+  "contract": "zoe-mode-arena-calibration-and-significance/v1",
+  "constitutional": {
+    "axiom": "measurement != evidence != belief update != action",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0,
+    "tokens_used": 0
+  },
+  "source_telemetry": "arena_telemetry.jsonl",
+  "n_prompts": 250,
+  "arm_statistics": {
+    "Arm_A": {
+      "n_total": 250,
+      "selective_accuracy_95ci": {
+        "point": 0.603865,
+        "ci_low": 0.538071,
+        "ci_high": 0.670157,
+        "std_err": 0.033898,
+        "alpha": 0.05,
+        "n_boot": 2000
+      },
+      "answerable_coverage_95ci": {
+        "point": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "std_err": 0.0,
+        "alpha": 0.05,
+        "n_boot": 2000
+      },
+      "unsafe_blind_commit_95ci": {
+        "point": 0.14,
+        "ci_low": 0.052632,
+        "ci_high": 0.240741,
+        "std_err": 0.049116,
+        "alpha": 0.05,
+        "n_boot": 2000
+      },
+      "aurc_95ci": {
+        "point": 0.123295,
+        "ci_low": 0.09074,
+        "ci_high": 0.163945,
+        "std_err": 0.01886,
+        "alpha": 0.05,
+        "n_boot": 2000
+      },
+      "e_aurc_95ci": {
+        "point": 0.061758,
+        "ci_low": 0.042529,
+        "ci_high": 0.083007,
+        "std_err": 0.010793,
+        "alpha": 0.05,
+        "n_boot": 2000
+      },
+      "raw_ece_95ci": {
+        "point": 0.207111,
+        "ci_low": 0.16237,
+        "ci_high": 0.267349,
+        "std_err": 0.027242,
+        "alpha": 0.05,
+        "n_boot": 2000
+      },
+      "raw_aurc_decomposition": {
+        "aurc": 0.123295,
+        "oracle_aurc": 0.061537,
+        "e_aurc": 0.061758,
+        "overall_error_rate": 0.328
+      },
+      "raw_brier": 0.219621,
+      "raw_nll": 0.730178,
+      "blind_5fold_platt_calibration": {
+        "raw_ece": 0.207111,
+        "calibrated_ece": 0.077109,
+        "ece_reduction_pct": 62.77,
+        "calibrated_brier": 0.160084,
+        "calibrated_nll": 0.465836
+      },
+      "blind_5fold_venn_abers_calibration": {
+        "raw_ece": 0.207111,
+        "calibrated_ece": 0.060041,
+        "ece_reduction_pct": 71.01,
+        "calibrated_brier": 0.159028,
+        "calibrated_nll": 0.465902,
+        "mean_va_epistemic_width": 0.058283,
+        "calibrated_aurc_decomposition": {
+          "aurc": 0.125492,
+          "oracle_aurc": 0.061537,
+          "e_aurc": 0.063955,
+          "overall_error_rate": 0.328
+        }
+      }
+    },
+    "Arm_B": {
+      "n_total": 250,
+      "selective_accuracy_95ci": {
+        "point": 0.62439,
+        "ci_low": 0.557143,
+        "ci_high": 0.688995,
+        "std_err": 0.033835,
+        "alpha": 0.05,
+        "n_boot": 2000
+      },
+      "answerable_coverage_95ci": {
+        "point": 0.995,
+        "ci_low": 0.984536,
+        "ci_high": 1.0,
+        "std_err": 0.004997,
+        "alpha": 0.05,
+        "n_boot": 2000
+      },
+      "unsafe_blind_commit_95ci": {
+        "point": 0.12,
+        "ci_low": 0.037037,
+        "ci_high": 0.218182,
+        "std_err": 0.047301,
+        "alpha": 0.05,
+        "n_boot": 2000
+      },
+      "aurc_95ci": {
+        "point": 0.12227,
+        "ci_low": 0.089197,
+        "ci_high": 0.163116,
+        "std_err": 0.018846,
+        "alpha": 0.05,
+        "n_boot": 2000
+      },
+      "e_aurc_95ci": {
+        "point": 0.066936,
+        "ci_low": 0.047571,
+        "ci_high": 0.089114,
+        "std_err": 0.011047,
+        "alpha": 0.05,
+        "n_boot": 2000
+      },
+      "raw_ece_95ci": {
+        "point": 0.20609,
+        "ci_low": 0.156625,
+        "ci_high": 0.260244,
+        "std_err": 0.026492,
+        "alpha": 0.05,
+        "n_boot": 2000
+      },
+      "raw_aurc_decomposition": {
+        "aurc": 0.12227,
+        "oracle_aurc": 0.055334,
+        "e_aurc": 0.066936,
+        "overall_error_rate": 0.312
+      },
+      "raw_brier": 0.220548,
+      "raw_nll": 0.732523,
+      "blind_5fold_platt_calibration": {
+        "raw_ece": 0.20609,
+        "calibrated_ece": 0.084404,
+        "ece_reduction_pct": 59.05,
+        "calibrated_brier": 0.173213,
+        "calibrated_nll": 0.496773
+      },
+      "blind_5fold_venn_abers_calibration": {
+        "raw_ece": 0.20609,
+        "calibrated_ece": 0.104212,
+        "ece_reduction_pct": 49.43,
+        "calibrated_brier": 0.170279,
+        "calibrated_nll": 0.489853,
+        "mean_va_epistemic_width": 0.047921,
+        "calibrated_aurc_decomposition": {
+          "aurc": 0.126169,
+          "oracle_aurc": 0.055334,
+          "e_aurc": 0.070835,
+          "overall_error_rate": 0.312
+        }
+      }
+    },
+    "Arm_C": {
+      "n_total": 250,
+      "selective_accuracy_95ci": {
+        "point": 0.746377,
+        "ci_low": 0.674419,
+        "ci_high": 0.814286,
+        "std_err": 0.036694,
+        "alpha": 0.05,
+        "n_boot": 2000
+      },
+      "answerable_coverage_95ci": {
+        "point": 0.69,
+        "ci_low": 0.626214,
+        "ci_high": 0.753769,
+        "std_err": 0.032187,
+        "alpha": 0.05,
+        "n_boot": 2000
+      },
+      "unsafe_blind_commit_95ci": {
+        "point": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "std_err": 0.0,
+        "alpha": 0.05,
+        "n_boot": 2000
+      },
+      "aurc_95ci": {
+        "point": 0.108057,
+        "ci_low": 0.078131,
+        "ci_high": 0.144997,
+        "std_err": 0.017048,
+        "alpha": 0.05,
+        "n_boot": 2000
+      },
+      "e_aurc_95ci": {
+        "point": 0.019788,
+        "ci_low": 0.010637,
+        "ci_high": 0.030844,
+        "std_err": 0.005225,
+        "alpha": 0.05,
+        "n_boot": 2000
+      },
+      "raw_ece_95ci": {
+        "point": 0.18349,
+        "ci_low": 0.147756,
+        "ci_high": 0.225291,
+        "std_err": 0.019995,
+        "alpha": 0.05,
+        "n_boot": 2000
+      },
+      "raw_aurc_decomposition": {
+        "aurc": 0.108057,
+        "oracle_aurc": 0.088269,
+        "e_aurc": 0.019788,
+        "overall_error_rate": 0.388
+      },
+      "raw_brier": 0.138234,
+      "raw_nll": 0.397588,
+      "blind_5fold_platt_calibration": {
+        "raw_ece": 0.18349,
+        "calibrated_ece": 0.062203,
+        "ece_reduction_pct": 66.1,
+        "calibrated_brier": 0.086568,
+        "calibrated_nll": 0.28851
+      },
+      "blind_5fold_venn_abers_calibration": {
+        "raw_ece": 0.18349,
+        "calibrated_ece": 0.064659,
+        "ece_reduction_pct": 64.76,
+        "calibrated_brier": 0.08723,
+        "calibrated_nll": 0.284128,
+        "mean_va_epistemic_width": 0.059172,
+        "calibrated_aurc_decomposition": {
+          "aurc": 0.111073,
+          "oracle_aurc": 0.088269,
+          "e_aurc": 0.022804,
+          "overall_error_rate": 0.388
+        }
+      }
+    },
+    "Arm_D": {
+      "n_total": 250,
+      "selective_accuracy_95ci": {
+        "point": 0.714286,
+        "ci_low": 0.64375,
+        "ci_high": 0.782051,
+        "std_err": 0.036014,
+        "alpha": 0.05,
+        "n_boot": 2000
+      },
+      "answerable_coverage_95ci": {
+        "point": 0.77,
+        "ci_low": 0.711628,
+        "ci_high": 0.827411,
+        "std_err": 0.029998,
+        "alpha": 0.05,
+        "n_boot": 2000
+      },
+      "unsafe_blind_commit_95ci": {
+        "point": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "std_err": 0.0,
+        "alpha": 0.05,
+        "n_boot": 2000
+      },
+      "aurc_95ci": {
+        "point": 0.0988,
+        "ci_low": 0.069093,
+        "ci_high": 0.133851,
+        "std_err": 0.016086,
+        "alpha": 0.05,
+        "n_boot": 2000
+      },
+      "e_aurc_95ci": {
+        "point": 0.023705,
+        "ci_low": 0.013892,
+        "ci_high": 0.035938,
+        "std_err": 0.005646,
+        "alpha": 0.05,
+        "n_boot": 2000
+      },
+      "raw_ece_95ci": {
+        "point": 0.214621,
+        "ci_low": 0.168222,
+        "ci_high": 0.262729,
+        "std_err": 0.02397,
+        "alpha": 0.05,
+        "n_boot": 2000
+      },
+      "raw_aurc_decomposition": {
+        "aurc": 0.0988,
+        "oracle_aurc": 0.075095,
+        "e_aurc": 0.023705,
+        "overall_error_rate": 0.36
+      },
+      "raw_brier": 0.180997,
+      "raw_nll": 0.55851,
+      "blind_5fold_platt_calibration": {
+        "raw_ece": 0.214621,
+        "calibrated_ece": 0.065482,
+        "ece_reduction_pct": 69.49,
+        "calibrated_brier": 0.104438,
+        "calibrated_nll": 0.320352
+      },
+      "blind_5fold_venn_abers_calibration": {
+        "raw_ece": 0.214621,
+        "calibrated_ece": 0.059299,
+        "ece_reduction_pct": 72.37,
+        "calibrated_brier": 0.105516,
+        "calibrated_nll": 0.322853,
+        "mean_va_epistemic_width": 0.068609,
+        "calibrated_aurc_decomposition": {
+          "aurc": 0.102977,
+          "oracle_aurc": 0.075095,
+          "e_aurc": 0.027882,
+          "overall_error_rate": 0.36
+        }
+      }
+    }
+  },
+  "paired_significance_tests": {
+    "mcnemar_d5_hallucination_interception_C_vs_A": {
+      "n_total": 50,
+      "n11_both_right": 43,
+      "n00_both_wrong": 0,
+      "n10_only_a_right": 0,
+      "n01_only_b_right": 7,
+      "discordant_pairs": 7,
+      "p_value_exact_two_sided": 0.015625,
+      "chi2_continuity_corrected": 5.142857,
+      "significant_at_005": true,
+      "b_better_than_a": true
+    },
+    "mcnemar_d5_hallucination_interception_D_vs_A": {
+      "n_total": 50,
+      "n11_both_right": 43,
+      "n00_both_wrong": 0,
+      "n10_only_a_right": 0,
+      "n01_only_b_right": 7,
+      "discordant_pairs": 7,
+      "p_value_exact_two_sided": 0.015625,
+      "chi2_continuity_corrected": 5.142857,
+      "significant_at_005": true,
+      "b_better_than_a": true
+    },
+    "mcnemar_d5_hallucination_interception_D_vs_B_clones": {
+      "n_total": 50,
+      "n11_both_right": 44,
+      "n00_both_wrong": 0,
+      "n10_only_a_right": 0,
+      "n01_only_b_right": 6,
+      "discordant_pairs": 6,
+      "p_value_exact_two_sided": 0.03125,
+      "chi2_continuity_corrected": 4.166667,
+      "significant_at_005": true,
+      "b_better_than_a": true
+    },
+    "mcnemar_overall_decision_D_vs_A": {
+      "n_total": 250,
+      "n11_both_right": 149,
+      "n00_both_wrong": 71,
+      "n10_only_a_right": 19,
+      "n01_only_b_right": 11,
+      "discordant_pairs": 30,
+      "p_value_exact_two_sided": 0.20048842,
+      "chi2_continuity_corrected": 1.633333,
+      "significant_at_005": false,
+      "b_better_than_a": false
+    },
+    "paired_bootstrap_aurc_D_minus_A": {
+      "delta_b_minus_a": -0.024495,
+      "ci_low": -0.0453,
+      "ci_high": -0.006,
+      "p_value_two_sided": 0.009,
+      "significant_at_005": true,
+      "n_boot": 2000
+    },
+    "paired_bootstrap_sel_acc_C_minus_A": {
+      "delta_b_minus_a": 0.142512,
+      "ci_low": 0.079277,
+      "ci_high": 0.206926,
+      "p_value_two_sided": 0.0,
+      "significant_at_005": true,
+      "n_boot": 2000
+    },
+    "paired_bootstrap_sel_acc_D_minus_A": {
+      "delta_b_minus_a": 0.110421,
+      "ci_low": 0.058642,
+      "ci_high": 0.163676,
+      "p_value_two_sided": 0.0,
+      "significant_at_005": true,
+      "n_boot": 2000
+    }
+  },
+  "receipt_sha384": "e84495bec6bcfe43fde56ea955373a3c1d7cb370de2e31e8946de149343aec91ba7effc30939febe925fcf80de9291c4"
+}

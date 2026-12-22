@@ -26,7 +26,7 @@ import math
 import random
 from typing import Any, Callable, Mapping, Sequence
 
-ENGINE_VERSION = "1.1.0"
+ENGINE_VERSION = "1.1.0"  # Frozen for zoe-mode/v1 SHA-384 receipt replay compatibility
 CONTRACT = "zoe-mode/v1"
 
 CONSTITUTIONAL_INVARIANTS: dict[str, Any] = {

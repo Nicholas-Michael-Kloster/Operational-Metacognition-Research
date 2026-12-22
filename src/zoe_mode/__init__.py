@@ -30,7 +30,34 @@ from .engine import (
     vovk_split_conformal_predict,
 )
 
+from .evaluation import (
+    aurc_and_excess_aurc,
+    bootstrap_ci,
+    brier_score,
+    expected_calibration_error,
+    isotonic_pava_fit,
+    kfold_out_of_fold_calibrate,
+    mcnemar_exact_test,
+    negative_log_likelihood,
+    paired_bootstrap_diff_test,
+    platt_temperature_apply,
+    platt_temperature_fit,
+    venn_abers_predict,
+)
+
 __all__ = [
+    "aurc_and_excess_aurc",
+    "bootstrap_ci",
+    "brier_score",
+    "expected_calibration_error",
+    "isotonic_pava_fit",
+    "kfold_out_of_fold_calibrate",
+    "mcnemar_exact_test",
+    "negative_log_likelihood",
+    "paired_bootstrap_diff_test",
+    "platt_temperature_apply",
+    "platt_temperature_fit",
+    "venn_abers_predict",
     "CONSTITUTIONAL_INVARIANTS",
     "ENGINE_VERSION",
     "STRONG_SOURCE_KINDS",

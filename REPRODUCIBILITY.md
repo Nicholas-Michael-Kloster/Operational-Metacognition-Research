@@ -13,8 +13,11 @@ Every numerical result, phase-diagram sweep, symbolic proof receipt, and test re
 # Re-verify all four v1.1.0 SymPy symbolic & Monte Carlo proofs (zero residual)
 python3 proofs/verify_four_book_upgrades_v2.py
 
-# Run all 9 scientific test suites, generate phase-diagram sweeps, record JSONL ledger, and seal SHA-384
+# Run all 10 scientific test suites (70/70 tests), generate phase-diagram sweeps, record JSONL ledger, and seal SHA-384
 python3 scripts/record_scientific_test_run.py --skip-live-llm
+
+# Run strict leak-free 5-fold blind calibration (Venn-Abers & Platt) + 95% bootstrap CIs + exact McNemar tests
+python3 scripts/evaluate_arena_calibration_and_significance.py
 
 # Inspect the 26-record cross-model experiment ledger and blind 6-family THM-15 D_K study
 python3 scripts/inspect_cross_model_ledger.py
