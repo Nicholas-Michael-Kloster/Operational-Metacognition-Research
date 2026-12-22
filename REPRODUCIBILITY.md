@@ -10,6 +10,9 @@ Every numerical result, phase-diagram sweep, symbolic proof receipt, and test re
 ## 2. One-Command Verification & Recording
 
 ```bash
+# Re-verify all four v1.1.0 SymPy symbolic & Monte Carlo proofs (zero residual)
+python3 proofs/verify_four_book_upgrades_v2.py
+
 # Run all 9 scientific test suites, generate phase-diagram sweeps, record JSONL ledger, and seal SHA-384
 python3 scripts/record_scientific_test_run.py --skip-live-llm
 

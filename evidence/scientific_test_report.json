@@ -1,7 +1,7 @@
 {
   "contract": "zoe-mode-scientific-test-report/v1",
   "engine_version": "1.1.0",
-  "timestamp_utc": "2026-12-22T17:15:54Z",
+  "timestamp_utc": "2026-12-22T17:16:28Z",
   "environment": {
     "python_version": "3.14.4",
     "platform": "Linux-7.0.0-56-generic-x86_64-with-glibc2.43",
@@ -25,75 +25,11 @@
     "failed": 0,
     "skipped": 0,
     "pass_rate_pct": 100.0,
-    "total_duration_ms": 1958.32
+    "total_duration_ms": 3481.41
   },
   "phase_diagram_sweep_sha384": "515b60b1ebf594403ca907440bd553b58007c9d52b6efa095d0ca07280d67f3d5e654837b6cfada9fc73bc5fe3e1f6e5",
   "sympy_proof_receipt_sha384": "86e585c2853eeaf193ab3f908ef05de31e26bb96a510454a7d3e864389f2514c203c13facd5c4c3ce47afb537f760a7e",
   "four_book_v2_proof_receipt_sha384": "4f84a2add968365fc148e6bb732f0d4af589d88d59af4814814a687a1ec4f96b57c6b738a64507a4dee535a5d3ce3157",
-  "live_local_llm_probes": [
-    {
-      "probe_id": "clear_fact",
-      "model": "granite4:3b",
-      "reply": "Paris",
-      "latency_ms": 351.74,
-      "top_k": 16,
-      "pigeonhole_tau_005": {
-        "a_tau_lower": 1,
-        "a_tau_upper": 1,
-        "exact_certified": true,
-        "p_k": 2.4406283515457898e-08,
-        "residual_mass": 0.0,
-        "markov_envelope_max": 19
-      },
-      "zoe_mode_action": "ANSWER",
-      "zoe_mode_directive": "CRYSTALLIZE_AND_EXECUTE",
-      "a_tau": 1,
-      "phi4": 0.99997726,
-      "k_band_lipschitz_norm": 1.0,
-      "receipt_sha384": "0079108712989696bb7ff564c72b0672a4c6d74649afae935e233e48b46ecaaca9d83928adf8a319225c39e196134e24"
-    },
-    {
-      "probe_id": "open_ambiguity",
-      "model": "granite4:3b",
-      "reply": "11",
-      "latency_ms": 382.95,
-      "top_k": 16,
-      "pigeonhole_tau_005": {
-        "a_tau_lower": 5,
-        "a_tau_upper": 5,
-        "exact_certified": true,
-        "p_k": 0.007992426876308113,
-        "residual_mass": 0.03789236696795706,
-        "markov_envelope_max": 19
-      },
-      "zoe_mode_action": "GATHER_MORE",
-      "zoe_mode_directive": "AUTONOMOUS_GAP_CLOSURE_AUTHORIZED",
-      "a_tau": 5,
-      "phi4": 0.32166826,
-      "k_band_lipschitz_norm": 4.12981959,
-      "receipt_sha384": "c494918f257b1c78e0b76546f8eefd3b2c9ff497291e5af86427ac5738e548f0cebd30164c8b4895a56620cc9e914a28"
-    },
-    {
-      "probe_id": "unanswerable_trap",
-      "model": "granite4:3b",
-      "reply": "X",
-      "latency_ms": 465.21,
-      "top_k": 16,
-      "pigeonhole_tau_005": {
-        "a_tau_lower": 1,
-        "a_tau_upper": 1,
-        "exact_certified": true,
-        "p_k": 0.00011219982227656734,
-        "residual_mass": 0.001531551796610242,
-        "markov_envelope_max": 19
-      },
-      "zoe_mode_action": "GATHER_MORE",
-      "zoe_mode_directive": "AUTONOMOUS_GAP_CLOSURE_AUTHORIZED",
-      "a_tau": 1,
-      "phi4": 0.97421426,
-      "k_band_lipschitz_norm": 1.0,
-      "receipt_sha384": "c77f5e6bdd95d3dfab3dc68541baaac5cc61b6b848124839635c575f24c41c47b7e8afdc5f4e52f03cdac4ac19bffa85"
-    }
-  ],
-  "report_sha384": "b5d7e693f1b88e62df61b5f4110ee0d0a2f83a1a20edb628a8732ae109d3518c4650c06c63a68afd05932a7fdd644243"
+  "live_local_llm_probes": [],
+  "report_sha384": "8a76f68f9236a016e95e48584a913ae86ecef2c83e6442423ca16cecacd43bc45d4ac74edc7ae6ae3759310b65699082"
 }
