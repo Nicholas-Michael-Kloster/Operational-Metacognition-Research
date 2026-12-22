@@ -250,6 +250,10 @@ def seal_sha384_sums() -> int:
                 rel == "evidence/entry007_mechanisms_telemetry_v1.jsonl"
                 and not (REPO_ROOT / "evidence/entry007_architectural_mechanisms_v1.json").is_file()
             )
+            or (
+                rel in ("evidence/entry008_scale_ladder_telemetry_v1.jsonl", "evidence/entry008_digital_twin_guardrail_canaries_v1.jsonl")
+                and not (REPO_ROOT / "evidence/entry008_cross_scale_tomography_v1.json").is_file()
+            )
         ):
             continue
         h = hashlib.sha384()

@@ -1,0 +1,47 @@
+{
+  "contract": "zoe-mode-entry008-epistemic-re-tomography-proofs/v5",
+  "theorems": [
+    {
+      "theorem": "E1_pooled_empirical_bayes_logit_phi4_scaling",
+      "anchor_difference_residual": "0",
+      "large_scale_crystallization_limit": "1",
+      "aleatoric_zero_slope_scale_derivative": "0",
+      "empirical_bayes_shrinkage_residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "theorem": "E2_moe_effective_epistemic_capacity_exponent",
+      "theta_hat_formula": "[ln(N_total) - (ln(N_0) + Delta_L / gamma)] / [ln(N_total) - ln(N_active)]",
+      "inversion_log_residual": "0",
+      "active_flop_boundary_theta": "1",
+      "total_param_boundary_theta": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "theorem": "E3_ablation_syntax_glue_subtraction_overdispersion_recovery",
+      "law_of_total_variance_residual": "0",
+      "pivot_recovery_residual": "0",
+      "entry006_h2_witness_pivot_vmr": 1.2,
+      "entry006_h2_witness_diluted_80pct_glue_vmr": 0.611613,
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "theorem": "E4_competence_weighted_thm15_dk_and_crux_min_cut",
+      "weighted_gini_simpson_residual": "0",
+      "noisy_member_decoupling_derivative_residuals": [
+        "0",
+        "0"
+      ],
+      "series_parallel_bottleneck_witness": 2,
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "theorem": "E5_gso_dirichlet_equivariance_and_scale_usage_invariance",
+      "dirichlet_laplacian_residual": "0",
+      "gso_permutation_equivariance_zero_vector": true,
+      "scale_usage_standardization_residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    }
+  ],
+  "receipt_sha384": "d3dbc257358f158ca16cec67c7b38d1c734f015eda7f139eecb0118956f586dd212dc66bd5ff7f24ca46bbb07fc8a2ee"
+}
