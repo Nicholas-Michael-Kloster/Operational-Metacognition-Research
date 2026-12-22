@@ -26,7 +26,7 @@ import math
 import random
 from typing import Any, Callable, Mapping, Sequence
 
-ENGINE_VERSION = "1.0.0"
+ENGINE_VERSION = "1.1.0"
 CONTRACT = "zoe-mode/v1"
 
 CONSTITUTIONAL_INVARIANTS: dict[str, Any] = {
@@ -354,6 +354,8 @@ def evaluate_zoe_mode(
     m4_commit: float = 0.55,
     m4_abstain: float = 0.28,
     margin_commit: float = 0.25,
+    var_identifiable: float | None = None,
+    var_nonidentifiable: float | None = None,
 ) -> dict[str, Any]:
     """Run Zoe Mode 0-token self-observation and emit a SHA-384 signed advisory receipt."""
     dom = str(domain).strip().lower()
@@ -417,6 +419,12 @@ def evaluate_zoe_mode(
     gap_auth = action in ("GATHER_MORE", "ABSTAIN")
     directive = "AUTONOMOUS_GAP_CLOSURE_AUTHORIZED" if gap_auth else "CRYSTALLIZE_AND_EXECUTE"
 
+    partial_id_audit: dict[str, Any] | None = None
+    if var_identifiable is not None and var_nonidentifiable is not None:
+        partial_id_audit = gustafson_partial_id_audit(var_identifiable, var_nonidentifiable)
+        if action == "GATHER_MORE" and not partial_id_audit["sampling_effective"]:
+            directive = "ESCALATE_NEW_MODALITY_OR_ABSTAIN"
+
     ranked = [
         {"id": k, "probability": round(v, 8), "above_tau": bool(v > tau)}
         for k, v in sorted(probs_map.items(), key=lambda kv: (-kv[1], kv[0]))
@@ -449,6 +457,7 @@ def evaluate_zoe_mode(
             "reason": reason,
             "advisory_decision_only": True,
         },
+        "partial_identification": partial_id_audit,
         "metrics": metrics,
         "ranked_options": ranked,
         "constitutional": dict(CONSTITUTIONAL_INVARIANTS),
@@ -677,4 +686,230 @@ def vovk_split_conformal_predict(
         "singleton_certified": (len(pred_set) == 1),
         "empty_abstain": (len(pred_set) == 0),
         "q_hat": q_hat,
+    }
+
+
+# ---------------------------------------------------------------------------
+# v1.1.0 4-Book Upgrades (Gustafson, Hastie-Tibshirani-Wainwright, Rubinstein SMC, Giraud EWA)
+# ---------------------------------------------------------------------------
+
+def gustafson_partial_id_audit(
+    var_identifiable: float,
+    var_nonidentifiable: float,
+    *,
+    gamma_threshold: float = 0.25,
+) -> dict[str, Any]:
+    """Gustafson (Ch. 2) transparent reparameterization variance decomposition.
+
+    Separates O(1/n)-shrinkable identifiable variance V_id from non-shrinking
+    partial-identification floor V_nonid. When gamma_ID = V_id / (V_id + V_nonid)
+    falls below gamma_threshold, repeating samples of the same observable cannot
+    collapse uncertainty; escalate to a new evidence modality or abstain.
+    """
+    v_id = _validate_finite(var_identifiable, "var_identifiable")
+    v_non = _validate_finite(var_nonidentifiable, "var_nonidentifiable")
+    g_thr = _validate_finite(gamma_threshold, "gamma_threshold")
+    if v_id < 0.0 or v_non < 0.0 or not (0.0 < g_thr < 1.0):
+        raise ValueError("Require v_id >= 0, v_non >= 0, and 0 < gamma_threshold < 1")
+    total = v_id + v_non
+    if total == 0.0:
+        gamma_id = 1.0
+    else:
+        gamma_id = v_id / total
+    sampling_effective = (v_non == 0.0) or (gamma_id >= g_thr)
+    regime = (
+        "FULLY_IDENTIFIED"
+        if v_non == 0.0
+        else ("PARTIALLY_IDENTIFIED_SAMPLEABLE" if sampling_effective else "PARTIALLY_IDENTIFIED_FLOOR_DOMINATED")
+    )
+    return {
+        "var_identifiable": round(v_id, 8),
+        "var_nonidentifiable": round(v_non, 8),
+        "total_variance": round(total, 8),
+        "gamma_id": round(gamma_id, 6),
+        "gamma_threshold": g_thr,
+        "sampling_effective": sampling_effective,
+        "regime": regime,
+        "recommendation": (
+            "GATHER_MORE_SAMPLES" if sampling_effective else "ESCALATE_NEW_MODALITY_OR_ABSTAIN"
+        ),
+    }
+
+
+def hastie_sparse_group_prox(
+    group_scores: Sequence[float],
+    lam: float,
+    alpha: float = 0.5,
+) -> dict[str, Any]:
+    """Hastie, Tibshirani & Wainwright (Ch. 4, Eqs. 4.20-4.21) Sparse-Group Lasso proximal operator.
+
+    Applies element-wise soft-thresholding S_{lam*alpha}(z) followed by exact group-L2
+    shrinkage (1 - lam*(1-alpha) / ||S||_2)_+ * S, pruning weak clusters to exact zero.
+    """
+    z = [_validate_finite(v, "z") for v in group_scores]
+    if not z:
+        raise ValueError("group_scores must be non-empty")
+    l_val = _validate_finite(lam, "lam")
+    a_val = _validate_finite(alpha, "alpha")
+    if l_val < 0.0 or not (0.0 <= a_val <= 1.0):
+        raise ValueError("Require lam >= 0 and alpha in [0, 1]")
+
+    lam1 = l_val * a_val
+    lam_g = l_val * (1.0 - a_val)
+    soft = [math.copysign(max(0.0, abs(v) - lam1), v) if abs(v) > lam1 else 0.0 for v in z]
+    norm_s = math.sqrt(math.fsum(s * s for s in soft))
+    if norm_s <= lam_g or norm_s == 0.0:
+        theta = [0.0] * len(z)
+        pruned = True
+    else:
+        scale = 1.0 - lam_g / norm_s
+        theta = [scale * s for s in soft]
+        pruned = False
+
+    active_df = sum(1 for v in theta if abs(v) > 0.0)
+    return {
+        "theta": theta,
+        "group_pruned_exact_zero": pruned,
+        "active_degrees_of_freedom": active_df,
+        "soft_l2_norm": round(norm_s, 8),
+        "group_screen_threshold": round(lam_g, 8),
+    }
+
+
+def rubinstein_optimal_splitting_plan(target_ell: float, budget_samples: int = 10_000) -> dict[str, Any]:
+    """Rubinstein, Ridder & Vaisman (Ch. 4) optimal multilevel splitting plan for rare-event ell.
+
+    Uses the SymPy-verified optimal stage probability c* ~ 0.203188 (minimizing
+    (1 - c) / (c * (ln c)^2)) to compute optimal level count T and variance reduction vs CMC.
+    """
+    ell = _validate_finite(target_ell, "target_ell")
+    if not (0.0 < ell < 1.0) or budget_samples < 10:
+        raise ValueError("Require 0 < target_ell < 1 and budget_samples >= 10")
+    c_star = 0.20318786997997995
+    t_opt = max(1, int(round(math.log(ell) / math.log(c_star))))
+    c_stage = ell ** (1.0 / t_opt)
+    n_per = max(1, budget_samples // t_opt)
+    re2_cmc = (1.0 - ell) / (budget_samples * ell)
+    re2_split = t_opt * (1.0 - c_stage) / (n_per * c_stage)
+    return {
+        "target_ell": ell,
+        "budget_samples": budget_samples,
+        "optimal_c_star": round(c_star, 6),
+        "levels_T": t_opt,
+        "stage_prob_c": round(c_stage, 6),
+        "particles_per_level": n_per,
+        "cmc_rel_error": round(math.sqrt(re2_cmc), 6),
+        "splitting_rel_error": round(math.sqrt(re2_split), 6),
+        "variance_reduction_factor": round(re2_cmc / max(re2_split, 1e-18), 2),
+    }
+
+
+def rubinstein_smc_splitting_escape(
+    stage_probs: Sequence[float],
+    *,
+    particles_per_level: int = 500,
+    seed: int = 404,
+) -> dict[str, Any]:
+    """Simulate Rubinstein multilevel splitting over nested conditional rare-event stages."""
+    ps = [_validate_finite(p, "stage_prob") for p in stage_probs]
+    if not ps or any(not (0.0 < p <= 1.0) for p in ps):
+        raise ValueError("stage_probs must be non-empty with entries in (0, 1]")
+    if particles_per_level < 10:
+        raise ValueError("particles_per_level must be >= 10")
+    rng = random.Random(seed)
+    est = 1.0
+    exact = 1.0
+    stage_hats = []
+    for p in ps:
+        exact *= p
+        hits = sum(1 for _ in range(particles_per_level) if rng.random() < p)
+        c_hat = hits / particles_per_level
+        stage_hats.append(round(c_hat, 6))
+        est *= c_hat
+    rel_err = abs(est - exact) / exact if exact > 0.0 else 0.0
+    return {
+        "levels_T": len(ps),
+        "particles_per_level": particles_per_level,
+        "total_draws": len(ps) * particles_per_level,
+        "exact_ell": exact,
+        "splitting_estimate_ell": est,
+        "relative_error": round(rel_err, 6),
+        "stage_estimates": stage_hats,
+    }
+
+
+def giraud_exponential_aggregation(
+    empirical_risks: Sequence[float],
+    *,
+    beta: float = 0.25,
+    prior_weights: Sequence[float] | None = None,
+) -> dict[str, Any]:
+    """Giraud (Ch. 3) Exponential Weights Aggregation (EWA) with exact Gibbs variational free energy."""
+    risks = [_validate_finite(r, "risk") for r in empirical_risks]
+    m = len(risks)
+    if m < 1:
+        raise ValueError("empirical_risks must be non-empty")
+    b = _validate_finite(beta, "beta")
+    if b <= 0.0:
+        raise ValueError("beta must be strictly positive")
+    if prior_weights is None:
+        pi = [1.0 / m] * m
+    else:
+        if len(prior_weights) != m:
+            raise ValueError("prior_weights length must match empirical_risks")
+        raw_pi = [_validate_finite(x, "pi") for x in prior_weights]
+        if any(x <= 0.0 for x in raw_pi):
+            raise ValueError("prior_weights must be strictly positive")
+        s_pi = math.fsum(raw_pi)
+        pi = [x / s_pi for x in raw_pi]
+
+    min_r = min(risks)
+    unnorm = [pi[i] * math.exp(-(risks[i] - min_r) / b) for i in range(m)]
+    z_shift = math.fsum(unnorm)
+    weights = [u / z_shift for u in unnorm]
+    exp_risk = math.fsum(w * r for w, r in zip(weights, risks))
+    kl = math.fsum(w * math.log(w / p) for w, p in zip(weights, pi) if w > 0.0)
+    free_energy_lhs = exp_risk + b * kl
+    free_energy_rhs = min_r - b * math.log(z_shift)
+    return {
+        "weights": weights,
+        "expected_risk": round(exp_risk, 8),
+        "kl_from_prior": round(kl, 8),
+        "gibbs_free_energy": round(free_energy_rhs, 8),
+        "variational_gap_abs_error": abs(free_energy_lhs - free_energy_rhs),
+    }
+
+
+def giraud_birge_massart_select_k(
+    sorted_magnitudes: Sequence[float],
+    sigma: float,
+    vocab_size: int,
+    *,
+    c_pen: float = 1.0,
+) -> dict[str, Any]:
+    """Giraud (Ch. 2) Birge-Massart penalized active-support cardinality selector k*."""
+    mags = sorted((abs(_validate_finite(v, "mag")) for v in sorted_magnitudes), reverse=True)
+    sig = _validate_finite(sigma, "sigma")
+    cp = _validate_finite(c_pen, "c_pen")
+    if not mags or sig <= 0.0 or vocab_size < len(mags) or cp <= 0.0:
+        raise ValueError("Require non-empty magnitudes, sigma > 0, vocab_size >= len(mags), c_pen > 0")
+    total_sq = math.fsum(v * v for v in mags)
+    best_k = 0
+    best_obj = total_sq
+    curve = []
+    prefix_sq = 0.0
+    for k in range(1, len(mags) + 1):
+        prefix_sq += mags[k - 1] ** 2
+        rss_k = max(0.0, total_sq - prefix_sq)
+        pen_k = cp * (sig**2) * k * ((1.0 + math.sqrt(2.0 * math.log(math.e * vocab_size / k))) ** 2)
+        obj_k = rss_k + pen_k
+        curve.append({"k": k, "rss": round(rss_k, 6), "penalty": round(pen_k, 6), "objective": round(obj_k, 6)})
+        if obj_k < best_obj:
+            best_obj = obj_k
+            best_k = k
+    return {
+        "selected_k": best_k,
+        "best_objective": round(best_obj, 6),
+        "zero_model_rss": round(total_sq, 6),
+        "curve": curve,
     }

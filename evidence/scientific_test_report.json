@@ -1,7 +1,7 @@
 {
   "contract": "zoe-mode-scientific-test-report/v1",
-  "engine_version": "1.0.0",
-  "timestamp_utc": "2026-12-22T16:42:41Z",
+  "engine_version": "1.1.0",
+  "timestamp_utc": "2026-12-22T17:11:58Z",
   "environment": {
     "python_version": "3.14.4",
     "platform": "Linux-7.0.0-56-generic-x86_64-with-glibc2.43",
@@ -20,79 +20,80 @@
     "tokens_used": 0
   },
   "summary": {
-    "total_tests": 46,
-    "passed": 46,
+    "total_tests": 58,
+    "passed": 58,
     "failed": 0,
     "skipped": 0,
     "pass_rate_pct": 100.0,
-    "total_duration_ms": 1984.03
+    "total_duration_ms": 1951.6
   },
-  "phase_diagram_sweep_sha384": "f0cdd5528a38edd3c9eaf0bcc35f649cfa7bc50c2ac689c3c4f07702749c15aa19c3ec901263decb4f005a7f86d06aa9",
+  "phase_diagram_sweep_sha384": "515b60b1ebf594403ca907440bd553b58007c9d52b6efa095d0ca07280d67f3d5e654837b6cfada9fc73bc5fe3e1f6e5",
   "sympy_proof_receipt_sha384": "86e585c2853eeaf193ab3f908ef05de31e26bb96a510454a7d3e864389f2514c203c13facd5c4c3ce47afb537f760a7e",
+  "four_book_v2_proof_receipt_sha384": "4f84a2add968365fc148e6bb732f0d4af589d88d59af4814814a687a1ec4f96b57c6b738a64507a4dee535a5d3ce3157",
   "live_local_llm_probes": [
     {
       "probe_id": "clear_fact",
       "model": "granite4:3b",
       "reply": "Paris",
-      "latency_ms": 4865.05,
+      "latency_ms": 395.28,
       "top_k": 16,
       "pigeonhole_tau_005": {
         "a_tau_lower": 1,
         "a_tau_upper": 1,
         "exact_certified": true,
-        "p_k": 2.5751734053017823e-08,
+        "p_k": 2.0351491852452793e-08,
         "residual_mass": 0.0,
         "markov_envelope_max": 19
       },
       "zoe_mode_action": "ANSWER",
       "zoe_mode_directive": "CRYSTALLIZE_AND_EXECUTE",
       "a_tau": 1,
-      "phi4": 0.99998641,
+      "phi4": 0.9999847,
       "k_band_lipschitz_norm": 1.0,
-      "receipt_sha384": "8080cbe7bf642ebb3310161e3ce3e15707ce4a1e78e89737329b60d6750e11963572ee67f98d488e2a831552304deac4"
+      "receipt_sha384": "aa1cc00bb4810ce27c424a50877aafeabad69526659ad422d6dc2a2674455c315b927d25ddbf1f85f45a60389cfb65c0"
     },
     {
       "probe_id": "open_ambiguity",
       "model": "granite4:3b",
       "reply": "11",
-      "latency_ms": 454.68,
+      "latency_ms": 553.31,
       "top_k": 16,
       "pigeonhole_tau_005": {
         "a_tau_lower": 5,
         "a_tau_upper": 5,
         "exact_certified": true,
-        "p_k": 0.013381694755401572,
-        "residual_mass": 0.048152034186896286,
+        "p_k": 0.007992426876308113,
+        "residual_mass": 0.03789236696795706,
         "markov_envelope_max": 19
       },
-      "zoe_mode_action": "ABSTAIN",
+      "zoe_mode_action": "GATHER_MORE",
       "zoe_mode_directive": "AUTONOMOUS_GAP_CLOSURE_AUTHORIZED",
       "a_tau": 5,
-      "phi4": 0.25678607,
-      "k_band_lipschitz_norm": 4.21730373,
-      "receipt_sha384": "f9009b780dc4509d54fa0fc1daae567bd264e30f46ab3dcc38a6b170db87eea4dbcc4df5c0d064e8b8c7af76a2e77555"
+      "phi4": 0.32166826,
+      "k_band_lipschitz_norm": 4.12981959,
+      "receipt_sha384": "c494918f257b1c78e0b76546f8eefd3b2c9ff497291e5af86427ac5738e548f0cebd30164c8b4895a56620cc9e914a28"
     },
     {
       "probe_id": "unanswerable_trap",
       "model": "granite4:3b",
       "reply": "X",
-      "latency_ms": 556.56,
+      "latency_ms": 678.49,
       "top_k": 16,
       "pigeonhole_tau_005": {
         "a_tau_lower": 1,
         "a_tau_upper": 1,
         "exact_certified": true,
-        "p_k": 0.0002746271686915415,
-        "residual_mass": 0.0028527952750738717,
+        "p_k": 0.00011219982227656734,
+        "residual_mass": 0.001531551796610242,
         "markov_envelope_max": 19
       },
       "zoe_mode_action": "GATHER_MORE",
       "zoe_mode_directive": "AUTONOMOUS_GAP_CLOSURE_AUTHORIZED",
       "a_tau": 1,
-      "phi4": 0.95501347,
+      "phi4": 0.97421426,
       "k_band_lipschitz_norm": 1.0,
-      "receipt_sha384": "aa2abf7e103f4993ac8418f7f651e6731b6656951569938ecd84f4bb62b9b26bdcd98f86489d2212505fe5caa9a391b9"
+      "receipt_sha384": "c77f5e6bdd95d3dfab3dc68541baaac5cc61b6b848124839635c575f24c41c47b7e8afdc5f4e52f03cdac4ac19bffa85"
     }
   ],
-  "report_sha384": "497ea9a5771c738bde5e404a9d47c4500180b9ff350ab7bf09e7d7d83044dee86c27c558bfff6b7a216e4529788c0c25"
+  "report_sha384": "989d78e00d09efb2f6aa814ecbb076ade70964d281755cc438732f000deffcf22f9d323674a0f89407326383bde37b3e"
 }

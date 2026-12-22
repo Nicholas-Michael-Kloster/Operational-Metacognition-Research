@@ -28,6 +28,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_ob.add_argument("--trust", type=float, default=0.90)
     p_ob.add_argument("--strength", type=float, default=0.85)
     p_ob.add_argument("--represented-count", type=int, default=None)
+    p_ob.add_argument("--var-id", type=float, default=None, help="Gustafson identifiable variance V_id.")
+    p_ob.add_argument("--var-nonid", type=float, default=None, help="Gustafson non-identifiable floor V_nonid.")
     p_ob.add_argument("--open-boundary", action="store_true")
     p_ob.add_argument("--already-probabilities", action="store_true")
     p_ob.add_argument("--json", action="store_true")
@@ -56,6 +58,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             trust=args.trust,
             strength=args.strength,
             represented_count=args.represented_count,
+            var_identifiable=args.var_id,
+            var_nonidentifiable=args.var_nonid,
             open_boundary=args.open_boundary,
             already_probabilities=args.already_probabilities,
         )

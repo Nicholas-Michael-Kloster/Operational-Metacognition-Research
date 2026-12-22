@@ -1,0 +1,56 @@
+{
+  "contract": "zoe-mode-four-book-proof-receipts/v2",
+  "constitutional_axiom": "measurement != evidence != belief update != action",
+  "gustafson_9781439869406": {
+    "T6_gustafson_partial_id_variance_floor": {
+      "passed": true,
+      "sympy_asymptotic_floor_residual": "0",
+      "sympy_asymptotic_gamma_limit": "0",
+      "sympy_fully_identified_gamma": "1",
+      "counterexample_F3_var_at_n10": 0.185,
+      "counterexample_F3_var_at_n10000": 0.160025,
+      "counterexample_F3_gamma_id_n10": 0.1351,
+      "counterexample_F3_gamma_id_n10000": 0.000156,
+      "remedy": "When gamma_ID < 0.25, more samples of the same observable cannot resolve ambiguity; escalate to new evidence modality or ABSTAIN."
+    }
+  },
+  "hastie_9781498712163": {
+    "T7_hastie_sparse_group_prox_kkt": {
+      "passed": true,
+      "sympy_kkt_coord1_residual": "0",
+      "sympy_kkt_coord2_residual": "0",
+      "noise_cluster_exact_zero": true,
+      "signal_cluster_active_support": 2,
+      "signal_cluster_output": [
+        1.530436,
+        1.159421,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "rubinstein_9781118612354": {
+    "T8_rubinstein_smc_multilevel_splitting": {
+      "passed": true,
+      "sympy_optimal_stage_prob_c_star": 0.203188,
+      "sympy_gradient_at_c_star": 0.0,
+      "rare_event_target_ell": 1e-06,
+      "budget_samples": 10000,
+      "cmc_relative_error_pct": 1000.0,
+      "splitting_relative_error_pct": 17.17,
+      "variance_reduction_factor": 3390.2,
+      "live_10level_sim_exact": 9.5367431640625e-07,
+      "live_10level_sim_estimate": 8.9176458695119e-07,
+      "live_10level_sim_rel_err": 0.0649
+    }
+  },
+  "giraud_9781482237948": {
+    "T9_giraud_ewa_gibbs_variational": {
+      "passed": true,
+      "sympy_gibbs_variational_residual": "0",
+      "numerical_verification_error": 0.0,
+      "oracle_inequality": "E_w[R] + beta*KL(w||pi) = -beta*ln(sum pi_m exp(-R_m/beta)) <= min_q {E_q[R] + beta*KL(q||pi)}"
+    }
+  },
+  "receipt_sha384": "4f84a2add968365fc148e6bb732f0d4af589d88d59af4814814a687a1ec4f96b57c6b738a64507a4dee535a5d3ce3157"
+}

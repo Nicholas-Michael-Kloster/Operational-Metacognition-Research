@@ -25,6 +25,10 @@ Raw next-token probabilities or heuristic option scores are treated strictly as 
 | `cheung_masem_pool` | Random-effects GLS + Cochran $Q$, $I^2$, $\hat{\tau}^2_{\text{DL}}$, $D_K$ | Heterogeneous cross-family ensemble synthesis countering Theorem 4 clone echo chambers. |
 | `spiegelman_nb_dispersion` / `spiegelman_buffer_index` | $\operatorname{Var}(Y) = \mu + \alpha_{\text{NB}}\mu^2$; $\text{MBI} = (L_{95} - \bar{L})/\bar{L}$ | Overdispersed count diagnostics for $A_\tau(p)$ and cascade latency reliability. |
 | `vovk_split_conformal_calibrate` / `predict` | $\hat{q} = \operatorname{Quantile}_{\lceil(n+1)(1-\alpha)\rceil/n}(s_i)$ | Finite-sample distribution-free conformal risk control with coverage $\ge 1 - \alpha$. |
+| `gustafson_partial_id_audit` | $\gamma_{\text{ID}} = V_{\text{id}} / (V_{\text{id}} + V_{\text{nonid}})$ | Separates $O(1/n)$ sampleable uncertainty from non-shrinking partial-identification floors (Counterexample F3). |
+| `hastie_sparse_group_prox` | $\hat{\theta}_g = (1 - \lambda(1-\alpha)/\|S_{\lambda\alpha}(z_g)\|_2)_+ S_{\lambda\alpha}(z_g)$ | Closed-form Sparse-Group Lasso proximal pruning for semantic clusters and active degrees of freedom. |
+| `rubinstein_smc_splitting_escape` / `plan` | $\widehat{\ell} = \prod_{t=1}^T \hat{c}_t$, $c^* \approx 0.2032$ | Multilevel splitting rare-event estimator achieving `3,390x` variance reduction over crude Monte Carlo at $\ell = 10^{-6}$. |
+| `giraud_exponential_aggregation` / `birge_massart_select_k` | $w_m \propto \pi_m e^{-R_m/\beta}$; $\hat{k}^* = \arg\min_k[\text{RSS}(k) + \text{pen}(k)]$ | Exact Gibbs variational oracle aggregation and data-driven Birge-Massart sparse support cardinality selection. |
 
 ## Quick Start
 
@@ -47,7 +51,7 @@ zoe-mode observe \
 
 ## Scientific Test Suites and Recorded Evidence
 
-All 7 test suites live under `tests/` and execute deterministically via `scripts/record_scientific_test_run.py`:
+All 8 test suites live under `tests/` and execute deterministically via `scripts/record_scientific_test_run.py`:
 
 1. `tests/test_01_canonical_operators.py` (pigeonhole exactness, sorted-knot quadrature, $\Phi_4$ tail-dust immunity, Markov envelope, Capped-Tsallis KKT).
 2. `tests/test_02_boundary_adversarial_stress.py` (Giraud $\tau^-$ counterexample F1, $m$-way exact ties, subnormals, Zipf tails, Lipschitz $\ell_1$ verification).
@@ -56,6 +60,7 @@ All 7 test suites live under `tests/` and execute deterministically via `scripts
 5. `tests/test_05_determinism_and_cryptographic_receipts.py` (100-run bit-for-bit SHA-384 determinism, key-order invariance, tamper detection, constitutional invariants).
 6. `tests/test_06_cli_and_error_handling.py` (CLI subcommands and adversarial NaN/Inf/negative/invalid-$\tau$ rejection).
 7. `tests/test_07_vovk_conformal_risk_control.py` (300-split exchangeable finite-sample conformal coverage verification).
+8. `tests/test_08_four_book_v11_upgrades.py` (Gustafson partial-identification variance floor & directive escalation, Hastie Sparse-Group Lasso proximal KKT, Rubinstein optimal `c* = 0.2032` multilevel splitting rare-event estimator, Giraud EWA Gibbs variational identity & Birge-Massart active-set selector).
 
 Recorded outputs are preserved under `evidence/`:
 - `evidence/test_run_ledger.jsonl` (per-test status, runtime in ms, and SHA-384 record hash)

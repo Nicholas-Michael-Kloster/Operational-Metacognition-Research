@@ -286,6 +286,15 @@ def main() -> int:
             json.dumps(sympy_data, indent=2, ensure_ascii=True), encoding="utf-8"
         )
 
+    v2_src = Path("/home/cowboy/experiments/zoe_mode_four_book_upgrade_v2/proofs/four_book_proof_receipts_v2.json")
+    v2_receipt_hash = None
+    if v2_src.is_file():
+        v2_data = json.loads(v2_src.read_text(encoding="utf-8"))
+        v2_receipt_hash = v2_data.get("receipt_sha384")
+        (EVIDENCE_DIR / "four_book_proof_receipts_v2.json").write_text(
+            json.dumps(v2_data, indent=2, ensure_ascii=True), encoding="utf-8"
+        )
+
     passed = sum(1 for r in result.records if r["status"] == "PASS")
     failed = sum(1 for r in result.records if r["status"] in ("FAIL", "ERROR"))
     skipped = sum(1 for r in result.records if r["status"] == "SKIP")
@@ -310,6 +319,7 @@ def main() -> int:
         },
         "phase_diagram_sweep_sha384": sweep["sweep_sha384"],
         "sympy_proof_receipt_sha384": sympy_receipt_hash,
+        "four_book_v2_proof_receipt_sha384": v2_receipt_hash,
         "live_local_llm_probes": live_probes,
     }
     report["report_sha384"] = canonical_sha384(report)
