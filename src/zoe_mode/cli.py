@@ -88,6 +88,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_px.add_argument("--no-strip", action="store_true", help="Emit advisory headers without stripping text.")
     p_px.add_argument("--cache-path", type=Path, default=None, help="Optional SHA-384 JSONL cache file.")
     p_px.add_argument("--ledger-db", default=":memory:", help="Optional SQLite ledger path.")
+    p_px.add_argument("--session-taint", action="store_true", help="Enable multi-turn dominator taint & Mattern clock tracking.")
     p_px.add_argument("--self-test", action="store_true", help="Bind ephemeral loopback port, probe /health, and exit.")
     p_px.add_argument("--json", action="store_true")
     return ap
@@ -118,6 +119,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             strip_unverified_claims=not args.no_strip,
             cache=PartitionAnswerCache(args.cache_path),
             ledger=PartitionLedger(args.ledger_db),
+            session_taint_enabled=args.session_taint,
         )
         bind_port = 0 if args.self_test and args.port == 8787 else args.port
         srv = ZoeProtectiveProxyServer((args.host, bind_port), engine)

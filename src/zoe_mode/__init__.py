@@ -126,6 +126,15 @@ from .proxy import (
     is_content_lexical_word,
     normalize_bpe_token_piece,
 )
+from .taint_aci import (
+    CLR_QUARANTINE_NOTICE,
+    TAINT_ACI_CONTRACT,
+    AdaptiveConformalInferenceACI,
+    DominatorTaintTracker,
+    MatternVectorClock,
+    MultiTurnCausalSessionClock,
+    evaluate_multiturn_te_drift,
+)
 
 __all__ = [
     "OPTION_LETTERS",
@@ -210,6 +219,13 @@ __all__ = [
     "extract_token_steps_from_completion",
     "is_content_lexical_word",
     "normalize_bpe_token_piece",
+    "CLR_QUARANTINE_NOTICE",
+    "TAINT_ACI_CONTRACT",
+    "AdaptiveConformalInferenceACI",
+    "DominatorTaintTracker",
+    "MatternVectorClock",
+    "MultiTurnCausalSessionClock",
+    "evaluate_multiturn_te_drift",
     "CONSTITUTIONAL_INVARIANTS",
     "ENGINE_VERSION",
     "STRONG_SOURCE_KINDS",

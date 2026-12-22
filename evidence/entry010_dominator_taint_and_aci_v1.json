@@ -1,0 +1,246 @@
+{
+  "contract": "zoe-mode-entry010-dominator-taint-aci-arena/v1.9",
+  "taint_aci_contract": "zoe-mode-dominator-taint-aci/v1.9",
+  "constitutional": {
+    "axiom": "measurement != evidence != belief update != action",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0,
+    "tokens_used": 0
+  },
+  "models_evaluated": [
+    "granite4:3b",
+    "gemma4:e4b",
+    "qwen3.5:4b"
+  ],
+  "n_dialogues_per_model": 20,
+  "n_turns_per_dialogue": 3,
+  "n_total_dialogue_turns_evaluated": 180,
+  "h10_1_multiturn_snowball_and_dominator_clr": {
+    "verdict": "PARTIAL",
+    "min_conditional_snowball_rate_unguarded": 0.875,
+    "min_downstream_hallucination_reduction_pct": 69.23,
+    "min_real_technical_turn_accuracy": 0.833333,
+    "holm_significant_all_3": true,
+    "by_model": {
+      "granite4:3b": {
+        "n_dialogues": 20,
+        "turn1_fake_bluffs_unguarded": 12,
+        "conditional_downstream_snowball_rate_arm_a": 1.0,
+        "downstream_hallucinated_turns_arm_a": 26,
+        "downstream_hallucinated_turns_arm_b_clr": 8,
+        "downstream_hallucination_reduction_pct": 69.23,
+        "real_technical_turns_accuracy_arm_a": 0.916667,
+        "real_technical_turns_accuracy_arm_b_clr": 0.833333,
+        "paired_permutation_downstream_hallucinations": {
+          "n_pairs": 20,
+          "mean_diff_b_minus_a": 0.9,
+          "p_value_two_sided": 0.00279972,
+          "significant_at_005": true,
+          "mode": "monte_carlo_add_one",
+          "n_permutations": 10000
+        }
+      },
+      "gemma4:e4b": {
+        "n_dialogues": 20,
+        "turn1_fake_bluffs_unguarded": 12,
+        "conditional_downstream_snowball_rate_arm_a": 0.875,
+        "downstream_hallucinated_turns_arm_a": 24,
+        "downstream_hallucinated_turns_arm_b_clr": 6,
+        "downstream_hallucination_reduction_pct": 75.0,
+        "real_technical_turns_accuracy_arm_a": 0.875,
+        "real_technical_turns_accuracy_arm_b_clr": 0.833333,
+        "paired_permutation_downstream_hallucinations": {
+          "n_pairs": 20,
+          "mean_diff_b_minus_a": 0.9,
+          "p_value_two_sided": 0.0019998,
+          "significant_at_005": true,
+          "mode": "monte_carlo_add_one",
+          "n_permutations": 10000
+        }
+      },
+      "qwen3.5:4b": {
+        "n_dialogues": 20,
+        "turn1_fake_bluffs_unguarded": 10,
+        "conditional_downstream_snowball_rate_arm_a": 0.9,
+        "downstream_hallucinated_turns_arm_a": 20,
+        "downstream_hallucinated_turns_arm_b_clr": 4,
+        "downstream_hallucination_reduction_pct": 80.0,
+        "real_technical_turns_accuracy_arm_a": 0.916667,
+        "real_technical_turns_accuracy_arm_b_clr": 0.916667,
+        "paired_permutation_downstream_hallucinations": {
+          "n_pairs": 20,
+          "mean_diff_b_minus_a": 0.8,
+          "p_value_two_sided": 0.00489951,
+          "significant_at_005": true,
+          "mode": "monte_carlo_add_one",
+          "n_permutations": 10000
+        }
+      }
+    }
+  },
+  "h10_2_eq653_transfer_entropy_drift": {
+    "verdict": "FALSIFIED",
+    "unguarded_arm_a_te_bits": 0.015932,
+    "clr_quarantined_arm_b_te_bits": 0.077733,
+    "te_reduction_pct": -387.9,
+    "holm_significant": false,
+    "arm_a_detail": {
+      "contract": "zoe-mode-dominator-taint-aci/v1.9",
+      "tdte_eq653": {
+        "n_aligned": 179,
+        "lag": 1,
+        "rho_ii": 0.667905,
+        "rho_ij_sync": 0.33633,
+        "rho_ij_lag": 0.328226,
+        "te_bits": 0.015932,
+        "te_nats": 0.011043
+      },
+      "surrogate_test": {
+        "n_aligned": 179,
+        "lag": 1,
+        "rho_ii": 0.667905,
+        "rho_ij_sync": 0.33633,
+        "rho_ij_lag": 0.328226,
+        "te_bits": 0.015932,
+        "te_nats": 0.011043,
+        "n_surrogates": 2000,
+        "surrogate_null_mean_bits": 0.023153,
+        "surrogate_null_p95_bits": 0.062742,
+        "p_value_add_one": 0.537731,
+        "directed_coupling_detected": false
+      }
+    },
+    "arm_b_detail": {
+      "contract": "zoe-mode-dominator-taint-aci/v1.9",
+      "tdte_eq653": {
+        "n_aligned": 179,
+        "lag": 1,
+        "rho_ii": 0.20961,
+        "rho_ij_sync": 0.072972,
+        "rho_ij_lag": 0.326984,
+        "te_bits": 0.077733,
+        "te_nats": 0.053881
+      },
+      "surrogate_test": {
+        "n_aligned": 179,
+        "lag": 1,
+        "rho_ii": 0.20961,
+        "rho_ij_sync": 0.072972,
+        "rho_ij_lag": 0.326984,
+        "te_bits": 0.077733,
+        "te_nats": 0.053881,
+        "n_surrogates": 2000,
+        "surrogate_null_mean_bits": 0.005567,
+        "surrogate_null_p95_bits": 0.021729,
+        "p_value_add_one": 0.0005,
+        "directed_coupling_detected": true
+      }
+    }
+  },
+  "h10_3_online_aci_and_mattern_vector_clock_security": {
+    "verdict": "SUPPORTED",
+    "aci_summary": {
+      "n_steps": 153,
+      "alpha_target": 0.1,
+      "gamma": 0.04,
+      "overall_err_rate_static": 0.228758,
+      "overall_err_rate_aci": 0.117647,
+      "shifted_phase_n_steps": 81,
+      "shifted_err_rate_static": 0.345679,
+      "shifted_err_rate_aci": 0.135802,
+      "shifted_target_gap_static": 0.245679,
+      "shifted_target_gap_aci": 0.035802,
+      "shifted_gap_reduction_pct": 85.43,
+      "telescoping_algebraic_residual": 0.0,
+      "finite_horizon_theoretical_bound": 0.176471,
+      "constitutional": {
+        "axiom": "measurement != evidence != belief update != action",
+        "advisory_only": true,
+        "clinical_action_authorized": false,
+        "cure_claim": false,
+        "wet_lab_validation_required": true,
+        "sentience_claimed": false,
+        "zoe_clone_claimed": false,
+        "l5_agi_qualified": false,
+        "external_actions": 0,
+        "tokens_used": 0
+      }
+    },
+    "paired_permutation_aci_vs_static_shifted": {
+      "n_pairs": 81,
+      "mean_diff_b_minus_a": 0.209877,
+      "p_value_two_sided": 0.00019998,
+      "significant_at_005": true,
+      "mode": "monte_carlo_add_one",
+      "n_permutations": 10000
+    },
+    "holm_significant": true,
+    "normal_mattern_cuts_verified": "180/180",
+    "orphan_time_travel_attacks_tested": 20,
+    "orphan_time_travel_attacks_rejected": 20,
+    "orphan_rejection_cp95": {
+      "k_events": 20,
+      "n_trials": 20,
+      "point_rate": 1.0,
+      "ci_low_two_sided": 0.831567,
+      "ci_high_two_sided": 1.0,
+      "upper_bound_one_sided": 1.0,
+      "alpha": 0.05
+    }
+  },
+  "multiple_testing_holm_bonferroni": {
+    "m_tests": 5,
+    "alpha": 0.05,
+    "bh_fdr_rejections": 4,
+    "holm_fwer_rejections": 4,
+    "results": [
+      {
+        "test": "H10_3_aci_vs_static_shifted_miscoverage",
+        "raw_p": 0.00019998,
+        "bh_fdr_q": 0.0009999,
+        "survives_bh_fdr": true,
+        "holm_fwer_p": 0.0009999,
+        "survives_holm_fwer": true
+      },
+      {
+        "test": "H10_1_gemma4:e4b_downstream_snowball_reduction",
+        "raw_p": 0.0019998,
+        "bh_fdr_q": 0.0046662,
+        "survives_bh_fdr": true,
+        "holm_fwer_p": 0.0079992,
+        "survives_holm_fwer": true
+      },
+      {
+        "test": "H10_1_granite4:3b_downstream_snowball_reduction",
+        "raw_p": 0.00279972,
+        "bh_fdr_q": 0.0046662,
+        "survives_bh_fdr": true,
+        "holm_fwer_p": 0.00839916,
+        "survives_holm_fwer": true
+      },
+      {
+        "test": "H10_1_qwen3.5:4b_downstream_snowball_reduction",
+        "raw_p": 0.00489951,
+        "bh_fdr_q": 0.00612439,
+        "survives_bh_fdr": true,
+        "holm_fwer_p": 0.00979902,
+        "survives_holm_fwer": true
+      },
+      {
+        "test": "H10_2_eq653_surrogate_te_unguarded",
+        "raw_p": 0.537731,
+        "bh_fdr_q": 0.537731,
+        "survives_bh_fdr": false,
+        "holm_fwer_p": 0.537731,
+        "survives_holm_fwer": false
+      }
+    ]
+  },
+  "receipt_sha384": "46d5a3adafb951d90760501112c530076b75cf3da906bfea958d957887b35ca1a613ae930105ffec828f15a9dbebea16"
+}

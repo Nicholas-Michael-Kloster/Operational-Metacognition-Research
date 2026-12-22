@@ -61,6 +61,11 @@ from .epistemic_re import (
     zuse_semiring_fold_chain,
 )
 from .evaluation import venn_abers_predict
+from .taint_aci import (
+    CLR_QUARANTINE_NOTICE,
+    DominatorTaintTracker,
+    MultiTurnCausalSessionClock,
+)
 
 PROXY_CONTRACT: str = "zoe-mode-protective-proxy/v1.8"
 
@@ -755,6 +760,7 @@ class ZoeProtectiveProxyEngine:
         ledger: PartitionLedger | None = None,
         cal_scores: Sequence[float] = DEFAULT_PROXY_VA_CAL_SCORES,
         cal_labels: Sequence[int] = DEFAULT_PROXY_VA_CAL_LABELS,
+        session_taint_enabled: bool = False,
         upstream_transport: Callable[[str, Mapping[str, Any]], dict[str, Any]] | None = None,
     ) -> None:
         self.upstream_endpoint = upstream_endpoint
@@ -770,6 +776,9 @@ class ZoeProtectiveProxyEngine:
         self.ledger = ledger if ledger is not None else PartitionLedger()
         self.cal_scores = tuple(float(x) for x in cal_scores)
         self.cal_labels = tuple(int(y) for y in cal_labels)
+        self.session_taint_enabled = bool(session_taint_enabled)
+        self._sessions_lock = threading.Lock()
+        self._sessions: dict[str, dict[str, Any]] = {}
         self._transport = upstream_transport or (lambda ep, pl: default_upstream_post_json(ep, pl))
 
     def query_surgical_peer(self, peer_model: str, user_prompt: str) -> dict[str, Any]:
@@ -812,6 +821,7 @@ class ZoeProtectiveProxyEngine:
         request_body: Mapping[str, Any],
         *,
         bypass_response_cache: bool = False,
+        session_id: str | None = None,
     ) -> tuple[dict[str, Any], dict[str, str]]:
         """Process an OpenAI-compatible `/v1/chat/completions` request through all 4 firewall stages."""
         t0 = time.perf_counter()
@@ -819,7 +829,26 @@ class ZoeProtectiveProxyEngine:
         fw.transition("MEASUREMENT")
 
         model = str(request_body.get("model") or "granite4:3b")
-        messages = list(request_body.get("messages") or [])
+        messages = [dict(m) for m in (request_body.get("messages") or [])]
+        eff_session = (session_id or "").strip() or ("default" if self.session_taint_enabled else "")
+        sess_state: dict[str, Any] | None = None
+        if eff_session:
+            with self._sessions_lock:
+                if eff_session not in self._sessions:
+                    self._sessions[eff_session] = {
+                        "tracker": DominatorTaintTracker(taint_capacity_cutoff=self.claim_strip_cutoff),
+                        "clock": MultiTurnCausalSessionClock(),
+                        "sanitized_history": {},
+                    }
+                sess_state = self._sessions[eff_session]
+                # Rewrite tainted upstream assistant turns with CLR quarantine notice
+                asst_turn = 0
+                for msg in messages:
+                    if str(msg.get("role", "")) == "assistant":
+                        asst_turn += 1
+                        if asst_turn in sess_state["sanitized_history"]:
+                            msg["content"] = sess_state["sanitized_history"][asst_turn]
+
         active_peers = [p for p in self.referee_models if p != model]
         policy_ctx = {
             "tau": self.tau,
@@ -827,6 +856,7 @@ class ZoeProtectiveProxyEngine:
             "strip": self.strip_unverified_claims,
             "peers": active_peers,
             "max_tokens": request_body.get("max_tokens"),
+            "session": eff_session,
         }
         req_key = PartitionAnswerCache.compute_key(model, messages, policy_context=policy_ctx)
 
@@ -874,6 +904,7 @@ class ZoeProtectiveProxyEngine:
 
         # Stage 1: Upstream white-box execution forcing logprobs=True, top_logprobs >= 16
         up_payload = dict(request_body)
+        up_payload["messages"] = messages
         up_payload["logprobs"] = True
         up_payload["top_logprobs"] = max(self.top_logprobs, int(up_payload.get("top_logprobs") or 0))
         up_payload.setdefault("temperature", 0.0)
@@ -902,6 +933,26 @@ class ZoeProtectiveProxyEngine:
             cal_labels=self.cal_labels,
         )
         fw.transition("BELIEF_UPDATE")
+        session_taint_doc: dict[str, Any] | None = None
+        if sess_state is not None:
+            with self._sessions_lock:
+                clk_doc = sess_state["clock"].advance_turn(
+                    referee_invoked=bool(eval_res["referee"]["peers_queried"] > 0)
+                )
+                t_num = int(clk_doc["turn"])
+                taint_doc = sess_state["tracker"].ingest_turn_claims(
+                    t_num,
+                    user_prompt,
+                    eval_res["claims"],
+                    apply_clr_quarantine=self.strip_unverified_claims,
+                )
+                if taint_doc["clr_quarantine_applied"]:
+                    sess_state["sanitized_history"][t_num] = CLR_QUARANTINE_NOTICE
+                session_taint_doc = {
+                    "session_id": eff_session,
+                    "mattern_cut": clk_doc,
+                    "dominator_taint": taint_doc,
+                }
         fw_state = fw.transition("ACTION", advisory_authorized=True)
         latency_ms = round((time.perf_counter() - t0) * 1000.0, 3)
 
@@ -926,6 +977,7 @@ class ZoeProtectiveProxyEngine:
             "flowgraph": eval_res["flowgraph"],
             "venn_abers": va,
             "referee": eval_res["referee"],
+            "session_taint": session_taint_doc,
             "region_firewall": fw_state,
             "latency_ms": latency_ms,
         }
@@ -956,6 +1008,13 @@ class ZoeProtectiveProxyEngine:
             "X-Zoe-Advisory-Only": "true",
             "X-Zoe-Receipt-SHA384": receipt_sha384,
         }
+        if session_taint_doc is not None:
+            dt = session_taint_doc["dominator_taint"]
+            mc = session_taint_doc["mattern_cut"]
+            headers["X-Zoe-Dominator-Taint"] = (
+                "QUARANTINED_CLR" if dt["clr_quarantine_applied"] else "CLEAN"
+            )
+            headers["X-Zoe-Mattern-Clock"] = json.dumps(mc["global_time_sup"])
 
         if not bypass_response_cache:
             self.cache.store(req_key, model=model, response_payload=out_doc, headers=headers)
@@ -1055,8 +1114,9 @@ class ZoeProtectiveProxyHandler(BaseHTTPRequestHandler):
             body_bytes = self.rfile.read(length) if length > 0 else b"{}"
             req_json = json.loads(body_bytes.decode("utf-8"))
             bypass = str(self.headers.get("X-Zoe-Bypass-Cache", "")).lower() in ("1", "true", "yes")
+            sess_id = str(self.headers.get("X-Zoe-Session-Id", "")).strip() or None
             resp_doc, zoe_headers = srv.engine.handle_chat_completion(
-                req_json, bypass_response_cache=bypass
+                req_json, bypass_response_cache=bypass, session_id=sess_id
             )
             self._send_json(200, resp_doc, zoe_headers)
         except Exception as exc:

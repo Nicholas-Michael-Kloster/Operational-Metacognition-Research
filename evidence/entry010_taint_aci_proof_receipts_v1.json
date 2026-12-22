@@ -1,0 +1,53 @@
+{
+  "contract": "zoe-mode-entry010-taint-aci-proofs/v1.9",
+  "sympy_version": "1.14.0",
+  "constitutional": {
+    "axiom": "measurement != evidence != belief update != action",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0,
+    "tokens_used": 0
+  },
+  "n_theorems_verified": 4,
+  "all_zero_symbolic_residual": true,
+  "theorems": [
+    {
+      "theorem": "T1_Dominator_Taint_Powerset_MFP_Equals_MOP",
+      "distributivity_failures": 0,
+      "mfp_mop_mismatches_across_32_configs": 0,
+      "dominator_inheritance_checks_passed": 16,
+      "verified": true
+    },
+    {
+      "theorem": "T2_Gibbs_Candes_ACI_Telescoping_NonExchangeable_Bound",
+      "symbolic_residual_6step_telescope": "0",
+      "symbolic_residual_single_step": "0",
+      "symbolic_residual_span_bound": "0",
+      "finite_horizon_bound_formula": "(1 + 2*gamma) / (gamma * T)",
+      "verified": true
+    },
+    {
+      "theorem": "T3_Mattern_VectorClock_Consistent_Cut_Lattice",
+      "total_valid_3proc_cuts_enumerated": 2744,
+      "lattice_pairs_checked": 3721,
+      "lattice_closure_failures": 0,
+      "orphan_cuts_tested": 25,
+      "orphan_cuts_rejected": 25,
+      "verified": true
+    },
+    {
+      "theorem": "T4_MultiTurn_Snowball_Vs_CLR_Dominator_Quarantine",
+      "symbolic_residual_geometric_sum": "0",
+      "symbolic_residual_downstream_reduction_factor": "0",
+      "unguarded_closed_form": "Piecewise((p0*(1 - q**T)/(1 - q), Ne(q, 1)), (T*p0, True))",
+      "downstream_reduction_factor": "1 - beta1",
+      "verified": true
+    }
+  ],
+  "receipt_sha384": "2b1d14d27292d58298ddea7e6e793ecbb1e8c6af72e45cc616950bbe241c314d67102e104f07ad1d25da7cbe2e653f7f"
+}
