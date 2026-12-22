@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "zoe-mode"
-version = "1.7.0"
+version = "1.8.0"
 description = "0-Cloud-Token Operational Metacognition Engine uniting Selective Prediction (Classification with a Reject Option), Uncertainty Quantification (UQ) & Calibration, White-Box Logit Gating & Conformal Risk Control, and Heterogeneous Multi-Model Ensembling (Meta-Analysis)"
 readme = "README.md"
 license = {text = "GPL-3.0-or-later"}

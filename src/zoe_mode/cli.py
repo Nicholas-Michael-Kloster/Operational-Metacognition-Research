@@ -9,6 +9,12 @@ from typing import Sequence
 
 from .bench import analyze_multi_model_benchmark, run_open_weight_bench
 from .engine import CONSTITUTIONAL_INVARIANTS, ENGINE_VERSION, evaluate_zoe_mode
+from .proxy import (
+    PartitionAnswerCache,
+    PartitionLedger,
+    ZoeProtectiveProxyEngine,
+    ZoeProtectiveProxyServer,
+)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -59,6 +65,31 @@ def build_parser() -> argparse.ArgumentParser:
     p_bn.add_argument("--telemetry-jsonl", type=Path, default=None, help="Checkpoint/resume raw JSONL.")
     p_bn.add_argument("--out", type=Path, default=None, help="Output sealed report JSON path.")
     p_bn.add_argument("--json", action="store_true")
+
+    p_px = sub.add_parser(
+        "proxy",
+        help="Run drop-in local OpenAI-compatible protective HTTP proxy (Entry 009, v1.8.0).",
+    )
+    p_px.add_argument("--host", default="127.0.0.1", help="Loopback bind host (default: 127.0.0.1).")
+    p_px.add_argument("--port", type=int, default=8787, help="Bind TCP port (0 for ephemeral).")
+    p_px.add_argument(
+        "--upstream",
+        default="http://127.0.0.1:11434/v1/chat/completions",
+        help="Upstream OpenAI-compatible chat completions URL.",
+    )
+    p_px.add_argument(
+        "--referees",
+        default="",
+        help="Optional comma-separated cross-family peer referee models.",
+    )
+    p_px.add_argument("--tau", type=float, default=0.05)
+    p_px.add_argument("--top-logprobs", type=int, default=16)
+    p_px.add_argument("--claim-cutoff", type=float, default=0.36)
+    p_px.add_argument("--no-strip", action="store_true", help="Emit advisory headers without stripping text.")
+    p_px.add_argument("--cache-path", type=Path, default=None, help="Optional SHA-384 JSONL cache file.")
+    p_px.add_argument("--ledger-db", default=":memory:", help="Optional SQLite ledger path.")
+    p_px.add_argument("--self-test", action="store_true", help="Bind ephemeral loopback port, probe /health, and exit.")
+    p_px.add_argument("--json", action="store_true")
     return ap
 
 
@@ -71,6 +102,53 @@ def main(argv: Sequence[str] | None = None) -> int:
         else:
             print(f"Zoe Mode v{ENGINE_VERSION} [ACTIVE]")
             print(f"  Axiom: {CONSTITUTIONAL_INVARIANTS['axiom']}")
+        return 0
+
+    if args.cmd == "proxy":
+        import threading
+        import urllib.request
+
+        refs = [m.strip() for m in args.referees.split(",") if m.strip()]
+        engine = ZoeProtectiveProxyEngine(
+            upstream_endpoint=args.upstream,
+            referee_models=refs,
+            tau=args.tau,
+            top_logprobs=args.top_logprobs,
+            claim_strip_cutoff=args.claim_cutoff,
+            strip_unverified_claims=not args.no_strip,
+            cache=PartitionAnswerCache(args.cache_path),
+            ledger=PartitionLedger(args.ledger_db),
+        )
+        bind_port = 0 if args.self_test and args.port == 8787 else args.port
+        srv = ZoeProtectiveProxyServer((args.host, bind_port), engine)
+        actual_host, actual_port = srv.server_address[:2]
+        if args.self_test:
+            th = threading.Thread(target=srv.serve_forever, daemon=True)
+            th.start()
+            try:
+                with urllib.request.urlopen(f"http://{actual_host}:{actual_port}/health", timeout=5.0) as r:
+                    health = json.loads(r.read().decode("utf-8"))
+                health["bound_url"] = f"http://{actual_host}:{actual_port}/v1/chat/completions"
+                if args.json:
+                    print(json.dumps(health, indent=2, ensure_ascii=True))
+                else:
+                    print(f"Zoe Protective Proxy self-test OK at {health['bound_url']}")
+            finally:
+                srv.shutdown()
+                srv.server_close()
+            return 0
+
+        print(
+            f"Zoe Protective Proxy listening on http://{actual_host}:{actual_port}/v1/chat/completions "
+            f"-> {args.upstream} (referees={refs or 'none'})",
+            flush=True,
+        )
+        try:
+            srv.serve_forever()
+        except KeyboardInterrupt:
+            pass
+        finally:
+            srv.server_close()
         return 0
 
     if args.cmd == "bench":

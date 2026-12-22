@@ -1,0 +1,65 @@
+{
+  "contract": "zoe-mode-entry009-proxy-proofs/v1.8",
+  "sympy_version": "1.14.0",
+  "constitutional": {
+    "axiom": "measurement != evidence != belief update != action",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0,
+    "tokens_used": 0
+  },
+  "n_theorems_verified": 4,
+  "all_zero_symbolic_residual": true,
+  "theorems": [
+    {
+      "theorem": "P1_BPE_Word_Onset_Dispersion_Recovery",
+      "symbolic_residual_simplex": "0",
+      "symbolic_residual_mu_full": "0",
+      "symbolic_residual_var_full": "0",
+      "symbolic_residual_var_contam": "0",
+      "symbolic_residual_crossover_roots": [
+        "0",
+        "0"
+      ],
+      "witness_greedy_bpe": {
+        "vmr_full_stream": 0.390931,
+        "vmr_stopword_only_contaminated": 0.620646,
+        "vmr_exact_word_onset_pivot": 1.2
+      },
+      "verified": true
+    },
+    {
+      "theorem": "P2_Surgical_Crux_Token_Savings_And_Conformal_Bound",
+      "symbolic_residual_savings_ratio": "0",
+      "symbolic_residual_q_max_threshold": "0",
+      "symbolic_residual_conformal_convex_combination": "0",
+      "q_max_formula": "t_resp*(1 - rho_target)/(c_claims*t_crux)",
+      "verified": true
+    },
+    {
+      "theorem": "P3_Vovk_Minimax_LogLoss_Venn_Abers",
+      "symbolic_residual_derivative_r0": "0",
+      "symbolic_residual_derivative_r1": "0",
+      "symbolic_residual_p_star": "0",
+      "symbolic_residual_equalized_regret": "0",
+      "symbolic_residual_width_identity": "0",
+      "p_star_formula": "p1/(-p0 + p1 + 1)",
+      "minimax_regret_formula": "log(1 + (p1 - p0))",
+      "verified": true
+    },
+    {
+      "theorem": "P4_PartitionCache_Speedup_And_Firewall_Automaton",
+      "symbolic_residual_speedup": "0",
+      "symbolic_residual_zero_overhead_limit": "0",
+      "illegal_transitions_tested": 7,
+      "illegal_transitions_blocked": 7,
+      "verified": true
+    }
+  ],
+  "receipt_sha384": "c722d699b15d13872dc5376ec12bbe1ccbe851d912bd448b6a774192b10f5bab5d21ad0d84519e16b5ef04e0e4eec1ff"
+}

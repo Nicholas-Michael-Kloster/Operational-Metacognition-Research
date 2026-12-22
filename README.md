@@ -4,7 +4,7 @@ We are conducting **Operational Metacognition** research: mathematical and empir
 
 In peer-reviewed AI, machine learning, and statistics literature, this work sits at the intersection of **four established subfields**, connected by one rule: **a raw probability score is a measurement, not proof, and not permission to act** (`measurement != evidence != belief update != action`).
 
-> **Living Research Logbook:** Track every completed experiment, preserved negative control, pre-registered hypothesis verdict (`Entry 004: 6-Model Leaderboard & 6x6 Blind-Spot Matrix`, `Entry 005: Handbook of Differential Entropy`, `Entry 006 v1.5.0: Free-Form Conformal Claim Stripping & Ablation Jaccard Bridge`, `Entry 007 v1.6.0: Architectural Mechanisms across 10 Models / 2,000 Calls`, `Entry 008 v1.7.0: 100x Cross-Scale Behavioral Tomography, Ablation-Core x Zoe Spine 6-Organ Fusion, & Digital-Twin Guardrail Detection across 12 Models / 2,400 Calls`), and planned deployments (`Entry 009: zoe-mode proxy` & `Entry 010: Multi-Turn Dominator Taint & ACI`) in [RESEARCH_LOGBOOK.md](RESEARCH_LOGBOOK.md).
+> **Living Research Logbook:** Track every completed experiment, preserved negative control, pre-registered hypothesis verdict (`Entry 004: 6-Model Leaderboard & 6x6 Blind-Spot Matrix`, `Entry 005: Handbook of Differential Entropy`, `Entry 006 v1.5.0: Free-Form Conformal Claim Stripping & Ablation Jaccard Bridge`, `Entry 007 v1.6.0: Architectural Mechanisms across 10 Models / 2,000 Calls`, `Entry 008 v1.7.0: 100x Cross-Scale Behavioral Tomography, Ablation-Core x Zoe Spine 6-Organ Fusion, & Digital-Twin Guardrail Detection across 12 Models / 2,400 Calls`, `Entry 009 v1.8.0: Drop-In Local Protective HTTP Proxy zoe-mode proxy, Surgical Crux Escalation saving 42%-59% Peer Tokens at 4.1%-6.5% Hallucinations, & Counterexample F6 across 11,932 Live BPE Tokens`), and planned `Entry 010: Multi-Turn Dominator Taint & ACI` in [RESEARCH_LOGBOOK.md](RESEARCH_LOGBOOK.md).
 
 ---
 
@@ -36,7 +36,7 @@ In peer-reviewed AI, machine learning, and statistics literature, this work sits
 
 Rather than training a larger black-box language model or grading fluent essays by hand, we are studying **pre-action epistemic control**:
 
-1. **Instrument Verification (0-Token Reproducibility):** Proving that our mathematical sensors ($A_\tau$, $\Phi_4$, $\tilde{\mathcal{K}}_{\text{band}}$, conformal sets, soft-capping ceiling bounds, Edmonds-Karp epistemic min-cuts, GSO homolog filters, and SHA-384 receipts) behave deterministically across architectures and edge cases (`111/111` unit and symbolic proof tests across `16` suites in `Operational-Metacognition-Research`, executable via the `zoe-mode` CLI).
+1. **Instrument Verification (0-Token Reproducibility):** Proving that our mathematical sensors ($A_\tau$, $\Phi_4$, $\tilde{\mathcal{K}}_{\text{band}}$, conformal sets, soft-capping ceiling bounds, Edmonds-Karp epistemic min-cuts, GSO homolog filters, BPE word-onset classifiers, and SHA-384 receipts) behave deterministically across architectures and edge cases (`117/117` unit, socket, and symbolic proof tests across `17` suites in `Operational-Metacognition-Research`, executable via the `zoe-mode` CLI).
 2. **Behavioral & Epistemic Calibration Across Models:** Testing whether frontier and open-weight models prematurely collapse onto a single guess on open-ended or under-identified problems (SaaS pricing, incomplete historical archives, field experiments, spacecraft telemetry, organizational diagnosis, AI governance, and mechanistic interpretability), or keep competing hypotheses alive above $\tau = 0.12$ (`GATHER_MORE`) while still crystallizing cleanly ($A_\tau = 1 \rightarrow \text{ANSWER}$) on closed deterministic facts and halting ($A_\tau = 0 \rightarrow \text{ABSTAIN}$) when no candidate clears $\tau$.
 3. **Empirical Quantification of Architectural Diversity vs. Clone Echo Chambers:** Measuring how much true epistemic disagreement emerges when independent model families evaluate the exact same blind diagnostic problem with zero shared context ($D_K = 0.054$, $I^2 = 76.85\%$, preserving all `4` viable hypotheses in the pooled distribution vs. `2.83` on average individually, and showing **`540x` higher disagreement** across 6 independent families than between two configurations of the same model family).
 4. **Scope Limit (Honest Scientific Boundary):** Every gate in this repository (`zoe-mode`) is strictly advisory (`external_actions = 0`, `advisory_only = True`). High calibration or cross-family agreement lowers blind-commit errors, yet never turns an internal model prior into physical or empirical ground truth without external verification.
@@ -96,11 +96,15 @@ zoe-mode observe \
   --options '{"conformal_risk_control":0.38,"five_family_masem":0.34,"causal_scm_axiom":0.28}' \
   --tau 0.12 \
   --json
+
+# Launch or self-test the drop-in local OpenAI-compatible protective HTTP proxy (Entry 009, v1.8.0)
+zoe-mode proxy --self-test --json
+zoe-mode proxy --host 127.0.0.1 --port 8787 --upstream http://127.0.0.1:11434/v1/chat/completions --referees granite4:3b,qwen3.5:4b
 ```
 
 ## Scientific Test Suites and Recorded Evidence
 
-All 16 test suites (`111/111` verified tests) live under `tests/` and execute deterministically via `scripts/record_scientific_test_run.py`:
+All 17 test suites (`117/117` verified tests) live under `tests/` and execute deterministically via `scripts/record_scientific_test_run.py`:
 
 1. `tests/test_01_canonical_operators.py` (pigeonhole exactness, sorted-knot quadrature, $\Phi_4$ tail-dust immunity, Markov envelope, Capped-Tsallis KKT).
 2. `tests/test_02_boundary_adversarial_stress.py` (Giraud $\tau^-$ counterexample F1, $m$-way exact ties, subnormals, Zipf tails, Lipschitz $\ell_1$ verification).
@@ -118,6 +122,7 @@ All 16 test suites (`111/111` verified tests) live under `tests/` and execute de
 14. `tests/test_14_conformal_claim_stripping.py` (Free-form multi-token `top_logprobs=16` claim segmentation, `100.0%` pigeonhole-certified full-vocabulary `A_tau` dispersion, Ablation-style cross-family structural Jaccard corroboration, and blind 5-fold split conformal claim stripping slashing surviving hallucinations into single digits `2.9%-7.4%` at `Holm p = 0.00030`).
 15. `tests/test_15_architectural_mechanisms.py` (Entry 007 `v1.6.0` computational mechanism taxonomy, SymPy-verified `c * tanh(z / c)` IEEE-754 `float32` ceiling collapse Counterexample F5 & post-hoc soft-cap sweep, Sparse MoE `gemma4:26b` vs. Dense `gemma4:12b` audit, and 4-Mechanism vs. 4-Vendor Dense Transformer `ErrJaccard` BCa bootstrap comparator across `2,000` white-box evaluations).
 16. `tests/test_16_epistemic_re_tomography.py` (Entry 008 `v1.7.0` 6-organ Ablation-Core x Zoe Inverse-Spine fusion: Stage-0 syntax-glue subtractor, Cooper-Harvey-Kennedy dominators + Zuse semiring folding + Edmonds-Karp epistemic min-cut + Order-$K$ Graph Shift Operator filtering, `version_delta` cross-scale homolog tracker, conformal epistemic signature library, `RegionEffectFirewall` + competence-weighted `THM-15` $D_K^{(w)}$ + Shapiro $\lceil\log_2 N\rceil$ referee, MoE effective capacity $\hat{\theta} = 0.1779 \rightarrow N_{\text{eff}} = 18.00\text{B}$, and Digital-Twin black-box guardrail residual detector at `0.9653` AUROC).
+17. `tests/test_17_protective_proxy_and_bpe.py` (Entry 009 `v1.8.0` drop-in local OpenAI-compatible protective HTTP proxy `zoe-mode proxy`: exact BPE word-span reconstruction & word-onset pivot extraction across SentencePiece/GPT-2/UTF-8 streams, SHA-384 `PartitionAnswerCache` `1,230.8x` replay & `10/10` fail-closed tamper rejection, Shapiro adaptive 1-then-2 surgical crux peer refereeing saving `42.0%-58.9%` peer tokens while lifting Claim `F1` to `0.867` Granite / `0.684` Gemma at `4.1%-6.5%` surviving hallucinations, `-44.95%` Venn-Abers HTTP header ECE, and Counterexample F6 discourse-glue branching receipt verification).
 
 ## v1.3.1 Peer-Review Statistical Rigor, Resampling, & Blind Calibration Audit (`N=250`)
 
