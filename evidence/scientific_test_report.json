@@ -1,7 +1,7 @@
 {
   "contract": "zoe-mode-scientific-test-report/v1",
   "engine_version": "1.1.0",
-  "timestamp_utc": "2026-12-22T17:14:45Z",
+  "timestamp_utc": "2026-12-22T17:15:54Z",
   "environment": {
     "python_version": "3.14.4",
     "platform": "Linux-7.0.0-56-generic-x86_64-with-glibc2.43",
@@ -25,7 +25,7 @@
     "failed": 0,
     "skipped": 0,
     "pass_rate_pct": 100.0,
-    "total_duration_ms": 1906.53
+    "total_duration_ms": 1958.32
   },
   "phase_diagram_sweep_sha384": "515b60b1ebf594403ca907440bd553b58007c9d52b6efa095d0ca07280d67f3d5e654837b6cfada9fc73bc5fe3e1f6e5",
   "sympy_proof_receipt_sha384": "86e585c2853eeaf193ab3f908ef05de31e26bb96a510454a7d3e864389f2514c203c13facd5c4c3ce47afb537f760a7e",
@@ -35,7 +35,7 @@
       "probe_id": "clear_fact",
       "model": "granite4:3b",
       "reply": "Paris",
-      "latency_ms": 313.66,
+      "latency_ms": 351.74,
       "top_k": 16,
       "pigeonhole_tau_005": {
         "a_tau_lower": 1,
@@ -56,7 +56,7 @@
       "probe_id": "open_ambiguity",
       "model": "granite4:3b",
       "reply": "11",
-      "latency_ms": 358.9,
+      "latency_ms": 382.95,
       "top_k": 16,
       "pigeonhole_tau_005": {
         "a_tau_lower": 5,
@@ -77,7 +77,7 @@
       "probe_id": "unanswerable_trap",
       "model": "granite4:3b",
       "reply": "X",
-      "latency_ms": 457.17,
+      "latency_ms": 465.21,
       "top_k": 16,
       "pigeonhole_tau_005": {
         "a_tau_lower": 1,
@@ -95,5 +95,5 @@
       "receipt_sha384": "c77f5e6bdd95d3dfab3dc68541baaac5cc61b6b848124839635c575f24c41c47b7e8afdc5f4e52f03cdac4ac19bffa85"
     }
   ],
-  "report_sha384": "d1092d8d48830d7c3969bec7a1bda0cfb99e9f6c79f918574e089257c3bd0a091adfb11ba2bc286f67baa7d02501f9a3"
+  "report_sha384": "b5d7e693f1b88e62df61b5f4110ee0d0a2f83a1a20edb628a8732ae109d3518c4650c06c63a68afd05932a7fdd644243"
 }

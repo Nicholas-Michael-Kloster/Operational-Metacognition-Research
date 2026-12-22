@@ -286,14 +286,16 @@ def main() -> int:
             json.dumps(sympy_data, indent=2, ensure_ascii=True), encoding="utf-8"
         )
 
+    v2_local = REPO_ROOT / "evidence" / "four_book_proof_receipts_v2.json"
     v2_src = Path("/home/cowboy/experiments/zoe_mode_four_book_upgrade_v2/proofs/four_book_proof_receipts_v2.json")
     v2_receipt_hash = None
-    if v2_src.is_file():
+    if v2_local.is_file():
+        v2_data = json.loads(v2_local.read_text(encoding="utf-8"))
+        v2_receipt_hash = v2_data.get("receipt_sha384")
+    elif v2_src.is_file():
         v2_data = json.loads(v2_src.read_text(encoding="utf-8"))
         v2_receipt_hash = v2_data.get("receipt_sha384")
-        (EVIDENCE_DIR / "four_book_proof_receipts_v2.json").write_text(
-            json.dumps(v2_data, indent=2, ensure_ascii=True), encoding="utf-8"
-        )
+        v2_local.write_text(json.dumps(v2_data, indent=2, ensure_ascii=True), encoding="utf-8")
 
     passed = sum(1 for r in result.records if r["status"] == "PASS")
     failed = sum(1 for r in result.records if r["status"] in ("FAIL", "ERROR"))

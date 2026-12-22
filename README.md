@@ -30,6 +30,22 @@ Raw next-token probabilities or heuristic option scores are treated strictly as 
 | `rubinstein_smc_splitting_escape` / `plan` | $\widehat{\ell} = \prod_{t=1}^T \hat{c}_t$, $c^* \approx 0.2032$ | Multilevel splitting rare-event estimator achieving `3,390x` variance reduction over crude Monte Carlo at $\ell = 10^{-6}$. |
 | `giraud_exponential_aggregation` / `birge_massart_select_k` | $w_m \propto \pi_m e^{-R_m/\beta}$; $\hat{k}^* = \arg\min_k[\text{RSS}(k) + \text{pen}(k)]$ | Exact Gibbs variational oracle aggregation and data-driven Birge-Massart sparse support cardinality selection. |
 
+## v1.1.0 Four-Book Mathematical Upgrades (Zero Symbolic Residual)
+
+All four upgrades below are machine-verified to `0` symbolic residual in `proofs/verify_four_book_upgrades_v2.py` (sealed in `evidence/four_book_proof_receipts_v2.json`, SHA-384 `4f84a2add968365fc148e6bb732f0d4af589d88d59af4814814a687a1ec4f96b57c6b738a64507a4dee535a5d3ce3157`) and implemented directly in `src/zoe_mode/engine.py`:
+
+1. **Gustafson Partial-Identification Audit (`gustafson_partial_id_audit`) + Counterexample F3:**
+   - **What it fixes:** Previously, Zoe Mode emitted a single generic `GATHER_MORE` whenever $A_\tau(p) > 1$, unable to tell whether drawing more samples would shrink uncertainty or hit a non-shrinking identification floor.
+   - **Upgrade:** Using Gustafson's transparent reparameterization Law of Total Variance ($\gamma_{\text{ID}} = V_{\text{id}} / (V_{\text{id}} + V_{\text{nonid}})$), `evaluate_zoe_mode(..., var_identifiable=..., var_nonidentifiable=...)` (and CLI `--var-id` / `--var-nonid`) separates sampleable uncertainty (`GATHER_MORE_SAMPLES`) from floor-dominated partial identification (`ESCALATE_NEW_MODALITY_OR_ABSTAIN` when $\gamma_{\text{ID}} < 0.25$). Counterexample F3 verified that scaling $n$ from `10` to `10,000` barely moves variance (`0.185 -> 0.160025`) while $\gamma_{\text{ID}}$ collapses from `0.1351` to `0.000156`.
+2. **Hastie-Tibshirani-Wainwright Sparse-Group Proximal Operator (`hastie_sparse_group_prox`):**
+   - **What it fixes:** Coordinate-only thresholding can keep noisy singletons alive inside spurious semantic clusters.
+   - **Upgrade:** Exact closed-form Sparse-Group Lasso proximal pruning (Ch. 4, Eqs. 4.20-4.21) with KKT coordinate residuals verified to `0` in SymPy: prunes weak clusters identically to `0.0` while computing active degrees of freedom $\operatorname{df} = |\hat{A}|$.
+3. **Rubinstein-Ridder-Vaisman Multilevel Splitting Rare-Event Estimator (`rubinstein_optimal_splitting_plan` & `rubinstein_smc_splitting_escape`):**
+   - **What it fixes:** Crude Monte Carlo fails completely on rare catastrophic hallucination escape rates ($\ell = 10^{-6}$ at $B = 10{,}000$ draws gives `1000.0%` relative error).
+   - **Upgrade:** Symbolically derived the exact optimal stage probability $c^* = 0.203188$ (gradient `0.0`), reducing relative error from `1000.0%` down to `17.17%` (`3,390.2x` variance reduction). A live 10-level splitting run estimated $\ell = 9.537 \times 10^{-7}$ as `8.918e-07` (`6.49%` relative error) with just `5,000` draws.
+4. **Giraud Exponential Weights Aggregation & Birge-Massart Support Selector (`giraud_exponential_aggregation` & `giraud_birge_massart_select_k`):**
+   - **What it fixes:** Adds exact Gibbs variational free-energy aggregation (SymPy residual `0`) and data-driven active-set cardinality selection $\hat{k}^* = \arg\min_k[\text{RSS}(k) + \text{pen}(k)]$ over high-dimensional vocabularies ($|\mathcal{V}| = 151{,}936$).
+
 ## Quick Start
 
 ```bash
