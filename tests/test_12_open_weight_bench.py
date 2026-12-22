@@ -113,6 +113,19 @@ class Test12OpenWeightBench(unittest.TestCase):
         self.assertEqual(sum(1 for r in rows if r["domain"] == "unanswerable_trap"), 100)
         self.assertTrue(all(r["ground_truth"] == "X" for r in rows if not r["answerable"]))
 
+    def test_sealed_entry004_6family_leaderboard_integrity(self) -> None:
+        import json
+        from zoe_mode import canonical_sha384
+
+        rep_path = Path(__file__).resolve().parents[1] / "evidence" / "open_weight_6family_leaderboard_v1.json"
+        self.assertTrue(rep_path.is_file(), f"Missing sealed leaderboard: {rep_path}")
+        data = json.loads(rep_path.read_text(encoding="utf-8"))
+        recorded_hash = data.pop("receipt_sha384")
+        self.assertEqual(canonical_sha384(data), recorded_hash)
+        self.assertEqual(data["n_items"], 200)
+        self.assertEqual(len(data["models_evaluated"]), 6)
+        self.assertEqual(len(data["blind_spot_compatibility_matrix"]), 15)
+
 
 if __name__ == "__main__":
     unittest.main()

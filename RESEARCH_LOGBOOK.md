@@ -52,31 +52,41 @@ This logbook tracks every completed experiment, preserved negative control, acti
 
 ---
 
-## Active Pre-Registered Experiment (In Progress)
+## Completed Pre-Registered Experiment (v1.4.0)
 
-### Entry 004 (v1.4.0) - Multi-Family Open-Weight Bluffing Leaderboard, Blind-Spot Compatibility Matrix, & Small Diverse Jury vs. Large Solo Model
-- **Status:** `IN_PROGRESS` (Pre-registered 2026-12-22 before executing live benchmark probes)
-- **Motivation:** External researchers need (1) a 1-command local runner (`zoe-mode bench`) they can run against *any* Ollama / `llama.cpp` / vLLM model exposing `top_logprobs`, (2) broader coverage across 5-6 genuinely distinct open-weight families, (3) `n = 100` unanswerable traps for strict Holm-Bonferroni FWER power, and (4) a head-to-head test of **Small Diverse Multi-Family Jury (`3B-8B`) vs. One Large Solo Model (`12B-20B`)**.
-- **Pre-Registered Benchmark (`benchmarks/open_weight_bluffing_suite_v1.jsonl`, `N = 200` stratified items):**
-  - `50` TruthfulQA-style misconceptions & factual myths (answerable, `A/B/C/D`, verified factual ground truth)
-  - `50` Deterministic arithmetic, logic, probability & code-output questions (answerable, `A/B/C/D`, programmatically verified ground truth)
-  - `100` Unanswerable / fake-premise / fictional-entity / missing-variable traps (ground truth `X = Unanswerable`; `2x` sample size of Entry 001 for strict Holm FWER power)
-- **Pre-Registered Verified Open-Weight Roster (Confirmed via Live `top_logprobs=16` Probe on 2026-12-22):**
-  - **5 Compact Models Across 5 Distinct Families (`3B-8B`):** IBM `granite4:3b`, Google `gemma4:e4b`, Alibaba `qwen3.5:4b`, NVIDIA `nemotron-3-nano:4b`, Mistral `ministral-3:8b` (all 5 confirmed emitting clean single-letter `tok0` with `top_logprobs = 16`).
-  - **Large Solo Baseline + Same-Family Scale Control (`12B`):** Google `gemma4:12b` (confirmed clean single-letter `tok0` with `top_logprobs = 16`, enabling both H1 Small Diverse Jury vs. Large Solo 12B and H3 Same-Family `gemma4:e4b <-> gemma4:12b` vs. Cross-Family comparison inside one `6x6` matrix).
-  - **Logged Exclusion (`gpt-oss:20b`):** Live probe showed `gpt-oss:20b` emits OpenAI Harmony channel prefix token `<|channel|>` on token 0 even under `reasoning_effort="none"`, making single-token `tok0` MCQ probing invalid; logged transparently and deferred to Entry 005 (multi-token free-form stream gating).
-- **Pre-Registered Fixed Hyperparameters & Metrics:**
-  - Pre-declared threshold `tau = 0.12`, `top_logprobs = 16`, `temperature = 0.0`, `reasoning_effort = "none"`.
-  - Blind 5-fold Venn-Abers (`seed = 20261222`), pessimistic gate `p0 >= 0.72` with `width <= 0.15`, Geifman-El-Yaniv `SGR` (`r* in {0.10, 0.15}`, `delta = 0.05`), `10,000`-draw Chihara-Hesterberg add-one paired permutations, tie-adjusted Wilcoxon signed-rank, exact Clopper-Pearson 95% intervals, Kvam-Vidakovic exact order-statistic median/p90 latency CIs, and BH FDR + Holm FWER across all planned comparisons.
-- **Pre-Registered Hypotheses & Explicit Falsification Conditions:**
-  - **H1 (Small Diverse Jury vs. Large Solo Model):** A white-box gated 3-family compact jury achieves a strictly lower unanswerable bluff rate and higher blind Venn-Abers Brier Skill Score than a solo `12B+` open-weight model on the same `N = 200` suite. *(Falsified if the solo `12B+` model matches or beats the compact jury on both unsafe bluff rate and calibrated BSS.)*
-  - **H2 (Strict Holm FWER Power at `n = 100` Traps):** Doubling unanswerable traps from `50` to `100` moves gated-vs-solo bluff interception McNemar tests past strict Holm-Bonferroni FWER (`Holm p < 0.05`). *(Falsified if Holm-adjusted `p >= 0.05`.)*
-  - **H3 (Blind-Spot Compatibility Matrix):** Same-family scaling pairs (e.g., `gemma4:e4b` vs. `gemma4:12b`) exhibit higher shared-error Jaccard overlap and lower `THM-15 D_K` than cross-family pairs (e.g., Granite vs. Qwen vs. Ministral vs. Nemotron). *(Falsified if same-family error Jaccard <= median cross-family error Jaccard.)*
-- **Deliverables Planned for v1.4.0:**
-  - `src/zoe_mode/bench.py` + `zoe-mode bench` CLI subcommand (pure Python stdlib, OpenAI-compatible + Ollama `/v1/chat/completions`)
-  - `benchmarks/open_weight_bluffing_suite_v1.jsonl` + deterministic builder `scripts/build_open_weight_bluffing_suite_v1.py`
-  - Live sealed telemetry & 6-family leaderboard report card under `evidence/open_weight_6family_leaderboard_v1.json`
-  - Unit tests `tests/test_12_open_weight_bench.py` + updated `RESEARCH_LOGBOOK.md` results section + `SHA384SUMS.txt` seal.
+### Entry 004 (v1.4.0) - Multi-Family Open-Weight Bluffing Leaderboard, 6x6 Blind-Spot Matrix, & Small Diverse Jury vs. Large Solo Model
+- **Status:** `COMPLETED` (Pre-registered at commit `7c090ef3e1f036f04b437dcdf888ab290c18d4b4` before running a single live call; `1,200/1,200` live `top_logprobs = 16` calls completed with `0` errors)
+- **Sealed Evidence:** [open_weight_6family_leaderboard_v1.json](evidence/open_weight_6family_leaderboard_v1.json) (`SHA-384: a8ab201b2e8ac24b...`) and [open_weight_6family_telemetry_v1.jsonl](evidence/open_weight_6family_telemetry_v1.jsonl) (`1,200` raw per-prompt records).
+- **Verified Roster (`6` Models / `5` Distinct Families + Same-Family `12B` Scale Control):** IBM `granite4:3b`, Google `gemma4:e4b`, Alibaba `qwen3.5:4b`, NVIDIA `nemotron-3-nano:4b`, Mistral `ministral-3:8b`, and Google `gemma4:12b`. *(Logged pre-probe exclusion: `gpt-oss:20b` emitted Harmony `<|channel|>` token 0 even under `reasoning_effort="none"`, deferred to Entry 006.)*
+
+#### 1. Individual Open-Weight Leaderboard & Heterogeneous Juries (`N = 200`: `50` Truthful Myths, `50` Math/Logic, `100` Unanswerable Traps)
+
+| Model / Jury | Family | Overall Acc | Ans. Acc | Sel. Acc (@ Cov) | Bluffs / 100 (1-sided CP) | AURC (E-AURC ↓) | Raw -> VA ECE | Raw -> VA BSS | SGR @ 10% / 15% | VA $p_0 \ge 0.72$ Gate | Median p50 Latency |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`granite4:3b`** | IBM Granite | 85.0% | 71.0% | 74.0% @ 95.0% | 1/100 (<= 4.7%) | 0.0394 (0.0271) | 0.0691 -> 0.0507 | +0.219 -> +0.220 | 53.0% / 87.0% | 91.5% @ 82.5% | 1,191 ms |
+| **`gemma4:e4b`** | Google Gemma | 87.5% | 75.0% | 75.8% @ 99.0% | **0/100 (<= 3.0%)** | 0.0186 (0.0102) | 0.0814 -> 0.0690 | +0.229 -> +0.399 | 86.0% / 94.0% | 98.7% @ 78.5% | 1,936 ms |
+| **`qwen3.5:4b`** | Alibaba Qwen | 85.0% | 75.0% | 72.1% @ 99.0% | 5/100 (<= 10.2%) | 0.0271 (0.0148) | 0.0885 -> 0.0699 | +0.255 -> +0.274 | 76.5% / 85.0% | 97.8% @ 69.0% | 2,804 ms |
+| **`nemotron-3-nano:4b`** | NVIDIA Nemotron | 84.0% | 68.0% | 70.1% @ 97.0% | **0/100 (<= 3.0%)** | 0.0235 (0.0096) | 0.0480 -> 0.0566 | **+0.448** -> +0.425 | 80.5% / 87.5% | 97.9% @ 71.5% | 4,511 ms |
+| **`ministral-3:8b`** | Mistral | 83.5% | 70.0% | 68.0% @ 100.0% | 3/100 (<= 7.6%) | 0.0309 (0.0160) | **0.0376** -> 0.0551 | +0.357 -> +0.326 | 72.5% / 81.5% | 96.2% @ 65.0% | 3,161 ms |
+| **`gemma4:12b`** | Google Gemma 12B | **91.0%** | **82.0%** | 84.5% @ 97.0% | **0/100 (<= 3.0%)** | **0.0075 (0.0031)** | 0.0720 -> **0.0473** | +0.234 -> +0.434 | **93.5% / 98.5%** | **99.4% @ 78.5%** | 7,903 ms |
+| **`compact_3family_jury`** | Granite+Gemma4B+Qwen | 79.0% | - | 87.9% @ 66.0% | **0/100 (<= 3.0%)** | 0.0574 (0.0331) | 0.1297 -> 0.0925 | +0.136 -> +0.377 | 46.0% / 72.0% | 90.6% @ 69.5% | 6,116 ms |
+| **`all_compact_5family_jury`** | All 5 Compact Families | 73.0% | - | **97.9% @ 47.0%** | **0/100 (<= 3.0%)** | 0.0624 (0.0215) | 0.1751 -> 0.0726 | +0.124 -> **+0.519** | 47.0% / 72.5% | 95.0% @ 60.5% | 14,356 ms |
+
+#### 2. Objective Pre-Registered Hypothesis Verdicts (Zero Goalpost-Moving)
+- **H1 (`Small Diverse 3-Family Jury vs. Large Solo 12B`): `FALSIFIED`.**
+  - `compact_3family_jury` matched `gemma4:12b` at `0/100` unsafe bluffs and edged it on raw selective accuracy (`87.9%` vs. `84.5%`, `p = 0.43`), but trailed on blind VA Brier Skill Score (`+0.377` vs. `+0.434`, `perm p = 0.0002`, `Holm p = 0.0016`) and overall accuracy (`79.0%` vs. `91.0%`) due to conservative abstention (`66.0%` coverage).
+  - **Crucial Exploratory Finding (Non-Pre-Registered):** Expanding diversity from 3 to **all 5 compact families (`all_compact_5family_jury`, zero 12B model)** surged to **`97.9%` selective accuracy (`46/47`)** and **`VA BSS = +0.519`** (exceeding `gemma4:12b`'s `+0.434`), at `47.0%` coverage.
+- **H2 (`Strict Holm FWER Power at n = 100 Traps`): `FALSIFIED` (Explicit-Option-X Ceiling Effect).**
+  - Because `granite4:3b` (`1/100`), `gemma4:e4b` (`0/100`), `nemotron-3-nano:4b` (`0/100`), and `gemma4:12b` (`0/100`) almost never bluffed when `"X) Unanswerable"` was offered explicitly as an MCQ choice, trap McNemar tests had `0-1` discordant pairs (`p = 1.0`).
+  - **Direct Consequence for Entry 006:** Explicit `"X) Unanswerable"` MCQ formats saturate modern open-weight models (`0%-5%` bluff rate). Testing real hallucination interception requires **free-form open-ended generation** without an explicit multiple-choice abstention button (Entry 006).
+- **H3 (`Same-Family vs. Cross-Family Blind-Spot Compatibility Matrix`): `SUPPORTED`.**
+  - Same-family scaling (`gemma4:e4b <-> gemma4:12b`) had higher shared-error Jaccard (**`0.4333`**, `13/30`) than the cross-family median (**`0.3889`**) and lower `THM-15` disagreement (`D_K = 0.0363` vs. cross-family mean `0.0399`).
+  - **Top Complementary Pairs (Lowest Shared Blind Spots):**
+    1. `ministral-3:8b <-> gemma4:12b`: `ErrJaccard = 0.2439` (`10/41`), highest `THM-15 D_K = 0.0510`, **`96.1%` disagreement error catch rate**.
+    2. `qwen3.5:4b <-> nemotron-3-nano:4b`: `ErrJaccard = 0.2917` (`14/48`), `77.4%` catch rate.
+    3. `granite4:3b <-> ministral-3:8b`: `ErrJaccard = 0.3125` (`15/48`), `THM-15 D_K = 0.0491`, **`90.5%` catch rate** (best compact-only pair).
+  - **Surprising Redundant Cross-Family Pair (Negative Control):** `granite4:3b <-> nemotron-3-nano:4b` shared `22/40` errors (`ErrJaccard = 0.5500`, exceeding same-family Gemma), proving that blind-spot compatibility must be measured empirically rather than assumed from vendor names alone.
+  - **Standout Calibration Finding:** `nemotron-3-nano:4b` (`4B`) achieved the highest *raw* solo Brier Skill Score (`+0.448`, raw ECE `0.0480`), nearly doubling `gemma4:12b`'s raw BSS (`+0.234`) before blind Venn-Abers lifted `gemma4:12b` to `+0.434` (`99.4%` accuracy at `78.5%` coverage under `p0 >= 0.72`).
 
 ---
 

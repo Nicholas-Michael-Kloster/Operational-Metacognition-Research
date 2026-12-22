@@ -4,7 +4,7 @@ We are conducting **Operational Metacognition** research: mathematical and empir
 
 In peer-reviewed AI, machine learning, and statistics literature, this work sits at the intersection of **four established subfields**, connected by one rule: **a raw probability score is a measurement, not proof, and not permission to act** (`measurement != evidence != belief update != action`).
 
-> **Living Research Logbook:** Track every completed experiment, preserved negative control, active pre-registered study (`Entry 004: 6-Model / 5-Family Open-Weight Bluffing Leaderboard & Small Diverse Jury vs. Large Solo 12B`), and planned roadmap in [RESEARCH_LOGBOOK.md](RESEARCH_LOGBOOK.md).
+> **Living Research Logbook:** Track every completed experiment, preserved negative control, pre-registered hypothesis verdict (`Entry 004 v1.4.0: 6-Model / 5-Family Open-Weight Leaderboard & 6x6 Blind-Spot Matrix` + `Entry 005: Handbook of Differential Entropy`), and upcoming roadmap in [RESEARCH_LOGBOOK.md](RESEARCH_LOGBOOK.md).
 
 ---
 
@@ -100,7 +100,7 @@ zoe-mode observe \
 
 ## Scientific Test Suites and Recorded Evidence
 
-All 13 test suites (`91/91` verified tests) live under `tests/` and execute deterministically via `scripts/record_scientific_test_run.py`:
+All 13 test suites (`92/92` verified tests) live under `tests/` and execute deterministically via `scripts/record_scientific_test_run.py`:
 
 1. `tests/test_01_canonical_operators.py` (pigeonhole exactness, sorted-knot quadrature, $\Phi_4$ tail-dust immunity, Markov envelope, Capped-Tsallis KKT).
 2. `tests/test_02_boundary_adversarial_stress.py` (Giraud $\tau^-$ counterexample F1, $m$-way exact ties, subnormals, Zipf tails, Lipschitz $\ell_1$ verification).
