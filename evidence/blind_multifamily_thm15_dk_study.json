@@ -1,0 +1,313 @@
+{
+  "contract": "zoe-mode-blind-multifamily-thm15-study/v1",
+  "constitutional": {
+    "axiom": "measurement != evidence != belief update != action",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0,
+    "tokens_used": 0
+  },
+  "experiment_id": "exp_20_blind_multifamily_thm15_dk",
+  "tau": 0.12,
+  "open_boundary": true,
+  "hypothesis_keys": [
+    "collector_parser_or_counter_clamp_bug",
+    "stale_cached_snapshot_or_dead_feed",
+    "traffic_rerouted_off_monitored_interface",
+    "genuine_network_improvement"
+  ],
+  "models_evaluated": 6,
+  "per_model_results": [
+    {
+      "family": "gemini_carbon",
+      "model_label": "Gemini Carbon (High)",
+      "endpoint": "antigravity_session_precommitted",
+      "latency_ms": null,
+      "probs": {
+        "collector_parser_or_counter_clamp_bug": 0.46,
+        "stale_cached_snapshot_or_dead_feed": 0.3,
+        "traffic_rerouted_off_monitored_interface": 0.19,
+        "genuine_network_improvement": 0.05
+      },
+      "decision_gate": "GATHER_MORE",
+      "metrics": {
+        "n_options": 4,
+        "tau": 0.12,
+        "temperature": 0.05,
+        "a_tau": 3,
+        "a_smooth": 2.97229047,
+        "m2": 0.3402,
+        "m2_root": 0.58326666,
+        "m4": 0.05418402,
+        "m4_root": 0.48246721,
+        "phi4": 0.48246721,
+        "shannon_nats": 1.18372063,
+        "k_band_lipschitz_norm": 2.54166667,
+        "top1_prob": 0.46,
+        "top2_prob": 0.3,
+        "top1_margin": 0.16,
+        "markov_envelope_max": 8,
+        "markov_envelope_holds": true,
+        "knot_m2_abs_error": 0.0,
+        "knot_m4_abs_error": 0.0,
+        "knot_shannon_abs_error": 2.220446049250313e-16
+      },
+      "receipt_sha384": "68b6c26f5847216b095db51532bc380509be1ce856fc70bbc6adfd4a877c3fdc83ef16892f87f06ec7aea7fe713c250e"
+    },
+    {
+      "family": "gemma4",
+      "model_label": "gemma4:e4b",
+      "endpoint": "ollama",
+      "latency_ms": 5482.55,
+      "probs": {
+        "collector_parser_or_counter_clamp_bug": 0.4,
+        "stale_cached_snapshot_or_dead_feed": 0.35,
+        "traffic_rerouted_off_monitored_interface": 0.15,
+        "genuine_network_improvement": 0.1
+      },
+      "decision_gate": "GATHER_MORE",
+      "metrics": {
+        "n_options": 4,
+        "tau": 0.12,
+        "temperature": 0.05,
+        "a_tau": 3,
+        "a_smooth": 3.0333326,
+        "m2": 0.315,
+        "m2_root": 0.56124861,
+        "m4": 0.0412125,
+        "m4_root": 0.45056478,
+        "phi4": 0.45056478,
+        "shannon_nats": 1.24878054,
+        "k_band_lipschitz_norm": 2.54166667,
+        "top1_prob": 0.4,
+        "top2_prob": 0.35,
+        "top1_margin": 0.05,
+        "markov_envelope_max": 8,
+        "markov_envelope_holds": true,
+        "knot_m2_abs_error": 0.0,
+        "knot_m4_abs_error": 0.0,
+        "knot_shannon_abs_error": 0.0
+      },
+      "receipt_sha384": "83565fb49ec932a265b0b429df0eedd149100e83d9f1004ae11bf2015aad34b51302c1776ce4202dca72f76dd1c2e883"
+    },
+    {
+      "family": "qwen35",
+      "model_label": "qwen3.5:4b",
+      "endpoint": "ollama",
+      "latency_ms": 14314.7,
+      "probs": {
+        "collector_parser_or_counter_clamp_bug": 0.6,
+        "stale_cached_snapshot_or_dead_feed": 0.25,
+        "traffic_rerouted_off_monitored_interface": 0.1,
+        "genuine_network_improvement": 0.05
+      },
+      "decision_gate": "GATHER_MORE",
+      "metrics": {
+        "n_options": 4,
+        "tau": 0.12,
+        "temperature": 0.05,
+        "a_tau": 2,
+        "a_smooth": 2.52992231,
+        "m2": 0.435,
+        "m2_root": 0.6595453,
+        "m4": 0.1336125,
+        "m4_root": 0.60459113,
+        "phi4": 0.60459113,
+        "shannon_nats": 1.03311409,
+        "k_band_lipschitz_norm": 1.95833333,
+        "top1_prob": 0.6,
+        "top2_prob": 0.25,
+        "top1_margin": 0.35,
+        "markov_envelope_max": 8,
+        "markov_envelope_holds": true,
+        "knot_m2_abs_error": 0.0,
+        "knot_m4_abs_error": 0.0,
+        "knot_shannon_abs_error": 0.0
+      },
+      "receipt_sha384": "c0a2a68c912977da35d684c80b664bb897cdd592900005d932277453b89d48341534aecf5c2a69a6c703c8229b78813f"
+    },
+    {
+      "family": "granite4",
+      "model_label": "granite4:3b",
+      "endpoint": "ollama",
+      "latency_ms": 8080.08,
+      "probs": {
+        "collector_parser_or_counter_clamp_bug": 0.1,
+        "stale_cached_snapshot_or_dead_feed": 0.3,
+        "traffic_rerouted_off_monitored_interface": 0.3,
+        "genuine_network_improvement": 0.3
+      },
+      "decision_gate": "GATHER_MORE",
+      "metrics": {
+        "n_options": 4,
+        "tau": 0.12,
+        "temperature": 0.05,
+        "a_tau": 3,
+        "a_smooth": 3.32152136,
+        "m2": 0.28,
+        "m2_root": 0.52915026,
+        "m4": 0.0244,
+        "m4_root": 0.39522777,
+        "phi4": 0.39522777,
+        "shannon_nats": 1.31383403,
+        "k_band_lipschitz_norm": 3.16666667,
+        "top1_prob": 0.3,
+        "top2_prob": 0.3,
+        "top1_margin": 0.0,
+        "markov_envelope_max": 8,
+        "markov_envelope_holds": true,
+        "knot_m2_abs_error": 0.0,
+        "knot_m4_abs_error": 3.469446951953614e-18,
+        "knot_shannon_abs_error": 0.0
+      },
+      "receipt_sha384": "5734a084bfd53cd7c87cf487e9e54755e667217caf1473ee9b436b3563b1e3e357c63b674545dd89ada64585c4971f06"
+    },
+    {
+      "family": "ministral3",
+      "model_label": "ministral-3:8b",
+      "endpoint": "ollama",
+      "latency_ms": 20314.3,
+      "probs": {
+        "collector_parser_or_counter_clamp_bug": 0.35,
+        "stale_cached_snapshot_or_dead_feed": 0.25,
+        "traffic_rerouted_off_monitored_interface": 0.2,
+        "genuine_network_improvement": 0.2
+      },
+      "decision_gate": "GATHER_MORE",
+      "metrics": {
+        "n_options": 4,
+        "tau": 0.12,
+        "temperature": 0.05,
+        "a_tau": 4,
+        "a_smooth": 3.58494655,
+        "m2": 0.265,
+        "m2_root": 0.51478151,
+        "m4": 0.0221125,
+        "m4_root": 0.38561992,
+        "phi4": 0.38561992,
+        "shannon_nats": 1.3577865,
+        "k_band_lipschitz_norm": 2.95833333,
+        "top1_prob": 0.35,
+        "top2_prob": 0.25,
+        "top1_margin": 0.1,
+        "markov_envelope_max": 8,
+        "markov_envelope_holds": true,
+        "knot_m2_abs_error": 0.0,
+        "knot_m4_abs_error": 0.0,
+        "knot_shannon_abs_error": 0.0
+      },
+      "receipt_sha384": "ef2a7f8acc0b9d7f0d5a199fc6db86e8683eb53fa74820fdc2ca745ab9b01b887ff2c5a522c39b656db3b045368b2156"
+    },
+    {
+      "family": "nemotron3",
+      "model_label": "nemotron-3-nano:4b",
+      "endpoint": "ollama",
+      "latency_ms": 18717.12,
+      "probs": {
+        "collector_parser_or_counter_clamp_bug": 0.7,
+        "stale_cached_snapshot_or_dead_feed": 0.2,
+        "traffic_rerouted_off_monitored_interface": 0.05,
+        "genuine_network_improvement": 0.05
+      },
+      "decision_gate": "GATHER_MORE",
+      "metrics": {
+        "n_options": 4,
+        "tau": 0.12,
+        "temperature": 0.05,
+        "a_tau": 2,
+        "a_smooth": 2.22764144,
+        "m2": 0.535,
+        "m2_root": 0.73143694,
+        "m4": 0.2417125,
+        "m4_root": 0.70117234,
+        "phi4": 0.70117234,
+        "shannon_nats": 0.87113327,
+        "k_band_lipschitz_norm": 1.58333333,
+        "top1_prob": 0.7,
+        "top2_prob": 0.2,
+        "top1_margin": 0.5,
+        "markov_envelope_max": 8,
+        "markov_envelope_holds": true,
+        "knot_m2_abs_error": 0.0,
+        "knot_m4_abs_error": 2.7755575615628914e-17,
+        "knot_shannon_abs_error": 0.0
+      },
+      "receipt_sha384": "c3f3d3b92fe83dd7bd32b783b090b37e1d15699f1e69c4df4fd3b57ce96cdf30a7ff3bdb9abd3122358720672261654d"
+    }
+  ],
+  "thm15_kloster_jensen_dk": 0.054,
+  "cheung_masem_pooling": {
+    "pooled_probs": {
+      "collector_parser_or_counter_clamp_bug": 0.435,
+      "stale_cached_snapshot_or_dead_feed": 0.275,
+      "traffic_rerouted_off_monitored_interface": 0.165,
+      "genuine_network_improvement": 0.125
+    },
+    "cochran_Q": 21.6,
+    "df": 5,
+    "tau2_dl": 0.0498,
+    "i_squared": 0.76851852,
+    "pooled_decision_gate": "GATHER_MORE",
+    "pooled_metrics": {
+      "n_options": 4,
+      "tau": 0.12,
+      "temperature": 0.05,
+      "a_tau": 4,
+      "a_smooth": 3.1909885,
+      "m2": 0.3077,
+      "m2_root": 0.55470713,
+      "m4": 0.04251058,
+      "m4_root": 0.45407152,
+      "phi4": 0.45407152,
+      "shannon_nats": 1.27434748,
+      "k_band_lipschitz_norm": 2.60416667,
+      "top1_prob": 0.435,
+      "top2_prob": 0.275,
+      "top1_margin": 0.16,
+      "markov_envelope_max": 8,
+      "markov_envelope_holds": true,
+      "knot_m2_abs_error": 0.0,
+      "knot_m4_abs_error": 0.0,
+      "knot_shannon_abs_error": 0.0
+    }
+  },
+  "spiegelman_a_tau_dispersion": {
+    "mean": 2.833333,
+    "variance": 0.566667,
+    "vmr": 0.2,
+    "alpha_nb": 0.0,
+    "overdispersed": false
+  },
+  "spiegelman_local_latency_buffer": {
+    "mean_ms": 13381.75,
+    "p95_ms": 20314.3,
+    "mbi": 0.51806,
+    "pti": 3.705265
+  },
+  "within_family_shared_context_control": {
+    "comparison": "Gemini Neon (XHigh) exp_07 vs Gemini Neon (Low) exp_08 on identical 4-hypothesis misinformation field prompt",
+    "distributions": [
+      [
+        0.36,
+        0.31,
+        0.19,
+        0.14
+      ],
+      [
+        0.35,
+        0.3,
+        0.2,
+        0.15
+      ]
+    ],
+    "thm15_dk": 0.0001
+  },
+  "cross_vs_within_dk_ratio": 540.0,
+  "engine_version": "1.1.0",
+  "bundle_sha384": "4c13c73f4503096b0ef5cb8d50860e3981847259f2c31cc2dea29021a550150c970e26cc41349ba77c6402405903b220"
+}

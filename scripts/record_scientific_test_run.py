@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reproducible Scientific Test Runner, Phase-Diagram Sweeper, Evidence Recorder, and SHA-384 Sealer.
 
-Executes all 7 Zoe Mode scientific test suites, records every individual test case
+Executes all 9 Zoe Mode scientific test suites, records every individual test case
 with timing and status into evidence/test_run_ledger.jsonl, runs dense 2D parameter
 phase-diagram sweeps (evidence/phase_diagram_sweep.json), runs live local open-weight
 LLM top_logprobs probes when loopback servers are available, writes

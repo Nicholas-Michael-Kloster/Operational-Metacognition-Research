@@ -1,0 +1,63 @@
+{
+  "contract": "zoe-mode-cross-model-session-summary/v1",
+  "constitutional": {
+    "axiom": "measurement != evidence != belief update != action",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0,
+    "tokens_used": 0
+  },
+  "total_ledger_records": 26,
+  "experiment_runs_count": 24,
+  "autonomous_tool_gap_repairs_count": 1,
+  "distinct_model_configurations_count": 11,
+  "distinct_model_families": [
+    "Google Gemini (Helium / Carbon / Neon / Hydrogen)",
+    "Anthropic Claude (Opus 5.5)",
+    "Google Gemma 4 (gemma4:e4b)",
+    "Alibaba Qwen 3.5 (qwen3.5:4b)",
+    "IBM Granite 4 (granite4:3b)",
+    "Mistral Ministral 3 (ministral-3:8b)",
+    "NVIDIA Nemotron 3 (nemotron-3-nano:4b)"
+  ],
+  "model_configurations_tested": [
+    "6-Family Ensemble (Carbon High, gemma4:e4b, qwen3.5:4b, granite4:3b, ministral-3:8b, nemotron-3-nano:4b)",
+    "Claude Opus 5.5 (High)",
+    "Gemini Carbon (High)",
+    "Gemini Carbon (Low)",
+    "Gemini Helium (Low)",
+    "Gemini Helium (Medium)",
+    "Gemini Helium (XHigh)",
+    "Gemini Hydrogen (Low)",
+    "Gemini Hydrogen (Medium)",
+    "Gemini Neon (Low)",
+    "Gemini Neon (XHigh)"
+  ],
+  "decision_gate_counts": {
+    "GATHER_MORE": 13,
+    "NON_GATE_CHECK": 6,
+    "ANSWER": 4,
+    "ABSTAIN": 1
+  },
+  "all_three_gates_exercised": true,
+  "key_findings": {
+    "zero_token_engine_sha384_determinism": "100% bit-for-bit identical SHA-384 receipts across Helium Low, Medium, and XHigh under fixed priors",
+    "open_boundary_epistemic_calibration": "100% of unseen open-boundary research designs kept A_tau in [3, 4] and triggered GATHER_MORE at tau=0.12 without premature collapse",
+    "closed_boundary_crystallization": "Closed-boundary deterministic tasks (string transform, hex constants 0x5f3759df & 0xc1059ed8) crystallized cleanly to A_tau=1 -> ANSWER",
+    "abstain_floor_verification": "Diffuse 10-option sub-threshold prior (max p=0.11 <= tau=0.12) triggered A_tau=0 -> ABSTAIN",
+    "blind_6_family_thm15_dk": 0.054,
+    "within_family_shared_context_dk": 0.0001,
+    "heterogeneity_dk_amplification_ratio": 540.0,
+    "cheung_masem_i_squared": 0.76851852,
+    "pooled_superlevel_preservation": "Cheung MASEM pooled distribution preserved A_tau=4 above tau=0.12 despite individual model mean A_tau=2.8333"
+  },
+  "ledger_sha384": "3443226262b7d106855c958ce1082604f877c1ab9de449fb50136b9601a9fa7f7f1e45660f2fdc515715e141f7c44b6d",
+  "blind_study_bundle_sha384": "4c13c73f4503096b0ef5cb8d50860e3981847259f2c31cc2dea29021a550150c970e26cc41349ba77c6402405903b220",
+  "engine_version": "1.1.0",
+  "summary_sha384": "7ec9759be8c35a2ef98b20c19ab98f0673c6a4c7727f7bb952893c6070bb318414ab2f19dd3feb4afd4cd19f0751c1a2"
+}

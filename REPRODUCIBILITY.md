@@ -4,14 +4,17 @@ Every numerical result, phase-diagram sweep, symbolic proof receipt, and test re
 
 ## 1. Environment Requirements
 
-- Python `>= 3.10` (core engine and test suites 1 through 7 run on Python standard library alone; `test_04`'s optional SymPy check uses `sympy >= 1.12` when installed).
+- Python `>= 3.10` (core engine and test suites 1 through 9 run on Python standard library alone; `test_04`'s optional SymPy check uses `sympy >= 1.12` when installed).
 - No cloud API keys or network calls are required.
 
 ## 2. One-Command Verification & Recording
 
 ```bash
-# Run all 7 scientific test suites, generate phase-diagram sweeps, record JSONL ledger, and seal SHA-384
+# Run all 9 scientific test suites, generate phase-diagram sweeps, record JSONL ledger, and seal SHA-384
 python3 scripts/record_scientific_test_run.py --skip-live-llm
+
+# Inspect the 26-record cross-model experiment ledger and blind 6-family THM-15 D_K study
+python3 scripts/inspect_cross_model_ledger.py
 
 # Verify cryptographic integrity of every file in the repository
 sha384sum -c SHA384SUMS.txt

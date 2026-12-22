@@ -51,7 +51,7 @@ zoe-mode observe \
 
 ## Scientific Test Suites and Recorded Evidence
 
-All 8 test suites live under `tests/` and execute deterministically via `scripts/record_scientific_test_run.py`:
+All 9 test suites (`63/63` verified tests) live under `tests/` and execute deterministically via `scripts/record_scientific_test_run.py`:
 
 1. `tests/test_01_canonical_operators.py` (pigeonhole exactness, sorted-knot quadrature, $\Phi_4$ tail-dust immunity, Markov envelope, Capped-Tsallis KKT).
 2. `tests/test_02_boundary_adversarial_stress.py` (Giraud $\tau^-$ counterexample F1, $m$-way exact ties, subnormals, Zipf tails, Lipschitz $\ell_1$ verification).
@@ -61,12 +61,23 @@ All 8 test suites live under `tests/` and execute deterministically via `scripts
 6. `tests/test_06_cli_and_error_handling.py` (CLI subcommands and adversarial NaN/Inf/negative/invalid-$\tau$ rejection).
 7. `tests/test_07_vovk_conformal_risk_control.py` (300-split exchangeable finite-sample conformal coverage verification).
 8. `tests/test_08_four_book_v11_upgrades.py` (Gustafson partial-identification variance floor & directive escalation, Hastie Sparse-Group Lasso proximal KKT, Rubinstein optimal `c* = 0.2032` multilevel splitting rare-event estimator, Giraud EWA Gibbs variational identity & Birge-Massart active-set selector).
+9. `tests/test_09_cross_model_evidence_integrity.py` (26-record cross-model session ledger across 7 model families, all 3 decision gates `ANSWER`/`GATHER_MORE`/`ABSTAIN`, and blind 6-family `THM-15` $D_K = 0.054$ vs within-family $D_K = 0.0001$ `540.0x` heterogeneity verification).
+
+Inspect the cross-model scientific ledger and blind 6-family `THM-15` study at zero cloud tokens:
+
+```bash
+python3 scripts/inspect_cross_model_ledger.py
+python3 scripts/inspect_cross_model_ledger.py --json
+```
 
 Recorded outputs are preserved under `evidence/`:
 - `evidence/test_run_ledger.jsonl` (per-test status, runtime in ms, and SHA-384 record hash)
 - `evidence/scientific_test_report.json` (aggregate pass rate, environment fingerprint, and report SHA-384)
 - `evidence/phase_diagram_sweep.json` (2D `(tau, p1)` gate diagram, Giraud oracle curve, Ibe escape curve, Cheung clone-correlation `rho` sweep)
 - `evidence/sympy_proof_receipts.json` (machine-checked SymPy zero-residual proof ledger)
+- `evidence/cross_model_experiment_ledger.jsonl` (26-record multi-model Zoe Mode scientific run ledger across Gemini Helium/Carbon/Neon/Hydrogen, Claude Opus 5.5, and local open-weight ensembles)
+- `evidence/blind_multifamily_thm15_dk_study.json` (zero-shared-context 6-family blind `THM-15` $D_K = 0.054$, Cochran $Q = 21.6$, $I^2 = 76.85\%$ study vs within-family $D_K = 0.0001$, `540.0x` ratio)
+- `evidence/cross_model_session_summary.json` (SHA-384 sealed summary across all 7 model families and 3 decision gates)
 - `SHA384SUMS.txt` (cryptographic seal verifiable via `sha384sum -c SHA384SUMS.txt`)
 
 ## Constitutional & Non-Clinical Notice
