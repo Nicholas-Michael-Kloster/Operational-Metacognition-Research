@@ -34,3 +34,7 @@ zoe-mode = "zoe_mode.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[project.urls]
+Homepage = "https://www.nuclide-research.com/"
+Repository = "https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research"
