@@ -4,6 +4,8 @@ We are conducting **Operational Metacognition** research: mathematical and empir
 
 In peer-reviewed AI, machine learning, and statistics literature, this work sits at the intersection of **four established subfields**, connected by one rule: **a raw probability score is a measurement, not proof, and not permission to act** (`measurement != evidence != belief update != action`).
 
+> **Living Research Logbook:** Track every completed experiment, preserved negative control, active pre-registered study (`Entry 004: 6-Model / 5-Family Open-Weight Bluffing Leaderboard & Small Diverse Jury vs. Large Solo 12B`), and planned roadmap in [RESEARCH_LOGBOOK.md](RESEARCH_LOGBOOK.md).
+
 ---
 
 ## 1. The Four Canonical Subfields and Terms

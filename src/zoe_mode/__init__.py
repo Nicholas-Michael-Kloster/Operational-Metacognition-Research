@@ -1,4 +1,12 @@
 """Zoe Mode: Operational Metacognition Self-Observer & Scientific Verification Core."""
+from .bench import (
+    OPTION_LETTERS,
+    analyze_multi_model_benchmark,
+    infer_model_family,
+    query_openai_compat_logprobs,
+    quotient_mcq_top_logprobs,
+    run_open_weight_bench,
+)
 from .engine import (
     CONSTITUTIONAL_INVARIANTS,
     ENGINE_VERSION,
@@ -55,6 +63,12 @@ from .evaluation import (
 )
 
 __all__ = [
+    "OPTION_LETTERS",
+    "analyze_multi_model_benchmark",
+    "infer_model_family",
+    "query_openai_compat_logprobs",
+    "quotient_mcq_top_logprobs",
+    "run_open_weight_bench",
     "aurc_and_excess_aurc",
     "bca_bootstrap_ci",
     "bootstrap_ci",
