@@ -80,6 +80,13 @@ from .evaluation import (
     venn_abers_predict,
     wilcoxon_signed_rank_test,
 )
+from .mechanisms import (
+    apply_posthoc_tanh_softcap,
+    audit_ceiling_saturation,
+    compare_mechanism_ensembles,
+    infer_computational_mechanism,
+    softcap_logit_ceiling_bound,
+)
 
 __all__ = [
     "OPTION_LETTERS",
@@ -124,6 +131,11 @@ __all__ = [
     "platt_temperature_fit",
     "venn_abers_predict",
     "wilcoxon_signed_rank_test",
+    "apply_posthoc_tanh_softcap",
+    "audit_ceiling_saturation",
+    "compare_mechanism_ensembles",
+    "infer_computational_mechanism",
+    "softcap_logit_ceiling_bound",
     "CONSTITUTIONAL_INVARIANTS",
     "ENGINE_VERSION",
     "STRONG_SOURCE_KINDS",

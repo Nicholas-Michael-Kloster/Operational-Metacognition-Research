@@ -4,7 +4,7 @@ We are conducting **Operational Metacognition** research: mathematical and empir
 
 In peer-reviewed AI, machine learning, and statistics literature, this work sits at the intersection of **four established subfields**, connected by one rule: **a raw probability score is a measurement, not proof, and not permission to act** (`measurement != evidence != belief update != action`).
 
-> **Living Research Logbook:** Track every completed experiment, preserved negative control, pre-registered hypothesis verdict (`Entry 004: 6-Model Leaderboard & 6x6 Blind-Spot Matrix`, `Entry 005: Handbook of Differential Entropy`, `Entry 006 v1.5.0: Free-Form Conformal Claim Stripping & Ablation Jaccard Bridge`), and pre-registered upcoming studies (`Entry 007: Architectural Mechanisms` & `Entry 008: Cross-Scale Accessible Volume Tomography`) in [RESEARCH_LOGBOOK.md](RESEARCH_LOGBOOK.md).
+> **Living Research Logbook:** Track every completed experiment, preserved negative control, pre-registered hypothesis verdict (`Entry 004: 6-Model Leaderboard & 6x6 Blind-Spot Matrix`, `Entry 005: Handbook of Differential Entropy`, `Entry 006 v1.5.0: Free-Form Conformal Claim Stripping & Ablation Jaccard Bridge`, `Entry 007 v1.6.0: Architectural Mechanisms - Sparse MoE, Logit Soft-Capping, & 4-Mechanism Diversity across 10 Models / 2,000 Calls`), and pre-registered upcoming studies (`Entry 008: Cross-Scale Accessible Volume Tomography`) in [RESEARCH_LOGBOOK.md](RESEARCH_LOGBOOK.md).
 
 ---
 
@@ -36,7 +36,7 @@ In peer-reviewed AI, machine learning, and statistics literature, this work sits
 
 Rather than training a larger black-box language model or grading fluent essays by hand, we are studying **pre-action epistemic control**:
 
-1. **Instrument Verification (0-Token Reproducibility):** Proving that our mathematical sensors ($A_\tau$, $\Phi_4$, $\tilde{\mathcal{K}}_{\text{band}}$, conformal sets, and SHA-384 receipts) behave deterministically across architectures and edge cases (`78/78` unit and symbolic proof tests in `Operational-Metacognition-Research`, executable via the `zoe-mode` CLI).
+1. **Instrument Verification (0-Token Reproducibility):** Proving that our mathematical sensors ($A_\tau$, $\Phi_4$, $\tilde{\mathcal{K}}_{\text{band}}$, conformal sets, soft-capping ceiling bounds, and SHA-384 receipts) behave deterministically across architectures and edge cases (`105/105` unit and symbolic proof tests across `15` suites in `Operational-Metacognition-Research`, executable via the `zoe-mode` CLI).
 2. **Behavioral & Epistemic Calibration Across Models:** Testing whether frontier and open-weight models prematurely collapse onto a single guess on open-ended or under-identified problems (SaaS pricing, incomplete historical archives, field experiments, spacecraft telemetry, organizational diagnosis, AI governance, and mechanistic interpretability), or keep competing hypotheses alive above $\tau = 0.12$ (`GATHER_MORE`) while still crystallizing cleanly ($A_\tau = 1 \rightarrow \text{ANSWER}$) on closed deterministic facts and halting ($A_\tau = 0 \rightarrow \text{ABSTAIN}$) when no candidate clears $\tau$.
 3. **Empirical Quantification of Architectural Diversity vs. Clone Echo Chambers:** Measuring how much true epistemic disagreement emerges when independent model families evaluate the exact same blind diagnostic problem with zero shared context ($D_K = 0.054$, $I^2 = 76.85\%$, preserving all `4` viable hypotheses in the pooled distribution vs. `2.83` on average individually, and showing **`540x` higher disagreement** across 6 independent families than between two configurations of the same model family).
 4. **Scope Limit (Honest Scientific Boundary):** Every gate in this repository (`zoe-mode`) is strictly advisory (`external_actions = 0`, `advisory_only = True`). High calibration or cross-family agreement lowers blind-commit errors, yet never turns an internal model prior into physical or empirical ground truth without external verification.
@@ -100,7 +100,7 @@ zoe-mode observe \
 
 ## Scientific Test Suites and Recorded Evidence
 
-All 14 test suites (`99/99` verified tests) live under `tests/` and execute deterministically via `scripts/record_scientific_test_run.py`:
+All 15 test suites (`105/105` verified tests) live under `tests/` and execute deterministically via `scripts/record_scientific_test_run.py`:
 
 1. `tests/test_01_canonical_operators.py` (pigeonhole exactness, sorted-knot quadrature, $\Phi_4$ tail-dust immunity, Markov envelope, Capped-Tsallis KKT).
 2. `tests/test_02_boundary_adversarial_stress.py` (Giraud $\tau^-$ counterexample F1, $m$-way exact ties, subnormals, Zipf tails, Lipschitz $\ell_1$ verification).
@@ -116,6 +116,7 @@ All 14 test suites (`99/99` verified tests) live under `tests/` and execute dete
 12. `tests/test_12_open_weight_bench.py` (Open-weight `zoe-mode bench` runner, `EQ-15` top-logprob quotienting, `M x M` Blind-Spot Compatibility Matrix, heterogeneous MASEM jury vs. large solo model evaluator, and pre-registered `N = 200` stratified bluffing suite integrity).
 13. `tests/test_13_differential_entropy_handbook.py` (*Handbook of Differential Entropy* continuous layer-cake superlevel recovery, Vasicek finite-sample estimation & Counterexample F4 negative differential entropy vs. scale-invariant $\eta_{\text{Gauss}}$, Mixed-Gaussian bimodality $L(\alpha)$, Gaussian Mutual Information, and Eq. (6.53) Surrogate-Data Transfer Entropy).
 14. `tests/test_14_conformal_claim_stripping.py` (Free-form multi-token `top_logprobs=16` claim segmentation, `100.0%` pigeonhole-certified full-vocabulary `A_tau` dispersion, Ablation-style cross-family structural Jaccard corroboration, and blind 5-fold split conformal claim stripping slashing surviving hallucinations into single digits `2.9%-7.4%` at `Holm p = 0.00030`).
+15. `tests/test_15_architectural_mechanisms.py` (Entry 007 `v1.6.0` computational mechanism taxonomy, SymPy-verified `c * tanh(z / c)` IEEE-754 `float32` ceiling collapse Counterexample F5 & post-hoc soft-cap sweep, Sparse MoE `gemma4:26b` vs. Dense `gemma4:12b` audit, and 4-Mechanism vs. 4-Vendor Dense Transformer `ErrJaccard` BCa bootstrap comparator across `2,000` white-box evaluations).
 
 ## v1.3.1 Peer-Review Statistical Rigor, Resampling, & Blind Calibration Audit (`N=250`)
 

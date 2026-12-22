@@ -1,0 +1,81 @@
+{
+  "contract": "zoe-mode-entry007-mechanism-proofs/v4",
+  "theorems": [
+    {
+      "theorem": "M1_softcap_logit_ceiling_and_critical_cap",
+      "p1_max_formula": "1 / (1 + (V - 1)*exp(-2*c))",
+      "residual_floor_formula": "(V - 1) / (V - 1 + exp(2*c))",
+      "c_crit_formula": "(1/2)*ln((V - 1)*tau_max / (1 - tau_max))",
+      "partition_residual": "0",
+      "critical_cap_residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "theorem": "M2_counterexample_f5_gemma2_c30_fp32_collapse",
+      "fp32_twosided_noncollapse_cap_bound_12ln2": 8.317766,
+      "sweep": [
+        {
+          "c": 30.0,
+          "max_logit_gap_2c": 60.0,
+          "residual_floor_V2": 8.75651076269652e-27,
+          "residual_floor_V5": 3.502604305078608e-26,
+          "residual_floor_V256k": 2.2416579987395466e-21,
+          "onesided_gap_c_residual_V2": 9.357622968839299e-14,
+          "fp32_p1_at_V256k_extremum": 1.0,
+          "fp32_p1_at_onesided_V2": 1.0,
+          "collapses_to_unit_fp32": true
+        },
+        {
+          "c": 10.0,
+          "max_logit_gap_2c": 20.0,
+          "residual_floor_V2": 2.0611536181902037e-09,
+          "residual_floor_V5": 8.244614421780564e-09,
+          "residual_floor_V256k": 0.0005273749950520019,
+          "onesided_gap_c_residual_V2": 4.5397868702434395e-05,
+          "fp32_p1_at_V256k_extremum": 0.9994726181030273,
+          "fp32_p1_at_onesided_V2": 0.9999545812606812,
+          "collapses_to_unit_fp32": false
+        },
+        {
+          "c": 5.0,
+          "max_logit_gap_2c": 10.0,
+          "residual_floor_V2": 4.5397868702434395e-05,
+          "residual_floor_V5": 0.0001815667465797717,
+          "residual_floor_V256k": 0.9207753659117576,
+          "onesided_gap_c_residual_V2": 0.0066928509242848554,
+          "fp32_p1_at_V256k_extremum": 0.07922463119029999,
+          "fp32_p1_at_onesided_V2": 0.9933071732521057,
+          "collapses_to_unit_fp32": false
+        },
+        {
+          "c": 2.5,
+          "max_logit_gap_2c": 5.0,
+          "residual_floor_V2": 0.0066928509242848554,
+          "residual_floor_V5": 0.026244453061352355,
+          "residual_floor_V256k": 0.9994205947377247,
+          "onesided_gap_c_residual_V2": 0.07585818002124355,
+          "fp32_p1_at_V256k_extremum": 0.0005794052849523723,
+          "fp32_p1_at_onesided_V2": 0.9241418242454529,
+          "collapses_to_unit_fp32": false
+        }
+      ],
+      "status": "PROVED_COUNTEREXAMPLE_VERIFIED"
+    },
+    {
+      "theorem": "M3_sparse_moe_mixture_diversity_variance_identity",
+      "identity": "H2(g*p_a + (1-g)*p_b) - [g*H2(p_a) + (1-g)*H2(p_b)] == g*(1-g)*||p_a - p_b||_2^2 >= 0",
+      "symbolic_residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "theorem": "M4_error_jaccard_dual_failure_and_disagreement_catch_identity",
+      "dual_failure_formula": "eps_12 = 2*eps*J / (1 + J)",
+      "min_disagreement_catch_formula": "C_catch_min = (1 - J) / (1 + J)",
+      "jaccard_inversion_residual": "0",
+      "catch_identity_residual": "0",
+      "derivative_residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    }
+  ],
+  "receipt_sha384": "6332e8a0eb25076ca753d70af9c80827417a11f703e9277df03a01f41f7c731a3ad143829ab3ff84f4303593f4e8f6b8"
+}
