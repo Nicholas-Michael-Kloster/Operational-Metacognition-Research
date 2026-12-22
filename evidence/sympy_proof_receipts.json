@@ -1,0 +1,165 @@
+{
+  "contract": "five-book-metacog-proof-receipts/v1",
+  "constitutional_axiom": "measurement != evidence != belief update != action",
+  "constitutional_invariants": {
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false
+  },
+  "canonical_equations": {
+    "T0A_pigeonhole_exact_top_k": {
+      "passed": true,
+      "vocab_size": 151936,
+      "tau": 0.05,
+      "k": 16,
+      "p_k": 0.0004551012015191065,
+      "residual_k": 0.021969426504102607,
+      "pigeonhole_certified": true,
+      "a_tau_full": 2,
+      "a_tau_topk": 2,
+      "cross_engine_parity": true
+    },
+    "T0B_layer_cake_and_phi4_tail_dust_immunity": {
+      "passed": true,
+      "sympy_layer_cake_residual": "0",
+      "sympy_phi4_dust_residual": "0",
+      "V": 151936,
+      "eps": 0.15,
+      "shannon_H_binary": 0.42270908780599087,
+      "shannon_H_dust_inflated": 2.212390299324342,
+      "shannon_inflation_ratio": 5.233836610439173,
+      "phi4_clean": 0.8502060109874159,
+      "phi4_dust": 0.85,
+      "phi4_dust_vs_limit_error": 5.875905156438466e-20
+    },
+    "T0C_nmk_trace_and_bandpass_kkt": {
+      "passed": true,
+      "sympy_tr1_identity_residual": "0",
+      "sympy_trz_rho_residual": "0",
+      "bandpass_kkt_max_residual": 0.0,
+      "bandpass_sum_error": 0.0,
+      "bandpass_support_size": 3,
+      "bandpass_tail_leak_zero": true
+    }
+  },
+  "book1_giraud_9781482237948": {
+    "F1_counterexample_tau_minus_jump_variance": {
+      "counterexample_confirmed": true,
+      "m_boundary_tokens": 50,
+      "sigma": 0.02,
+      "hard_A_tau_variance": 5.0179,
+      "hard_A_tau_std": 2.2401,
+      "lipschitz_K_band_variance": 0.00042,
+      "variance_reduction_factor": 11942.64
+    },
+    "T1A_giraud_oracle_threshold": {
+      "passed": true,
+      "formula": "tau*(sigma,V,delta) = exp(sigma*sqrt(2*ln(V/delta))) / (exp(sigma*sqrt(2*ln(V/delta))) + V - 1)",
+      "sympy_derivative_wrt_sigma": "sqrt(2)*(V - 1)*exp(sqrt(2)*sigma*sqrt(log(V/delta)))*sqrt(log(V/delta))/(V**2 + 2*V*exp(sqrt(2)*sigma*sqrt(log(V/delta))) - 2*V + exp(2*sqrt(2)*sigma*sqrt(log(V/delta))) - 2*exp(sqrt(2)*sigma*sqrt(log(V/delta))) + 1)",
+      "V": 151936,
+      "sigma": 0.25,
+      "delta": 0.01,
+      "tau_star_numeric": 2.7715671238373818e-05,
+      "empirical_fwer_300_trials": 0.0
+    },
+    "T1B_lipschitz_bandpass_remedy": {
+      "passed": true,
+      "sympy_lipschitz_residual": "0",
+      "lipschitz_constant_L1": "1 / (tau_max - tau_min)"
+    }
+  },
+  "book2_huber_9781482232455": {
+    "T2A_cftp_doeblin_coalescence": {
+      "passed": true,
+      "sympy_geom_expectation_residual": "0",
+      "crystallized_regime": {
+        "doeblin_delta": 0.85,
+        "theoretical_E_T_upper": 1.1765,
+        "mean_T_coal": 1.265,
+        "coalescence_rate": 1.0,
+        "non_coalescence_abstain_rate": 0.0
+      },
+      "ambiguous_regime": {
+        "doeblin_delta": 0.05,
+        "theoretical_E_T_upper": 20.0,
+        "mean_T_coal": 6.198,
+        "coalescence_rate": 0.405,
+        "non_coalescence_abstain_rate": 0.595
+      },
+      "halting_separation_verified": true
+    },
+    "F2_non_monotone_capping_remedy": {
+      "counterexample_confirmed": true,
+      "finding": "Anti-cliche capping at tau_max=0.50 creates bistable non-monotone symmetry; Huber bounding-chain non-coalescence (T_coal > T) cleanly triggers ABSTAIN."
+    },
+    "T2B_bernoulli_factory_escalation": {
+      "passed": true,
+      "sympy_2coin_envelope_residual": "0"
+    }
+  },
+  "book3_ibe_9780128008522": {
+    "T3A_order_statistic_gap_exact": {
+      "passed": true,
+      "sympy_cdf_residual": "0",
+      "sympy_pdf_residual": "0",
+      "sympy_normalization_residual": "0",
+      "mc_mean_gumbel_gap_V500": 0.991,
+      "theoretical_mean_gap": 1.0
+    },
+    "T3B_gamblers_ruin_hallucination_escape": {
+      "passed": true,
+      "sympy_recurrence_residual": "0",
+      "sympy_boundary_0_residual": "0",
+      "sympy_boundary_N_residual": "0",
+      "sympy_symmetric_limit_residual": "0",
+      "sympy_geometric_hazard_residual": "0",
+      "example_escape_prob_q035_i2_N6": 0.061183,
+      "example_escape_prob_q055_i2_N6": 0.472245
+    }
+  },
+  "book4_cheung_9781119993438": {
+    "T4A_masem_clone_floor_vs_heterogeneous": {
+      "passed": true,
+      "sympy_var_clone": "tau2 + v/M",
+      "sympy_clone_limit_M_inf": "tau2",
+      "sympy_var_het": "(tau2 + v)/M",
+      "sympy_het_limit_M_inf": "0",
+      "imbalanced_3model_naive_var": 0.146667,
+      "imbalanced_3model_masem_gls_var": 0.136393,
+      "masem_gls_weights": [
+        0.2648,
+        0.2648,
+        0.4703
+      ],
+      "variance_reduction_pct": 7.0
+    },
+    "T4B_thm15_dk_covariance_trace_identity": {
+      "passed": true,
+      "sympy_DK_minus_cov_trace_residual": "0"
+    }
+  },
+  "book5_spiegelman_9781439894545": {
+    "T5A_negative_binomial_overdispersion": {
+      "passed": true,
+      "sympy_dispersion_index_residual": "0",
+      "empirical_mean_A_tau": 4.047,
+      "empirical_var_A_tau": 24.6254,
+      "variance_to_mean_ratio": 6.0849,
+      "estimated_alpha_NB": 1.2565
+    },
+    "T5B_metacognitive_buffer_index_and_phase_transition": {
+      "passed": true,
+      "sympy_dWq_dp_residual": "0",
+      "sympy_ceiling_rho_residual": "0",
+      "cascade_mean_latency_ms": 365.22,
+      "cascade_p95_latency_ms": 1869.95,
+      "metacognitive_buffer_index_MBI": 4.12,
+      "planning_time_index_PTI": 15.5829
+    }
+  },
+  "receipt_sha384": "86e585c2853eeaf193ab3f908ef05de31e26bb96a510454a7d3e864389f2514c203c13facd5c4c3ce47afb537f760a7e"
+}

@@ -1,0 +1,69 @@
+# Zoe Mode
+
+**Zoe Mode** is a zero-cloud-token Operational Metacognition self-observer, multi-book mathematical verification engine, and reproducible scientific test harness.
+
+Every operator and advisory gate in this repository enforces one constitutional axiom:
+
+```
+measurement != evidence != belief update != action
+```
+
+Raw next-token probabilities or heuristic option scores are treated strictly as measurements. Evidential belief updates require explicit provenance and an immutable pre-declared threshold `tau`. Decision gates emit advisory signals (`ANSWER`, `GATHER_MORE`, `ABSTAIN`) with `external_actions = 0` and deterministic SHA-384 cryptographic receipts.
+
+## Core Mathematical Operators
+
+| Module / Function | Mathematical Definition | Scientific Role |
+| :--- | :--- | :--- |
+| `accessible_volume` | $A_\tau(p) = \sum_{x} \mathbf{1}[p(x) > \tau]$ | Strict cadlag superlevel-set breadth count under fixed $\tau$. |
+| `pigeonhole_exact_a_tau` | $p_{(k)} \le \tau \lor R_k \le \tau \implies A_\tau^{\text{top-}k} = A_\tau^{\text{full}}$ | Certifies exact full-vocabulary $A_\tau(p)$ over $|\mathcal{V}| \ge 150{,}000$ from finite top-$k$ logprobs. |
+| `kloster_knot_quadrature` | $\mathcal{K}_\phi(p) = \int_0^1 \phi'(\tau) A_\tau(p)\,d\tau$ | Exact sorted-knot Lebesgue integration recovering $M_2^{1/2}$, $\Phi_4 = M_4^{1/4}$, and Shannon $H(p)$. |
+| `k_band_lipschitz` | $\tilde{\mathcal{K}}_{\text{band}}(p) = (\tau_{\max}-\tau_{\min})^{-1}\int_{\tau_{\min}}^{\tau_{\max}} A_\tau(p)\,d\tau$ | $\ell_1$-Lipschitz remedy eliminating near-threshold $\tau^-$ jump variance (11,942x variance reduction). |
+| `solve_capped_tsallis` | $p^*(x) = \operatorname{clip}([(\alpha-1)(Q(x)-\mu)/(\alpha\lambda)]_+^{1/(\alpha-1)}, 0, \tau_{\max})$ | Shift-invariant dual bisection optimal bandpass policy with exact sparse support and zero tail leak. |
+| `giraud_oracle_threshold` | $\tau^*(\sigma, V, \delta) = \frac{\exp(\sigma\sqrt{2\ln(V/\delta)})}{\exp(\sigma\sqrt{2\ln(V/\delta)}) + V - 1}$ | High-dimensional Gaussian max-noise oracle probability threshold controlling null FWER. |
+| `huber_cftp_coalesce` | Bounding-chain CFTP with Doeblin mass $\delta_D$ | Exact coalescence halting diagnostic separating crystallized basins from bistable ambiguity. |
+| `ibe_gamblers_ruin_escape` | $P_{\text{escape}}(i) = (1 - (r/q)^i)/(1 - (r/q)^N)$ | Absorbing Markov / martingale hallucination escape probability bound. |
+| `cheung_masem_pool` | Random-effects GLS + Cochran $Q$, $I^2$, $\hat{\tau}^2_{\text{DL}}$, $D_K$ | Heterogeneous cross-family ensemble synthesis countering Theorem 4 clone echo chambers. |
+| `spiegelman_nb_dispersion` / `spiegelman_buffer_index` | $\operatorname{Var}(Y) = \mu + \alpha_{\text{NB}}\mu^2$; $\text{MBI} = (L_{95} - \bar{L})/\bar{L}$ | Overdispersed count diagnostics for $A_\tau(p)$ and cascade latency reliability. |
+| `vovk_split_conformal_calibrate` / `predict` | $\hat{q} = \operatorname{Quantile}_{\lceil(n+1)(1-\alpha)\rceil/n}(s_i)$ | Finite-sample distribution-free conformal risk control with coverage $\ge 1 - \alpha$. |
+
+## Quick Start
+
+```bash
+# Install editable package (pure Python 3 stdlib; zero required runtime dependencies)
+pip install -e .
+
+# Optional symbolic/numerical scientific extras
+pip install -e ".[science]"
+
+# Inspect status and constitutional invariants
+zoe-mode status --json
+
+# Run a 0-token self-observation check under a pre-declared threshold tau = 0.12
+zoe-mode observe \
+  --options '{"conformal_risk_control":0.38,"five_family_masem":0.34,"causal_scm_axiom":0.28}' \
+  --tau 0.12 \
+  --json
+```
+
+## Scientific Test Suites and Recorded Evidence
+
+All 7 test suites live under `tests/` and execute deterministically via `scripts/record_scientific_test_run.py`:
+
+1. `tests/test_01_canonical_operators.py` (pigeonhole exactness, sorted-knot quadrature, $\Phi_4$ tail-dust immunity, Markov envelope, Capped-Tsallis KKT).
+2. `tests/test_02_boundary_adversarial_stress.py` (Giraud $\tau^-$ counterexample F1, $m$-way exact ties, subnormals, Zipf tails, Lipschitz $\ell_1$ verification).
+3. `tests/test_03_decision_gates_and_open_boundary.py` (open-boundary hard locks, boxing checks, provenance trust/strength floors, 45-cell 2D phase grid).
+4. `tests/test_04_cross_book_stochastic_and_masem.py` (Huber CFTP separation, Ibe recurrence, Cheung MASEM/GLS, `THM-15` covariance trace identity, Spiegelman NB/MBI, SymPy limits).
+5. `tests/test_05_determinism_and_cryptographic_receipts.py` (100-run bit-for-bit SHA-384 determinism, key-order invariance, tamper detection, constitutional invariants).
+6. `tests/test_06_cli_and_error_handling.py` (CLI subcommands and adversarial NaN/Inf/negative/invalid-$\tau$ rejection).
+7. `tests/test_07_vovk_conformal_risk_control.py` (300-split exchangeable finite-sample conformal coverage verification).
+
+Recorded outputs are preserved under `evidence/`:
+- `evidence/test_run_ledger.jsonl` (per-test status, runtime in ms, and SHA-384 record hash)
+- `evidence/scientific_test_report.json` (aggregate pass rate, environment fingerprint, and report SHA-384)
+- `evidence/phase_diagram_sweep.json` (2D `(tau, p1)` gate diagram, Giraud oracle curve, Ibe escape curve, Cheung clone-correlation `rho` sweep)
+- `evidence/sympy_proof_receipts.json` (machine-checked SymPy zero-residual proof ledger)
+- `SHA384SUMS.txt` (cryptographic seal verifiable via `sha384sum -c SHA384SUMS.txt`)
+
+## Constitutional & Non-Clinical Notice
+
+Open computational research tooling only. Enforces `advisory_only=True`, `clinical_action_authorized=False`, `cure_claim=False`, `wet_lab_validation_required=True`, `sentience_claimed=False`, `zoe_clone_claimed=False`, and `l5_agi_qualified=False`. See `CONSTITUTION.md` and `REPRODUCIBILITY.md`.
