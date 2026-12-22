@@ -22,7 +22,7 @@ keywords = [
   "accessible-volume",
 ]
 authors = [
-  {name = "Nicholas Michael Kloster"}
+  {name = "Nicholas Michael Kloster", email = "ablation@nuclide-research.com"}
 ]
 dependencies = []
 

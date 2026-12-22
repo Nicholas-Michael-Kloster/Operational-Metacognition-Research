@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software or benchmark evidence in research, please cite it as below."
+title: "Operational Metacognition Research"
+version: "1.3.1"
+date-released: "2026-12-22"
+license: "GPL-3.0-or-later"
+repository-code: "https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research"
+url: "https://www.nuclide-research.com/"
+authors:
+  - family-names: "Kloster"
+    given-names: "Nicholas Michael"
+    email: "ablation@nuclide-research.com"
+    affiliation: "Nuclide Research"
+keywords:
+  - "operational-metacognition"
+  - "selective-prediction"
+  - "uncertainty-quantification"
+  - "conformal-prediction"
+  - "multi-model-ensembling"
