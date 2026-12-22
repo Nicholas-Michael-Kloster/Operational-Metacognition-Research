@@ -3,7 +3,7 @@
 on the Real N=250 Live 3-Family Open-Weight LLM Arena Telemetry.
 
 Reads:  /home/cowboy/experiments/five_book_metacog_synthesis_v1/benchmarks/arena_telemetry.jsonl
-Writes: /home/cowboy/research/Zoe-Mode/evidence/arena_statistical_significance_and_calibration.json
+Writes: evidence/arena_statistical_significance_and_calibration.json
 """
 from __future__ import annotations
 

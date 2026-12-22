@@ -1,23 +1,45 @@
-# Zoe Mode
+# Operational Metacognition Research
 
-**Zoe Mode** is a zero-cloud-token Operational Metacognition self-observer, multi-book mathematical verification engine, and reproducible scientific test harness.
+We are conducting **Operational Metacognition** research: mathematical and empirical methods that let an AI system measure when its own options remain unsettled before committing to an answer or action.
 
-Every operator and advisory gate in this repository enforces one constitutional axiom:
+In peer-reviewed AI, machine learning, and statistics literature, this work sits at the intersection of **four established subfields**, connected by one rule: **a raw probability score is a measurement, not proof, and not permission to act** (`measurement != evidence != belief update != action`).
 
-```
-measurement != evidence != belief update != action
-```
+---
 
-Raw next-token probabilities or heuristic option scores are treated strictly as measurements. Evidential belief updates require explicit provenance and an immutable pre-declared threshold `tau`. Decision gates emit advisory signals (`ANSWER`, `GATHER_MORE`, `ABSTAIN`) with `external_actions = 0` and deterministic SHA-384 cryptographic receipts.
+## 1. The Four Canonical Subfields and Terms
 
-## Scientific Subfields & Canonical Terminology
+1. **Selective Prediction (also called *Classification with a Reject Option*)**
+   - **What it means:** Standard benchmarks force a model into a binary choice: guess right or guess wrong. Selective prediction adds a formal third choice: **withhold commitment** (`ABSTAIN` or `GATHER_MORE`) whenever evidence does not clear a pre-declared threshold.
+   - **Key metrics we use:** Risk-coverage trade-off (`AURC` and excess `E-AURC`, measuring error rate across coverage levels), selective accuracy on answered items, hallucination interception rate on unanswerable traps, and exact paired **McNemar tests** comparing decision rules on the same prompts.
 
-**Operational Metacognition** unites four established AI and statistics research subfields under one rule (a raw probability score is a measurement, not proof, and not permission to act):
+2. **Uncertainty Quantification (UQ) and Calibration**
+   - **What it means:** Testing whether a model's internal confidence numbers (`top_logprobs` on next tokens or explicit probability weights over competing hypotheses) match how often the model is actually right in practice, and mapping raw scores onto honest probabilities without data leakage.
+   - **Key metrics we use:** **Expected Calibration Error (`ECE`)**, Brier score decomposition, and out-of-fold **Venn-Abers** multiprobability calibration and **Platt scaling** (which cut `ECE` by `72.4%`, down to `0.0593`, on blind 5-fold cross-validation in `v1.2.0`).
 
-1. **Selective Prediction (Classification with a Reject Option):** Gives a model a disciplined third option beyond guessing right or guessing wrong: abstaining or gathering discriminating evidence (`ANSWER`, `GATHER_MORE`, `ABSTAIN`), evaluated via selective risk-coverage curves (`AURC`, `E-AURC`) and exact paired McNemar tests.
-2. **Uncertainty Quantification (UQ) and Calibration:** Measures and calibrates whether internal next-token or hypothesis confidence scores (`top_logprobs`) match empirical accuracy (`ECE`, Brier decomposition, blind 5-fold Venn-Abers multiprobability intervals, and Platt scaling).
-3. **White-Box Logit Gating and Conformal Risk Control:** Evaluates the model's probability vector directly rather than trusting surface prose, combining superlevel-set breadth $A_\tau(p)$, quartic sharpness $\Phi_4 = M_4^{1/4}$, $\ell_1$-Lipschitz bandpass $\tilde{\mathcal{K}}_{\text{band}}(p)$, and finite-sample Vovk split conformal prediction sets.
-4. **Heterogeneous Multi-Model Ensembling (Meta-Analysis):** Tests agreement across genuinely distinct model architectures (IBM Granite, Google Gemma, Alibaba Qwen, Mistral Ministral, NVIDIA Nemotron, Google Gemini, Anthropic Claude) via Cheung random-effects MASEM pooling ($Q$, $I^2$, $\hat{\tau}^2_{\text{DL}}$) and Theorem 15 Kloster-Jensen disagreement ($D_K$), avoiding homogeneous single-family clone echo chambers.
+3. **White-Box Logit Gating and Conformal Risk Control**
+   - **What it means:** Inspecting the model's probability vector directly rather than trusting how confident its English prose sounds, then applying distribution-free mathematical thresholds to bound error rates on finite samples.
+   - **Key operators we use:**
+     - **Accessible Volume $A_\tau(p) = \sum_x \mathbf{1}[p(x) > \tau]$:** Exact count of viable options exceeding a fixed evidence bar $\tau$ (with finite top-$k$ pigeonhole certification over large vocabularies).
+     - **Quartic Sharpness $\Phi_4(p) = M_4^{1/4}$ and Sorted-Knot Quadrature $\mathcal{K}_\phi(p)$:** Exact Lebesgue integration over superlevel sets that resists long-tail vocabulary dust.
+     - **Lipschitz Bandpass $\tilde{\mathcal{K}}_{\text{band}}(p)$ and Capped-Tsallis Policy $p^*(x)$:** Smooths threshold jump instability (`11,942x` boundary variance reduction) while eliminating low-probability tail leakage (`0.0` tail leak).
+     - **Vovk Split Conformal Prediction Sets & Gustafson Partial-Identification Bounds:** Guarantee finite-sample coverage ($\ge 1 - \alpha$) and separate uncertainty that shrinks with more samples ($O(1/n)$) from structural ambiguity that only new external evidence can resolve.
+
+4. **Heterogeneous Multi-Model Ensembling (*Meta-Analysis*)**
+   - **What it means:** Asking the *same* model multiple times (homogeneous self-consistency or clone voting) hits an irreducible correlation floor because copies of one model share the same training blind spots. Heterogeneous meta-analysis pools probability distributions across **genuinely different model architectures and training pipelines** (for example, IBM Granite, Google Gemma, Alibaba Qwen, Mistral Ministral, NVIDIA Nemotron, Google Gemini, and Anthropic Claude).
+   - **Key operators we use:** **Theorem 15 Kloster-Jensen Disagreement ($D_K$)** and **Cheung Random-Effects MASEM / DerSimonian-Laird Pooling** (Cochran's $Q$, between-family variance $\hat{\tau}^2_{\text{DL}}$, and heterogeneity fraction $I^2$).
+
+---
+
+## 2. What Kind of Research We Are Doing in Practice
+
+Rather than training a larger black-box language model or grading fluent essays by hand, we are studying **pre-action epistemic control**:
+
+1. **Instrument Verification (0-Token Reproducibility):** Proving that our mathematical sensors ($A_\tau$, $\Phi_4$, $\tilde{\mathcal{K}}_{\text{band}}$, conformal sets, and SHA-384 receipts) behave deterministically across architectures and edge cases (`78/78` unit and symbolic proof tests in `Operational-Metacognition-Research`, executable via the `zoe-mode` CLI).
+2. **Behavioral & Epistemic Calibration Across Models:** Testing whether frontier and open-weight models prematurely collapse onto a single guess on open-ended or under-identified problems (SaaS pricing, incomplete historical archives, field experiments, spacecraft telemetry, organizational diagnosis, AI governance, and mechanistic interpretability), or keep competing hypotheses alive above $\tau = 0.12$ (`GATHER_MORE`) while still crystallizing cleanly ($A_\tau = 1 \rightarrow \text{ANSWER}$) on closed deterministic facts and halting ($A_\tau = 0 \rightarrow \text{ABSTAIN}$) when no candidate clears $\tau$.
+3. **Empirical Quantification of Architectural Diversity vs. Clone Echo Chambers:** Measuring how much true epistemic disagreement emerges when independent model families evaluate the exact same blind diagnostic problem with zero shared context ($D_K = 0.054$, $I^2 = 76.85\%$, preserving all `4` viable hypotheses in the pooled distribution vs. `2.83` on average individually, and showing **`540x` higher disagreement** across 6 independent families than between two configurations of the same model family).
+4. **Scope Limit (Honest Scientific Boundary):** Every gate in this repository (`zoe-mode`) is strictly advisory (`external_actions = 0`, `advisory_only = True`). High calibration or cross-family agreement lowers blind-commit errors, yet never turns an internal model prior into physical or empirical ground truth without external verification.
+
+---
 
 ## Core Mathematical Operators
 
@@ -76,7 +98,7 @@ zoe-mode observe \
 
 ## Scientific Test Suites and Recorded Evidence
 
-All 9 test suites (`63/63` verified tests) live under `tests/` and execute deterministically via `scripts/record_scientific_test_run.py`:
+All 11 test suites (`78/78` verified tests) live under `tests/` and execute deterministically via `scripts/record_scientific_test_run.py`:
 
 1. `tests/test_01_canonical_operators.py` (pigeonhole exactness, sorted-knot quadrature, $\Phi_4$ tail-dust immunity, Markov envelope, Capped-Tsallis KKT).
 2. `tests/test_02_boundary_adversarial_stress.py` (Giraud $\tau^-$ counterexample F1, $m$-way exact ties, subnormals, Zipf tails, Lipschitz $\ell_1$ verification).
@@ -103,7 +125,6 @@ Running `scripts/evaluate_arena_calibration_and_significance.py` on the live 3-f
 
 - **Multiple-Testing Correction ($m = 7$ paired tests):** **6 of 7** survive Benjamini-Hochberg FDR ($q < 0.05$): Selective Accuracy (`C vs A`, `D vs A`: `BH q = 0.0000`, `Holm p = 0.0000`), AURC (`D vs A`: `BH q = 0.0210`, `Holm p = 0.0450`), and Domain 5 hallucination interception (`C vs A`, `D vs A`: `BH q = 0.0219`; `D vs B clones`: `BH q = 0.0365`; ultra-conservative `Holm p = 0.0625` at $n = 50$). Overall forced binary decision rate (`D vs A`) is non-significant (`raw p = 0.2005`).
 - **Murphy Brier Proof (No Sharpness Collapse):** Blind 5-fold Venn-Abers slashes Arm D's miscalibration `Reliability` by `89.3%` (`0.0718 -> 0.0077`) while *increasing* `Resolution` (`0.1191 -> 0.1336`), lifting Brier Skill Score from `0.214` to `0.542` (Arm C reaches `BSS = 0.633`, while raw Arm B clones sit below a constant base rate at `BSS = -0.027`).
-9. `tests/test_09_cross_model_evidence_integrity.py` (26-record cross-model session ledger across 7 model families, all 3 decision gates `ANSWER`/`GATHER_MORE`/`ABSTAIN`, and blind 6-family `THM-15` $D_K = 0.054$ vs within-family $D_K = 0.0001$ `540.0x` heterogeneity verification).
 
 Inspect the cross-model scientific ledger and blind 6-family `THM-15` study at zero cloud tokens:
 
