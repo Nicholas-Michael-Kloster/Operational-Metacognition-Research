@@ -125,10 +125,26 @@ This logbook tracks every completed experiment, preserved negative control, acti
   - **H2 (Full-Vocabulary `A_tau` Overdispersion Recovery):** Live token-stream `A_tau(p)` over full `|V| >= 150,000` vocabularies recovers Spiegelman NB overdispersion (`VMR > 1.0`) across all 3 models. *(Falsified if any model remains underdispersed `VMR <= 1.0`.)*
   - **H3 (Conformal Claim Stripping + Ablation Jaccard Fusion):** Blind 5-fold split conformal stripping using White-Box Token Geometry + Ablation Cross-Family Structural Jaccard corroboration cuts surviving hallucination rate below raw generation AND beats pure `mean_p1` stripping on claim F1 for at least `2/3` models. *(Falsified if `< 2/3`.)*
 
-### Entry 007 (v1.6.0) - Drop-In Local Protective Proxy (`zoe-mode proxy`)
+### Entry 007 (v1.6.0) - Architectural Mechanism Study: Sparse MoE, Logit Soft-Capping, and Non-Transformer Recurrence
+- **Status:** `PRE-REGISTERED` (Pending Entry 006 `task-830` `180/180` completion & SHA-384 seal)
+- **Prerequisite & RAM Discipline:** Confirm `task-830` completion (`granite4:3b`, `gemma4:e4b`, `qwen3.5:4b` = `180/180`) and enforce single-model resident RAM clearance on our `30 GB` host ceiling by unloading prior Ollama runners via `keep_alive=0` between arms before loading `gemma4:26b` (`18 GB`).
+- **Pre-Registered Hypotheses & Falsification Rules:**
+  1. **H7.1 (Sparse MoE vs. Dense Intra-Family Calibration & Blind-Spot Decorrelation: `gemma4:26b` 26B-A4B vs. `gemma4:12b` Dense):**
+     - *Hypothesis:* Sparse expert routing (`8/128` routed + `1` shared active, `3.8B` active parameters) reduces correlated error overlap (`ErrJaccard`) relative to dense intra-family scaling (`gemma4:e4b` vs. `gemma4:12b`, `0.4333` in Entry 004) and improves blind 5-fold Out-of-Fold Venn-Abers Brier Skill Score (`VA-BSS`) without degrading `E-AURC`, while testing whether router-boundary discontinuities widen `A_tau(p) >= 2` dispersion on ambiguous prompts.
+     - *Falsification:* Rejected if paired permutation test (`B = 10,000`, Holm-Bonferroni FWER `alpha = 0.05`) shows `Delta VA-BSS <= 0` AND `ErrJaccard(gemma4:26b, gemma4:12b)` is indistinguishable from dense intra-family `ErrJaccard` (`>= 0.4333`).
+  2. **H7.2 (Logit Soft-Capping vs. Entry 005 Ceiling Saturation Counterexample F4: `gemma2:2b` / `gemma2:9b` vs. `gemma4:e2b`):**
+     - *Hypothesis:* Gemma 2's architectural soft-capping (`attn_logit_softcapping = 50.0`, `final_logit_softcapping = 30.0`) mitigates the `p1 -> 1.0` probability-ceiling collapse observed in Entry 005 (`gemma4:e2b`: Vasicek `h = -1.220 bits`, `eta_Gauss = 0.0284`), shifting Vasicek differential entropy `h(X)` upward and increasing raw (pre-VA) Brier Skill Score.
+     - *Algebraic Control Sub-Arm (Isolating `c = 30.0` Ceiling Trap):* Because `final_logit_softcapping = 30.0` alone still admits `1 - p1 ~ exp(-30) ~ 9.36e-14` in float32 (still allowing `p1 > 0.999999999`), evaluate both native `gemma2:2b`/`9b` AND zero-cost post-hoc `c * tanh(z / c)` sweeps (`c in {30.0, 10.0, 5.0, 2.5}`) on raw `top_logprobs` to separate learned upstream attention/RMSNorm regularization from pure output-layer `tanh` clamping.
+     - *Falsification:* Rejected if native `gemma2:2b` still exhibits `h(X) < -0.50 bits` with median `p1 > 0.9995` on incorrect predictions (`Murphy Reliability` unimproved vs. `gemma4:e2b`).
+  3. **H7.3 (Computational Mechanism Diversity vs. Vendor-Only Transformer Diversity: `RecurrentGemma` Griffin RG-LRU + `Nemotron` Mamba-Hybrid + `gemma4:26b` MoE + `ministral-3:8b` Dense):**
+     - *Runtime Parity Gate:* Verify `recurrentgemma-2b-it` / `9b-it` logit parity (FP16 SafeTensors vs. GGUF on `N = 10` canary items, context `<= 1,024` tokens) prior to full benchmark execution. Pre-registered fallback if GGUF RG-LRU fails parity: `google/recurrentgemma-2b-it` via local Python `transformers` white-box forward pass (or `T5Gemma 2` bidirectional encoder-decoder as the non-causal-decoder arm).
+     - *Hypothesis:* A 4-mechanism heterogeneous ensemble (Dense Attention + Sparse MoE + Mamba-SSM Hybrid + Griffin RG-LRU) yields strictly lower pairwise `ErrJaccard` and higher disagreement capture / Geifman-El-Yaniv `SGR` coverage at fixed target risk `r*` than size-matched 4-vendor Dense-only Transformer ensembles (extending Entry 004 `H3`).
+     - *Falsification:* Rejected if exact McNemar / BCa bootstrap 95% CI on `ErrJaccard` and `E-AURC` shows zero reduction relative to a 4-vendor Dense-only Transformer baseline.
+
+### Entry 008 (v1.7.0) - Drop-In Local Protective Proxy (`zoe-mode proxy`)
 - **Status:** `PLANNED`
 - **Goal:** Provide a zero-cloud-token loopback OpenAI-compatible proxy wrapping any local Ollama, `llama.cpp`, or vLLM server, returning calibrated Venn-Abers `[p0, p1]` confidence metadata, `A_tau` / `Phi_4` / `eta_Gauss` telemetry, and explicit advisory `ANSWER / GATHER_MORE / ABSTAIN` headers without taking unauthorized actions.
 
-### Entry 008 (v1.7.0) - Multi-Turn Drift & Adaptive Conformal Inference (ACI)
+### Entry 009 (v1.8.0) - Multi-Turn Drift & Adaptive Conformal Inference (ACI)
 - **Status:** `PLANNED`
 - **Goal:** Evaluate long-horizon multi-turn conversations under distribution shift, combining Eq. (6.53) Surrogate Transfer Entropy drift monitors with online Adaptive Conformal Inference (`alpha_{t+1} = alpha_t + gamma * (alpha - err_t)`) to preserve target risk bounds dynamically.

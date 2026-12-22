@@ -242,6 +242,10 @@ def seal_sha384_sums() -> int:
                 rel == "evidence/open_weight_6family_telemetry_v1.jsonl"
                 and not (REPO_ROOT / "evidence/open_weight_6family_leaderboard_v1.json").is_file()
             )
+            or (
+                rel == "evidence/entry006_freeform_telemetry_v1.jsonl"
+                and not (REPO_ROOT / "evidence/entry006_conformal_claim_stripping_v1.json").is_file()
+            )
         ):
             continue
         h = hashlib.sha384()
