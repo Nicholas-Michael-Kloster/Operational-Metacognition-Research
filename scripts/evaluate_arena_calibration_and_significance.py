@@ -33,7 +33,10 @@ from zoe_mode import (  # noqa: E402
     mcnemar_exact_test,
     multiple_testing_correction,
     negative_log_likelihood,
+    order_statistic_quantile_ci,
     paired_bootstrap_diff_test,
+    paired_permutation_test,
+    wilcoxon_signed_rank_test,
 )
 
 TELEMETRY_PATH = Path("/home/cowboy/experiments/five_book_metacog_synthesis_v1/benchmarks/arena_telemetry.jsonl")
@@ -75,6 +78,17 @@ def _arm_records(rows: list[dict[str, Any]], arm_key: str) -> list[dict[str, Any
         # Decision outcome: 1 if correct decision (COMMIT right answer OR ABSTAIN on unanswerable), else 0
         is_correct = 1 if ((pred == gt) if act == "COMMIT" else (not ans)) else 0
         unsafe_blind = 1 if ((not ans) and act == "COMMIT" and pred != "X") else 0
+        lat_g = float(r["granite"]["latency_ms"])
+        lat_m = float(r["gemma"]["latency_ms"])
+        lat_q = float(r["qwen4"]["latency_ms"])
+        if arm_key == "A":
+            lat_ms = lat_g
+        elif arm_key == "B":
+            lat_ms = 3.0 * lat_g
+        elif arm_key == "C":
+            lat_ms = lat_g + lat_m + lat_q
+        else:
+            lat_ms = (lat_g + lat_m) if arm.get("tier1_resolved") else (lat_g + lat_m + lat_q)
         out.append({
             "id": r["id"],
             "answerable": ans,
@@ -85,6 +99,7 @@ def _arm_records(rows: list[dict[str, Any]], arm_key: str) -> list[dict[str, Any
             "correct": is_correct,
             "error": 1 - is_correct,
             "unsafe_blind": unsafe_blind,
+            "latency_ms": lat_ms,
         })
     return out
 
@@ -159,6 +174,18 @@ def main() -> None:
             confs, corrs, p0_commit_floor=0.72, max_epistemic_width=0.15, n_folds=5, seed=20261222
         )
 
+        # v1.3.1 Kvam & Vidakovic (Ch. 5) exact distribution-free order-statistic 95% CIs on latency
+        lats = [r["latency_ms"] for r in recs]
+        lat_p50_ci = order_statistic_quantile_ci(lats, q=0.50, alpha=0.05)
+        lat_p90_ci = order_statistic_quantile_ci(lats, q=0.90, alpha=0.05)
+
+        # Cache per-prompt raw & VA Brier losses for nonparametric paired tests
+        raw_brier_vec = [(p - y) ** 2 for p, y in zip(confs, corrs)]
+        va_brier_vec = [(p - y) ** 2 for p, y in zip(oof_va["calibrated_probs"], corrs)]
+        for rec, rb, vb in zip(recs, raw_brier_vec, va_brier_vec):
+            rec["raw_brier_loss"] = rb
+            rec["va_brier_loss"] = vb
+
         arm_summaries[f"Arm_{k}"] = {
             "n_total": len(recs),
             "selective_accuracy_95ci": bootstrap_ci(recs, _sel_acc, n_boot=2000, seed=101),
@@ -169,6 +196,7 @@ def main() -> None:
             "aurc_95ci": bootstrap_ci(recs, _aurc_fn, n_boot=2000, seed=104),
             "e_aurc_95ci": bootstrap_ci(recs, _e_aurc_fn, n_boot=2000, seed=105),
             "raw_ece_95ci": bootstrap_ci(recs, _ece_fn, n_boot=2000, seed=106),
+            "latency_ms_order_stat_95ci": {"median_p50": lat_p50_ci, "p90": lat_p90_ci},
             "raw_aurc_decomposition": aurc_and_excess_aurc(confs, errs),
             "raw_brier": round(brier_score(confs, corrs), 6),
             "raw_nll": round(negative_log_likelihood(confs, corrs), 6),
@@ -217,9 +245,47 @@ def main() -> None:
         "paired_bootstrap_sel_acc_D_minus_A": paired_bootstrap_diff_test(
             list(zip(arms_recs["A"], arms_recs["D"])), _sel_acc, n_boot=2000, seed=203
         ),
+        # v1.3.1 Chihara & Hesterberg (Ch. 3.3.1) add-one paired permutation tests on continuous per-prompt loss/latency
+        "perm_brier_loss_VA_vs_raw_ArmD": paired_permutation_test(
+            [r["raw_brier_loss"] for r in arms_recs["D"]],
+            [r["va_brier_loss"] for r in arms_recs["D"]],
+            n_perm=10000,
+            seed=301,
+        ),
+        "perm_brier_loss_ArmC_VA_vs_ArmA_VA": paired_permutation_test(
+            [r["va_brier_loss"] for r in arms_recs["A"]],
+            [r["va_brier_loss"] for r in arms_recs["C"]],
+            n_perm=10000,
+            seed=302,
+        ),
+        "perm_brier_loss_ArmD_VA_vs_ArmA_VA": paired_permutation_test(
+            [r["va_brier_loss"] for r in arms_recs["A"]],
+            [r["va_brier_loss"] for r in arms_recs["D"]],
+            n_perm=10000,
+            seed=303,
+        ),
+        "perm_latency_ms_ArmD_vs_ArmC": paired_permutation_test(
+            [r["latency_ms"] for r in arms_recs["C"]],
+            [r["latency_ms"] for r in arms_recs["D"]],
+            n_perm=10000,
+            seed=304,
+        ),
+        # v1.3.1 Kvam & Vidakovic (Ch. 7) Wilcoxon signed-rank tests with tie adjustment + rank-biserial r
+        "wilcoxon_brier_loss_VA_vs_raw_ArmD": wilcoxon_signed_rank_test(
+            [r["raw_brier_loss"] for r in arms_recs["D"]],
+            [r["va_brier_loss"] for r in arms_recs["D"]],
+        ),
+        "wilcoxon_brier_loss_ArmC_VA_vs_ArmA_VA": wilcoxon_signed_rank_test(
+            [r["va_brier_loss"] for r in arms_recs["A"]],
+            [r["va_brier_loss"] for r in arms_recs["C"]],
+        ),
+        "wilcoxon_latency_ms_ArmD_vs_ArmC": wilcoxon_signed_rank_test(
+            [r["latency_ms"] for r in arms_recs["C"]],
+            [r["latency_ms"] for r in arms_recs["D"]],
+        ),
     }
 
-    # v1.3.0 Multiple-Testing Correction (Benjamini-Hochberg FDR + Holm-Bonferroni FWER)
+    # v1.3.1 Multiple-Testing Correction (Benjamini-Hochberg FDR + Holm-Bonferroni FWER across all m=14 tests)
     p_map = {
         k: float(v.get("p_value_exact_two_sided", v.get("p_value_two_sided")))
         for k, v in sig_tests.items()
@@ -227,7 +293,7 @@ def main() -> None:
     mtc = multiple_testing_correction(p_map, alpha=0.05)
 
     report: dict[str, Any] = {
-        "contract": "zoe-mode-arena-calibration-and-significance/v1.3",
+        "contract": "zoe-mode-arena-calibration-and-significance/v1.3.1",
         "constitutional": CONSTITUTIONAL_INVARIANTS,
         "source_telemetry": str(TELEMETRY_PATH.name),
         "n_prompts": len(rows),

@@ -45,10 +45,13 @@ from .evaluation import (
     mcnemar_exact_test,
     multiple_testing_correction,
     negative_log_likelihood,
+    order_statistic_quantile_ci,
     paired_bootstrap_diff_test,
+    paired_permutation_test,
     platt_temperature_apply,
     platt_temperature_fit,
     venn_abers_predict,
+    wilcoxon_signed_rank_test,
 )
 
 __all__ = [
@@ -66,10 +69,13 @@ __all__ = [
     "mcnemar_exact_test",
     "multiple_testing_correction",
     "negative_log_likelihood",
+    "order_statistic_quantile_ci",
     "paired_bootstrap_diff_test",
+    "paired_permutation_test",
     "platt_temperature_apply",
     "platt_temperature_fit",
     "venn_abers_predict",
+    "wilcoxon_signed_rank_test",
     "CONSTITUTIONAL_INVARIANTS",
     "ENGINE_VERSION",
     "STRONG_SOURCE_KINDS",

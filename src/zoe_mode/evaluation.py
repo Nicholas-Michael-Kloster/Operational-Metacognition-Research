@@ -862,3 +862,220 @@ def kfold_venn_abers_pessimistic_gate(
         "committed_error_rate": round(n_err / n_comm, 6) if n_comm > 0 else None,
         "committed_error_clopper_pearson_95": cp,
     }
+
+
+# ---------------------------------------------------------------------------
+# v1.3.1 Resampling & Nonparametric Rigor
+#        (Chihara & Hesterberg Ch. 3.3.1-3.3.2; Kvam & Vidakovic Ch. 5 & 7)
+# ---------------------------------------------------------------------------
+
+def paired_permutation_test(
+    values_a: Sequence[float],
+    values_b: Sequence[float],
+    *,
+    n_perm: int = 10000,
+    seed: int = 20261222,
+) -> dict[str, Any]:
+    """Exact-valid paired sign-flip permutation test on mean(B - A) (Chihara & Hesterberg Ch. 3.3.1-3.3.2).
+
+    Uses exact exhaustive 2^n enumeration when n <= 14; otherwise Monte Carlo sign-flips
+    with the Chihara-Hesterberg / Phipson-Smyth (count + 1) / (M + 1) exact-valid p-value
+    so finite-sample Type-I error never violates alpha and p never artificially hits 0.
+    """
+    n = len(values_a)
+    if n < 1 or len(values_b) != n:
+        raise ValueError("values_a and values_b must be non-empty and equal length")
+    if n_perm < 100:
+        raise ValueError("n_perm must be >= 100")
+
+    diffs = [_validate_finite(b, "b") - _validate_finite(a, "a") for a, b in zip(values_a, values_b)]
+    obs_mean = math.fsum(diffs) / n
+    obs_abs = abs(obs_mean)
+    tol = 1e-12
+
+    if n <= 14:
+        total = 1 << n
+        ge_count = 0
+        for mask in range(total):
+            s = math.fsum(d if ((mask >> i) & 1) else -d for i, d in enumerate(diffs))
+            if abs(s / n) >= obs_abs - tol:
+                ge_count += 1
+        p_two = ge_count / total
+        mode = "exact_exhaustive"
+        effective_m = total
+    else:
+        rng = random.Random(seed)
+        ge_count = 0
+        for _ in range(n_perm):
+            s = math.fsum(d if rng.getrandbits(1) else -d for d in diffs)
+            if abs(s / n) >= obs_abs - tol:
+                ge_count += 1
+        # Chihara & Hesterberg Ch. 3.3.1 add-one rule: (count + 1) / (M + 1)
+        p_two = (ge_count + 1) / (n_perm + 1)
+        mode = "monte_carlo_add_one"
+        effective_m = n_perm
+
+    return {
+        "n_pairs": n,
+        "mean_diff_b_minus_a": round(obs_mean, 6),
+        "p_value_two_sided": round(min(1.0, p_two), 8),
+        "significant_at_005": bool(p_two < 0.05),
+        "mode": mode,
+        "n_permutations": effective_m,
+    }
+
+
+def wilcoxon_signed_rank_test(
+    values_a: Sequence[float],
+    values_b: Sequence[float],
+    *,
+    zero_tol: float = 1e-12,
+) -> dict[str, Any]:
+    """Kvam & Vidakovic (Ch. 7) matched-pair Wilcoxon signed-rank test with tie adjustment.
+
+    Discards zero differences (|d_i| <= zero_tol), assigns midranks to tied |d_i|,
+    computes W+, W-, rank-biserial effect size r_rb = (W+ - W-) / (W+ + W-), and
+    exact two-sided p-value (for n_nonzero <= 14 without ties) or tie- and
+    continuity-corrected normal p-value.
+    """
+    n_total = len(values_a)
+    if n_total < 1 or len(values_b) != n_total:
+        raise ValueError("values_a and values_b must be non-empty and equal length")
+
+    nz = []
+    for a, b in zip(values_a, values_b):
+        d = _validate_finite(b, "b") - _validate_finite(a, "a")
+        if abs(d) > zero_tol:
+            nz.append((abs(d), 1 if d > 0.0 else -1))
+
+    n = len(nz)
+    if n == 0:
+        return {
+            "n_total": n_total,
+            "n_nonzero": 0,
+            "w_plus": 0.0,
+            "w_minus": 0.0,
+            "z_stat": 0.0,
+            "p_value_two_sided": 1.0,
+            "rank_biserial_r": 0.0,
+            "significant_at_005": False,
+            "method": "all_zeros",
+        }
+
+    nz.sort(key=lambda t: t[0])
+    # Assign average midranks to tied |d|
+    ranks = [0.0] * n
+    tie_sizes: list[int] = []
+    i = 0
+    while i < n:
+        j = i + 1
+        while j < n and abs(nz[j][0] - nz[i][0]) <= zero_tol:
+            j += 1
+        avg_rank = 0.5 * ((i + 1) + j)
+        for k in range(i, j):
+            ranks[k] = avg_rank
+        if j - i > 1:
+            tie_sizes.append(j - i)
+        i = j
+
+    w_plus = math.fsum(r for r, (_, sgn) in zip(ranks, nz) if sgn > 0)
+    w_minus = math.fsum(r for r, (_, sgn) in zip(ranks, nz) if sgn < 0)
+    total_rank_sum = w_plus + w_minus
+    r_rb = (w_plus - w_minus) / total_rank_sum if total_rank_sum > 0.0 else 0.0
+
+    mean_w = n * (n + 1) / 4.0
+    tie_corr = math.fsum(t * (t * t - 1) for t in tie_sizes) / 48.0
+    var_w = max(0.0, n * (n + 1) * (2 * n + 1) / 24.0 - tie_corr)
+
+    if n <= 14 and not tie_sizes:
+        # Exact enumeration over all 2^n sign assignments
+        total = 1 << n
+        obs_dev = abs(w_plus - mean_w)
+        ge = 0
+        for mask in range(total):
+            wp = math.fsum(ranks[k] for k in range(n) if (mask >> k) & 1)
+            if abs(wp - mean_w) >= obs_dev - 1e-12:
+                ge += 1
+        p_two = min(1.0, ge / total)
+        z_val = (w_plus - mean_w) / math.sqrt(var_w) if var_w > 0.0 else 0.0
+        method = "exact_signed_rank"
+    else:
+        if var_w <= 1e-18:
+            z_val = 0.0
+            p_two = 1.0
+        else:
+            dev = abs(w_plus - mean_w)
+            z_mag = max(0.0, dev - 0.5) / math.sqrt(var_w)
+            z_val = math.copysign(z_mag, w_plus - mean_w)
+            p_two = min(1.0, 2.0 * (1.0 - _norm_cdf(z_mag)))
+        method = "normal_tie_continuity_corrected"
+
+    return {
+        "n_total": n_total,
+        "n_nonzero": n,
+        "w_plus": round(w_plus, 4),
+        "w_minus": round(w_minus, 4),
+        "z_stat": round(z_val, 6),
+        "p_value_two_sided": round(p_two, 8),
+        "rank_biserial_r": round(r_rb, 6),
+        "significant_at_005": bool(p_two < 0.05),
+        "method": method,
+    }
+
+
+def order_statistic_quantile_ci(
+    values: Sequence[float],
+    *,
+    q: float = 0.5,
+    alpha: float = 0.05,
+) -> dict[str, Any]:
+    """Kvam & Vidakovic (Ch. 5) exact distribution-free order-statistic CI for population quantile xi_q.
+
+    Finds 1-indexed order indices (r, s) such that exact binomial coverage
+    P(X_(r) <= xi_q <= X_(s)) = P(r <= Bin(n, q) <= s - 1) >= 1 - alpha.
+    """
+    n = len(values)
+    if n < 2 or not (0.0 < q < 1.0) or not (0.0 < alpha < 1.0):
+        raise ValueError("Require len(values) >= 2, 0 < q < 1, and 0 < alpha < 1")
+
+    xs = sorted(_validate_finite(v, "v") for v in values)
+    # Linear-interpolated sample quantile point estimate
+    pos = q * (n - 1)
+    lo_i = int(math.floor(pos))
+    hi_i = min(n - 1, lo_i + 1)
+    frac = pos - lo_i
+    point_q = xs[lo_i] + frac * (xs[hi_i] - xs[lo_i])
+
+    # Largest 1-indexed r with P(Bin(n, q) <= r - 1) <= alpha / 2
+    r = 1
+    for cand_r in range(1, n + 1):
+        if _binomial_cdf_le(cand_r - 1, n, q) <= alpha / 2.0:
+            r = cand_r
+        else:
+            break
+
+    # Smallest 1-indexed s with P(Bin(n, q) >= s) <= alpha / 2
+    s = n
+    for cand_s in range(n, 0, -1):
+        if _binomial_sf_ge(cand_s, n, q) <= alpha / 2.0:
+            s = cand_s
+        else:
+            break
+
+    if r > s:
+        r, s = 1, n
+
+    # Exact achieved coverage P(r <= Bin(n, q) <= s - 1) = CDF(s - 1) - CDF(r - 1)
+    achieved = max(0.0, _binomial_cdf_le(s - 1, n, q) - _binomial_cdf_le(r - 1, n, q))
+    return {
+        "n": n,
+        "q": q,
+        "point_quantile": round(point_q, 6),
+        "order_index_low_1based": r,
+        "order_index_high_1based": s,
+        "ci_low": round(xs[r - 1], 6),
+        "ci_high": round(xs[s - 1], 6),
+        "exact_achieved_coverage": round(achieved, 6),
+        "target_coverage": round(1.0 - alpha, 6),
+        "meets_target_coverage": bool(achieved >= 1.0 - alpha - 1e-12),
+    }
