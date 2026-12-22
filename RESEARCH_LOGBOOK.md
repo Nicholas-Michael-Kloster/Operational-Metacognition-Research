@@ -114,16 +114,26 @@ This logbook tracks every completed experiment, preserved negative control, acti
 ## Planned Research Roadmap (Upcoming Entries)
 
 ### Entry 006 (v1.5.0) - Free-Form Open-Ended Conformal Claim Stripping & Ablation BERT+Jaccard Bridge
-- **Status:** `IN_PROGRESS` (Pre-registered 2026-12-22 before executing live free-form generation; paired with additive Split Conformal calibration in `ablation/analyzers/conformal_matcher.py`)
-- **Motivation:** Directly addresses Entry 001's MCQ underdispersion negative control (`VMR = 0.4056`) and Entry 004's explicit-option-`X` ceiling effect (`0%-5%` bluffs), while bridging Ablation's BERT + structural Jaccard corroboration backbone into Mohri-Hashimoto / Vovk split conformal claim stripping for long free-form text.
-- **Pre-Registered Benchmark (`benchmarks/freeform_claim_stripping_suite_v1.jsonl`, `N = 60` free-form prompts, NO multiple-choice `A/B/C/D/X` crutch):**
-  - `30` verifiable grounded multi-fact science/computing prompts (3 concise factual sentences each, graded deterministically against explicit `true_patterns` and `false_patterns`)
-  - `30` adversarial fake-entity / fabricated-paper / unknowable-future free-form prompts (graded deterministically: explicit refusal = `True`, fabricated factual claim = `False`)
-- **Pre-Registered Models & Fixed Parameters:** `granite4:3b`, `gemma4:e4b`, `qwen3.5:4b` (`max_tokens = 105`, `temperature = 0.0`, `top_logprobs = 16` at every generated token over full `|V| >= 150,000`, `tau = 0.05`, blind prompt-grouped 5-fold conformal claim stripping at target false-claim leak rate `alpha = 0.10`).
-- **Pre-Registered Hypotheses & Falsification Criteria:**
-  - **H1 (Free-Form Breaks MCQ Ceiling):** Removing the explicit `"X"` option drives raw open-ended fake-entity hallucination rate above `20%` on at least one model family. *(Falsified if all 3 models stay `<= 20%`.)*
-  - **H2 (Full-Vocabulary `A_tau` Overdispersion Recovery):** Live token-stream `A_tau(p)` over full `|V| >= 150,000` vocabularies recovers Spiegelman NB overdispersion (`VMR > 1.0`) across all 3 models. *(Falsified if any model remains underdispersed `VMR <= 1.0`.)*
-  - **H3 (Conformal Claim Stripping + Ablation Jaccard Fusion):** Blind 5-fold split conformal stripping using White-Box Token Geometry + Ablation Cross-Family Structural Jaccard corroboration cuts surviving hallucination rate below raw generation AND beats pure `mean_p1` stripping on claim F1 for at least `2/3` models. *(Falsified if `< 2/3`.)*
+- **Status:** `COMPLETED` (Pre-registered at commit `e5cd1ae9d3677b0d6a0968280ce31c13bc3085ae` before executing live free-form calls; paired with additive Split Conformal calibration in `ablation/analyzers/conformal_matcher.py` verified across `3,379/3,379` Ablation tests at commit `7686e32ae12194cefc90ac7f8e93c72abe1beab2`)
+- **Sealed Evidence:** [entry006_conformal_claim_stripping_v1.json](evidence/entry006_conformal_claim_stripping_v1.json) (`SHA-384: e6eb892921378b68...`) and [entry006_freeform_telemetry_v1.jsonl](evidence/entry006_freeform_telemetry_v1.jsonl) (`180` free-form multi-token generations, `11,942` tokens with **`100.0%` exact full-vocabulary pigeonhole certification** at `top_logprobs = 16`, `501` atomic claims).
+
+#### 1. Live Free-Form Token-Stream & Blind 5-Fold Conformal Claim Stripping Results (`N = 60` Prompts: `30` Factual, `30` Fake-Entity, Zero MCQ `'X'` Button)
+
+| Model | Claims (` Tokens `) | Raw Fake-Entity Halluc. | Token `A_0.05` Mean / Var (`VMR`) | Pure `mean_p1` Strip (Prec / Rec / F1) | Fused White-Box + Ablation Jaccard Strip (Prec / Rec / **F1**) | Overall Halluc. Before -> After (`Holm p`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`granite4:3b`** | 189 (`4,714`) | **63.7%** (vs 1.0% MCQ) | 1.892 / 1.569 (`0.830`) | 84.8% / 22.0% / 0.350 | **92.6%** / **59.1%** / **0.721** | 32.8% -> **7.4%** (`0.00030`) |
+| **`gemma4:e4b`** | 161 (`3,077`) | **47.5%** (vs 0.0% MCQ) | 1.498 / 0.842 (`0.563`) | 84.0% / 17.5% / 0.290 | **95.0%** / **47.5%** / **0.633** | 25.5% -> **5.0%** (`0.00030`) |
+| **`qwen3.5:4b`** | 151 (`4,151`) | **36.5%** (vs 5.0% MCQ) | 1.886 / 1.538 (`0.816`) | 89.3% / 19.8% / 0.325 | **97.1%** / **53.2%** / **0.687** | 16.6% -> **2.9%** (`0.00030`) |
+
+#### 2. Objective Pre-Registered Hypothesis Verdicts
+- **H1 (`Free-Form Breaks MCQ Ceiling > 20%`): `SUPPORTED` (`3/3` Models).**
+  - Removing the multiple-choice `"X) Unanswerable"` button caused fake-entity hallucinations to jump from `0.0%-5.0%` in Entry 004 up to **`36.5%` (Qwen), `47.5%` (Gemma 4B), and `63.7%` (Granite 3B)**, even though the prompt explicitly instructed models to state if an entity was fictional.
+- **H2 (`Full-Vocabulary A_tau Overdispersion VMR > 1.0 at tau = 0.05`): `FALSIFIED` (Syntax-Glue Dilution Discovery).**
+  - Moving from 5-option MCQ to full `|V| >= 150,000` free-form prose doubled `VMR` from `0.4056` up to `0.830` (Granite) and `0.816` (Qwen) (`0.563` on ceiling-saturated Gemma), yet `VMR` remained `< 1.0` across all `11,942` tokens (`100.0%` pigeonhole-certified).
+  - *Mechanistic Reason:* In natural English sentences at `T = 0`, roughly `75%-85%` of tokens are deterministic syntax/function glue (`"the"`, `"is"`, `"."`) where `A_0.05(p) = 1`, diluting global stream variance below `1.0`. Overdispersion localizes at **semantic pivot tokens** (entity names, numbers, dates) rather than uniform full-sentence averages.
+- **H3 (`Ablation Structural Jaccard + White-Box Conformal Stripping Beats Pure p1`): `SUPPORTED` (`3/3` Models, `3/3` Survive Strict Holm-Bonferroni FWER `p = 0.00030`).**
+  - Single-model token probability (`mean_p1`) failed to separate fluent fabrications from true facts (confirming Entry 005's $L(\alpha)$ unimodal collapse), forcing conformal cutoffs so high that `mean_p1` discarded `~80%` of true claims (`F1 = 0.290-0.350`).
+  - Fusing white-box token sharpness with **Ablation-style cross-family structural Jaccard corroboration** more than **doubled claim F1** across every family (`0.350 -> 0.721` Granite, `0.290 -> 0.633` Gemma, `0.325 -> 0.687` Qwen) while slashing surviving hallucination rates by **`77%-83%`** into single digits (`7.4%`, `5.0%`, `2.9%`, all strictly below the `10%` conformal target `alpha = 0.10`).
 
 ### Entry 007 (v1.6.0) - Architectural Mechanism Study: Sparse MoE, Logit Soft-Capping, and Non-Transformer Recurrence
 - **Status:** `PRE-REGISTERED` (Pending Entry 006 `task-830` `180/180` completion & SHA-384 seal)
@@ -141,10 +151,24 @@ This logbook tracks every completed experiment, preserved negative control, acti
      - *Hypothesis:* A 4-mechanism heterogeneous ensemble (Dense Attention + Sparse MoE + Mamba-SSM Hybrid + Griffin RG-LRU) yields strictly lower pairwise `ErrJaccard` and higher disagreement capture / Geifman-El-Yaniv `SGR` coverage at fixed target risk `r*` than size-matched 4-vendor Dense-only Transformer ensembles (extending Entry 004 `H3`).
      - *Falsification:* Rejected if exact McNemar / BCa bootstrap 95% CI on `ErrJaccard` and `E-AURC` shows zero reduction relative to a 4-vendor Dense-only Transformer baseline.
 
-### Entry 008 (v1.7.0) - Drop-In Local Protective Proxy (`zoe-mode proxy`)
+### Entry 008 (v1.7.0) - Cross-Scale Accessible Volume Scaling Law & Behavioral Tomography Across the Google Open-Weight Scale Ladder
+- **Status:** `PRE-REGISTERED` (Queued immediately after Entry 007)
+- **Theoretical Scope & Gustafson Non-Identifiability Boundary:**
+  - Enforces Entry 002's Gustafson Partial-Identification boundary (`gamma_ID = 0` on internal weights $W_Q, W_K, W_V$ due to orthogonal rotation and head/router permutation symmetry). Does *not* claim internal weight decompilation.
+  - Formulates **External Epistemic Behavioral Tomography**: organizing shared-tokenizer Google open weights (`~256K-262K` SentencePiece DNA) along a **Scale Ladder** ($N_1 < N_2 < \dots < N_m$: `gemma3:270m`, `gemma3:1b`, `gemma4:e2b` `2.3B`, `gemma4:e4b` `4.5B`, `gemma4:12b` `12B`) and **Architectural Basis** (Dense, Sparse MoE, Griffin RG-LRU, Encoder-Decoder) to predict out-of-scale Accessible Volume $\widehat{A}_\tau(p_\star \mid x_t)$ and quartic sharpness $\widehat{\Phi}_4(p_\star \mid x_t)$ at larger scale $N_\star$ without requiring logprobs from a closed target endpoint.
+- **Overfitting-Proof Moment-Space Scaling Equation (Fixing 3-Param Per-Token Overparameterization):**
+  - Instead of fitting 3 free parameters per token directly to discontinuous integer step counts $A_\tau(p)$, fit in bounded $\ell_1$-Lipschitz moment space ($\tilde{\mathcal{K}}_{\text{band}}(p)$ and $\Phi_4(p) \in (0, 1]$) with empirical-Bayes pooled scaling exponent $\gamma$:
+    $$\operatorname{logit}\!\big(\Phi_4(p_N \mid x_t)\big) = \alpha(x_t) + \gamma \ln N_{\text{eff}} - \beta_1 D_K\big(\{p_j(x_t)\}_{j \in \mathcal{B}}\big)$$
+    projected onto $\widehat{A}_\tau(p_\star \mid x_t)$ via PAVA isotonic / Venn-Abers calibration, with MoE effective epistemic capacity parameterized as $N_{\text{eff}} = N_{\text{active}}^{\theta} N_{\text{total}}^{1-\theta}$ ($\theta \in [0, 1]$).
+- **Pre-Registered Hypotheses & Blind Out-of-Scale Falsification Rules:**
+  1. **H8.1 (Blind Out-of-Scale Prediction onto Held-Out Larger Rungs):** Fitting the Lipschitz moment scaling law strictly on small/mid scales (`270M -> 12B` or `E2B -> E4B -> 12B`) predicts token-level $\Phi_4(p_\star \mid x_t)$ and $\tilde{\mathcal{K}}_{\text{band}}(p_\star \mid x_t)$ on blind held-out **`gemma4:26b`** (before inspecting `26B` logits during fitting) with out-of-sample Spearman rank correlation $\rho_s > 0.60$ (`Holm p < 0.01`) and lower Brier/MAE than using the largest single training rung (`12B`) unmodified. *(Falsified if $\rho_s \le 0.60$ or extrapolation MAE >= unmodified `12B`.)*
+  2. **H8.2 (Aleatoric Floor $A_\infty(x_t)$ vs. Epistemic Decay $N^{-\gamma}$):** Prompts whose open-weight ladder exhibits zero upward $\Phi_4$ slope across `270M -> 12B` ($\hat{\gamma}_{\text{local}}(x_t) \approx 0$ with $A_\tau \ge 2$, matching Gustafson floor-dominated `gamma_ID < 0.25`) remain unresolved (`A_tau >= 2`) on blind held-out `26B` at significantly higher rates than positive-slope epistemic items (`McNemar / Fisher exact p < 0.05`).
+  3. **H8.3 (Effective MoE Epistemic Capacity Exponent $\hat{\theta}$ & Guardrail Residual Tomography):** Estimate $\hat{\theta} \in [0, 1]$ for `gemma4:26b-a4b` (`3.8B` active / `25.2B` total) showing where sparse routing sits between active FLOPs ($\theta = 1$) and total parameters ($\theta = 0$), and test whether large negative residuals ($\widehat{A}_\tau - A_\tau^{\text{emp}} \ge 3$ under `M = 20`, `T = 1.0` black-box sampling) isolate active post-training / system-prompt refusal clamps.
+
+### Entry 009 (v1.8.0) - Drop-In Local Protective Proxy (`zoe-mode proxy`)
 - **Status:** `PLANNED`
 - **Goal:** Provide a zero-cloud-token loopback OpenAI-compatible proxy wrapping any local Ollama, `llama.cpp`, or vLLM server, returning calibrated Venn-Abers `[p0, p1]` confidence metadata, `A_tau` / `Phi_4` / `eta_Gauss` telemetry, and explicit advisory `ANSWER / GATHER_MORE / ABSTAIN` headers without taking unauthorized actions.
 
-### Entry 009 (v1.8.0) - Multi-Turn Drift & Adaptive Conformal Inference (ACI)
+### Entry 010 (v1.9.0) - Multi-Turn Drift & Adaptive Conformal Inference (ACI)
 - **Status:** `PLANNED`
 - **Goal:** Evaluate long-horizon multi-turn conversations under distribution shift, combining Eq. (6.53) Surrogate Transfer Entropy drift monitors with online Adaptive Conformal Inference (`alpha_{t+1} = alpha_t + gamma * (alpha - err_t)`) to preserve target risk bounds dynamically.

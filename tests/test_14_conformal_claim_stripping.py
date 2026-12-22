@@ -115,6 +115,18 @@ class Test14ConformalClaimStripping(unittest.TestCase):
         self.assertEqual(sum(1 for r in rows if r["answerable"]), 30)
         self.assertEqual(sum(1 for r in rows if not r["answerable"]), 30)
 
+    def test_sealed_entry006_conformal_claim_report_integrity(self) -> None:
+        import json
+        from zoe_mode import canonical_sha384
+
+        rep_p = Path(__file__).resolve().parents[1] / "evidence" / "entry006_conformal_claim_stripping_v1.json"
+        self.assertTrue(rep_p.is_file(), f"Missing sealed Entry 006 report: {rep_p}")
+        data = json.loads(rep_p.read_text(encoding="utf-8"))
+        rec_hash = data.pop("receipt_sha384")
+        self.assertEqual(canonical_sha384(data), rec_hash)
+        self.assertEqual(data["n_prompts"], 60)
+        self.assertEqual(data["multiple_testing_correction"]["holm_fwer_rejections"], 3)
+
 
 if __name__ == "__main__":
     unittest.main()

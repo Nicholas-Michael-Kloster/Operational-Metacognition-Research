@@ -4,7 +4,7 @@ We are conducting **Operational Metacognition** research: mathematical and empir
 
 In peer-reviewed AI, machine learning, and statistics literature, this work sits at the intersection of **four established subfields**, connected by one rule: **a raw probability score is a measurement, not proof, and not permission to act** (`measurement != evidence != belief update != action`).
 
-> **Living Research Logbook:** Track every completed experiment, preserved negative control, pre-registered hypothesis verdict (`Entry 004 v1.4.0: 6-Model / 5-Family Open-Weight Leaderboard & 6x6 Blind-Spot Matrix` + `Entry 005: Handbook of Differential Entropy`), and upcoming roadmap in [RESEARCH_LOGBOOK.md](RESEARCH_LOGBOOK.md).
+> **Living Research Logbook:** Track every completed experiment, preserved negative control, pre-registered hypothesis verdict (`Entry 004: 6-Model Leaderboard & 6x6 Blind-Spot Matrix`, `Entry 005: Handbook of Differential Entropy`, `Entry 006 v1.5.0: Free-Form Conformal Claim Stripping & Ablation Jaccard Bridge`), and pre-registered upcoming studies (`Entry 007: Architectural Mechanisms` & `Entry 008: Cross-Scale Accessible Volume Tomography`) in [RESEARCH_LOGBOOK.md](RESEARCH_LOGBOOK.md).
 
 ---
 
@@ -100,7 +100,7 @@ zoe-mode observe \
 
 ## Scientific Test Suites and Recorded Evidence
 
-All 13 test suites (`92/92` verified tests) live under `tests/` and execute deterministically via `scripts/record_scientific_test_run.py`:
+All 14 test suites (`99/99` verified tests) live under `tests/` and execute deterministically via `scripts/record_scientific_test_run.py`:
 
 1. `tests/test_01_canonical_operators.py` (pigeonhole exactness, sorted-knot quadrature, $\Phi_4$ tail-dust immunity, Markov envelope, Capped-Tsallis KKT).
 2. `tests/test_02_boundary_adversarial_stress.py` (Giraud $\tau^-$ counterexample F1, $m$-way exact ties, subnormals, Zipf tails, Lipschitz $\ell_1$ verification).
@@ -115,6 +115,7 @@ All 13 test suites (`92/92` verified tests) live under `tests/` and execute dete
 11. `tests/test_11_statistical_rigor_v13.py` (Clopper-Pearson exact binomial bounds on zero-error cells, Benjamini-Hochberg FDR & Holm-Bonferroni FWER multiple-testing correction, Efron-Hastie BCa bootstrap, Gneiting-Raftery Murphy Brier decomposition, Geifman-El-Yaniv SGR risk-guaranteed coverage, blind 5-fold Venn-Abers pessimistic `p0` gating, Chihara-Hesterberg `(count+1)/(M+1)` exact-valid paired permutation tests, Kvam-Vidakovic tie-adjusted Wilcoxon signed-rank tests, and exact distribution-free order-statistic quantile CIs).
 12. `tests/test_12_open_weight_bench.py` (Open-weight `zoe-mode bench` runner, `EQ-15` top-logprob quotienting, `M x M` Blind-Spot Compatibility Matrix, heterogeneous MASEM jury vs. large solo model evaluator, and pre-registered `N = 200` stratified bluffing suite integrity).
 13. `tests/test_13_differential_entropy_handbook.py` (*Handbook of Differential Entropy* continuous layer-cake superlevel recovery, Vasicek finite-sample estimation & Counterexample F4 negative differential entropy vs. scale-invariant $\eta_{\text{Gauss}}$, Mixed-Gaussian bimodality $L(\alpha)$, Gaussian Mutual Information, and Eq. (6.53) Surrogate-Data Transfer Entropy).
+14. `tests/test_14_conformal_claim_stripping.py` (Free-form multi-token `top_logprobs=16` claim segmentation, `100.0%` pigeonhole-certified full-vocabulary `A_tau` dispersion, Ablation-style cross-family structural Jaccard corroboration, and blind 5-fold split conformal claim stripping slashing surviving hallucinations into single digits `2.9%-7.4%` at `Holm p = 0.00030`).
 
 ## v1.3.1 Peer-Review Statistical Rigor, Resampling, & Blind Calibration Audit (`N=250`)
 
