@@ -484,3 +484,381 @@ def paired_bootstrap_diff_test(
         "significant_at_005": bool(deltas[lo_idx] > 0.0 or deltas[hi_idx] < 0.0),
         "n_boot": n_boot,
     }
+
+
+# ---------------------------------------------------------------------------
+# v1.3.0 Statistical Rigor (Clopper-Pearson, BH/Holm FDR, BCa Bootstrap,
+#        Murphy Brier Decomposition, Geifman-El-Yaniv SGR, Venn-Abers p0 Gate)
+# ---------------------------------------------------------------------------
+
+def _binomial_cdf_le(k: int, n: int, p: float) -> float:
+    """Exact P(Bin(n, p) <= k) in log-space to avoid overflow for large n."""
+    if k < 0:
+        return 0.0
+    if k >= n:
+        return 1.0
+    if p <= 0.0:
+        return 1.0
+    if p >= 1.0:
+        return 0.0
+    lp = math.log(p)
+    lq = math.log(1.0 - p)
+    lgamma_n1 = math.lgamma(n + 1)
+    terms = []
+    for j in range(k + 1):
+        log_pmf = lgamma_n1 - math.lgamma(j + 1) - math.lgamma(n - j + 1) + j * lp + (n - j) * lq
+        if log_pmf > -740.0:
+            terms.append(math.exp(log_pmf))
+    return min(1.0, math.fsum(terms))
+
+
+def _binomial_sf_ge(k: int, n: int, p: float) -> float:
+    """Exact P(Bin(n, p) >= k)."""
+    if k <= 0:
+        return 1.0
+    if k > n:
+        return 0.0
+    return min(1.0, max(0.0, 1.0 - _binomial_cdf_le(k - 1, n, p)))
+
+
+def clopper_pearson_binomial_ci(
+    k_events: int,
+    n_trials: int,
+    *,
+    alpha: float = 0.05,
+) -> dict[str, Any]:
+    """Exact finite-sample Clopper-Pearson binomial confidence interval (two-sided + one-sided upper).
+
+    Eliminates the degenerate [0, 0] percentile bootstrap artifact when k_events == 0.
+    """
+    if n_trials < 1 or not (0 <= k_events <= n_trials) or not (0.0 < alpha < 1.0):
+        raise ValueError("Require n_trials >= 1, 0 <= k_events <= n_trials, and 0 < alpha < 1")
+
+    # Two-sided lower bound: P(Bin(n, p_lo) >= k) = alpha / 2
+    if k_events == 0:
+        p_lo = 0.0
+    else:
+        lo, hi = 0.0, 1.0
+        for _ in range(80):
+            mid = 0.5 * (lo + hi)
+            if _binomial_sf_ge(k_events, n_trials, mid) < alpha / 2.0:
+                lo = mid
+            else:
+                hi = mid
+        p_lo = 0.5 * (lo + hi)
+
+    # Two-sided upper bound: P(Bin(n, p_hi) <= k) = alpha / 2
+    if k_events == n_trials:
+        p_hi = 1.0
+        p_hi_one = 1.0
+    else:
+        lo, hi = 0.0, 1.0
+        for _ in range(80):
+            mid = 0.5 * (lo + hi)
+            if _binomial_cdf_le(k_events, n_trials, mid) > alpha / 2.0:
+                lo = mid
+            else:
+                hi = mid
+        p_hi = 0.5 * (lo + hi)
+
+        # One-sided upper bound (Geifman-El-Yaniv Lemma 3.1): P(Bin(n, p) <= k) = alpha
+        lo1, hi1 = 0.0, 1.0
+        for _ in range(80):
+            mid = 0.5 * (lo1 + hi1)
+            if _binomial_cdf_le(k_events, n_trials, mid) > alpha:
+                lo1 = mid
+            else:
+                hi1 = mid
+        p_hi_one = 0.5 * (lo1 + hi1)
+
+    return {
+        "k_events": k_events,
+        "n_trials": n_trials,
+        "point_rate": round(k_events / n_trials, 6),
+        "ci_low_two_sided": round(p_lo, 6),
+        "ci_high_two_sided": round(p_hi, 6),
+        "upper_bound_one_sided": round(p_hi_one, 6),
+        "alpha": alpha,
+    }
+
+
+def multiple_testing_correction(
+    p_values: dict[str, float],
+    *,
+    alpha: float = 0.05,
+) -> dict[str, Any]:
+    """Benjamini-Hochberg (FDR) and Holm-Bonferroni (FWER) multiple-testing adjustment."""
+    if not p_values:
+        raise ValueError("p_values must be non-empty")
+    m = len(p_values)
+    ordered = sorted(((k, _validate_finite(v, k)) for k, v in p_values.items()), key=lambda t: t[1])
+
+    # Holm-Bonferroni step-down FWER adjustment
+    holm_adj: dict[str, float] = {}
+    running_max = 0.0
+    for rank_idx, (k, pv) in enumerate(ordered):
+        mult = m - rank_idx
+        val = min(1.0, pv * mult)
+        running_max = max(running_max, val)
+        holm_adj[k] = round(running_max, 8)
+
+    # Benjamini-Hochberg step-up FDR q-values
+    bh_raw = [0.0] * m
+    running_min = 1.0
+    for i in range(m - 1, -1, -1):
+        rank = i + 1
+        val = min(1.0, ordered[i][1] * m / rank)
+        running_min = min(running_min, val)
+        bh_raw[i] = running_min
+    bh_adj = {ordered[i][0]: round(bh_raw[i], 8) for i in range(m)}
+
+    rows = []
+    for k, pv in ordered:
+        rows.append({
+            "test": k,
+            "raw_p": round(pv, 8),
+            "bh_fdr_q": bh_adj[k],
+            "survives_bh_fdr": bool(bh_adj[k] < alpha),
+            "holm_fwer_p": holm_adj[k],
+            "survives_holm_fwer": bool(holm_adj[k] < alpha),
+        })
+    return {
+        "m_tests": m,
+        "alpha": alpha,
+        "bh_fdr_rejections": sum(1 for r in rows if r["survives_bh_fdr"]),
+        "holm_fwer_rejections": sum(1 for r in rows if r["survives_holm_fwer"]),
+        "results": rows,
+    }
+
+
+def brier_murphy_decomposition(
+    probs: Sequence[float],
+    labels: Sequence[int],
+    *,
+    n_bins: int = 10,
+) -> dict[str, float]:
+    """Gneiting & Raftery (2007) / Murphy (1973) exact Brier score decomposition.
+
+    Brier_binned = Reliability (miscalibration) - Resolution (sharpness/discrimination) + Uncertainty (base variance).
+    Verifies that calibration reduces Reliability without collapsing Resolution.
+    """
+    n = len(probs)
+    if n == 0 or len(labels) != n or n_bins < 1:
+        raise ValueError("Require non-empty equal-length probs/labels and n_bins >= 1")
+    ps = [_validate_finite(p, "p") for p in probs]
+    ys = [float(int(y)) for y in labels]
+    y_bar = math.fsum(ys) / n
+    uncertainty = y_bar * (1.0 - y_bar)
+
+    reliability = 0.0
+    resolution = 0.0
+    within_bin_brier_terms = []
+    for b in range(n_bins):
+        lo = b / n_bins
+        hi = (b + 1) / n_bins
+        idxs = [i for i, p in enumerate(ps) if (p >= lo and (p <= hi if b == n_bins - 1 else p < hi))]
+        if not idxs:
+            continue
+        nk = len(idxs)
+        p_k = math.fsum(ps[i] for i in idxs) / nk
+        o_k = math.fsum(ys[i] for i in idxs) / nk
+        reliability += (nk / n) * ((p_k - o_k) ** 2)
+        resolution += (nk / n) * ((o_k - y_bar) ** 2)
+        for i in idxs:
+            within_bin_brier_terms.append((p_k - ys[i]) ** 2)
+
+    brier_binned = math.fsum(within_bin_brier_terms) / n
+    brier_exact = brier_score(ps, [int(y) for y in ys])
+    identity_residual = abs(brier_binned - (reliability - resolution + uncertainty))
+    brier_skill_score = 1.0 - (brier_exact / uncertainty) if uncertainty > 1e-12 else 0.0
+    return {
+        "brier_exact": round(brier_exact, 6),
+        "brier_binned": round(brier_binned, 6),
+        "reliability": round(reliability, 6),
+        "resolution": round(resolution, 6),
+        "uncertainty": round(uncertainty, 6),
+        "murphy_identity_residual": identity_residual,
+        "brier_skill_score": round(brier_skill_score, 6),
+    }
+
+
+def geifman_el_yaniv_sgr_bound(
+    confidences: Sequence[float],
+    errors: Sequence[int],
+    *,
+    target_risk: float = 0.15,
+    delta: float = 0.05,
+) -> dict[str, Any]:
+    """Geifman & El-Yaniv (2017, Algorithm 1: Selection with Guaranteed Risk / SGR).
+
+    Finds the maximum empirical coverage k / n whose exact Clopper-Pearson upper
+    selective-risk bound B*(r_hat, delta / ceil(log2(n)), k) is <= target_risk.
+    """
+    n = len(confidences)
+    if n < 2 or len(errors) != n:
+        raise ValueError("Require equal-length confidences and errors with n >= 2")
+    if not (0.0 < target_risk < 1.0) or not (0.0 < delta < 1.0):
+        raise ValueError("Require target_risk and delta strictly in (0, 1)")
+
+    paired = sorted(
+        zip((_validate_finite(c, "c") for c in confidences), (int(e) for e in errors)),
+        key=lambda t: (-t[0], t[1]),
+    )
+    # Union-bound correction across binary-search threshold grid of size ceil(log2(n))
+    n_grid = max(1, int(math.ceil(math.log2(n))))
+    delta_adj = delta / n_grid
+
+    best_k = 0
+    best_bound = 1.0
+    best_emp_risk = 1.0
+    best_thresh = float("inf")
+
+    cum_err = 0
+    for k, (conf, err) in enumerate(paired, 1):
+        cum_err += err
+        cp = clopper_pearson_binomial_ci(cum_err, k, alpha=delta_adj)
+        ub = cp["upper_bound_one_sided"]
+        if ub <= target_risk:
+            best_k = k
+            best_bound = ub
+            best_emp_risk = cum_err / k
+            best_thresh = conf
+
+    return {
+        "target_risk": target_risk,
+        "delta": delta,
+        "delta_union_adjusted": round(delta_adj, 6),
+        "guaranteed_feasible": bool(best_k > 0),
+        "max_guaranteed_coverage": round(best_k / n, 6),
+        "accepted_count": best_k,
+        "n_total": n,
+        "empirical_selective_risk": round(best_emp_risk, 6) if best_k > 0 else None,
+        "clopper_pearson_upper_risk_bound": round(best_bound, 6) if best_k > 0 else None,
+        "confidence_threshold": round(best_thresh, 6) if best_k > 0 else None,
+    }
+
+
+def _norm_cdf(z: float) -> float:
+    return 0.5 * (1.0 + math.erf(z / math.sqrt(2.0)))
+
+
+def _norm_ppf(p: float) -> float:
+    """Inverse standard normal CDF via bisection (exact to 1e-12, zero external deps)."""
+    if not (0.0 < p < 1.0):
+        raise ValueError("p must lie strictly in (0, 1)")
+    lo, hi = -10.0, 10.0
+    for _ in range(80):
+        mid = 0.5 * (lo + hi)
+        if _norm_cdf(mid) < p:
+            lo = mid
+        else:
+            hi = mid
+    return 0.5 * (lo + hi)
+
+
+def bca_bootstrap_ci(
+    items: Sequence[Any],
+    metric_fn: Callable[[list[Any]], float],
+    *,
+    n_boot: int = 2000,
+    alpha: float = 0.05,
+    seed: int = 20261222,
+) -> dict[str, float]:
+    """Efron & Hastie (Ch. 11) Bias-Corrected and Accelerated (BCa) bootstrap confidence interval."""
+    n = len(items)
+    if n < 3 or n_boot < 100 or not (0.0 < alpha < 1.0):
+        raise ValueError("Require len(items) >= 3, n_boot >= 100, and 0 < alpha < 1")
+    arr = list(items)
+    theta_hat = float(metric_fn(arr))
+
+    rng = random.Random(seed)
+    boots = sorted(float(metric_fn([arr[rng.randrange(n)] for _ in range(n)])) for _ in range(n_boot))
+
+    # Bias-correction factor z0
+    prop_less = sum(1 for b in boots if b < theta_hat) / n_boot
+    prop_less = min(1.0 - 0.5 / n_boot, max(0.5 / n_boot, prop_less))
+    z0 = _norm_ppf(prop_less)
+
+    # Acceleration factor a_hat via leave-one-out jackknife
+    jack = [float(metric_fn(arr[:i] + arr[i + 1 :])) for i in range(n)]
+    j_mean = math.fsum(jack) / n
+    diffs = [j_mean - jv for jv in jack]
+    num = math.fsum(d**3 for d in diffs)
+    den = 6.0 * (math.fsum(d * d for d in diffs) ** 1.5)
+    a_hat = (num / den) if den > 1e-18 else 0.0
+
+    def adj_prob(z_a: float) -> float:
+        denom = 1.0 - a_hat * (z0 + z_a)
+        if abs(denom) < 1e-9:
+            return _norm_cdf(z_a)
+        return _norm_cdf(z0 + (z0 + z_a) / denom)
+
+    a1 = min(1.0 - 1.0 / n_boot, max(0.0, adj_prob(_norm_ppf(alpha / 2.0))))
+    a2 = min(1.0 - 1.0 / n_boot, max(0.0, adj_prob(_norm_ppf(1.0 - alpha / 2.0))))
+    lo_idx = min(n_boot - 1, max(0, int(math.floor(a1 * n_boot))))
+    hi_idx = min(n_boot - 1, max(0, int(math.ceil(a2 * n_boot)) - 1))
+    return {
+        "point": round(theta_hat, 6),
+        "ci_low_bca": round(boots[lo_idx], 6),
+        "ci_high_bca": round(boots[hi_idx], 6),
+        "bias_z0": round(z0, 6),
+        "acceleration_a": round(a_hat, 6),
+        "alpha": alpha,
+        "n_boot": n_boot,
+    }
+
+
+def kfold_venn_abers_pessimistic_gate(
+    raw_probs: Sequence[float],
+    labels: Sequence[int],
+    *,
+    p0_commit_floor: float = 0.72,
+    max_epistemic_width: float = 0.15,
+    n_folds: int = 5,
+    seed: int = 20261222,
+) -> dict[str, Any]:
+    """Vovk & Petej (2014) blind 5-fold pessimistic lower-bound Venn-Abers commit/abstain gate.
+
+    Commits ONLY when the pessimistic lower calibrated probability p0 >= p0_commit_floor
+    AND the calibration epistemic interval width (p1 - p0) <= max_epistemic_width.
+    """
+    n = len(raw_probs)
+    if n < n_folds or len(labels) != n:
+        raise ValueError("Require len(raw_probs) == len(labels) >= n_folds")
+    idxs = list(range(n))
+    rng = random.Random(seed)
+    rng.shuffle(idxs)
+    folds = [idxs[f::n_folds] for f in range(n_folds)]
+
+    decisions: list[dict[str, Any]] = [{} for _ in range(n)]
+    for f in range(n_folds):
+        test_set = set(folds[f])
+        tr_p = [raw_probs[i] for i in range(n) if i not in test_set]
+        tr_y = [labels[i] for i in range(n) if i not in test_set]
+        for ti in folds[f]:
+            va = venn_abers_predict(tr_p, tr_y, raw_probs[ti])
+            commit = (va["p0"] >= p0_commit_floor) and (va["epistemic_width"] <= max_epistemic_width)
+            decisions[ti] = {
+                "commit": commit,
+                "p0": va["p0"],
+                "p1": va["p1"],
+                "p_va": va["p_va"],
+                "width": va["epistemic_width"],
+                "label": int(labels[ti]),
+            }
+
+    committed = [d for d in decisions if d["commit"]]
+    n_comm = len(committed)
+    n_err = sum(1 for d in committed if d["label"] == 0)
+    sel_acc = (n_comm - n_err) / n_comm if n_comm > 0 else 0.0
+    cp = clopper_pearson_binomial_ci(n_err, n_comm, alpha=0.05) if n_comm > 0 else None
+    return {
+        "p0_commit_floor": p0_commit_floor,
+        "max_epistemic_width": max_epistemic_width,
+        "n_total": n,
+        "committed_count": n_comm,
+        "coverage": round(n_comm / n, 6),
+        "committed_selective_accuracy": round(sel_acc, 6),
+        "committed_error_rate": round(n_err / n_comm, 6) if n_comm > 0 else None,
+        "committed_error_clopper_pearson_95": cp,
+    }

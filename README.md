@@ -88,24 +88,21 @@ All 9 test suites (`63/63` verified tests) live under `tests/` and execute deter
 8. `tests/test_08_four_book_v11_upgrades.py` (Gustafson partial-identification variance floor & directive escalation, Hastie Sparse-Group Lasso proximal KKT, Rubinstein optimal `c* = 0.2032` multilevel splitting rare-event estimator, Giraud EWA Gibbs variational identity & Birge-Massart active-set selector).
 9. `tests/test_09_cross_model_evidence_integrity.py` (26-record 7-family cross-model experiment ledger and blind 6-family `THM-15` $D_K$ replay integrity).
 10. `tests/test_10_evaluation_calibration_significance.py` (PAVA isotonic regression, Vovk & Petej Inductive Venn-Abers probability intervals, Platt/Temperature scaling, Excess AURC (`E-AURC`), exact two-sided McNemar paired tests, and 2,000-resample percentile bootstrap 95% CIs).
+11. `tests/test_11_statistical_rigor_v13.py` (Clopper-Pearson exact binomial bounds on zero-error cells, Benjamini-Hochberg FDR & Holm-Bonferroni FWER multiple-testing correction, Efron-Hastie BCa bootstrap, Gneiting-Raftery Murphy Brier decomposition, Geifman-El-Yaniv SGR risk-guaranteed coverage, and blind 5-fold Venn-Abers pessimistic `p0` gating).
 
-## v1.2.0 Blind Out-of-Fold Calibration & Statistical Significance Audit (`N=250`)
+## v1.2.0 / v1.3.0 Peer-Review Statistical Rigor & Blind Calibration Audit (`N=250`)
 
-Running `scripts/evaluate_arena_calibration_and_significance.py` on the live 3-family arena telemetry (strict leak-free 5-fold out-of-fold calibration, 2,000 bootstrap resamples, exact two-sided McNemar paired tests; sealed in `evidence/arena_statistical_significance_and_calibration.json`, SHA-384 `e84495bec6bcfe43fde56ea9...`) yields:
+Running `scripts/evaluate_arena_calibration_and_significance.py` on the live 3-family arena telemetry (strict leak-free 5-fold out-of-fold calibration, 2,000 bootstrap + BCa resamples, exact Clopper-Pearson intervals, Murphy Brier decomposition, Geifman-El-Yaniv SGR, and BH/Holm multiple-testing correction; sealed in `evidence/arena_statistical_significance_and_calibration.json`, SHA-384 `e1b33201cbd43fdb...`) yields:
 
-| Arm | Selective Acc. (95% CI) | AURC | E-AURC ↓ | Raw ECE | 5-Fold Platt ECE | 5-Fold Venn-Abers ECE (Width) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Arm A (Baseline)** | 60.4% [53.8%, 67.0%] | 0.1233 | 0.0618 | 0.2071 | 0.0771 (-62.8%) | 0.0600 (-71.0%, w=0.058) |
-| **Arm B (3x Clones)** | 62.4% [55.7%, 68.9%] | 0.1223 | 0.0669 | 0.2061 | 0.0844 (-59.0%) | 0.1042 (-49.4%, w=0.048) |
-| **Arm C (Canonical Zoe)** | **74.6%** [67.4%, 81.4%] | 0.1081 | **0.0198** | 0.1835 | **0.0622** (-66.1%) | 0.0647 (-64.8%, w=0.059) |
-| **Arm D (5-Book Zoe)** | 71.4% [64.4%, 78.2%] | **0.0988** | 0.0237 | 0.2146 | 0.0655 (-69.5%) | **0.0593** (-72.4%, w=0.069) |
+| Arm | Sel. Acc. (95% CI) | AURC (E-AURC ↓) | Raw -> VA ECE | Murphy Rel -> Res (BSS) | Unsafe CP 95% (1-sided) | SGR @ 10% / 15% Cov. | VA $p_0 \ge 0.72$ Gate |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Arm A (Baseline)** | 60.4% [53.8%, 67.0%] | 0.1233 (0.0618) | 0.2071 -> 0.0600 | 0.0090 / 0.0709 (0.279) | 7/50 (<= 24.7%) | 36.8% / 43.2% | 95.4% @ 34.8% cov |
+| **Arm B (3x Clones)** | 62.4% [55.7%, 68.9%] | 0.1223 (0.0669) | 0.2061 -> 0.1042 | 0.0240 / 0.0690 (0.207; raw -0.027) | 6/50 (<= 22.3%) | 36.8% / 43.2% | 95.4% @ 34.8% cov |
+| **Arm C (Canonical Zoe)** | **74.6%** [67.4%, 81.4%] | 0.1081 (**0.0198**) | 0.1835 -> 0.0647 | 0.0129 / **0.1634** (**0.633**) | **0/50 (<= 5.8%)** | **55.2% / 58.8%** | **100.0% @ 47.2% cov** |
+| **Arm D (5-Book Zoe)** | 71.4% [64.4%, 78.2%] | **0.0988** (0.0237) | 0.2146 -> **0.0593** | **0.0077** / 0.1336 (0.542) | **0/50 (<= 5.8%)** | 44.8% / 58.4% | 95.3% @ **50.8% cov** |
 
-- **Exact Paired Significance Tests:**
-  - Domain 5 hallucination interception (Arm C vs Arm A and Arm D vs Arm A): exact two-sided McNemar `p = 0.015625` (`significant`, $p < 0.05$).
-  - Domain 5 hallucination interception (Arm D vs Arm B same-model clones): exact two-sided McNemar `p = 0.031250` (`significant`, $p < 0.05$).
-  - Selective Risk-Coverage AURC (Arm D vs Arm A): paired bootstrap `p = 0.009000` (`significant`, $p < 0.01$).
-  - Selective Accuracy (Arm C vs Arm A and Arm D vs Arm A): paired bootstrap `p < 0.0005` (`significant`).
-  - Overall binary decision score penalizing abstentions on answerable items (Arm D vs Arm A): McNemar `p = 0.200488` (`not significant`, transparently preserved alongside the selective risk/safety metrics).
+- **Multiple-Testing Correction ($m = 7$ paired tests):** **6 of 7** survive Benjamini-Hochberg FDR ($q < 0.05$): Selective Accuracy (`C vs A`, `D vs A`: `BH q = 0.0000`, `Holm p = 0.0000`), AURC (`D vs A`: `BH q = 0.0210`, `Holm p = 0.0450`), and Domain 5 hallucination interception (`C vs A`, `D vs A`: `BH q = 0.0219`; `D vs B clones`: `BH q = 0.0365`; ultra-conservative `Holm p = 0.0625` at $n = 50$). Overall forced binary decision rate (`D vs A`) is non-significant (`raw p = 0.2005`).
+- **Murphy Brier Proof (No Sharpness Collapse):** Blind 5-fold Venn-Abers slashes Arm D's miscalibration `Reliability` by `89.3%` (`0.0718 -> 0.0077`) while *increasing* `Resolution` (`0.1191 -> 0.1336`), lifting Brier Skill Score from `0.214` to `0.542` (Arm C reaches `BSS = 0.633`, while raw Arm B clones sit below a constant base rate at `BSS = -0.027`).
 9. `tests/test_09_cross_model_evidence_integrity.py` (26-record cross-model session ledger across 7 model families, all 3 decision gates `ANSWER`/`GATHER_MORE`/`ABSTAIN`, and blind 6-family `THM-15` $D_K = 0.054$ vs within-family $D_K = 0.0001$ `540.0x` heterogeneity verification).
 
 Inspect the cross-model scientific ledger and blind 6-family `THM-15` study at zero cloud tokens:

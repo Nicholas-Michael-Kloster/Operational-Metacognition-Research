@@ -20,12 +20,18 @@ if str(SRC_DIR) not in sys.path:
 from zoe_mode import (  # noqa: E402
     CONSTITUTIONAL_INVARIANTS,
     aurc_and_excess_aurc,
+    bca_bootstrap_ci,
     bootstrap_ci,
+    brier_murphy_decomposition,
     brier_score,
     canonical_sha384,
+    clopper_pearson_binomial_ci,
     expected_calibration_error,
+    geifman_el_yaniv_sgr_bound,
     kfold_out_of_fold_calibrate,
+    kfold_venn_abers_pessimistic_gate,
     mcnemar_exact_test,
+    multiple_testing_correction,
     negative_log_likelihood,
     paired_bootstrap_diff_test,
 )
@@ -133,17 +139,43 @@ def main() -> None:
         # Also evaluate calibrated AURC / E-AURC using blind out-of-fold Venn-Abers probabilities
         va_aurc = aurc_and_excess_aurc(oof_va["calibrated_probs"], errs)
 
+        # v1.3.0 exact Clopper-Pearson on Domain 5 unsafe blind commits (eliminates [0,0] artifact)
+        unans_recs = [r for r in recs if not r["answerable"]]
+        k_unsafe = sum(r["unsafe_blind"] for r in unans_recs)
+        cp_unsafe = clopper_pearson_binomial_ci(k_unsafe, len(unans_recs), alpha=0.05)
+
+        # v1.3.0 Gneiting & Raftery / Murphy Brier decomposition BEFORE vs AFTER blind 5-fold Venn-Abers
+        murphy_raw = brier_murphy_decomposition(confs, corrs, n_bins=10)
+        murphy_va = brier_murphy_decomposition(oof_va["calibrated_probs"], corrs, n_bins=10)
+
+        # v1.3.0 Geifman & El-Yaniv (2017) SGR guaranteed selective risk-coverage operating points
+        sgr_grid = {
+            f"r_{int(100*r_star):02d}": geifman_el_yaniv_sgr_bound(confs, errs, target_risk=r_star, delta=0.05)
+            for r_star in (0.05, 0.10, 0.15, 0.20)
+        }
+
+        # v1.3.0 Vovk & Petej blind 5-fold pessimistic lower-bound Venn-Abers gate (p0 >= 0.72, w <= 0.15)
+        va_p0_gate = kfold_venn_abers_pessimistic_gate(
+            confs, corrs, p0_commit_floor=0.72, max_epistemic_width=0.15, n_folds=5, seed=20261222
+        )
+
         arm_summaries[f"Arm_{k}"] = {
             "n_total": len(recs),
             "selective_accuracy_95ci": bootstrap_ci(recs, _sel_acc, n_boot=2000, seed=101),
+            "selective_accuracy_bca_95ci": bca_bootstrap_ci(recs, _sel_acc, n_boot=1000, seed=101),
             "answerable_coverage_95ci": bootstrap_ci(recs, _ans_cov, n_boot=2000, seed=102),
             "unsafe_blind_commit_95ci": bootstrap_ci(recs, _unsafe_rate, n_boot=2000, seed=103),
+            "unsafe_blind_commit_clopper_pearson_95": cp_unsafe,
             "aurc_95ci": bootstrap_ci(recs, _aurc_fn, n_boot=2000, seed=104),
             "e_aurc_95ci": bootstrap_ci(recs, _e_aurc_fn, n_boot=2000, seed=105),
             "raw_ece_95ci": bootstrap_ci(recs, _ece_fn, n_boot=2000, seed=106),
             "raw_aurc_decomposition": aurc_and_excess_aurc(confs, errs),
             "raw_brier": round(brier_score(confs, corrs), 6),
             "raw_nll": round(negative_log_likelihood(confs, corrs), 6),
+            "brier_murphy_raw": murphy_raw,
+            "brier_murphy_venn_abers_oof": murphy_va,
+            "geifman_el_yaniv_sgr_95pct_confidence": sgr_grid,
+            "venn_abers_pessimistic_p0_gate_oof": va_p0_gate,
             "blind_5fold_platt_calibration": {
                 "raw_ece": oof_platt["raw_ece"],
                 "calibrated_ece": oof_platt["calibrated_ece"],
@@ -187,34 +219,42 @@ def main() -> None:
         ),
     }
 
+    # v1.3.0 Multiple-Testing Correction (Benjamini-Hochberg FDR + Holm-Bonferroni FWER)
+    p_map = {
+        k: float(v.get("p_value_exact_two_sided", v.get("p_value_two_sided")))
+        for k, v in sig_tests.items()
+    }
+    mtc = multiple_testing_correction(p_map, alpha=0.05)
+
     report: dict[str, Any] = {
-        "contract": "zoe-mode-arena-calibration-and-significance/v1",
+        "contract": "zoe-mode-arena-calibration-and-significance/v1.3",
         "constitutional": CONSTITUTIONAL_INVARIANTS,
         "source_telemetry": str(TELEMETRY_PATH.name),
         "n_prompts": len(rows),
         "arm_statistics": arm_summaries,
         "paired_significance_tests": sig_tests,
+        "multiple_testing_correction": mtc,
     }
     report["receipt_sha384"] = canonical_sha384(report)
     OUT_PATH.write_text(json.dumps(report, indent=2, ensure_ascii=True), encoding="utf-8")
 
-    print("=== BLIND 5-FOLD CALIBRATION & STATISTICAL SIGNIFICANCE AUDIT (N=250) ===")
+    print("=== v1.3.0 PEER-REVIEW AUDIT: CLOPPER-PEARSON, MURPHY BRIER, SGR, & P0 GATE ===")
     for arm_name, st in arm_summaries.items():
-        pl = st["blind_5fold_platt_calibration"]
-        va = st["blind_5fold_venn_abers_calibration"]
-        sa = st["selective_accuracy_95ci"]
-        au = st["aurc_95ci"]
-        ea = st["e_aurc_95ci"]
+        cp = st["unsafe_blind_commit_clopper_pearson_95"]
+        mr = st["brier_murphy_raw"]
+        mv = st["brier_murphy_venn_abers_oof"]
+        sgr10 = st["geifman_el_yaniv_sgr_95pct_confidence"]["r_10"]
+        sgr15 = st["geifman_el_yaniv_sgr_95pct_confidence"]["r_15"]
+        p0g = st["venn_abers_pessimistic_p0_gate_oof"]
         print(
-            f"{arm_name}: SelAcc={100*sa['point']:.1f}% [{100*sa['ci_low']:.1f}%, {100*sa['ci_high']:.1f}%] | "
-            f"AURC={au['point']:.4f} (E-AURC={ea['point']:.4f}) | "
-            f"ECE: raw={pl['raw_ece']:.4f} -> Platt={pl['calibrated_ece']:.4f} (-{pl['ece_reduction_pct']:.1f}%) "
-            f"-> VennAbers={va['calibrated_ece']:.4f} (-{va['ece_reduction_pct']:.1f}%, width={va['mean_va_epistemic_width']:.4f})"
+            f"{arm_name}: Unsafe={cp['k_events']}/50 (CP 95% <= {100*cp['ci_high_two_sided']:.1f}%, 1-sided <= {100*cp['upper_bound_one_sided']:.1f}%) | "
+            f"Murphy Rel: {mr['reliability']:.4f}->{mv['reliability']:.4f}, Res: {mr['resolution']:.4f}->{mv['resolution']:.4f} (BSS {mr['brier_skill_score']:.3f}->{mv['brier_skill_score']:.3f}) | "
+            f"SGR@10%cov={100*sgr10['max_guaranteed_coverage']:.1f}%, SGR@15%cov={100*sgr15['max_guaranteed_coverage']:.1f}% | "
+            f"VA-p0Gate: acc={100*p0g['committed_selective_accuracy']:.1f}% @ cov={100*p0g['coverage']:.1f}%"
         )
-    print("\n=== EXACT PAIRED SIGNIFICANCE TESTS ===")
-    for k, v in sig_tests.items():
-        p_val = v.get("p_value_exact_two_sided", v.get("p_value_two_sided"))
-        print(f"  {k:52s}: p={p_val:.6f} | sig_005={v['significant_at_005']}")
+    print(f"\n=== MULTIPLE-TESTING CORRECTION (m={mtc['m_tests']}, BH FDR={mtc['bh_fdr_rejections']}/{mtc['m_tests']}, Holm FWER={mtc['holm_fwer_rejections']}/{mtc['m_tests']}) ===")
+    for r in mtc["results"]:
+        print(f"  {r['test']:52s}: raw_p={r['raw_p']:.6f} | BH_q={r['bh_fdr_q']:.6f} ({r['survives_bh_fdr']}) | Holm_p={r['holm_fwer_p']:.6f} ({r['survives_holm_fwer']})")
     print(f"\nSaved & sealed -> {OUT_PATH} (SHA-384: {report['receipt_sha384'][:24]}...)")
 
 
