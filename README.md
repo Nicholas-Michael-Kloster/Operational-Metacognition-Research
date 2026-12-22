@@ -10,6 +10,15 @@ measurement != evidence != belief update != action
 
 Raw next-token probabilities or heuristic option scores are treated strictly as measurements. Evidential belief updates require explicit provenance and an immutable pre-declared threshold `tau`. Decision gates emit advisory signals (`ANSWER`, `GATHER_MORE`, `ABSTAIN`) with `external_actions = 0` and deterministic SHA-384 cryptographic receipts.
 
+## Scientific Subfields & Canonical Terminology
+
+**Operational Metacognition** unites four established AI and statistics research subfields under one rule (a raw probability score is a measurement, not proof, and not permission to act):
+
+1. **Selective Prediction (Classification with a Reject Option):** Gives a model a disciplined third option beyond guessing right or guessing wrong: abstaining or gathering discriminating evidence (`ANSWER`, `GATHER_MORE`, `ABSTAIN`), evaluated via selective risk-coverage curves (`AURC`, `E-AURC`) and exact paired McNemar tests.
+2. **Uncertainty Quantification (UQ) and Calibration:** Measures and calibrates whether internal next-token or hypothesis confidence scores (`top_logprobs`) match empirical accuracy (`ECE`, Brier decomposition, blind 5-fold Venn-Abers multiprobability intervals, and Platt scaling).
+3. **White-Box Logit Gating and Conformal Risk Control:** Evaluates the model's probability vector directly rather than trusting surface prose, combining superlevel-set breadth $A_\tau(p)$, quartic sharpness $\Phi_4 = M_4^{1/4}$, $\ell_1$-Lipschitz bandpass $\tilde{\mathcal{K}}_{\text{band}}(p)$, and finite-sample Vovk split conformal prediction sets.
+4. **Heterogeneous Multi-Model Ensembling (Meta-Analysis):** Tests agreement across genuinely distinct model architectures (IBM Granite, Google Gemma, Alibaba Qwen, Mistral Ministral, NVIDIA Nemotron, Google Gemini, Anthropic Claude) via Cheung random-effects MASEM pooling ($Q$, $I^2$, $\hat{\tau}^2_{\text{DL}}$) and Theorem 15 Kloster-Jensen disagreement ($D_K$), avoiding homogeneous single-family clone echo chambers.
+
 ## Core Mathematical Operators
 
 | Module / Function | Mathematical Definition | Scientific Role |

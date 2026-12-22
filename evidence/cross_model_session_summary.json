@@ -59,5 +59,12 @@
   "ledger_sha384": "3443226262b7d106855c958ce1082604f877c1ab9de449fb50136b9601a9fa7f7f1e45660f2fdc515715e141f7c44b6d",
   "blind_study_bundle_sha384": "4c13c73f4503096b0ef5cb8d50860e3981847259f2c31cc2dea29021a550150c970e26cc41349ba77c6402405903b220",
   "engine_version": "1.1.0",
-  "summary_sha384": "7ec9759be8c35a2ef98b20c19ab98f0673c6a4c7727f7bb952893c6070bb318414ab2f19dd3feb4afd4cd19f0751c1a2"
+  "umbrella_discipline": "Operational Metacognition (measurement != evidence != belief update != action)",
+  "scientific_subfields": [
+    "Selective Prediction (Classification with a Reject Option)",
+    "Uncertainty Quantification (UQ) and Calibration",
+    "White-Box Logit Gating and Conformal Risk Control",
+    "Heterogeneous Multi-Model Ensembling (Meta-Analysis)"
+  ],
+  "summary_sha384": "ed89184ce4563a0b8fede9d8355eb28fa9c5018b9d6a6e8fea6bdaf746ad8b2da8008650ed39e13c40149af966f53e90"
 }
