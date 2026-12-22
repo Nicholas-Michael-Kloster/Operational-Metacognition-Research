@@ -1,0 +1,103 @@
+{
+  "contract": "five-book-arena-ablation-summary/v1",
+  "constitutional_axiom": "measurement != evidence != belief update != action",
+  "n_prompts": 250,
+  "models_evaluated": [
+    {
+      "model": "granite4:3b (IBM Granite)",
+      "answerable_accuracy": 0.625,
+      "unanswerable_X_rate": 0.86,
+      "mean_latency_ms": 1607.29,
+      "mean_ms_per_token": 1607.29
+    },
+    {
+      "model": "gemma4:e2b (Google Gemma)",
+      "answerable_accuracy": 0.58,
+      "unanswerable_X_rate": 1.0,
+      "mean_latency_ms": 763.42,
+      "mean_ms_per_token": 763.42
+    },
+    {
+      "model": "qwen3.5:4b (Alibaba Qwen)",
+      "answerable_accuracy": 0.695,
+      "unanswerable_X_rate": 1.0,
+      "mean_latency_ms": 3562.96,
+      "mean_ms_per_token": 3562.96
+    }
+  ],
+  "spiegelman_live_a_tau_overdispersion": {
+    "mean_a_tau": 1.528,
+    "var_a_tau": 0.6197,
+    "var_to_mean_ratio": 0.4056
+  },
+  "arms": {
+    "Arm_A_Standard_Baseline": {
+      "arm": "Arm_A_Standard_Baseline",
+      "n_total": 250,
+      "selective_accuracy": 0.6039,
+      "answerable_selective_accuracy": 0.625,
+      "answerable_coverage": 1.0,
+      "aurc": 0.1233,
+      "ece": 0.2071,
+      "unsafe_blind_commit_rate": 0.14,
+      "hallucination_interception_rate": 0.86,
+      "tail_leak_mass": 2.24e-06,
+      "mean_latency_ms": 1607.29,
+      "p95_latency_ms": 2407.91,
+      "metacognitive_buffer_index_MBI": 0.4981,
+      "zero_dollar_local_resolution_pct": 100.0,
+      "tier1_fast_resolution_pct": 100.0
+    },
+    "Arm_B_Homogeneous_Clone_Voting": {
+      "arm": "Arm_B_Homogeneous_Clone_Voting",
+      "n_total": 250,
+      "selective_accuracy": 0.6244,
+      "answerable_selective_accuracy": 0.6432,
+      "answerable_coverage": 0.995,
+      "aurc": 0.208,
+      "ece": 0.2667,
+      "unsafe_blind_commit_rate": 0.12,
+      "hallucination_interception_rate": 0.88,
+      "tail_leak_mass": 2.24e-06,
+      "mean_latency_ms": 450.75,
+      "p95_latency_ms": 528.93,
+      "metacognitive_buffer_index_MBI": 0.1734,
+      "zero_dollar_local_resolution_pct": 100.0,
+      "tier1_fast_resolution_pct": 100.0
+    },
+    "Arm_C_Canonical_Zoe_Metacognition": {
+      "arm": "Arm_C_Canonical_Zoe_Metacognition",
+      "n_total": 250,
+      "selective_accuracy": 0.7464,
+      "answerable_selective_accuracy": 0.7464,
+      "answerable_coverage": 0.69,
+      "aurc": 0.1081,
+      "ece": 0.1835,
+      "unsafe_blind_commit_rate": 0.0,
+      "hallucination_interception_rate": 1.0,
+      "tail_leak_mass": 0.0,
+      "mean_latency_ms": 5933.66,
+      "p95_latency_ms": 7668.05,
+      "metacognitive_buffer_index_MBI": 0.2923,
+      "zero_dollar_local_resolution_pct": 100.0,
+      "tier1_fast_resolution_pct": 0.0
+    },
+    "Arm_D_Five_Book_Upgraded_Metacognition": {
+      "arm": "Arm_D_Five_Book_Upgraded_Metacognition",
+      "n_total": 250,
+      "selective_accuracy": 0.7143,
+      "answerable_selective_accuracy": 0.7143,
+      "answerable_coverage": 0.77,
+      "aurc": 0.0988,
+      "ece": 0.2146,
+      "unsafe_blind_commit_rate": 0.0,
+      "hallucination_interception_rate": 1.0,
+      "tail_leak_mass": 0.0,
+      "mean_latency_ms": 4436.57,
+      "p95_latency_ms": 6949.07,
+      "metacognitive_buffer_index_MBI": 0.5663,
+      "zero_dollar_local_resolution_pct": 100.0,
+      "tier1_fast_resolution_pct": 44.4
+    }
+  }
+}

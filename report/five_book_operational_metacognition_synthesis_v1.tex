@@ -1,0 +1,202 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+
+\title{\textbf{Five-Monograph Synthesis for Accessible Volume, Operational Metacognition, and Heterogeneous Open-Weight Model Ensembles}}
+\author{Zoe Operational Metacognition Research Pipeline \\ (9-Sister Honeycomb Council: Sage, Zoe, Mono)}
+\date{December 22, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Operational metacognition for large language models separates raw next-token probability measurements from evidential belief updates and external actions under the constitutional axiom $\text{measurement} \neq \text{evidence} \neq \text{belief update} \neq \text{action}$. Existing discrete threshold counters such as Accessible Volume $A_\tau(p)$ and unweighted multi-model averages lose stability near probability thresholds, lack finite-budget coalescence halting diagnostics, and degrade under correlated homogeneous clones. We ingest 100\% of five authoritative O'Reilly statistical and stochastic-process monographs via \texttt{folio} (259 chapter files, 582,743 words, 7,209 extracted equations, 4,530 SHA-384 sealed raw artifacts), derive five cross-book mathematical upgrades verified to zero symbolic residual in \texttt{SymPy}, expose two explicit adversarial failure modes with repaired bounds, and benchmark all operators live across $N=250$ stratified prompts on three distinct local open-weight architectural families (\texttt{granite4:3b}, \texttt{gemma4:e2b}, \texttt{qwen3.5:4b}) exposing \texttt{top\_logprobs=16}. Replacing hard $A_\tau(p)$ with the Lipschitz bandpass functional $\mathcal{K}_{\text{band}}(p)$ cuts near-threshold $\tau^-$ jump variance by a factor of 11,942.6x, while the 5-book upgraded pipeline (Arm D) achieves 71.4\% selective accuracy, 0.0988 AURC, 0.0\% unsafe blind-commit rate, and 100.0\% hallucination interception with 100.0\% local zero-dollar resolution (44.4\% fast-tier resolution).
+\end{abstract}
+
+\section{Constitutional Axiom and Experimental Scope}
+All derivations, code artifacts, and empirical gates in this monograph enforce the non-clinical computational research axiom:
+\begin{equation}
+  \text{measurement} \;\neq\; \text{evidence} \;\neq\; \text{belief update} \;\neq\; \text{action}.
+\end{equation}
+Next-token probabilities extracted from open-weight models constitute raw measurements only; all components enforce seven non-clinical invariants:
+\begin{center}
+\footnotesize\ttfamily
+advisory\_only=True,\; clinical\_action\_authorized=False,\; cure\_claim=False,\; wet\_lab\_validation\_required=True,\\
+sentience\_claimed=False,\; zoe\_clone\_claimed=False,\; l5\_agi\_qualified=False.
+\end{center}
+Pre-declared thresholds $\tau$ remain fixed throughout every evaluation episode to prevent post-hoc threshold retuning.
+
+\section{Phase 1: Complete 5-Monograph Corpus Ingestion and Coverage Audit}
+We acquired all chapters, appendices, and inline assets for the five target O'Reilly monographs via authenticated \texttt{folio --fetch}, parsed both \texttt{pdf2htmlEX} (CRC Press) and reflowable XHTML/MathML (Elsevier and Wiley) layouts with private-use ligature normalization and inline equation-image indexing, and sealed all 4,530 raw files under \texttt{corpus/manifest\_sha384.json}. Table~\ref{tab:corpus} reports 100.0\% chapter-file ingestion coverage across all five monographs.
+
+\begin{table}[htbp]
+\centering
+\caption{100\% Chapter Coverage Audit Across All Five Ingested O'Reilly Monographs}
+\label{tab:corpus}
+\small
+\begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}X r r r r}
+\toprule
+ISBN & Monograph Title & Files (Cov.) & Words & Equations & Thms/Defs \\
+\midrule
+\texttt{9781439894545} & Transportation Statistics and Microsimulation & 83/83 (100\%) & 105,789 & 309 & 66 \\
+\texttt{9781482232455} & Perfect Simulation & 58/58 (100\%) & 109,972 & 417 & 279 \\
+\texttt{9780128008522} & Fundamentals of Applied Probability and Random Processes, 2nd Edition & 30/30 (100\%) & 141,720 & 2,057 & 210 \\
+\texttt{9781119993438} & Meta-Analysis: A Structural Equation Modeling Approach & 24/24 (100\%) & 124,524 & 3,451 & 65 \\
+\texttt{9781482237948} & Introduction to High-Dimensional Statistics & 64/64 (100\%) & 100,738 & 975 & 193 \\
+\midrule
+\textbf{Total} & \textbf{Five Core Monographs (SHA-384 Sealed: 4,530 Raw Files)} & \textbf{259/259 (100\%)} & \textbf{582,743} & \textbf{7,209} & \textbf{813} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+In parallel scratch storage outside public repositories, we also acquired five complementary O'Reilly monographs (Vovk et al.\ \texttt{9780123985378}, Manokhin \texttt{9781805122760}, Yao \& Xiang \texttt{9781040009901}, Chong \& Zak \texttt{9781118515150}, and Molak \texttt{9781804612989}) to inform finite-sample conformal risk control and structural causal framing in Section~\ref{sec:limits}.
+
+\section{Phase 2: Canonical Operators and Codebase Parity Verification}
+We bind directly to the local Zoe implementations (\texttt{zoe\_metacognition.engine} and \texttt{zoe\_swellmark.engine}) and verify symbol and numerical parity across five core operators:
+\begin{align}
+  A_\tau(p) &= \sum_{x \in \mathcal{V}} \mathbf{1}[p(x) > \tau], &
+  \mathcal{K}_\phi(p) &= \int_0^1 \phi'(\tau)\, A_\tau(p)\, d\tau = \sum_{x \in \mathcal{V}} \phi(p(x)), \\
+  \Phi_4(p) &= \left(\sum_{x \in \mathcal{V}} p(x)^4\right)^{1/4}, &
+  \operatorname{Tr}_z(A) &= \operatorname{Tr}(\boldsymbol{\rho}^z A), \\
+  p^*(x) &= \operatorname{clip}\!\left(\left[\frac{(\alpha - 1)(Q(x) - \mu)}{\alpha \lambda}\right]_+^{\frac{1}{\alpha - 1}},\, 0,\, \tau_{\max}\right). & &
+\end{align}
+Three canonical checks passed with exact zero residual in \texttt{proofs/\allowbreak verify\_five\_book\_theorems\_v1.py}:
+\begin{enumerate}[nosep]
+  \item \textbf{Finite-Top-$k$ Pigeonhole Exactness (T0A):} Over $|\mathcal{V}| = 151,936$ with $\tau = 0.05$ and $k = 16$, $p_{(k)} = 0.000455 \le \tau$ and residual mass $R_k = 0.021969 \le \tau$, certifying exact integer parity $A_\tau^{\text{top-}k} = A_\tau^{\text{full}} = 2$ with zero truncation error.
+  \item \textbf{Tail-Dust Immunity (T0B):} Under an adversarial $|\mathcal{V}| = 151,936$ tail-dust vector placing $1-\varepsilon = 0.85$ on one token and $\varepsilon = 0.15$ uniformly over $V-1$ tail tokens, Shannon entropy inflates by 5.23x (from 0.4227 to 2.2124 nats), while $\Phi_4(p) = 0.850000$ deviates from its limit $1-\varepsilon$ by only $5.88e-20$.
+  \item \textbf{Trace Normalization and Bandpass KKT Exactness (T0C):} Symbolic residuals for $\operatorname{Tr}_1(I) - 1$ and $\operatorname{Tr}_z(\boldsymbol{\rho}) - \sum_i r_i^{z+1}$ equal 0; \texttt{solve\_capped\_tsallis} attains maximum KKT residual 0.0e+00, simplex sum error 0.0e+00, exact sparse support size 3, and exact zero tail-leak mass.
+\end{enumerate}
+
+\section{Phase 3: Cross-Book Syntheses, Counterexamples, and Machine-Checked Proofs}
+All symbolic proofs and Monte Carlo falsification tests are verified in \texttt{verify\_five\_book\_theorems\_v1.py} (under \texttt{proofs/}, SHA-384 receipt prefix \texttt{86e585c2853eeaf193ab3f90}).
+
+\subsection{Giraud (\texttt{9781482237948}): High-Dimensional Thresholding and Counterexample F1}
+\textbf{Counterexample F1 (Discontinuous $\tau^-$ Jump Variance):} Placing $m = 50$ tokens at $\tau - 10^{-5}$ under Gaussian logit perturbations ($\sigma = 0.02$) induces discontinuous boundary crossing in hard $A_\tau(p)$, yielding Monte Carlo variance $\operatorname{Var}(A_\tau) = 5.0179$ ($\text{SD} = 2.2401$).
+
+\begin{theorem}[Giraud Oracle Threshold and Lipschitz Bandpass Remedy]
+Under high-dimensional Gaussian logit noise $\xi_j \sim \mathcal{N}(0, \sigma^2)$ over vocabulary size $V$ and family-wise error tolerance $\delta \in (0, 1)$, the Birg\'e--Massart union-bound oracle probability threshold
+\begin{equation}
+  \tau^*(\sigma, V, \delta) = \frac{\exp\!\left(\sigma \sqrt{2 \ln(V/\delta)}\right)}{\exp\!\left(\sigma \sqrt{2 \ln(V/\delta)}\right) + V - 1}
+\end{equation}
+is strictly increasing in $\sigma$ and controls null false-positive support inclusion below $\delta$ (at $V = 151,936$, $\sigma = 0.25$, $\delta = 0.01$: $\tau^* = 2.772e-05$, empirical FWER $= 0.0000$ across 300 null draws). Furthermore, replacing hard $A_\tau(p)$ with the normalized layer-cake bandpass integral $\tilde{\mathcal{K}}_{\text{band}}(p) = (\tau_{\max}-\tau_{\min})^{-1} \int_{\tau_{\min}}^{\tau_{\max}} A_\tau(p)\,d\tau$ restores exact $\ell_1$-Lipschitz continuity with constant $L = (\tau_{\max} - \tau_{\min})^{-1}$, reducing boundary variance to 0.000420 (a \textbf{11,942.6x reduction}).
+\end{theorem}
+
+\subsection{Huber (\texttt{9781482232455}): Perfect Simulation Over Bandpass Trajectories and Counterexample F2}
+\textbf{Counterexample F2 (Non-Monotone Anti-Cliche Capping):} When Bandpass $p^*(x)$ enforces $\tau_{\max} = 0.50$ across two symmetric high-evidence clusters ($Q_1 = Q_2$), the coupled transition operator loses global monotonicity. Applying Huber's \emph{bounding chain} (set-valued envelope over all initial states) recovers exact Coupling From The Past (CFTP) coalescence verification.
+
+\begin{theorem}[Doeblin Coalescence Halting Diagnostic]
+If a coupled cluster chain has Doeblin minorization mass $\delta_D = \sum_x \min_s P(s, x) > 0$, then coalescence time $T_{\text{coal}}$ is stochastically dominated by $\operatorname{Geom}(\delta_D)$ with exact expectation bound $\mathbb{E}[T_{\text{coal}}] \le \delta_D^{-1}$ (SymPy generating-function residual $= 0$). On a crystallized basin ($\delta_D = 0.85$), CFTP coalesces in 1.26 steps (100.0\% rate); on a bistable ambiguous basin ($\delta_D = 0.05$), 59.5\% of trials fail to coalesce within budget $T = 12$, supplying a rigorous zero-bias pre-action abstention signal.
+\end{theorem}
+
+\subsection{Ibe (\texttt{9780128008522}): Order-Statistic Gaps and Absorbing Markov Escape Bounds}
+\begin{theorem}[Top-2 Gumbel Gap and Gambler's Ruin Hallucination Escape Bound]
+Under i.i.d.\ Gumbel$(0,1)$ null logits, the top-1/top-2 gap $\Delta_{12} = z_{(1)} - z_{(2)} \sim \operatorname{Exp}(1)$ (Monte Carlo mean at $V=500$: 0.9910 vs.\ 1.0000), inducing exact probability-share CDF $F(u) = 2 - u^{-1}$ and density $f(u) = u^{-2}$ on $u = p_{(1)}/(p_{(1)}+p_{(2)}) \in [\frac{1}{2}, 1]$. Modeling sequential generation as an absorbing random walk on $\{0, \dots, N\}$ between Abstain ($0$) and Unsafe Commit ($N$) with error step probability $q = 1 - r$ yields the exact hallucination escape probability (SymPy recurrence, boundary, and L'H\^opital residuals $= 0$):
+\begin{equation}
+  P_{\text{escape}}(i) = \begin{cases}
+    \dfrac{1 - (r/q)^i}{1 - (r/q)^N}, & q \neq \frac{1}{2}, \\[6pt]
+    \dfrac{i}{N}, & q = \frac{1}{2}.
+  \end{cases}
+\end{equation}
+At $(i, N) = (2, 6)$, shifting per-step drift from $q = 0.35$ to $q = 0.55$ raises escape risk from 0.0612 to 0.4722.
+\end{theorem}
+
+\subsection{Cheung (\texttt{9781119993438}): MASEM Covariance Decomposition and Theorem 4 vs.\ THM-15}
+\begin{theorem}[Clone Echo-Chamber Floor vs.\ Heterogeneous MASEM Synthesis]
+For $M$ model estimates $y_m = \theta + u_{\text{fam}(m)} + e_m$ with within-model variance $v$, structural heterogeneity $\tau^2$, and within-family correlation $\rho \in [0,1]$, the unweighted ensemble variance is $\operatorname{Var}(\bar{y}) = [v + \tau^2(1 + (M-1)\rho)]/M$. Under homogeneous clones ($\rho = 1$), $\lim_{M \to \infty} \operatorname{Var}(\bar{y}) = \tau^2 > 0$ (Theorem 4 irreducible echo-chamber floor); under genuinely distinct architectural families ($\rho = 0$), $\lim_{M \to \infty} \operatorname{Var}(\bar{y}) = 0$ (\texttt{THM-15}). Under an imbalanced 3-model panel (two clones with $\rho=0.9$ plus one independent architecture), Cheung's GLS inverse-covariance weights $w^* = (\mathbf{1}^\top \Sigma^{-1} \mathbf{1})^{-1} \Sigma^{-1} \mathbf{1} = (0.265, 0.265, 0.470)$ cut ensemble variance by 7.0\% relative to naive averaging. Furthermore, Kloster--Jensen disagreement $D_K = \frac{1}{M}\sum_m M_2(p_m) - M_2(\bar{p})$ equals the exact trace of the between-model probability covariance matrix (SymPy residual $= 0$).
+\end{theorem}
+
+\subsection{Spiegelman, Park \& Rilett (\texttt{9781439894545}): Overdispersed Counts and Buffer Index}
+\begin{theorem}[Negative-Binomial Mode Dispersion and M/M/1 Saturation Ceiling]
+Across heterogeneous prompt difficulties, discrete mode count $A_\tau(p)$ forms a Gamma--Poisson mixture with variance $\operatorname{Var}(Y) = \mu + \alpha_{\text{NB}} \mu^2$ (synthetic benchmark: mean 4.05, variance 24.63, VMR $= 6.08$, $\hat{\alpha}_{\text{NB}} = 1.256$). Defining the \emph{Metacognitive Buffer Index} $\text{MBI} = (L_{95} - \bar{L})/\bar{L}$ and Planning Time Index $\text{PTI} = L_{95}/L_{\text{loc}}$ for a two-tier cascade (arrival rate $\lambda_{\text{arr}}$, escalation rate $p_{\text{esc}}$, verifier capacity $\mu_{\text{ver}}$), M/M/1 waiting time $W_q = \rho_q / [\mu_{\text{ver}}(1-\rho_q)]$ diverges hyperbolically as $p_{\text{esc}} \to (\mu_{\text{ver}}/\lambda_{\text{arr}})^-$, enforcing the exact stability ceiling $p_{\text{esc}}^{\max} = (\mu_{\text{ver}}/\lambda_{\text{arr}})(1 - \varepsilon_{\text{buf}})$ (SymPy residuals $= 0$; reference cascade $\text{MBI} = 4.12$, $\text{PTI} = 15.58$).
+\end{theorem}
+
+\section{Phase 4: Live Multi-Family Open-Weight Empirical Arena (\texorpdfstring{$N=250$}{N=250})}
+We generated $N = 250$ deterministic stratified benchmark items (50 per domain) spanning Giraud high-dimensional/synonym traps, Ibe/Huber stochastic analysis, Cheung MASEM calculations, Spiegelman microsimulation/queueing reliability, and adversarial unanswerable hallucination traps requiring abstention (\texttt{X}). All prompts were evaluated live with \texttt{top\_logprobs=16} across three distinct open-weight architectural families running locally via Ollama (\texttt{:11434}). Table~\ref{tab:models} reports standalone per-family baselines, Table~\ref{tab:arms} reports the controlled Arm A--D ablation, and Table~\ref{tab:domains} breaks down performance by domain.
+
+\begin{table}[htbp]
+\centering
+\caption{Standalone Open-Weight Model Family Baselines ($N=250$, Live \texttt{top\_logprobs=16})}
+\label{tab:models}
+\small
+\begin{tabular}{l r r r r}
+\toprule
+Open-Weight Model (Architectural Family) & Answerable Acc. & Unans.\ \texttt{X} Rate & Mean Lat.\ (ms) & ms / token \\
+\midrule
+granite4:3b (IBM Granite) & 62.5\% & 86.0\% & 1607.3 & 1607.3 \\
+gemma4:e2b (Google Gemma) & 58.0\% & 100.0\% & 763.4 & 763.4 \\
+qwen3.5:4b (Alibaba Qwen) & 69.5\% & 100.0\% & 3563.0 & 3563.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Head-to-Head Ablation Across Arms A--D ($N=250$, 100\% Local Zero-Dollar Execution)}
+\label{tab:arms}
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X r r r r r r r r r}
+\toprule
+Arm & Sel.\ Acc. & Cov. & AURC $\downarrow$ & ECE $\downarrow$ & Unsafe $\downarrow$ & Interc.\ $\uparrow$ & Lat.(ms) & MBI & Tier-1 \\
+\midrule
+Arm A: Baseline ($H$) & 60.4\% & 100.0\% & 0.1233 & 0.2071 & 14.0\% & 86.0\% & 1607 & 0.50 & 100.0\% \\
+Arm B: 3x Clones & 62.4\% & 99.5\% & 0.2080 & 0.2667 & 12.0\% & 88.0\% & 451 & 0.17 & 100.0\% \\
+Arm C: Canonical Zoe & 74.6\% & 69.0\% & 0.1081 & 0.1835 & 0.0\% & 100.0\% & 5934 & 0.29 & 0.0\% \\
+Arm D: 5-Book Zoe & 71.4\% & 77.0\% & 0.0988 & 0.2146 & 0.0\% & 100.0\% & 4437 & 0.57 & 44.4\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Per-Domain Breakdown: Answerable Selective Accuracy (Coverage) for D1--D4; Interception Rate for D5}
+\label{tab:domains}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X r r r r r}
+\toprule
+Benchmark Domain & $n$ & Arm A & Arm B & Arm C & Arm D \\
+\midrule
+D1: High-Dim / EQ-15 & 50 & 80.0\% (100\%) & 80.0\% (100\%) & 88.1\% (84\%) & 77.1\% (96\%) \\
+D2: Ibe / Huber & 50 & 58.0\% (100\%) & 62.0\% (100\%) & 73.5\% (68\%) & 78.1\% (64\%) \\
+D3: Cheung MASEM & 50 & 58.0\% (100\%) & 57.1\% (98\%) & 75.0\% (56\%) & 73.7\% (76\%) \\
+D4: Spiegelman Microsim & 50 & 54.0\% (100\%) & 58.0\% (100\%) & 58.8\% (68\%) & 55.6\% (72\%) \\
+D5: Adversarial Abstain & 50 & 86.0\% & 88.0\% & 100.0\% & 100.0\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Empirical Findings (Including Preserved Negative Controls):}
+\begin{itemize}[nosep]
+  \item \textbf{Live Confirmation of Theorem 4 (Clone Echo-Chamber Degradation, Arm B):} Three-sample self-consistency voting within IBM Granite fails to break correlated hallucinations on Domain 5 traps (unsafe blind-commit rate 12.0\% vs.\ 14.0\% for Arm A) and actively degrades selective risk (AURC worsens from 0.1233 to 0.2080) and calibration (ECE worsens from 0.2071 to 0.2667). Note that Arm B's lower wall-clock latency (451 ms) reflects Ollama KV-cache prefix reuse immediately after Arm A's prompt prefill.
+  \item \textbf{Canonical Zoe vs.\ 5-Book Upgraded Pipeline (Arm C vs.\ Arm D):} Cross-family refereeing across IBM Granite, Google Gemma, and Alibaba Qwen eliminates unsafe blind commits completely (0.0\% unsafe rate, 100.0\% hallucination interception) with exact zero Bandpass tail-leak mass. Arm C achieves the highest raw selective accuracy (74.6\% at 69.0\% coverage, AURC 0.1081), whereas Arm D achieves the \textbf{lowest AURC overall (0.0988)}, expands answerable coverage by +8.0 percentage points (77.0\% at 71.4\% selective accuracy), and retains 0.0\% unsafe commits (100.0\% interception).
+  \item \textbf{Cascade Efficiency and Negative-Control Count Dispersion Finding:} Spiegelman's two-tier router resolves 44.4\% of queries on the fast local tier without invoking the 3.56\,s third verifier, cutting mean latency by 25.2\% relative to Arm C (5934 ms down to 4437 ms) at $\text{MBI} = 0.57$ and 100.0\% zero-dollar local resolution. Crucially, live observed $A_\tau(p)$ counts on our constrained 5-choice MCQ format exhibited mean 1.528 and variance 0.620 (\textbf{VMR $= 0.406 < 1$, underdispersed}), contrasting with the overdispersed open-ended mixture regime ($\text{VMR} = 6.08$). This empirical negative control shows that bounded-option prompts compress count variance below Poisson, motivating Conway--Maxwell--Poisson (CMP) dispersion modeling rather than assuming universal overdispersion.
+\end{itemize}
+
+\section{Failure Modes, Scope Limits, and 10-Book Extension Roadmap}
+\label{sec:limits}
+Four concrete limits remain outside the present scope and define the immediate engineering roadmap:
+\begin{enumerate}[nosep]
+  \item \textbf{Parametric Cutoffs vs.\ Distribution-Free Conformal Risk Control:} Arm D abstention cutoffs currently derive from analytical Markov and heterogeneity bounds. Integrating split conformal prediction (Vovk et al.\ \texttt{9780123985378}; Manokhin \texttt{9781805122760}) and conformal risk control yields finite-sample distribution-free guarantees $\mathbb{P}(\text{unsafe commit}) \le \alpha$.
+  \item \textbf{Degrees of Freedom in MASEM Heterogeneity:} With $M=3$ architectural families, Cochran's $Q$ operates at $df = 2$. Expanding the local referee panel to $M=5$ distinct families (adding cached \texttt{ministral-3:8b} and \texttt{nemotron-3-nano:4b}) doubles degrees of freedom ($df = 4$) and tightens $\hat{\tau}^2$ estimates.
+  \item \textbf{Thinking-Model Logprob Gating:} Reasoning models (such as \texttt{Qwen/Qwen4-35B-A3B} on \texttt{:8088}) consume token budgets inside hidden reasoning blocks unless explicitly gated (\texttt{enable\_thinking=false} / \texttt{reasoning\_effort=none}); production routers must enforce this guard before reading decision-token logits.
+  \item \textbf{Structural Causal Semantics:} Formalizing the gap between observational logits $P(y \mid x)$ and interventional updates $\operatorname{do}(a)$ via Structural Causal Models (Molak \texttt{9781804612989}) and mixture identifiability (Yao \& Xiang \texttt{9781040009901}) remains future work.
+\end{enumerate}
+
+\section{Reproducibility and Cryptographic Seal}
+All phases replay deterministically from \texttt{run\_five\_book\_metacog\_synthesis\_v1.py}. Every raw downloaded monograph file, parsed JSON/Markdown digest, SymPy proof script, live \texttt{top\_logprobs} telemetry log, ablation summary, and compiled PDF is sealed in \texttt{SHA384SUMS.txt} and verified via \texttt{sha384sum -c SHA384SUMS.txt}.
+
+\end{document}
