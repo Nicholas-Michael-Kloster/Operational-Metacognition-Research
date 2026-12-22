@@ -7,6 +7,14 @@ from .bench import (
     quotient_mcq_top_logprobs,
     run_open_weight_bench,
 )
+from .differential_entropy import (
+    continuous_layer_cake_entropy,
+    differential_entropy_vasicek,
+    gaussian_mutual_information,
+    gaussian_tdte_eq653,
+    mixed_gaussian_bimodality_L,
+    surrogate_transfer_entropy_test,
+)
 from .engine import (
     CONSTITUTIONAL_INVARIANTS,
     ENGINE_VERSION,
@@ -69,6 +77,12 @@ __all__ = [
     "query_openai_compat_logprobs",
     "quotient_mcq_top_logprobs",
     "run_open_weight_bench",
+    "continuous_layer_cake_entropy",
+    "differential_entropy_vasicek",
+    "gaussian_mutual_information",
+    "gaussian_tdte_eq653",
+    "mixed_gaussian_bimodality_L",
+    "surrogate_transfer_entropy_test",
     "aurc_and_excess_aurc",
     "bca_bootstrap_ci",
     "bootstrap_ci",

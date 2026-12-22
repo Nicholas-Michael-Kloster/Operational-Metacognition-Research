@@ -100,7 +100,7 @@ zoe-mode observe \
 
 ## Scientific Test Suites and Recorded Evidence
 
-All 11 test suites (`82/82` verified tests) live under `tests/` and execute deterministically via `scripts/record_scientific_test_run.py`:
+All 13 test suites (`91/91` verified tests) live under `tests/` and execute deterministically via `scripts/record_scientific_test_run.py`:
 
 1. `tests/test_01_canonical_operators.py` (pigeonhole exactness, sorted-knot quadrature, $\Phi_4$ tail-dust immunity, Markov envelope, Capped-Tsallis KKT).
 2. `tests/test_02_boundary_adversarial_stress.py` (Giraud $\tau^-$ counterexample F1, $m$-way exact ties, subnormals, Zipf tails, Lipschitz $\ell_1$ verification).
@@ -113,6 +113,8 @@ All 11 test suites (`82/82` verified tests) live under `tests/` and execute dete
 9. `tests/test_09_cross_model_evidence_integrity.py` (26-record 7-family cross-model experiment ledger and blind 6-family `THM-15` $D_K$ replay integrity).
 10. `tests/test_10_evaluation_calibration_significance.py` (PAVA isotonic regression, Vovk & Petej Inductive Venn-Abers probability intervals, Platt/Temperature scaling, Excess AURC (`E-AURC`), exact two-sided McNemar paired tests, and 2,000-resample percentile bootstrap 95% CIs).
 11. `tests/test_11_statistical_rigor_v13.py` (Clopper-Pearson exact binomial bounds on zero-error cells, Benjamini-Hochberg FDR & Holm-Bonferroni FWER multiple-testing correction, Efron-Hastie BCa bootstrap, Gneiting-Raftery Murphy Brier decomposition, Geifman-El-Yaniv SGR risk-guaranteed coverage, blind 5-fold Venn-Abers pessimistic `p0` gating, Chihara-Hesterberg `(count+1)/(M+1)` exact-valid paired permutation tests, Kvam-Vidakovic tie-adjusted Wilcoxon signed-rank tests, and exact distribution-free order-statistic quantile CIs).
+12. `tests/test_12_open_weight_bench.py` (Open-weight `zoe-mode bench` runner, `EQ-15` top-logprob quotienting, `M x M` Blind-Spot Compatibility Matrix, heterogeneous MASEM jury vs. large solo model evaluator, and pre-registered `N = 200` stratified bluffing suite integrity).
+13. `tests/test_13_differential_entropy_handbook.py` (*Handbook of Differential Entropy* continuous layer-cake superlevel recovery, Vasicek finite-sample estimation & Counterexample F4 negative differential entropy vs. scale-invariant $\eta_{\text{Gauss}}$, Mixed-Gaussian bimodality $L(\alpha)$, Gaussian Mutual Information, and Eq. (6.53) Surrogate-Data Transfer Entropy).
 
 ## v1.3.1 Peer-Review Statistical Rigor, Resampling, & Blind Calibration Audit (`N=250`)
 

@@ -1,0 +1,55 @@
+{
+  "contract": "zoe-mode-differential-entropy-proofs/v3",
+  "source_monograph": "Michalowicz, Nichols & Bucholtz, Handbook of Differential Entropy (ISBN 9781466583177)",
+  "theorems": [
+    {
+      "theorem": "T1_continuous_layer_cake_differential_entropy",
+      "exponential_residual": "0",
+      "laplace_residual": "0",
+      "normal_residual": "0",
+      "normal_formula_nats": "log(2*E*pi*sigma**2)/2",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "theorem": "T2_counterexample_f4_scale_shift_vs_eta_gauss",
+      "scale_invariance_residual": "0",
+      "counterexample_f4_sigma": 0.01,
+      "counterexample_f4_diff_entropy_nats": -3.186232,
+      "counterexample_f4_diff_entropy_bits": -4.596761,
+      "counterexample_f4_eta_gauss": 1.0,
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "theorem": "T3_chapter5_gaussian_efficiency_ordering",
+      "exact_symbolic_ratios": {
+        "uniform": "sqrt(6)*exp(-1/2)/sqrt(pi)",
+        "laplace": "exp(1/2)/sqrt(pi)",
+        "exponential": "sqrt(2)*exp(1/2)/(2*sqrt(pi))",
+        "logistic": "sqrt(6)*exp(3/2)/(2*pi**(3/2))"
+      },
+      "numeric_eta_gauss": {
+        "normal": 1.0,
+        "logistic": 0.98574,
+        "laplace": 0.930191,
+        "uniform": 0.838211,
+        "exponential": 0.657745
+      },
+      "status": "PROVED_EXACT_ORDERING"
+    },
+    {
+      "theorem": "T4_mixed_gaussian_bimodality_L_alpha",
+      "L_at_zero_residual": "0",
+      "L_asymptotic_limit_bits": 1.0,
+      "eta_gauss_separated_limit": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "theorem": "T5_eq653_gaussian_tdte_nonnegativity_and_markov_zero",
+      "num_minus_den_square_identity_residual": "0",
+      "identity": "(1 - r_ii^2)(1 - r_tau^2) - D == (r_lag - r_ii * r_tau)^2 >= 0",
+      "uncoupled_te_residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    }
+  ],
+  "receipt_sha384": "41218b0387a67e1a848e4f011d423aea781dfe12331f909c01dcc6ccb2405697353fe632e76b490066f289e56b37e7d5"
+}

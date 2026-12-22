@@ -80,17 +80,38 @@ This logbook tracks every completed experiment, preserved negative control, acti
 
 ---
 
+## Completed Research Entry (Added During Active Entry 004 Run)
+
+### Entry 005 (v1.3.2) - Handbook of Differential Entropy (9781466583177) Symbolic Proofs & Live Arena Audit
+- **Date:** 2026-12-22
+- **Source Monograph:** Joseph V. Michalowicz, Jonathan M. Nichols & Frank Bucholtz, *Handbook of Differential Entropy* (CRC Press, ISBN `9781466583177`, `56/56` spine pages + `203/203` images ingested into private scratch outside public git repos).
+- **Question:** What happens when we lift Kloster's discrete Accessible Volume $A_\tau(p)$ and layer-cake integral $\mathcal{K}_\phi(p)$ into continuous differential entropy (`Table 2.3`, Ch. 4-5) and apply finite-sample Vasicek estimation (`Ch. 6.1`), Mixed-Gaussian bimodality $L(\alpha)$ (`Sec. 4.17`), Mutual Information (`Sec. 6.2`), and Surrogate-Data Transfer Entropy (`Sec. 6.3, Eq. 6.53`) directly to Zoe Mode and our live `N = 250` 3-family LLM arena?
+- **SymPy Zero-Residual Proofs (`proofs/verify_differential_entropy_upgrades_v3.py`, Receipt SHA-384 `41218b0387a67e1a...`):**
+  - `T1`: Continuous layer-cake superlevel integral $-\int_0^{\|p\|_\infty} (1 + \ln\tau) A_\tau^{\text{cont}}(p)\,d\tau$ recovers exact differential entropy for Exponential (`0` residual), Laplace (`0` residual), and Normal (`0` residual).
+  - `T2` (**Counterexample F4**): Coordinate rescaling (`Eq. 2.14`) drives narrow-Gaussian differential entropy negative (`sigma = 0.01 -> h = -3.186 nats`), whereas Chapter 5's dimensionless Gaussian efficiency $\eta_{\text{Gauss}}(X) = e^{h(X)} / (\sigma\sqrt{2\pi e}) \in (0, 1]$ is proven strictly scale-invariant (`0` residual).
+  - `T3`: Closed-form Chapter 5 ordering proven (`Normal 1.000 > Logistic 0.986 > Laplace 0.930 > Uniform 0.838 > Exponential 0.658`).
+  - `T4`: Section 4.17 Mixed-Gaussian excess $L(\alpha)$ verified from `L(0) = 0` (`0` residual) to `1.0` bit, with variance-normalized $\eta_{\text{Gauss}}(\alpha) \to 0$ as modes separate.
+  - `T5`: Section 6.3 `Eq. (6.53)` linearized Gaussian TDTE proven globally non-negative via the exact algebraic identity $(1 - r_{ii}^2)(1 - r_\tau^2) - D \equiv (r_{\text{lag}} - r_{ii} r_\tau)^2 \ge 0$ (`0` residual), vanishing iff Markov conditional independence holds.
+- **Live Empirical Findings on Real `N = 250` 3-Family Arena (`evidence/differential_entropy_live_arena_audit.json`):**
+  1. **Live Counterexample F4 on `gemma4:e2b`:** Log-odds differential entropy on `gemma4:e2b` went **strictly negative (`h = -1.220 bits`)** with **`eta_Gauss = 0.0284`** (`97.2%` below Gaussian efficiency), instantaneously exposing probability-ceiling saturation (`p1 -> 0.9999+` clipping), compared to `granite4:3b` (`h = +2.468 bits`, `eta_Gauss = 0.4465`) and `qwen3.5:4b` (`h = +2.684 bits`, `eta_Gauss = 0.7719`).
+  2. **Why Solo Models Bluff on Unanswerable Traps (Section 4.17 `L(alpha)`):** Measuring Answerable vs. Unanswerable Trap log-odds separation gave `unimodal_collapsed` on *every* solo model: `granite` (`alpha = 0.369`, `L = 0.0922` bits), `gemma` (`alpha = 0.422`, `L = 0.1179` bits), and `qwen4` (`alpha = 0.217`, `L = 0.0332` bits). Every single solo model collapses answerable and trap confidence into one overlapping basin (`< 0.12` of the `1.0` bit needed for clean separation).
+  3. **Lag-0 Cross-Family Mutual Information (`Sec. 6.2`):** Distinct model families share `0.388` to `0.557` bits of prompt-difficulty signal (`granite vs gemma: rho=+0.654, I=0.402 bits`; `granite vs qwen4: rho=+0.733, I=0.557 bits`; `gemma vs qwen4: rho=+0.645, I=0.388 bits`), leaving substantial independent architecture variance that heterogeneous MASEM exploits.
+  4. **Lag-1 Surrogate-Data Transfer Entropy Audit (`Sec. 6.3.2.1`, `1,000` circular surrogates):** Across all `6` ordered model pairs on independent prompts, **`0/6` survive BH FDR or Holm FWER** (`5/6` raw null `p = 0.27..0.70`; 1 raw block-order fluctuation `qwen4 -> granite` `TE = 0.051 bits`, `raw p = 0.034` drops to `BH q = 0.204`). By contrast, a coupled multi-turn cascade positive control fires overwhelmingly in the causal direction (`granite -> coupled`: **`TE = 1.4766 bits`, `p = 0.0010`**; reverse `coupled -> granite`: `TE = 0.0423 bits`, `p = 0.0639`, clean directional asymmetry).
+- **Artifacts:** [differential_entropy.py](src/zoe_mode/differential_entropy.py), [verify_differential_entropy_upgrades_v3.py](proofs/verify_differential_entropy_upgrades_v3.py), [test_13_differential_entropy_handbook.py](tests/test_13_differential_entropy_handbook.py), [differential_entropy_live_arena_audit.json](evidence/differential_entropy_live_arena_audit.json).
+
+---
+
 ## Planned Research Roadmap (Upcoming Entries)
 
-### Entry 005 (v1.5.0) - Free-Form Open-Ended Token-Stream White-Box Gating (`|V| >= 150,000`)
+### Entry 006 (v1.5.0) - Free-Form Open-Ended Token-Stream White-Box Gating (`|V| >= 150,000`)
 - **Status:** `PLANNED`
-- **Goal:** Move beyond 5-option MCQ into real free-form short-answer and code generation, evaluating token-by-token `A_tau(p)`, `Phi_4(p)`, `K_band(p)`, and Ibe first-passage stopping over full model vocabularies (`|V| >= 150,000`).
+- **Goal:** Move beyond 5-option MCQ into real free-form short-answer and code generation, evaluating token-by-token `A_tau(p)`, `Phi_4(p)`, `K_band(p)`, Ibe first-passage stopping, and Eq. (6.53) Transfer Entropy over full model vocabularies (`|V| >= 150,000`).
 - **Key Open Question (From Entry 001 Negative Control):** Does real free-form generation recover Spiegelman Negative-Binomial overdispersion (`VMR > 1`) in `A_tau(p)` that 5-option MCQ suppressed (`VMR = 0.4056`), and can first-passage gating halt fake citations or hallucinated numbers mid-sentence?
 
-### Entry 006 (v1.6.0) - Drop-In Local Protective Proxy (`zoe-mode proxy`)
+### Entry 007 (v1.6.0) - Drop-In Local Protective Proxy (`zoe-mode proxy`)
 - **Status:** `PLANNED`
-- **Goal:** Provide a zero-cloud-token loopback OpenAI-compatible proxy wrapping any local Ollama, `llama.cpp`, or vLLM server, returning calibrated Venn-Abers `[p0, p1]` confidence metadata, `A_tau` / `Phi_4` telemetry, and explicit advisory `ANSWER / GATHER_MORE / ABSTAIN` headers without taking unauthorized actions.
+- **Goal:** Provide a zero-cloud-token loopback OpenAI-compatible proxy wrapping any local Ollama, `llama.cpp`, or vLLM server, returning calibrated Venn-Abers `[p0, p1]` confidence metadata, `A_tau` / `Phi_4` / `eta_Gauss` telemetry, and explicit advisory `ANSWER / GATHER_MORE / ABSTAIN` headers without taking unauthorized actions.
 
-### Entry 007 (v1.7.0) - Multi-Turn Drift & Adaptive Conformal Inference (ACI)
+### Entry 008 (v1.7.0) - Multi-Turn Drift & Adaptive Conformal Inference (ACI)
 - **Status:** `PLANNED`
-- **Goal:** Evaluate long-horizon multi-turn conversations under distribution shift, testing whether online Adaptive Conformal Inference (`alpha_{t+1} = alpha_t + gamma * (alpha - err_t)`) preserves target risk bounds when prompt difficulty drifts dynamically.
+- **Goal:** Evaluate long-horizon multi-turn conversations under distribution shift, combining Eq. (6.53) Surrogate Transfer Entropy drift monitors with online Adaptive Conformal Inference (`alpha_{t+1} = alpha_t + gamma * (alpha - err_t)`) to preserve target risk bounds dynamically.

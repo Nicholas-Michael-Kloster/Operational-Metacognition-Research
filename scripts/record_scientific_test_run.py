@@ -238,6 +238,10 @@ def seal_sha384_sums() -> int:
             or rel.startswith(".git/")
             or "__pycache__" in rel
             or rel.endswith(".pyc")
+            or (
+                rel == "evidence/open_weight_6family_telemetry_v1.jsonl"
+                and not (REPO_ROOT / "evidence/open_weight_6family_leaderboard_v1.json").is_file()
+            )
         ):
             continue
         h = hashlib.sha384()
