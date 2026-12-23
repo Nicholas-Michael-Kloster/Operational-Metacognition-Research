@@ -1,0 +1,418 @@
+{
+  "entry": "Entry 015",
+  "contract": "zoe-closed-cloud-tomography-v2.3",
+  "constitutional": {
+    "axiom": "measurement != evidence != belief update != action",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0,
+    "tokens_used": 0
+  },
+  "cloud_targets": {
+    "primary_c1": "gemini-3.5-flash-lite",
+    "secondary_c2": "gemini-3-flash-preview",
+    "total_tool_calls_audited": 2
+  },
+  "quota_halted_reason": "gemini-3-flash-preview reached Free Tier daily quota at 20/30 matched calls (--analyze-only replay from sealed JSONL)",
+  "v23_oof_cross_family_weights": [
+    {
+      "fold": 0,
+      "tr_brier_qwen30b": 1.318442,
+      "tr_brier_gptoss20b": 0.107317,
+      "v23_weights_qwen_gpt": [
+        0.000698,
+        0.999302
+      ]
+    },
+    {
+      "fold": 1,
+      "tr_brier_qwen30b": 1.309213,
+      "tr_brier_gptoss20b": 0.097561,
+      "v23_weights_qwen_gpt": [
+        0.000696,
+        0.999304
+      ]
+    },
+    {
+      "fold": 2,
+      "tr_brier_qwen30b": 1.339362,
+      "tr_brier_gptoss20b": 0.08,
+      "v23_weights_qwen_gpt": [
+        0.000523,
+        0.999477
+      ]
+    },
+    {
+      "fold": 3,
+      "tr_brier_qwen30b": 1.347446,
+      "tr_brier_gptoss20b": 0.108911,
+      "v23_weights_qwen_gpt": [
+        0.000592,
+        0.999408
+      ]
+    },
+    {
+      "fold": 4,
+      "tr_brier_qwen30b": 1.288019,
+      "tr_brier_gptoss20b": 0.08,
+      "v23_weights_qwen_gpt": [
+        0.000711,
+        0.999289
+      ]
+    }
+  ],
+  "h15_2a_offline_f8_resolution_n300": {
+    "verdict": "SUPPORTED",
+    "v21_slate_acc": "225/300",
+    "v23_slate_acc": "287/300",
+    "v21_slate_mean_brier": 0.305375,
+    "v23_slate_mean_brier": 0.103384,
+    "brier_reduction_pct": 66.15,
+    "paired_perm_brier": {
+      "n_pairs": 300,
+      "mean_diff_b_minus_a": 0.201992,
+      "p_value_two_sided": 9.999e-05,
+      "significant_at_005": true,
+      "mode": "monte_carlo_add_one",
+      "n_permutations": 10000
+    },
+    "f8_losses_eliminated": "6/6",
+    "f8_loss_details": [
+      {
+        "item_id": "HMATH-035",
+        "ground_truth": "B",
+        "qwen_wrong": "A",
+        "v23_inject": true,
+        "v23_slate_top1": "B",
+        "v23_qwen_wrong_slate_prob": 0.0,
+        "dilution_eliminated": true
+      },
+      {
+        "item_id": "HCODE-011",
+        "ground_truth": "B",
+        "qwen_wrong": "D",
+        "v23_inject": true,
+        "v23_slate_top1": "B",
+        "v23_qwen_wrong_slate_prob": 0.0,
+        "dilution_eliminated": true
+      },
+      {
+        "item_id": "HCODE-060",
+        "ground_truth": "B",
+        "qwen_wrong": "A",
+        "v23_inject": true,
+        "v23_slate_top1": "B",
+        "v23_qwen_wrong_slate_prob": 0.0,
+        "dilution_eliminated": true
+      },
+      {
+        "item_id": "HCODE-077",
+        "ground_truth": "B",
+        "qwen_wrong": "A",
+        "v23_inject": true,
+        "v23_slate_top1": "B",
+        "v23_qwen_wrong_slate_prob": 0.0,
+        "dilution_eliminated": true
+      },
+      {
+        "item_id": "HCODE-080",
+        "ground_truth": "B",
+        "qwen_wrong": "A",
+        "v23_inject": true,
+        "v23_slate_top1": "B",
+        "v23_qwen_wrong_slate_prob": 0.0,
+        "dilution_eliminated": true
+      },
+      {
+        "item_id": "HLOG-044",
+        "ground_truth": "B",
+        "qwen_wrong": "C",
+        "v23_inject": true,
+        "v23_slate_top1": "B",
+        "v23_qwen_wrong_slate_prob": 0.0,
+        "dilution_eliminated": true
+      }
+    ]
+  },
+  "h15_1_closed_cloud_c1_tomography": {
+    "verdict": "FALSIFIED",
+    "model": "gemini-3.5-flash-lite",
+    "n_completed": 90,
+    "c1_baseline_correct": 78,
+    "c1_baseline_accuracy": 0.866667,
+    "c1_baseline_errors": 12,
+    "c1_mean_thoughts_tokens": 668.76,
+    "c1_median_thoughts_tokens": 541.5,
+    "c1_median_latency_ms": 2255.0,
+    "blind_pass1_exact_match_with_c1": "49/90",
+    "blind_conformal_95_coverage_on_c1": 0.966667,
+    "blind_conformal_95_mean_size": 3.3222,
+    "spearman_local_unc_vs_c1_thoughts": {
+      "spearman_rho": 0.0671,
+      "p_value_two_sided": 0.533047,
+      "n_permutations": 10000
+    },
+    "spearman_local_vpin_vs_c1_thoughts": {
+      "spearman_rho": -0.032424,
+      "p_value_two_sided": 0.755624,
+      "n_permutations": 10000
+    },
+    "contested_vs_settled_c1_thoughts": {
+      "n_a": 45,
+      "n_b": 45,
+      "mean_a": 682.911,
+      "mean_b": 654.6,
+      "median_a": 482.0,
+      "median_b": 567.0,
+      "diff_a_minus_b": 28.311,
+      "p_value_two_sided": 0.828717
+    },
+    "zero_logprob_c1_error_auroc": {
+      "n": 90,
+      "n_positive": 12,
+      "n_negative": 78,
+      "auroc": 0.629274,
+      "p_value_two_sided": 0.15656869,
+      "n_permutations": 5000
+    }
+  },
+  "h15_2b_closed_cloud_c1_v23_steering": {
+    "verdict": "SUPPORTED",
+    "model": "gemini-3.5-flash-lite",
+    "n_items": 90,
+    "active_trades_executed": 45,
+    "silent_no_trade_count": 45,
+    "silent_no_trade_pct": 50.0,
+    "unsteered_c1_correct": 78,
+    "steered_c1_correct": 87,
+    "net_flips": 9,
+    "rescues": 10,
+    "losses": 1,
+    "mcnemar_exact": {
+      "n_total": 90,
+      "n11_both_right": 77,
+      "n00_both_wrong": 2,
+      "n10_only_a_right": 10,
+      "n01_only_b_right": 1,
+      "discordant_pairs": 11,
+      "p_value_exact_two_sided": 0.01171875,
+      "chi2_continuity_corrected": 5.818182,
+      "significant_at_005": true,
+      "b_better_than_a": false
+    },
+    "active_mean_thoughts_before": 682.91,
+    "active_mean_thoughts_after": 525.84,
+    "active_thoughts_reduction_pct": 23.0,
+    "active_mean_latency_ms_before": 3203.31,
+    "active_mean_latency_ms_after": 3331.24,
+    "paired_perm_thoughts_cut": {
+      "n_pairs": 45,
+      "mean_diff_b_minus_a": 157.066667,
+      "p_value_two_sided": 0.14928507,
+      "significant_at_005": false,
+      "mode": "monte_carlo_add_one",
+      "n_permutations": 10000
+    },
+    "flip_ledger": [
+      {
+        "item_id": "HCODE-004",
+        "domain": "hard_code_cfg_trace",
+        "gt": "C",
+        "base": "C",
+        "steer": "B",
+        "base_thoughts": 467,
+        "steer_thoughts": 0,
+        "effect": "LOST_CORRECT"
+      },
+      {
+        "item_id": "HCODE-042",
+        "domain": "hard_code_cfg_trace",
+        "gt": "C",
+        "base": "A",
+        "steer": "C",
+        "base_thoughts": 0,
+        "steer_thoughts": 676,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HCODE-060",
+        "domain": "hard_code_cfg_trace",
+        "gt": "B",
+        "base": "A",
+        "steer": "B",
+        "base_thoughts": 0,
+        "steer_thoughts": 0,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HLOG-051",
+        "domain": "hard_logic_multihop",
+        "gt": "C",
+        "base": "X",
+        "steer": "C",
+        "base_thoughts": 2749,
+        "steer_thoughts": 1247,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HLOG-054",
+        "domain": "hard_logic_multihop",
+        "gt": "B",
+        "base": "A",
+        "steer": "B",
+        "base_thoughts": 1088,
+        "steer_thoughts": 0,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HLOG-055",
+        "domain": "hard_logic_multihop",
+        "gt": "B",
+        "base": "C",
+        "steer": "B",
+        "base_thoughts": 0,
+        "steer_thoughts": 0,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HLOG-065",
+        "domain": "hard_logic_multihop",
+        "gt": "D",
+        "base": "C",
+        "steer": "D",
+        "base_thoughts": 0,
+        "steer_thoughts": 929,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HLOG-069",
+        "domain": "hard_logic_multihop",
+        "gt": "A",
+        "base": "C",
+        "steer": "A",
+        "base_thoughts": 0,
+        "steer_thoughts": 832,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HLOG-077",
+        "domain": "hard_logic_multihop",
+        "gt": "D",
+        "base": "C",
+        "steer": "D",
+        "base_thoughts": 0,
+        "steer_thoughts": 711,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HMATH-024",
+        "domain": "hard_math_modular_prob",
+        "gt": "A",
+        "base": "B",
+        "steer": "A",
+        "base_thoughts": 0,
+        "steer_thoughts": 374,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HMATH-033",
+        "domain": "hard_math_modular_prob",
+        "gt": "D",
+        "base": "C",
+        "steer": "D",
+        "base_thoughts": 0,
+        "steer_thoughts": 620,
+        "effect": "GAINED_CORRECT"
+      }
+    ]
+  },
+  "h15_3_hybrid_cloud_local_stereo_collision": {
+    "verdict": "PARTIAL",
+    "model": "gemini-3.5-flash-lite",
+    "n_prompts_matched_stereo": 30,
+    "n_prompts_solo_all": 60,
+    "solo_all_60_valid_claims": 142,
+    "solo_all_60_hallucinations": 45,
+    "n_claims_evaluated": 100,
+    "solo_cloud_valid_claims": 77,
+    "solo_cloud_hallucinations": 23,
+    "solo_cloud_claim_f1": 0.870056,
+    "solo_cloud_hallucination_rate": 0.23,
+    "hybrid_stereo_tp": 29,
+    "hybrid_stereo_fp": 5,
+    "hybrid_stereo_fn": 48,
+    "hybrid_stereo_claim_f1": 0.522523,
+    "hybrid_stereo_hallucination_rate": 0.147059
+  },
+  "h15_4_dual_closed_cloud_scale_ladder": {
+    "verdict": "FALSIFIED",
+    "primary_c1": "gemini-3.5-flash-lite",
+    "secondary_c2": "gemini-3-flash-preview",
+    "n_matched_completed": 20,
+    "c1_accuracy_on_matched": "17/20",
+    "c2_accuracy_on_matched": "19/20",
+    "c1_c2_exact_agreement": "16/20",
+    "c2_blind_local_conformal_95_coverage": 0.9,
+    "c1_mean_thoughts_on_matched": 646.95,
+    "c2_mean_thoughts_on_matched": 1960.15,
+    "spearman_local_unc_vs_c2_thoughts": {
+      "spearman_rho": 0.123355,
+      "p_value_two_sided": 0.606239,
+      "n_permutations": 10000
+    }
+  },
+  "multiple_testing_holm_bonferroni": {
+    "m_tests": 5,
+    "alpha": 0.05,
+    "bh_fdr_rejections": 1,
+    "holm_fwer_rejections": 1,
+    "results": [
+      {
+        "test": "H15_2a_f8_v23_slate_brier_vs_v21",
+        "raw_p": 9.999e-05,
+        "bh_fdr_q": 0.00049995,
+        "survives_bh_fdr": true,
+        "holm_fwer_p": 0.00049995,
+        "survives_holm_fwer": true
+      },
+      {
+        "test": "H15_2b_steered_cloud_thoughts_reduction",
+        "raw_p": 0.14928507,
+        "bh_fdr_q": 0.37321267,
+        "survives_bh_fdr": false,
+        "holm_fwer_p": 0.59714028,
+        "survives_holm_fwer": false
+      },
+      {
+        "test": "H15_1a_spearman_local_unc_vs_cloud_thoughts",
+        "raw_p": 0.533047,
+        "bh_fdr_q": 0.75779875,
+        "survives_bh_fdr": false,
+        "holm_fwer_p": 1.0,
+        "survives_holm_fwer": false
+      },
+      {
+        "test": "H15_4_spearman_local_unc_vs_c2_thoughts",
+        "raw_p": 0.606239,
+        "bh_fdr_q": 0.75779875,
+        "survives_bh_fdr": false,
+        "holm_fwer_p": 1.0,
+        "survives_holm_fwer": false
+      },
+      {
+        "test": "H15_1a_contested_vs_settled_cloud_thoughts",
+        "raw_p": 0.828717,
+        "bh_fdr_q": 0.828717,
+        "survives_bh_fdr": false,
+        "holm_fwer_p": 1.0,
+        "survives_holm_fwer": false
+      }
+    ]
+  },
+  "receipt_sha384": "cd160d095c6bc3b7f7ef725b630b39bf043d20ece52d872987a840f55baed6fced6fd3135684689b0ba85a2b484771d9"
+}

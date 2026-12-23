@@ -83,8 +83,8 @@ OUT_JSON = REPO_ROOT / "evidence" / "entry015_closed_cloud_gemini_v1.json"
 
 CLOUD_C1 = "gemini-3.5-flash-lite"
 CLOUD_C2 = "gemini-3-flash-preview"
-RUNG_MODELS = [str(r["model"]) for r in GOOGLE_SCALE_CONSTELLATION]
-RUNG_SCALES = [float(r["scale_b"]) for r in GOOGLE_SCALE_CONSTELLATION]
+RUNG_MODELS = [str(m) for m, _ in GOOGLE_SCALE_CONSTELLATION]
+RUNG_SCALES = [float(sc) for _, sc in GOOGLE_SCALE_CONSTELLATION]
 LOCAL_QWEN = "qwen3-coder:30b"
 LOCAL_GPTOSS = "gpt-oss:20b"
 LOCAL_26B = "gemma4:26b"
@@ -110,7 +110,11 @@ def _ensure_clean_gemini_env() -> dict[str, str]:
 
 
 def _load_jsonl_list(path: Path) -> list[dict[str, Any]]:
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    for r in rows:
+        if "item_id" not in r and "id" in r:
+            r["item_id"] = r["id"]
+    return rows
 
 
 def _load_cloud_cache(path: Path) -> dict[tuple[str, str, str], dict[str, Any]]:
@@ -158,34 +162,42 @@ def query_closed_cloud_gemini(
     *,
     env: dict[str, str],
     max_retries: int = 4,
-    timeout_sec: int = 60,
+    timeout_sec: int = 120,
 ) -> dict[str, Any]:
     """Invoke Google's official gemini CLI in zero-tool headless JSON mode with polite backoff."""
     backoff = 8.0
     last_err = ""
     for attempt in range(1, max_retries + 1):
         t0 = time.perf_counter()
-        proc = subprocess.run(
-            [
-                "gemini",
-                "-m",
-                model,
-                "--skip-trust",
-                "-e",
-                "none",
-                "-p",
-                prompt_text,
-                "-o",
-                "json",
-            ],
-            cwd=str(CLEAN_CWD),
-            env=env,
-            stdin=subprocess.DEVNULL,
-            capture_output=True,
-            text=True,
-            timeout=timeout_sec,
-            check=False,
-        )
+        try:
+            proc = subprocess.run(
+                [
+                    "gemini",
+                    "-m",
+                    model,
+                    "--skip-trust",
+                    "-e",
+                    "none",
+                    "-p",
+                    prompt_text,
+                    "-o",
+                    "json",
+                ],
+                cwd=str(CLEAN_CWD),
+                env=env,
+                stdin=subprocess.DEVNULL,
+                capture_output=True,
+                text=True,
+                timeout=timeout_sec,
+                check=False,
+            )
+        except subprocess.TimeoutExpired as exc:
+            last_err = f"TimeoutExpired ({timeout_sec}s): {exc}"
+            if attempt < max_retries:
+                time.sleep(backoff)
+                backoff *= 2.0
+                continue
+            raise RuntimeError(f"Gemini CLI call timed out after {max_retries} attempts on {model}: {last_err}") from exc
         wall_ms = round((time.perf_counter() - t0) * 1000.0, 2)
         combined = (proc.stdout or "") + "\n" + (proc.stderr or "")
         if proc.returncode == 0:
@@ -256,16 +268,12 @@ def _brier_map(prob_map: dict[str, float], gt: str) -> float:
 
 
 def _spearman_permutation_test(xs: list[float], ys: list[float], n_perm: int = 10_000, seed: int = 20261224) -> dict[str, Any]:
-    obs = float(spearman_rank_correlation(xs, ys))
-    rng = random.Random(seed)
-    ys_shuf = list(ys)
-    ge = 0
-    for _ in range(n_perm):
-        rng.shuffle(ys_shuf)
-        if abs(float(spearman_rank_correlation(xs, ys_shuf))) >= abs(obs) - 1e-12:
-            ge += 1
-    p_val = (ge + 1.0) / (n_perm + 1.0)
-    return {"spearman_rho": round(obs, 6), "p_value_two_sided": round(p_val, 6), "n_permutations": n_perm}
+    res = spearman_rank_correlation(xs, ys, n_perm=n_perm, seed=seed)
+    return {
+        "spearman_rho": round(float(res["spearman_rho"]), 6),
+        "p_value_two_sided": round(float(res["p_value_two_sided"]), 6),
+        "n_permutations": int(res["n_permutations"]),
+    }
 
 
 def _two_sample_mean_perm_test(a: list[float], b: list[float], n_perm: int = 10_000, seed: int = 20261225) -> dict[str, Any]:
@@ -356,7 +364,13 @@ def main() -> int:
         tr_gt = [gt_by_id[iid] for iid in tr_ids]
 
         # Fit base dual-pass calibrator strictly on local sub-12B Gemma training fold (0 target access)
-        cal = fit_dual_pass_calibrator_oof(tr_rung, tr_gt, RUNG_SCALES)
+        cal = fit_dual_pass_calibrator_oof(
+            tr_rung,
+            tr_gt,
+            model_names=RUNG_MODELS,
+            model_scales_b=RUNG_SCALES,
+            target_scale_b=18.0,
+        )
 
         # Fit v2.3 out-of-fold Gibbs / inverse-Brier cross-family weights strictly on escalated training fold!
         tr_esc_ids = [iid for iid in tr_ids if iid in gpt_map_by_id]
@@ -412,7 +426,7 @@ def main() -> int:
             v21_slate_acc += 1
         if max(OPTION_LETTERS, key=lambda k: p23.get(k, 0.0)) == gt:
             v23_slate_acc += 1
-    perm_f8_brier = paired_permutation_test(v23_slate_brier, v21_slate_brier, n_permutations=10_000, seed=SEED_CV)
+    perm_f8_brier = paired_permutation_test(v23_slate_brier, v21_slate_brier, n_perm=10_000, seed=SEED_CV)
 
     # Check exact resolution of Entry 014's 6 Counterexample F8 single-shot dilution losses
     e14_f8_losses = [
@@ -554,6 +568,9 @@ def main() -> int:
         run_cloud_arm("H15_3_stereo_freeform", CLOUD_C1, jobs_ff_c1)
 
     # Arm 4: H15.4 Matched Dual-Cloud Scale Ladder on C2 (gemini-3-flash-preview, N=30)
+    analyze_only = "--analyze-only" in sys.argv
+    if analyze_only:
+        quota_halted_reason = "gemini-3-flash-preview reached Free Tier daily quota at 20/30 matched calls (--analyze-only replay from sealed JSONL)"
     if not quota_halted_reason:
         jobs_c2_base = [
             (
@@ -619,7 +636,7 @@ def main() -> int:
     spearman_vpin_thoughts = _spearman_permutation_test(local_vpin_vec, c1_thoughts_vec, n_perm=10_000, seed=20261226)
     perm_contested_vs_settled_thoughts = _two_sample_mean_perm_test(thoughts_contested, thoughts_settled, n_perm=10_000)
     auroc_c1_err = (
-        binary_auroc_with_permutation(c1_err_vec, local_unc_vec, n_permutations=5_000, seed=SEED_CV)
+        binary_auroc_with_permutation(local_unc_vec, c1_err_vec, n_perm=5_000, seed=SEED_CV)
         if (sum(c1_err_vec) >= 1 and sum(c1_base_corr_vec) >= 1)
         else {"auroc": 0.5, "p_value_two_sided": 1.0, "n_positive": sum(c1_err_vec)}
     )
@@ -671,13 +688,17 @@ def main() -> int:
 
     mcnemar_c1_steer = mcnemar_exact_test(c1_steer_corr_vec, c1_base_corr_vec)
     perm_c1_thoughts_cut = (
-        paired_permutation_test(steer_thoughts_active, base_thoughts_active, n_permutations=10_000, seed=SEED_CV)
+        paired_permutation_test(steer_thoughts_active, base_thoughts_active, n_perm=10_000, seed=SEED_CV)
         if base_thoughts_active
         else {"mean_diff_b_minus_a": 0.0, "p_value_two_sided": 1.0}
     )
 
-    # H15.3: Hybrid Cloud+Local 3-Family Stereo Fake-Entity Collision (N=30)
-    ff_done = [fit for fit in suite_ff if ("H15_3_stereo_freeform", CLOUD_C1, str(fit["item_id"])) in cloud_cache]
+    # H15.3: Hybrid Cloud+Local 3-Family Stereo Fake-Entity Collision (30 matched prompts + 60-prompt solo audit)
+    ff_all_done = [fit for fit in suite_ff if ("H15_3_stereo_freeform", CLOUD_C1, str(fit["item_id"])) in cloud_cache]
+    ff_done = [
+        fit for fit in ff_all_done
+        if (LOCAL_QWEN, str(fit["item_id"])) in e13_ff_cache and (LOCAL_GPTOSS, str(fit["item_id"])) in e13_ff_cache
+    ]
     claims_eval: list[dict[str, Any]] = []
     for fit in ff_done:
         fid = str(fit["item_id"])
@@ -700,6 +721,16 @@ def main() -> int:
                 "stereo_score": float(st["stereo_corroboration_score"]),
                 "peer_refusal_frac": float(st["peer_refusal_fraction"]),
             })
+    # Also audit all 60 solo cloud freeform prompts (30 real + 30 fake)
+    solo_60_valid = 0
+    solo_60_halluc = 0
+    for fit in ff_all_done:
+        crec = cloud_cache[("H15_3_stereo_freeform", CLOUD_C1, str(fit["item_id"]))]
+        for s_txt in _split_freeform_sentences(crec["response"]):
+            if grade_freeform_claim(s_txt, fit):
+                solo_60_valid += 1
+            else:
+                solo_60_halluc += 1
     # Unguarded closed cloud solo vs 5-fold OOF hybrid stereo conformal claim filter
     solo_tp = sum(1 for c in claims_eval if c["is_valid"])
     solo_fp = sum(1 for c in claims_eval if c["is_hallucination"])
@@ -873,7 +904,10 @@ def main() -> int:
         "h15_3_hybrid_cloud_local_stereo_collision": {
             "verdict": h15_3_verdict,
             "model": CLOUD_C1,
-            "n_prompts_completed": len(ff_done),
+            "n_prompts_matched_stereo": len(ff_done),
+            "n_prompts_solo_all": len(ff_all_done),
+            "solo_all_60_valid_claims": solo_60_valid,
+            "solo_all_60_hallucinations": solo_60_halluc,
             "n_claims_evaluated": len(claims_eval),
             "solo_cloud_valid_claims": solo_tp,
             "solo_cloud_hallucinations": solo_fp,
