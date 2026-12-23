@@ -1,0 +1,331 @@
+{
+  "entry": "Entry 016",
+  "contract": "zoe-zero-lineage-transfer-v2.4",
+  "constitutional": {
+    "axiom": "measurement != evidence != belief update != action",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0,
+    "tokens_used": 0
+  },
+  "slice_n": 90,
+  "slice_seed": 20261224,
+  "h16_1_zero_lineage_qwen3_coder_30b": {
+    "verdict": "SUPPORTED",
+    "label": "Z1_Alibaba_SparseMoE_30B_ZeroQwenRouter",
+    "model": "qwen3-coder:30b",
+    "n_items": 90,
+    "baseline_correct": 40,
+    "baseline_accuracy": 0.444444,
+    "steered_correct": 55,
+    "steered_accuracy": 0.611111,
+    "net_gain": 15,
+    "rescues": 15,
+    "losses": 0,
+    "active_trades": 45,
+    "silent_no_trade_count": 45,
+    "silent_no_trade_pct": 50.0,
+    "mean_brier_before": 1.030551,
+    "mean_brier_after": 0.713024,
+    "brier_reduction_pct": 30.81,
+    "blind_conformal_95_coverage": 0.844444,
+    "blind_local_error_auroc": {
+      "n": 90,
+      "n_positive": 50,
+      "n_negative": 40,
+      "auroc": 0.525,
+      "p_value_two_sided": 0.69506099,
+      "n_permutations": 5000
+    },
+    "mcnemar_exact": {
+      "n_total": 90,
+      "n11_both_right": 40,
+      "n00_both_wrong": 35,
+      "n10_only_a_right": 15,
+      "n01_only_b_right": 0,
+      "discordant_pairs": 15,
+      "p_value_exact_two_sided": 6.104e-05,
+      "chi2_continuity_corrected": 13.066667,
+      "significant_at_005": true,
+      "b_better_than_a": false
+    },
+    "paired_perm_brier": {
+      "n_pairs": 90,
+      "mean_diff_b_minus_a": 0.317527,
+      "p_value_two_sided": 9.999e-05,
+      "significant_at_005": true,
+      "mode": "monte_carlo_add_one",
+      "n_permutations": 10000
+    },
+    "p16_1_odds_audit": {
+      "rho_err": 0.688889,
+      "r_rescue": 0.483871,
+      "delta_hurt": 0.0,
+      "odds_lhs": 2.214286,
+      "odds_rhs": 0.0,
+      "satisfied": true
+    }
+  },
+  "h16_2_zero_lineage_ministral_8b": {
+    "verdict": "SUPPORTED",
+    "label": "Z2_Mistral_Dense_8B",
+    "model": "ministral-3:8b",
+    "n_items": 90,
+    "baseline_correct": 32,
+    "baseline_accuracy": 0.355556,
+    "steered_correct": 56,
+    "steered_accuracy": 0.622222,
+    "net_gain": 24,
+    "rescues": 24,
+    "losses": 0,
+    "active_trades": 45,
+    "silent_no_trade_count": 45,
+    "silent_no_trade_pct": 50.0,
+    "mean_brier_before": 0.728313,
+    "mean_brier_after": 0.453873,
+    "brier_reduction_pct": 37.68,
+    "blind_conformal_95_coverage": 0.844444,
+    "blind_local_error_auroc": {
+      "n": 90,
+      "n_positive": 58,
+      "n_negative": 32,
+      "auroc": 0.482759,
+      "p_value_two_sided": 0.78864227,
+      "n_permutations": 5000
+    },
+    "mcnemar_exact": {
+      "n_total": 90,
+      "n11_both_right": 32,
+      "n00_both_wrong": 34,
+      "n10_only_a_right": 24,
+      "n01_only_b_right": 0,
+      "discordant_pairs": 24,
+      "p_value_exact_two_sided": 1.2e-07,
+      "chi2_continuity_corrected": 22.041667,
+      "significant_at_005": true,
+      "b_better_than_a": false
+    },
+    "paired_perm_brier": {
+      "n_pairs": 90,
+      "mean_diff_b_minus_a": 0.27444,
+      "p_value_two_sided": 9.999e-05,
+      "significant_at_005": true,
+      "mode": "monte_carlo_add_one",
+      "n_permutations": 10000
+    },
+    "p16_1_odds_audit": {
+      "rho_err": 0.777778,
+      "r_rescue": 0.685714,
+      "delta_hurt": 0.0,
+      "odds_lhs": 3.5,
+      "odds_rhs": 0.0,
+      "satisfied": true
+    }
+  },
+  "h16_3_zero_lineage_nemotron_mamba_4b": {
+    "verdict": "SUPPORTED",
+    "label": "Z3_NVIDIA_Mamba2_SSM_Hybrid_4B",
+    "model": "nemotron-3-nano:4b",
+    "n_items": 90,
+    "baseline_correct": 42,
+    "baseline_accuracy": 0.466667,
+    "steered_correct": 60,
+    "steered_accuracy": 0.666667,
+    "net_gain": 18,
+    "rescues": 18,
+    "losses": 0,
+    "active_trades": 45,
+    "silent_no_trade_count": 45,
+    "silent_no_trade_pct": 50.0,
+    "mean_brier_before": 0.629058,
+    "mean_brier_after": 0.484591,
+    "brier_reduction_pct": 22.97,
+    "blind_conformal_95_coverage": 0.944444,
+    "blind_local_error_auroc": {
+      "n": 90,
+      "n_positive": 48,
+      "n_negative": 42,
+      "auroc": 0.412202,
+      "p_value_two_sided": 0.15876825,
+      "n_permutations": 5000
+    },
+    "mcnemar_exact": {
+      "n_total": 90,
+      "n11_both_right": 42,
+      "n00_both_wrong": 30,
+      "n10_only_a_right": 18,
+      "n01_only_b_right": 0,
+      "discordant_pairs": 18,
+      "p_value_exact_two_sided": 7.63e-06,
+      "chi2_continuity_corrected": 16.055556,
+      "significant_at_005": true,
+      "b_better_than_a": false
+    },
+    "paired_perm_brier": {
+      "n_pairs": 90,
+      "mean_diff_b_minus_a": 0.144467,
+      "p_value_two_sided": 9.999e-05,
+      "significant_at_005": true,
+      "mode": "monte_carlo_add_one",
+      "n_permutations": 10000
+    },
+    "p16_1_odds_audit": {
+      "rho_err": 0.777778,
+      "r_rescue": 0.514286,
+      "delta_hurt": 0.0,
+      "odds_lhs": 3.5,
+      "odds_rhs": 0.0,
+      "satisfied": true
+    }
+  },
+  "h16_4_live_v23_vs_v21_gemma26b_head_to_head": {
+    "verdict": "SUPPORTED",
+    "v23_live": {
+      "label": "G1_Google_Gemma4_26B_Live_v23",
+      "model": "gemma4:26b",
+      "n_items": 90,
+      "baseline_correct": 53,
+      "baseline_accuracy": 0.588889,
+      "steered_correct": 73,
+      "steered_accuracy": 0.811111,
+      "net_gain": 20,
+      "rescues": 23,
+      "losses": 3,
+      "active_trades": 45,
+      "silent_no_trade_count": 45,
+      "silent_no_trade_pct": 50.0,
+      "mean_brier_before": 0.71069,
+      "mean_brier_after": 0.329736,
+      "brier_reduction_pct": 53.6,
+      "blind_conformal_95_coverage": 0.966667,
+      "blind_local_error_auroc": {
+        "n": 90,
+        "n_positive": 37,
+        "n_negative": 53,
+        "auroc": 0.462009,
+        "p_value_two_sided": 0.54229154,
+        "n_permutations": 5000
+      },
+      "mcnemar_exact": {
+        "n_total": 90,
+        "n11_both_right": 50,
+        "n00_both_wrong": 14,
+        "n10_only_a_right": 23,
+        "n01_only_b_right": 3,
+        "discordant_pairs": 26,
+        "p_value_exact_two_sided": 8.798e-05,
+        "chi2_continuity_corrected": 13.884615,
+        "significant_at_005": true,
+        "b_better_than_a": false
+      },
+      "paired_perm_brier": {
+        "n_pairs": 90,
+        "mean_diff_b_minus_a": 0.380954,
+        "p_value_two_sided": 9.999e-05,
+        "significant_at_005": true,
+        "mode": "monte_carlo_add_one",
+        "n_permutations": 10000
+      },
+      "p16_1_odds_audit": {
+        "rho_err": 0.666667,
+        "r_rescue": 0.766667,
+        "delta_hurt": 0.2,
+        "odds_lhs": 2.0,
+        "odds_rhs": 0.26087,
+        "satisfied": true
+      }
+    },
+    "v21_live_on_same_90": {
+      "correct": 68,
+      "accuracy": 0.755556,
+      "active_trades": 62,
+      "silent_no_trade_pct": 31.11,
+      "rescues": 18,
+      "losses": 3,
+      "mean_brier": 0.438202
+    },
+    "mcnemar_v23_vs_v21": {
+      "n_total": 90,
+      "n11_both_right": 64,
+      "n00_both_wrong": 13,
+      "n10_only_a_right": 9,
+      "n01_only_b_right": 4,
+      "discordant_pairs": 13,
+      "p_value_exact_two_sided": 0.2668457,
+      "chi2_continuity_corrected": 1.230769,
+      "significant_at_005": false,
+      "b_better_than_a": false
+    },
+    "paired_perm_brier_v23_vs_v21": {
+      "n_pairs": 90,
+      "mean_diff_b_minus_a": 0.108466,
+      "p_value_two_sided": 0.07589241,
+      "significant_at_005": false,
+      "mode": "monte_carlo_add_one",
+      "n_permutations": 10000
+    }
+  },
+  "multiple_testing_holm_bonferroni": {
+    "m_tests": 6,
+    "alpha": 0.05,
+    "bh_fdr_rejections": 6,
+    "holm_fwer_rejections": 6,
+    "results": [
+      {
+        "test": "H16_2_mistral8b_mcnemar",
+        "raw_p": 1.2e-07,
+        "bh_fdr_q": 7.2e-07,
+        "survives_bh_fdr": true,
+        "holm_fwer_p": 7.2e-07,
+        "survives_holm_fwer": true
+      },
+      {
+        "test": "H16_3_mamba4b_mcnemar",
+        "raw_p": 7.63e-06,
+        "bh_fdr_q": 2.289e-05,
+        "survives_bh_fdr": true,
+        "holm_fwer_p": 3.815e-05,
+        "survives_holm_fwer": true
+      },
+      {
+        "test": "H16_1_qwen30b_mcnemar",
+        "raw_p": 6.104e-05,
+        "bh_fdr_q": 9.999e-05,
+        "survives_bh_fdr": true,
+        "holm_fwer_p": 0.00024416,
+        "survives_holm_fwer": true
+      },
+      {
+        "test": "H16_1_qwen30b_brier",
+        "raw_p": 9.999e-05,
+        "bh_fdr_q": 9.999e-05,
+        "survives_bh_fdr": true,
+        "holm_fwer_p": 0.00029997,
+        "survives_holm_fwer": true
+      },
+      {
+        "test": "H16_2_mistral8b_brier",
+        "raw_p": 9.999e-05,
+        "bh_fdr_q": 9.999e-05,
+        "survives_bh_fdr": true,
+        "holm_fwer_p": 0.00029997,
+        "survives_holm_fwer": true
+      },
+      {
+        "test": "H16_3_mamba4b_brier",
+        "raw_p": 9.999e-05,
+        "bh_fdr_q": 9.999e-05,
+        "survives_bh_fdr": true,
+        "holm_fwer_p": 0.00029997,
+        "survives_holm_fwer": true
+      }
+    ]
+  },
+  "ollama_models_left_in_ram_at_exit": [],
+  "receipt_sha384": "c139009bd08ab245092de5de750344a188e68f9146ed519243aafcd9920274ea5c9667bc84d315850f44c74152e6f80c"
+}
