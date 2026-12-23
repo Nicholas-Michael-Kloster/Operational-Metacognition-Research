@@ -148,6 +148,15 @@ from .google_constellation import (
     predict_constellation_choice_geometry,
     steer_whitebox_preselection_bandpass,
 )
+from .code_steering_v1 import (
+    build_naive_code_dump_prompt,
+    build_open_ended_code_steering_prompt,
+    evaluate_open_ended_code_committee,
+    execute_code_in_sandbox,
+    extract_python_code,
+    grade_code_solution,
+    static_ast_safety_check,
+)
 from .zoe_bandpass_market_router_v1 import (
     BANDPASS_MARKET_CONTRACT,
     HawkesCusumCircuitBreaker,
@@ -310,4 +319,11 @@ __all__ = [
     "thm15_kloster_jensen_dk",
     "vovk_split_conformal_calibrate",
     "vovk_split_conformal_predict",
+    "build_naive_code_dump_prompt",
+    "build_open_ended_code_steering_prompt",
+    "evaluate_open_ended_code_committee",
+    "execute_code_in_sandbox",
+    "extract_python_code",
+    "grade_code_solution",
+    "static_ast_safety_check",
 ]

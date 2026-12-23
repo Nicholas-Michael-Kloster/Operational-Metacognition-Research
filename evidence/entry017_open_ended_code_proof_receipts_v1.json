@@ -1,0 +1,43 @@
+{
+  "entry": "Entry 017",
+  "contract": "zoe-open-ended-code-steering-proofs-v2.5",
+  "all_zero_residual_verified": true,
+  "theorems": [
+    {
+      "id": "P17.1",
+      "title": "Behavioral Equivalence Quotient (EQ-15_code) Exponential Separation & Unanimity",
+      "verified": true,
+      "false_agreement_limit": "0",
+      "dk_two_cluster_residual": "0",
+      "dk_settled_unanimity_residual": "0"
+    },
+    {
+      "id": "P17.2",
+      "title": "Exact Super-Additive Synergy Condition (Steered Target > max(Target, Helper))",
+      "verified": true,
+      "excess_over_target_residual": "0",
+      "excess_over_helper_residual": "0",
+      "symmetric_zero_harm_synergy_residual": "0"
+    },
+    {
+      "id": "P17.3",
+      "title": "Multi-Provider Zero-Lineage Split-Conformal Coverage Margin",
+      "verified": true,
+      "rank_bound_residual": "0",
+      "multi_provider_mixture_residual": "0"
+    }
+  ],
+  "constitutional": {
+    "axiom": "measurement != evidence != belief update != action",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0,
+    "tokens_used": 0
+  },
+  "receipt_sha384": "8b12ec6915e02e32caf46964bcc72cdb33ffa150967ba3417129246db84910f3cc5828c310472154d820f0e75bea2bdf"
+}
