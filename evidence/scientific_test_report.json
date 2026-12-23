@@ -1,7 +1,7 @@
 {
   "contract": "zoe-mode-scientific-test-report/v1",
   "engine_version": "1.1.0",
-  "timestamp_utc": "2026-12-23T02:59:46Z",
+  "timestamp_utc": "2026-12-23T11:00:00Z",
   "environment": {
     "python_version": "3.14.4",
     "platform": "Linux-7.0.0-56-generic-x86_64-with-glibc2.43",
@@ -20,16 +20,16 @@
     "tokens_used": 0
   },
   "summary": {
-    "total_tests": 137,
-    "passed": 137,
+    "total_tests": 140,
+    "passed": 140,
     "failed": 0,
     "skipped": 0,
     "pass_rate_pct": 100.0,
-    "total_duration_ms": 8795.29
+    "total_duration_ms": 6882.32
   },
   "phase_diagram_sweep_sha384": "515b60b1ebf594403ca907440bd553b58007c9d52b6efa095d0ca07280d67f3d5e654837b6cfada9fc73bc5fe3e1f6e5",
   "sympy_proof_receipt_sha384": "86e585c2853eeaf193ab3f908ef05de31e26bb96a510454a7d3e864389f2514c203c13facd5c4c3ce47afb537f760a7e",
   "four_book_v2_proof_receipt_sha384": "4f84a2add968365fc148e6bb732f0d4af589d88d59af4814814a687a1ec4f96b57c6b738a64507a4dee535a5d3ce3157",
   "live_local_llm_probes": [],
-  "report_sha384": "7c2a113b191fcec89f4fd979f0e20b7021738548513cf56f70bbf406ac9bd002f8924e330db91ffd7c912ff855937327"
+  "report_sha384": "b71849148fe39af5fcdf6593b1051fd28892c199d20c7a3761bd9ca08ade28510efd1d5299e879c9885c6893446dfad2"
 }

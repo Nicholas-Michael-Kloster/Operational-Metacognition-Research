@@ -598,7 +598,7 @@ def main() -> int:
         "H14_4_cross_orth_26b_error_auroc": float(auroc_cross_orth["p_value_two_sided"]),
     }
     mtc = multiple_testing_correction(p_family, alpha=0.05)
-    holm_p = {k: float(mtc["results"][k]["holm_adjusted_p"]) for k in p_family}
+    holm_p = {str(row["test"]): float(row["holm_fwer_p"]) for row in mtc["results"]}
 
     # Strict Pre-Registered Verdicts (Zero Goalpost Moving!)
     h14_1_mcnemar_ok = net_cross_gain > 0 and holm_p["H14_1_mcnemar_upward_steering_acc"] < 0.05

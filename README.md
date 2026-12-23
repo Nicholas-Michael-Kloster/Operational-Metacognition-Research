@@ -1,8 +1,8 @@
-# Operational Metacognition Research (`zoe-mode` v2.1.0)
+# Operational Metacognition Research (`zoe-mode` v2.2.0)
 
-`Operational-Metacognition-Research` (`zoe-mode` v2.1.0) measures when language-model token distributions remain unsettled, uncalibrated, or tainted before an AI system commits to an answer or external action.
+`Operational-Metacognition-Research` (`zoe-mode` v2.2.0) measures when language-model token distributions remain unsettled, uncalibrated, or tainted before an AI system commits to an answer or external action, and routes or steers frozen black-box targets at inference time with finite-sample conformal guarantees.
 
-`zoe-mode` provides a zero-dependency Python 3 library, CLI self-observer, open-weight white-box benchmarking harness, and drop-in local OpenAI-compatible protective HTTP proxy (`zoe-mode proxy`). Across 13 pre-registered experimental entries (`v1.0.0` through `v2.1.0`), the repository synthesizes 31 statistical, stochastic, optimization, market-microstructure, multimodal-fusion, and computer-vision books, proves 38 `SymPy` theorems to zero symbolic residual, preserves 7 formal counterexamples (`F1`-`F7`), and records empirical telemetry across 15 local open-weight models from 8 vendor families (`270M` to `30.5B` parameters) under one constitutional firewall:
+`zoe-mode` provides a zero-dependency Python 3 library, CLI self-observer, open-weight white-box benchmarking harness, and drop-in local OpenAI-compatible protective HTTP proxy (`zoe-mode proxy`). Across 14 pre-registered experimental entries (`v1.0.0` through `v2.2.0`), the repository synthesizes 31 statistical, stochastic, optimization, market-microstructure, multimodal-fusion, and computer-vision books, proves 41 `SymPy` theorems to zero symbolic residual, preserves 8 formal counterexamples (`F1`-`F8`), and records empirical telemetry across 15 local open-weight models from 8 vendor families (`270M` to `30.5B` parameters) under one constitutional firewall:
 
 ```text
 measurement != evidence != belief update != action
@@ -12,21 +12,90 @@ measurement != evidence != belief update != action
 | :--- | :--- | :--- |
 | **Unified v2.1.0 Technical Report (PDF)** | [report/operational_metacognition_and_epistemic_re_v2.pdf](report/operational_metacognition_and_epistemic_re_v2.pdf) | Zero-warning PDF covering Entries `001`-`013`, 31-book operator map, Dual-Pass `BandpassSlate` x Market Microstructure, and simultaneous stereo collision. |
 | **Foundational v1.0.0 Synthesis (PDF)** | [report/five_book_operational_metacognition_synthesis_v1.pdf](report/five_book_operational_metacognition_synthesis_v1.pdf) | Initial 5-book synthesis and `N = 250` 3-family white-box ablation report. |
-| **Pre-Registered Research Logbook** | [RESEARCH_LOGBOOK.md](RESEARCH_LOGBOOK.md) | Complete chronological logbook of Entries `001`-`013`, pre-registered hypotheses, tables, flip ledgers, and preserved negative controls. |
+| **Pre-Registered Research Logbook** | [RESEARCH_LOGBOOK.md](RESEARCH_LOGBOOK.md) | Complete chronological logbook of Entries `001`-`014`, pre-registered hypotheses, tables, flip ledgers, and preserved negative controls. |
 | **Reproducibility Protocol** | [REPRODUCIBILITY.md](REPRODUCIBILITY.md) | Exact one-command offline reproduction, seed controls, `keep_alive=0` RAM discipline, and LaTeX build commands. |
 | **Constitutional Invariants** | [CONSTITUTION.md](CONSTITUTION.md) | Non-clinical, advisory-only computational research guardrails (`external_actions = 0`). |
 | **Cryptographic Seal (`SHA-384`)** | [SHA384SUMS.txt](SHA384SUMS.txt) | Full-repository SHA-384 manifest verifiable via `sha384sum -c SHA384SUMS.txt`. |
 
 ---
 
-## 1. Plain-English & Scientific Scorecard (`Entries 001-013`)
+## 1. Plain-English & Scientific Scorecard (`Entries 001-014`)
 
-Every experiment in this repository pre-registers its exact hypotheses, fixed thresholds, model roster, and falsification rules in [RESEARCH_LOGBOOK.md](RESEARCH_LOGBOOK.md) prior to execution. Both verified capabilities and falsified conjectures remain permanently sealed on disk.
+This system sits at the intersection of three established ML fields: **LLM Cascading / Selective Multi-Model Routing**, **Black-Box Uncertainty Quantification & Conformal Risk Control**, and **Inference-Time (Prompt-Level) Steering** (guiding frozen targets externally with zero weight edits). Every experiment pre-registers its exact hypotheses, fixed thresholds, model roster, and falsification rules in [RESEARCH_LOGBOOK.md](RESEARCH_LOGBOOK.md) prior to execution. Both verified capabilities and falsified conjectures remain permanently sealed on disk.
+
+```text
+================================================================================
+   SIGNIFICANT FINDINGS: OPERATIONAL METACOGNITION x ABLATION x BANDPASS-SLATE
+================================================================================
+
+  1. BLACK-BOX X-RAY WITH ZERO TARGET LOGPROBS (Entry 013, Holm p = 0.0004)
+  ----------------------------------------------------------------------------
+  Problem : Closed APIs hide token probabilities (logprobs).
+  Result  : Small local 1B-12B models read a hidden 26B model from outside:
+
+    Predict hidden 26B errors      [###################.] 99.17% AUROC
+    Catch hidden runner-up choice  [###################.] 96.50% (1.15 avg opts)
+    Detect hidden guardrail clamp  [###################.] 96.53% AUROC (0% FP)
+    Blind #1 match vs solo 12B     186/200 (93.0%) > 185/200 (92.5%) [-53.9% L2]
+
+
+  2. STEREO VISION BREAKS FAKE-ENTITY BLINDNESS (Entry 013, Holm p = 0.000008)
+  ----------------------------------------------------------------------------
+  Problem : One LLM checking itself trusts its own fluent fake CVEs/theorems.
+  Result  : Running 3 distinct families simultaneously exposes fake entities:
+
+    Solo 26B Self-Check (Mono)     [############........] F1 = 0.602 (44.4% rec)
+    3-Family Stereo Collision      [##################..] F1 = 0.881 (82.5% rec)
+    (Gemma 26B + Qwen 30B + GPT-OSS 20B)  ->  24 wins vs 1 loss | 5.45% error
+
+
+  3. ABLATION TAINT FIREWALL KILLS MULTI-TURN SNOWBALLS (Entries 010-013)
+  ----------------------------------------------------------------------------
+  Problem : Once an LLM lies on Turn 1, it compounds the lie 88%-100% on T2-T3.
+  Result  : Dominator CLR taint quarantine + Hawkes/CUSUM early circuit breaker:
+
+    Granite 3B  : 100.0% latch  --->  -83.3% snowballs cut  (0.13 ms router CPU)
+    Gemma E4B   :  87.5% latch  --->  -85.7% snowballs cut  (0.65 ms WAL cache)
+    Qwen 4B     :  90.0% latch  ---> -100.0% snowballs cut  (10/10 tamper block)
+
+
+  4. HIGH-POWER UPWARD STEERING OF 26B (Entry 013 -> SEALED Entry 014 SUPPORTED)
+  ----------------------------------------------------------------------------
+  Problem : Small helper hints usually distract a stronger model backward.
+
+    Naive Static Hints (Entry 012)  : 93.1% ---> 91.5%  (-2 answers LOST)
+    Bandpass + No-Trade (Entry 013) : 93.1% ---> 96.2%  (+4 rescued, 0 LOST!)
+                                      ^ Silent on 78.5% (p = 0.0794; 9 errors)
+
+    ENTRY 014 (N = 300 Hard Math/Code-CFG/Logic, Pre-Registered, Frozen v2.1):
+      H14.2 Control (1B-12B same-fam): 53.7% ---> 53.3% (-1 net: 9 wins / 10 loss)
+      H14.1 Cross-Family Steering    : 53.7% ---> 70.7% (+51 net: 58 wins / 7 loss)
+                                       ^ Exact McNemar p = 4.27e-11 (Holm <= 2.14e-10)
+                                       ^ Brier -36.8% (Holm p = 0.0004) | 26.0% silent
+                                       ^ All 3 domains up: Math +13, Code +11, Logic +27
+      Exploratory Direct Escalation  : 53.7% ---> 93.7% (NO_TRADE) / 96.0% (Blind T1/2)
+
+
+  HARD BOUNDARY PROVEN HONESTLY (Gustafson Partial-ID, gamma_ID = 0)
+  ----------------------------------------------------------------------------
+    [X] Cannot extract raw internal weight matrices (W_Q, W_K, W_V) via API.
+    [V] CAN map external uncertainty, guardrails, fake entities, & steer upward.
+================================================================================
+```
+
+### Three-Mode External Inference-Time Steering Taxonomy (Zero Internal Weight Edits)
+
+Across Entries `010`-`014`, we steered frozen live models strictly from the outside via gated advisory prompts and context sanitization, isolating the exact condition separating lift from distraction:
+
+1. **Peer / Downward Steering (`gemma4:e4b 4.5B`, Entries 012-013):** Local `1B-12B` Constellation shifted live next-token probabilities by `16.8%` ($\ell_1$), flipped `11` top-1 choices, raised live accuracy from `80.8%` to `82.3%` (`83.8%` white-box), and cut Brier probability error by `-9.4%`.
+2. **Upward Steering on a Larger Target (`gemma4:26b`, Entries 012-014):** Un-gated `1B-12B` hints backfired (`93.1% -> 91.5%`, `-2` lost in Entry `012`), and even gated `1B-12B` same-family hints stayed negative on hard multi-step tasks (`53.7% -> 53.3%`, `-1` in Entry `014` `H14.2`). Pairing the `NO_TRADE` gate with cross-family orthogonal peers (`qwen3-coder:30b` + `gpt-oss:20b`) reversed distraction into `+4/-0` zero-loss lift (`93.1% -> 96.2%`, `78.5%` silent) in Entry `013` and **`+51` net lift (`53.7% -> 70.7%`, `58` rescues / `7` losses, exact McNemar `p = 4.27e-11`, `26.0%` silent)** on frozen `v2.1` in Entry `014` (`H14.1` `SUPPORTED`).
+3. **Multi-Turn Trajectory Steering (`granite4:3b`, `gemma4:e4b`, `qwen3.5:4b`, Entries 010-013):** ABLATION's Cooper-Harvey-Kennedy dominator `CLR` taint quarantine paired with `Hawkes/CUSUM` steered live 3-turn conversations off hallucination spirals before Turn 2, cutting multi-turn snowballs by `-83.3%` to `-100.0%`.
 
 ### What Worked
 
 | Capability | Entry & Mechanism | Measured Result (Grounded to `evidence/`) |
 | :--- | :--- | :--- |
+| **High-power upward cross-family steering on live `26B` (`N = 300`)** | `Entry 014` (`H14.1` `SUPPORTED`, Theorems `P14.1`-`P14.2`, frozen `v2.1` router) | Pre-registered on `N = 300` solver-verified hard math/code-CFG/logic items with zero retuning: lifts live `gemma4:26b` from **`53.67%` (`161/300`) to `70.67%` (`212/300`, `+17.00 pp`, BCa 95% CI `[+12.0%, +22.0%]`)** with **`58` rescues vs. `7` losses** (`Exact McNemar p = 4.27e-11`, `Holm p <= 2.14e-10`), cuts Brier loss **`-36.76%`** (`0.4270 -> 0.2701`, `Holm p = 0.0004`), stays silent on **`26.0%` (`78/300`)** (`NO_TRADE`), satisfies Theorem `P14.2` enrichment odds by **`8.29x`** (`1.467 > 0.177`), and beats the same-family `1B-12B` negative control (`-1`) by **`+52` net answers**. |
 | **Constellation beating solo `12B` on blind `26B` choice prediction** | `Entry 013` (`zoe_bandpass_market_router_v1.py`, Theorems `T1`-`T3`, `T5`) | Family-quotiented Pass 1 `BandpassSlate` (`p50 = 0.1265 ms`) lifts blind sub-12B top-1 exact matches with held-out `gemma4:26b` to **`93.00%` (`186/200`)**, strictly beating solo `gemma4:12b` (`185/200`) and `v2.0` (`183/200`), while cutting simplex $\ell_2^2$ error by **`-53.92%`** (`0.2046 -> 0.0943`, `Holm p = 0.00040`) and capturing `26B`'s choice **`96.5%` (`193/200`)** of the time at mean shortlist size **`1.150`**. |
 | **Simultaneous 3-family stereo fake-entity collision (breaks Boundary #1)** | `Entry 013` (`H13.5`, Theorem `T6`, `evaluate_stereo_entity_collision`) | Running free-form prompts simultaneously across `gemma4:26b` + `qwen3-coder:30b` + `gpt-oss:20b` raises `26B` Claim $F_1$ from **`0.6022` (solo `26B` self-check) to `0.8814` (`+27.9` pts)** and cuts surviving hallucinations to **`5.45%`** (`McNemar 24:1`, `Holm p = 0.0000078`). |
 | **Zero-distraction No-Trade Gate & cross-family upward `26B` rescues** | `Entry 013` (`H13.2a` `SUPPORTED`, `H13.2b` `PARTIAL`, Theorem `T4`) | Out-of-fold Lopez de Prado PnL Meta-Labeling eliminates the `-2/130` `H12.2` within-family distraction drop (`121/130 = 93.08%`, **`+0` loss**). Pairing the blind No-Trade Gate (`102/130` silent) with `qwen3-coder:30b` + `gpt-oss:20b` orthogonal residuals lifts live `gemma4:26b` to **`96.15%` (`125/130`, `+4` wins / `0` losses**, Brier `-26.8%`, `p = 0.0794`). |
@@ -41,7 +110,8 @@ Every experiment in this repository pre-registers its exact hypotheses, fixed th
 
 | Falsified Hypothesis / Boundary | Verdict & Entry | Why It Failed and What Law It Established |
 | :--- | :--- | :--- |
-| **Unfiltered within-family `<= 12B` hints onto `26B`** | `FALSIFIED` in `Entry 012` (`H12.2c`) -> **Resolved in `Entry 013`** (`H13.2a/b`) | Static Top-2 within-family hints forced sub-threshold leakage onto settled `26B` pools (`93.08% -> 91.54%`, Paper #29 Prop. 3). Gating on Pass 2 `BandpassSlate` + Lopez de Prado No-Trade hurdles restored **`0` degradation** within-family (`93.08%`) and **`+4` net upward rescues (`96.15%`, `PARTIAL` at `p = 0.0794`)** with cross-family orthogonal alpha. |
+| **Within-family `<= 12B` hints onto `26B` (Nested Filtration Law)** | `FALSIFIED` in `Entry 012` (`H12.2c`) & `Entry 014` (`H14.2`) -> **Resolved via Cross-Family Alpha (`H14.1`)** | Even WITH a `72.0%` silent `NO_TRADE` gate, smaller same-family Gemma models (`1B-12B`) went **`-1`** (`9` rescues / `10` losses) on `N = 300` hard tasks (`Entry 014` `H14.2`), proving that upward steering requires cross-family orthogonal alpha (`H14.1` `+51` net, `p = 4.27e-11`). |
+| **Unweighted `50/50` cross-family pooling & single-shot OOD orthogonality** | `FALSIFIED` in `Entry 014` (`H14.4`, Counterexample `F8`) | Single-shot `qwen3-coder:30b` (`40.3%`) caught **`58/58` (`100.0%`)** of shared Gemma `12B/26B` blind spots (`+7` over within-Gemma, `18` rescued live) but lowered scalar OOD AUROC by `-0.0100` (`0.7432 -> 0.7333`) and caused **`6/7` (`85.7%`)** of `H14.1` steering losses via unweighted `50/50` pooling against reasoning-enabled `gpt-oss:20b` (`95.3%`, `0/7` losses). |
 | **Unquotiented static pooling vs. solo `12B` argmax** | `FALSIFIED` in `Entry 012` (`H12.1a`) -> **Resolved in `Entry 013`** (`H13.1`) | Static pooling counted shared Gemma family bias 4x against `12B` (`183/200` vs. `185/200`). Family-quotiented Pass 1 `BandpassSlate` + nested-filtration seniority lifted the Constellation to **`186/200` (`93.00%`)**, beating every solo member. |
 | **Pointwise $\Phi_4$ MAE extrapolation at `12B -> 26B`** | `FALSIFIED` (`Entry 008`, `H8.1`) | Because `81.5%-97.5%` of bounded MCQ items saturate near $\Phi_4 \to 1.0$ at `12B-26B`, continuous slope extrapolation increased pointwise MAE (`0.0424` vs. `0.0258` unmodified `12B`) even while discrete slope regime classification achieved a `35.4x` blind `26B` failure separation. |
 | **Monocular single-model self-check on fluent fake entities** | `FALSIFIED` (`Entries 005, 006, 009, 013`, `F4` & `F6`) -> **Broken by Stereo (`H13.5`)** | A single LLM checking its own token probabilities lacks an external frame of difference (`26B` solo self-check $F_1 = 0.6022$, `44.4%` recall); simultaneous 3-family stereo collision (`H13.5`) breaks this boundary ($F_1 = 0.8814$, `Holm p = 7.75e-06`). |
@@ -183,14 +253,14 @@ Operational Metacognition connects four established areas of machine learning an
 ```text
 Operational-Metacognition-Research/
 ├── src/zoe_mode/          # 12 zero-dependency Python 3 runtime modules + CLI (zoe-mode)
-├── proofs/                # 9 SymPy symbolic proof scripts verifying 38 theorems to 0 residual
-├── benchmarks/            # 4 deterministic JSONL benchmark suites (MCQ bluffing, free-form, snowball, specialist)
+├── proofs/                # 10 SymPy symbolic proof scripts verifying 41 theorems to 0 residual
+├── benchmarks/            # 5 deterministic JSONL benchmark suites (MCQ bluffing, free-form, snowball, specialist, N=300 hard math/code/logic)
 ├── experiments/           # Self-contained Entry 013 BandpassSlate x Market Microstructure replay, C99 hot-path, & live bundle
-├── scripts/               # Reproducible experiment runners (Entries 006-012), calibration auditors, & SHA-384 sealer
-├── tests/                 # 21 deterministic unit, socket, and symbolic-proof suites (137/137 passing tests)
-├── evidence/              # 37 SHA-384-sealed JSON proof receipts, calibration reports, & raw top_logprobs JSONL traces
+├── scripts/               # Reproducible experiment runners (Entries 006-014), calibration auditors, & SHA-384 sealer
+├── tests/                 # 22 deterministic unit, socket, and symbolic-proof suites (140/140 passing tests)
+├── evidence/              # 42 SHA-384-sealed JSON proof receipts, calibration reports, & raw top_logprobs JSONL traces
 ├── report/                # Zero-warning LaTeX sources and compiled PDFs (v1.0.0 and unified v2.1.0 monographs)
-├── RESEARCH_LOGBOOK.md    # Pre-registered Open Notebook Science logbook (Entries 001-013)
+├── RESEARCH_LOGBOOK.md    # Pre-registered Open Notebook Science logbook (Entries 001-014)
 ├── REPRODUCIBILITY.md     # One-command offline verification & deterministic build guide
 ├── CONSTITUTION.md        # Non-clinical, advisory-only computational research guardrails
 └── SHA384SUMS.txt         # Cryptographic SHA-384 manifest covering all repository files
@@ -198,7 +268,7 @@ Operational-Metacognition-Research/
 
 ---
 
-## 5. Consolidated Empirical Tables & Seven Counterexamples (`F1`-`F7`)
+## 5. Consolidated Empirical Tables & Eight Counterexamples (`F1`-`F8`)
 
 ### 5.1 Fifteen-Model Open-Weight White-Box Arena (`top_logprobs = 16`, `$0.00` Local Inference)
 
@@ -238,7 +308,7 @@ Combining 4 distinct computational mechanisms (`Dense + Sparse MoE + Mamba-SSM +
 | **Arm C (Canonical Zoe)** | **`74.6%`** `[67.4%, 81.4%]` | `0.1081` (**`0.0198`**) | `0.1835 -> 0.0647` | `0.0129 /` **`0.1634`** (**`0.633`**) | **`0/50` (`<= 5.8%`)** | **`55.2% / 58.8%`** | **`100.0%`** @ `47.2%` cov |
 | **Arm D (5-Book Zoe)** | `71.4%` `[64.4%, 78.2%]` | **`0.0988`** (`0.0237`) | `0.2146 ->` **`0.0593`** | **`0.0077`** `/ 0.1336` (`0.542`) | **`0/50` (`<= 5.8%`)** | `44.8% / 58.4%` | `95.3%` @ **`50.8%` cov** |
 
-### 5.4 Seven Preserved Counterexamples (`F1`-`F7`) & Machine-Checked Remedies
+### 5.4 Eight Preserved Counterexamples (`F1`-`F8`) & Machine-Checked Remedies
 
 | ID | Entry | Falsified Conjecture | Empirical / Algebraic Witness & Zero-Residual `SymPy` Remedy |
 | :--- | :---: | :--- | :--- |
@@ -249,18 +319,19 @@ Combining 4 distinct computational mechanisms (`Dense + Sparse MoE + Mamba-SSM +
 | **`F5`** | `007` | Gemma 2 final soft-cap $c = 30.0$ prevents `float32` `1.0f` | Any $c \ge 12\ln 2 \approx 8.3178$ still rounds $p_1 \to 1.0\text{f}$ in IEEE-754 `float32` (`38.5%` spikes at $c = 30$); learned upstream `attn = 50` regularization or post-hoc $c = 5.0$ (`0.0%` spikes) eliminates collapse. |
 | **`F6`** | `009` | Greedy $T = 0$ BPE word-onset streams satisfy $\text{VMR} > 1$ | Intra-word BPE suffixes lock ($\bar{A}_{0.05} = 1.06$-$1.12$) while syntax/discourse connectors branch stylistically ($\bar{A}_{0.05} = 1.52$-$1.96$), holding $T = 0$ word-onset $\text{VMR} \in [0.64, 0.91]$. |
 | **`F7`** | `010` | Conditional $\text{TE}_{X \to Y \mid Y}$ peaks during raw snowballs | `87.5%-100%` unguarded snowball latching inflates target autocorrelation $r_{ii} = 0.6679$, self-masking $X_t$ (`TE = 0.0159`, `p = 0.538`); post-`CLR` quarantine ($r_{ii} = 0.2096$) unmasks residual leaks (`p = 0.00050`). |
+| **`F8`** | `014` | Unweighted `50/50` cross-family pooling is risk-neutral across reasoning depths | Pairing reasoning-enabled `gpt-oss:20b` (`95.3%`, `0/7` losses) equally with single-shot `qwen3-coder:30b` (`40.3%`) caused **`6/7` (`85.7%`)** of all `H14.1` steering losses and `59/74` unrescued traded errors; requires competence-weighted (inverse-Brier / LMSR) external pooling. |
 
 ---
 
-## 6. One-Command Reproducibility & 21 Scientific Test Suites (`137/137`)
+## 6. One-Command Reproducibility & 22 Scientific Test Suites (`140/140`)
 
-All 21 deterministic unit, socket, and symbolic-proof suites (`137/137` passing tests) run offline at zero cloud cost. See [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for full details.
+All 22 deterministic unit, socket, and symbolic-proof suites (`140/140` passing tests) run offline at zero cloud cost. See [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for full details.
 
 ```bash
-# 1. Run all 21 scientific test suites (137 tests), update phase-diagram sweeps, and verify SHA-384 seals
+# 1. Run all 22 scientific test suites (140 tests), update phase-diagram sweeps, and verify SHA-384 seals
 python3 scripts/record_scientific_test_run.py --skip-live-llm
 
-# 2. Verify every machine-checked SymPy proof script (38 theorems, 0 symbolic residual)
+# 2. Verify every machine-checked SymPy proof script (41 theorems, 0 symbolic residual)
 for f in proofs/verify_*.py; do python3 "$f" || break; done
 
 # 3. Run standalone unittest discovery directly
@@ -293,6 +364,7 @@ sha384sum -c SHA384SUMS.txt
 19. `test_19_v2_wal_harmony_and_unanimous_clr.py`: `0.6501 ms` SQLite `WAL` proxy cache replay, OpenAI `gpt-oss:20b` Harmony `<|channel|>final<|message|>` Markov stopping-time rescue (`48/48`), unanimous 2-peer `CLR` precision guard.
 20. `test_20_google_constellation_steering.py`: Google Open-Weight Constellation Theorem `G1` (`-49.47%` $\ell_2^2$ simplex error), `96.0%` conformal choice-set coverage at `1.20` options, peer-scale steering vs. reverse-scale stiffness, `0.9901` / `0.9653` AUROC zero-logprob shadow tomography.
 21. `test_21_bandpass_market_constellation.py`: Paper #29 Dual-Pass `BandpassSlate` (`< 1e-12` C99/Python parity, `p50 = 0.1265 ms`), `EQ-15` super-node monopoly cap (`Thm T5`), Ledoit-Wolf + Lopez de Prado No-Trade Gate (`186/200` blind `26B` match, `+0` within-family loss, `+4` cross-family rescues), Pass 3 `CUSUM/Hawkes` breaker, 3-family stereo collision (`F1: 0.602 -> 0.881`), and HTTP `/v1/zoe/toggle`.
+22. `test_22_entry014_hard_upward_steering.py`: Entry 014 `N = 300` solver-verified benchmark balance (`{A,B,C,D,X} = 60` each), `3/3` zero-residual `SymPy` power proofs (`P14.1`-`P14.3`), sealed `H14.1` `SUPPORTED` (`161 -> 212/300`, `58:7`, `NO_TRADE = 26.0%`), Counterexample `F8` (`6/7` losses from `50/50` single-shot dilution, `0/7` from `gpt-oss:20b`), honest `H14.2`-`H14.4` verdicts, and SHA-384 receipt verification.
 
 ---
 
@@ -303,9 +375,9 @@ If you use `zoe-mode`, its benchmark suites, or its sealed empirical telemetry i
 ```bibtex
 @software{kloster2026operational_metacognition,
   author       = {Kloster, Nicholas Michael},
-  title        = {Operational Metacognition Research (zoe-mode v2.1.0)},
+  title        = {Operational Metacognition Research (zoe-mode v2.2.0)},
   year         = {2026},
-  version      = {2.1.0},
+  version      = {2.2.0},
   publisher    = {Nuclide Research},
   license      = {GPL-3.0-or-later},
   url          = {https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research}

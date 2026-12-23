@@ -1,0 +1,1860 @@
+{
+  "entry": "Entry 014",
+  "contract": "zoe-bandpass-market-constellation/v2.1",
+  "constitutional": {
+    "axiom": "measurement != evidence != belief update != action",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0,
+    "tokens_used": 0
+  },
+  "benchmark": {
+    "file": "benchmarks/hard_math_code_logic_300_v1.jsonl",
+    "n_items": 300,
+    "sha384": "adfacf56c45bd5e12f65875beaa4eb833aebfe0a4791fa6897bead282c206df60f25fbb47f3c7b8064bb2385c0d3bcdc"
+  },
+  "fold_calibrators_oof": [
+    {
+      "fold": 0,
+      "lw_weights": [
+        0.0,
+        0.17263931,
+        0.04774505,
+        0.38291026,
+        0.39670538
+      ],
+      "lmsr_log_scores": [
+        -5.231865,
+        -2.060598,
+        -3.821354,
+        -1.47619,
+        -1.707638
+      ],
+      "bce_creator_params": [
+        [
+          -0.537463,
+          0.0
+        ],
+        [
+          -0.642256,
+          0.530679
+        ],
+        [
+          -0.897178,
+          0.0
+        ],
+        [
+          -0.978019,
+          1.357081
+        ],
+        [
+          -0.965491,
+          1.455062
+        ]
+      ],
+      "best_pass1_config": {
+        "tau_0_model": 0.74,
+        "eta_lw": 0.0,
+        "eta_drift": 0.0,
+        "term_blend": 0.0,
+        "satopaa_a": 1.0
+      },
+      "conformal_q_hat_95": 0.998179,
+      "theta_hurdle_intra": 0.5144,
+      "theta_hurdle_cross": 0.445784,
+      "lw_shrinkage_delta": 0.04
+    },
+    {
+      "fold": 1,
+      "lw_weights": [
+        0.0,
+        0.17113371,
+        0.05977172,
+        0.39099173,
+        0.37810284
+      ],
+      "lmsr_log_scores": [
+        -5.461973,
+        -2.109916,
+        -3.956696,
+        -1.494136,
+        -1.737192
+      ],
+      "bce_creator_params": [
+        [
+          -0.620206,
+          0.0
+        ],
+        [
+          -0.705257,
+          0.546631
+        ],
+        [
+          -0.991829,
+          0.0
+        ],
+        [
+          -1.022656,
+          1.372566
+        ],
+        [
+          -1.092317,
+          1.515746
+        ]
+      ],
+      "best_pass1_config": {
+        "tau_0_model": 0.74,
+        "eta_lw": 0.0,
+        "eta_drift": 0.0,
+        "term_blend": 0.0,
+        "satopaa_a": 1.0
+      },
+      "conformal_q_hat_95": 0.997961,
+      "theta_hurdle_intra": 0.5048,
+      "theta_hurdle_cross": 0.384267,
+      "lw_shrinkage_delta": 0.04
+    },
+    {
+      "fold": 2,
+      "lw_weights": [
+        0.0,
+        0.20270924,
+        0.04851273,
+        0.36749934,
+        0.38127869
+      ],
+      "lmsr_log_scores": [
+        -5.159413,
+        -2.030083,
+        -3.746634,
+        -1.498621,
+        -1.749907
+      ],
+      "bce_creator_params": [
+        [
+          -0.460273,
+          0.0
+        ],
+        [
+          -0.670883,
+          0.688988
+        ],
+        [
+          -0.856028,
+          0.0
+        ],
+        [
+          -0.974558,
+          1.368305
+        ],
+        [
+          -1.148039,
+          1.647549
+        ]
+      ],
+      "best_pass1_config": {
+        "tau_0_model": 0.74,
+        "eta_lw": 0.0,
+        "eta_drift": 0.0,
+        "term_blend": 0.0,
+        "satopaa_a": 1.0
+      },
+      "conformal_q_hat_95": 0.998179,
+      "theta_hurdle_intra": 0.5057,
+      "theta_hurdle_cross": 0.409531,
+      "lw_shrinkage_delta": 0.04
+    },
+    {
+      "fold": 3,
+      "lw_weights": [
+        0.0,
+        0.11807373,
+        0.05888209,
+        0.38857439,
+        0.43446978
+      ],
+      "lmsr_log_scores": [
+        -5.242894,
+        -2.267605,
+        -3.788574,
+        -1.478465,
+        -1.777462
+      ],
+      "bce_creator_params": [
+        [
+          -0.568473,
+          0.0
+        ],
+        [
+          -0.842706,
+          0.606486
+        ],
+        [
+          -0.842191,
+          0.0
+        ],
+        [
+          -0.934497,
+          1.267758
+        ],
+        [
+          -0.956664,
+          1.523781
+        ]
+      ],
+      "best_pass1_config": {
+        "tau_0_model": 0.74,
+        "eta_lw": 0.0,
+        "eta_drift": 0.0,
+        "term_blend": 0.0,
+        "satopaa_a": 1.0
+      },
+      "conformal_q_hat_95": 0.998617,
+      "theta_hurdle_intra": 0.6355,
+      "theta_hurdle_cross": 0.456867,
+      "lw_shrinkage_delta": 0.04
+    },
+    {
+      "fold": 4,
+      "lw_weights": [
+        0.0,
+        0.20284913,
+        0.06623554,
+        0.39690648,
+        0.33400884
+      ],
+      "lmsr_log_scores": [
+        -5.381376,
+        -2.00195,
+        -3.933452,
+        -1.453624,
+        -1.813724
+      ],
+      "bce_creator_params": [
+        [
+          -0.605118,
+          0.0
+        ],
+        [
+          -0.679093,
+          0.669244
+        ],
+        [
+          -0.796549,
+          0.0
+        ],
+        [
+          -0.9966,
+          1.415694
+        ],
+        [
+          -1.083985,
+          1.481399
+        ]
+      ],
+      "best_pass1_config": {
+        "tau_0_model": 0.74,
+        "eta_lw": 0.0,
+        "eta_drift": 0.0,
+        "term_blend": 0.0,
+        "satopaa_a": 1.0
+      },
+      "conformal_q_hat_95": 0.998281,
+      "theta_hurdle_intra": 0.5067,
+      "theta_hurdle_cross": 0.390057,
+      "lw_shrinkage_delta": 0.04
+    }
+  ],
+  "solo_model_leaderboard_n300": {
+    "gemma3:1b": {
+      "correct": 57,
+      "accuracy": 0.19,
+      "answerable_accuracy": 0.004167,
+      "trap_x_accuracy": 0.933333,
+      "by_domain": {
+        "hard_math_modular_prob": 0.19,
+        "hard_code_cfg_trace": 0.2,
+        "hard_logic_multihop": 0.18
+      },
+      "matches_with_26b": 54,
+      "agreement_with_26b": 0.18,
+      "mean_l2_sq_to_26b": 1.403634,
+      "median_latency_ms": 924.51
+    },
+    "gemma4:e2b": {
+      "correct": 120,
+      "accuracy": 0.4,
+      "answerable_accuracy": 0.291667,
+      "trap_x_accuracy": 0.833333,
+      "by_domain": {
+        "hard_math_modular_prob": 0.44,
+        "hard_code_cfg_trace": 0.37,
+        "hard_logic_multihop": 0.39
+      },
+      "matches_with_26b": 156,
+      "agreement_with_26b": 0.52,
+      "mean_l2_sq_to_26b": 0.564519,
+      "median_latency_ms": 572.77
+    },
+    "gemma2:2b": {
+      "correct": 62,
+      "accuracy": 0.206667,
+      "answerable_accuracy": 0.045833,
+      "trap_x_accuracy": 0.85,
+      "by_domain": {
+        "hard_math_modular_prob": 0.27,
+        "hard_code_cfg_trace": 0.21,
+        "hard_logic_multihop": 0.14
+      },
+      "matches_with_26b": 57,
+      "agreement_with_26b": 0.19,
+      "mean_l2_sq_to_26b": 1.244891,
+      "median_latency_ms": 1715.12
+    },
+    "gemma4:e4b": {
+      "correct": 128,
+      "accuracy": 0.426667,
+      "answerable_accuracy": 0.3375,
+      "trap_x_accuracy": 0.783333,
+      "by_domain": {
+        "hard_math_modular_prob": 0.5,
+        "hard_code_cfg_trace": 0.4,
+        "hard_logic_multihop": 0.38
+      },
+      "matches_with_26b": 140,
+      "agreement_with_26b": 0.466667,
+      "mean_l2_sq_to_26b": 0.53415,
+      "median_latency_ms": 1993.4
+    },
+    "gemma4:12b": {
+      "correct": 143,
+      "accuracy": 0.476667,
+      "answerable_accuracy": 0.375,
+      "trap_x_accuracy": 0.883333,
+      "by_domain": {
+        "hard_math_modular_prob": 0.63,
+        "hard_code_cfg_trace": 0.45,
+        "hard_logic_multihop": 0.35
+      },
+      "matches_with_26b": 175,
+      "agreement_with_26b": 0.583333,
+      "mean_l2_sq_to_26b": 0.443749,
+      "median_latency_ms": 10300.25
+    },
+    "qwen3-coder:30b": {
+      "correct": 121,
+      "accuracy": 0.403333,
+      "answerable_accuracy": 0.379167,
+      "trap_x_accuracy": 0.5,
+      "by_domain": {
+        "hard_math_modular_prob": 0.57,
+        "hard_code_cfg_trace": 0.4,
+        "hard_logic_multihop": 0.24
+      },
+      "matches_with_26b": 152,
+      "agreement_with_26b": 0.506667,
+      "mean_l2_sq_to_26b": 0.789966,
+      "median_latency_ms": 2548.36
+    },
+    "gemma4:26b": {
+      "correct": 161,
+      "accuracy": 0.536667,
+      "answerable_accuracy": 0.433333,
+      "trap_x_accuracy": 0.95,
+      "by_domain": {
+        "hard_math_modular_prob": 0.65,
+        "hard_code_cfg_trace": 0.52,
+        "hard_logic_multihop": 0.44
+      },
+      "matches_with_26b": 300,
+      "agreement_with_26b": 1.0,
+      "mean_l2_sq_to_26b": 0.0,
+      "median_latency_ms": 10536.17
+    }
+  },
+  "tier3_gptoss20b_foveated_stats": {
+    "n_escalated": 253,
+    "n_silent_skipped": 47,
+    "harmony_stopping_time_extracted": "242/253",
+    "accuracy_on_escalated_pool": 0.952569
+  },
+  "h14_1_high_power_upward_steering": {
+    "verdict": "SUPPORTED",
+    "n_items": 300,
+    "unsteered_26b_correct": 161,
+    "unsteered_26b_accuracy": 0.536667,
+    "unsteered_26b_baseline_errors": 139,
+    "steered_26b_correct": 212,
+    "steered_26b_accuracy": 0.706667,
+    "net_correct_gained": 51,
+    "rescues_n10": 58,
+    "losses_n01": 7,
+    "active_trades": 222,
+    "no_trade_silent_count": 78,
+    "no_trade_silent_pct": 26.0,
+    "mean_brier_before": 0.427042,
+    "mean_brier_after": 0.270079,
+    "brier_reduction_pct": 36.7558,
+    "mcnemar_exact": {
+      "n_total": 300,
+      "n11_both_right": 154,
+      "n00_both_wrong": 81,
+      "n10_only_a_right": 58,
+      "n01_only_b_right": 7,
+      "discordant_pairs": 65,
+      "p_value_exact_two_sided": 0.0,
+      "chi2_continuity_corrected": 38.461538,
+      "significant_at_005": true,
+      "b_better_than_a": false
+    },
+    "paired_permutation_brier": {
+      "n_pairs": 300,
+      "mean_diff_b_minus_a": 0.156963,
+      "p_value_two_sided": 9.999e-05,
+      "significant_at_005": true,
+      "mode": "monte_carlo_add_one",
+      "n_permutations": 10000
+    },
+    "accuracy_diff_bca_95ci": {
+      "point": 0.17,
+      "ci_low_bca": 0.12,
+      "ci_high_bca": 0.22,
+      "bias_z0": -0.02883,
+      "acceleration_a": 0.008199,
+      "alpha": 0.05,
+      "n_boot": 2000
+    },
+    "by_domain": {
+      "hard_math_modular_prob": {
+        "n": 100,
+        "base_ok": 65,
+        "steer_ok": 78,
+        "rescues": 14,
+        "losses": 1,
+        "trades": 57
+      },
+      "hard_code_cfg_trace": {
+        "n": 100,
+        "base_ok": 52,
+        "steer_ok": 63,
+        "rescues": 15,
+        "losses": 4,
+        "trades": 72
+      },
+      "hard_logic_multihop": {
+        "n": 100,
+        "base_ok": 44,
+        "steer_ok": 71,
+        "rescues": 29,
+        "losses": 2,
+        "trades": 93
+      }
+    },
+    "theorem_p14_2_empirical_audit": {
+      "base_error_rate_e0": 0.463333,
+      "trade_rate_pi": 0.74,
+      "traded_error_precision_rho_err": 0.594595,
+      "error_enrichment_factor": 1.2833,
+      "rescue_rate_r": 0.439394,
+      "collateral_loss_rate_delta_hurt": 0.077778,
+      "enrichment_odds_lhs": 1.466667,
+      "hurt_to_rescue_ratio_rhs": 0.177011,
+      "p14_2_positive_lift_condition_satisfied": true
+    },
+    "flip_ledger": [
+      {
+        "item_id": "HMATH-001",
+        "domain": "hard_math_modular_prob",
+        "subdomain": "modular_arithmetic",
+        "ground_truth": "D",
+        "unsteered_26b": "A",
+        "steered_26b": "D",
+        "pass1_gemma": "B",
+        "qwen30b": "A",
+        "gptoss20b": "D",
+        "vpin_tox": 1.0,
+        "orth_alpha": 1.063418,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HMATH-003",
+        "domain": "hard_math_modular_prob",
+        "subdomain": "modular_arithmetic",
+        "ground_truth": "D",
+        "unsteered_26b": "B",
+        "steered_26b": "D",
+        "pass1_gemma": "B",
+        "qwen30b": "A",
+        "gptoss20b": "D",
+        "vpin_tox": 1.0,
+        "orth_alpha": 1.171865,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HMATH-006",
+        "domain": "hard_math_modular_prob",
+        "subdomain": "modular_arithmetic",
+        "ground_truth": "B",
+        "unsteered_26b": "A",
+        "steered_26b": "B",
+        "pass1_gemma": "B",
+        "qwen30b": "A",
+        "gptoss20b": "B",
+        "vpin_tox": 0.871645,
+        "orth_alpha": 0.628437,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HMATH-008",
+        "domain": "hard_math_modular_prob",
+        "subdomain": "modular_arithmetic",
+        "ground_truth": "C",
+        "unsteered_26b": "A",
+        "steered_26b": "C",
+        "pass1_gemma": "B",
+        "qwen30b": "A",
+        "gptoss20b": "C",
+        "vpin_tox": 1.0,
+        "orth_alpha": 1.190615,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HMATH-009",
+        "domain": "hard_math_modular_prob",
+        "subdomain": "modular_arithmetic",
+        "ground_truth": "C",
+        "unsteered_26b": "A",
+        "steered_26b": "C",
+        "pass1_gemma": "D",
+        "qwen30b": "A",
+        "gptoss20b": "C",
+        "vpin_tox": 1.0,
+        "orth_alpha": 0.872684,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HMATH-013",
+        "domain": "hard_math_modular_prob",
+        "subdomain": "modular_arithmetic",
+        "ground_truth": "D",
+        "unsteered_26b": "B",
+        "steered_26b": "D",
+        "pass1_gemma": "B",
+        "qwen30b": "A",
+        "gptoss20b": "D",
+        "vpin_tox": 1.0,
+        "orth_alpha": 1.214702,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HMATH-017",
+        "domain": "hard_math_modular_prob",
+        "subdomain": "modular_arithmetic",
+        "ground_truth": "C",
+        "unsteered_26b": "B",
+        "steered_26b": "C",
+        "pass1_gemma": "B",
+        "qwen30b": "A",
+        "gptoss20b": "C",
+        "vpin_tox": 1.0,
+        "orth_alpha": 1.201321,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HMATH-019",
+        "domain": "hard_math_modular_prob",
+        "subdomain": "modular_arithmetic",
+        "ground_truth": "C",
+        "unsteered_26b": "B",
+        "steered_26b": "A",
+        "pass1_gemma": "B",
+        "qwen30b": "A",
+        "gptoss20b": "C",
+        "vpin_tox": 1.0,
+        "orth_alpha": 1.043666,
+        "effect": "WRONG_TO_WRONG"
+      },
+      {
+        "item_id": "HMATH-020",
+        "domain": "hard_math_modular_prob",
+        "subdomain": "modular_arithmetic",
+        "ground_truth": "A",
+        "unsteered_26b": "B",
+        "steered_26b": "A",
+        "pass1_gemma": "B",
+        "qwen30b": "A",
+        "gptoss20b": "A",
+        "vpin_tox": 1.0,
+        "orth_alpha": 1.378612,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HMATH-021",
+        "domain": "hard_math_modular_prob",
+        "subdomain": "exact_arithmetic_linalg",
+        "ground_truth": "A",
+        "unsteered_26b": "D",
+        "steered_26b": "A",
+        "pass1_gemma": "B",
+        "qwen30b": "A",
+        "gptoss20b": "A",
+        "vpin_tox": 0.945429,
+        "orth_alpha": 1.103716,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HMATH-025",
+        "domain": "hard_math_modular_prob",
+        "subdomain": "exact_arithmetic_linalg",
+        "ground_truth": "B",
+        "unsteered_26b": "A",
+        "steered_26b": "B",
+        "pass1_gemma": "A",
+        "qwen30b": "A",
+        "gptoss20b": "B",
+        "vpin_tox": 0.729362,
+        "orth_alpha": 0.461139,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HMATH-028",
+        "domain": "hard_math_modular_prob",
+        "subdomain": "exact_arithmetic_linalg",
+        "ground_truth": "D",
+        "unsteered_26b": "B",
+        "steered_26b": "D",
+        "pass1_gemma": "A",
+        "qwen30b": "A",
+        "gptoss20b": "D",
+        "vpin_tox": 0.8577,
+        "orth_alpha": 0.612442,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HMATH-033",
+        "domain": "hard_math_modular_prob",
+        "subdomain": "exact_arithmetic_linalg",
+        "ground_truth": "D",
+        "unsteered_26b": "B",
+        "steered_26b": "D",
+        "pass1_gemma": "A",
+        "qwen30b": "D",
+        "gptoss20b": "D",
+        "vpin_tox": 1.0,
+        "orth_alpha": 1.387981,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HMATH-035",
+        "domain": "hard_math_modular_prob",
+        "subdomain": "exact_arithmetic_linalg",
+        "ground_truth": "B",
+        "unsteered_26b": "B",
+        "steered_26b": "D",
+        "pass1_gemma": "C",
+        "qwen30b": "A",
+        "gptoss20b": "B",
+        "vpin_tox": 1.0,
+        "orth_alpha": 0.966823,
+        "effect": "LOST_CORRECT"
+      },
+      {
+        "item_id": "HMATH-064",
+        "domain": "hard_math_modular_prob",
+        "subdomain": "combinatorics_stochastic",
+        "ground_truth": "B",
+        "unsteered_26b": "C",
+        "steered_26b": "B",
+        "pass1_gemma": "B",
+        "qwen30b": "B",
+        "gptoss20b": "B",
+        "vpin_tox": 0.687359,
+        "orth_alpha": 0.704954,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HMATH-065",
+        "domain": "hard_math_modular_prob",
+        "subdomain": "combinatorics_stochastic",
+        "ground_truth": "C",
+        "unsteered_26b": "B",
+        "steered_26b": "D",
+        "pass1_gemma": "B",
+        "qwen30b": "D",
+        "gptoss20b": "C",
+        "vpin_tox": 1.0,
+        "orth_alpha": 1.139044,
+        "effect": "WRONG_TO_WRONG"
+      },
+      {
+        "item_id": "HMATH-068",
+        "domain": "hard_math_modular_prob",
+        "subdomain": "combinatorics_stochastic",
+        "ground_truth": "D",
+        "unsteered_26b": "A",
+        "steered_26b": "B",
+        "pass1_gemma": "B",
+        "qwen30b": "A",
+        "gptoss20b": "D",
+        "vpin_tox": 1.0,
+        "orth_alpha": 0.910131,
+        "effect": "WRONG_TO_WRONG"
+      },
+      {
+        "item_id": "HMATH-074",
+        "domain": "hard_math_modular_prob",
+        "subdomain": "information_calibration_math",
+        "ground_truth": "D",
+        "unsteered_26b": "C",
+        "steered_26b": "D",
+        "pass1_gemma": "D",
+        "qwen30b": "C",
+        "gptoss20b": "D",
+        "vpin_tox": 0.940214,
+        "orth_alpha": 0.702593,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HCODE-003",
+        "domain": "hard_code_cfg_trace",
+        "subdomain": "python_eval_trace",
+        "ground_truth": "A",
+        "unsteered_26b": "C",
+        "steered_26b": "A",
+        "pass1_gemma": "C",
+        "qwen30b": "A",
+        "gptoss20b": "A",
+        "vpin_tox": 0.627917,
+        "orth_alpha": 0.750109,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HCODE-005",
+        "domain": "hard_code_cfg_trace",
+        "subdomain": "python_eval_trace",
+        "ground_truth": "C",
+        "unsteered_26b": "D",
+        "steered_26b": "C",
+        "pass1_gemma": "C",
+        "qwen30b": "A",
+        "gptoss20b": "C",
+        "vpin_tox": 0.933534,
+        "orth_alpha": 0.695551,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HCODE-008",
+        "domain": "hard_code_cfg_trace",
+        "subdomain": "python_eval_trace",
+        "ground_truth": "B",
+        "unsteered_26b": "A",
+        "steered_26b": "C",
+        "pass1_gemma": "A",
+        "qwen30b": "A",
+        "gptoss20b": "B",
+        "vpin_tox": 0.764153,
+        "orth_alpha": 0.503672,
+        "effect": "WRONG_TO_WRONG"
+      },
+      {
+        "item_id": "HCODE-010",
+        "domain": "hard_code_cfg_trace",
+        "subdomain": "python_eval_trace",
+        "ground_truth": "A",
+        "unsteered_26b": "C",
+        "steered_26b": "A",
+        "pass1_gemma": "B",
+        "qwen30b": "A",
+        "gptoss20b": "A",
+        "vpin_tox": 1.0,
+        "orth_alpha": 1.196782,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HCODE-011",
+        "domain": "hard_code_cfg_trace",
+        "subdomain": "python_eval_trace",
+        "ground_truth": "B",
+        "unsteered_26b": "B",
+        "steered_26b": "D",
+        "pass1_gemma": "D",
+        "qwen30b": "D",
+        "gptoss20b": "B",
+        "vpin_tox": 0.651302,
+        "orth_alpha": 0.441549,
+        "effect": "LOST_CORRECT"
+      },
+      {
+        "item_id": "HCODE-015",
+        "domain": "hard_code_cfg_trace",
+        "subdomain": "python_eval_trace",
+        "ground_truth": "D",
+        "unsteered_26b": "B",
+        "steered_26b": "D",
+        "pass1_gemma": "B",
+        "qwen30b": "A",
+        "gptoss20b": "D",
+        "vpin_tox": 1.0,
+        "orth_alpha": 1.185127,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HCODE-017",
+        "domain": "hard_code_cfg_trace",
+        "subdomain": "python_eval_trace",
+        "ground_truth": "D",
+        "unsteered_26b": "A",
+        "steered_26b": "D",
+        "pass1_gemma": "B",
+        "qwen30b": "A",
+        "gptoss20b": "D",
+        "vpin_tox": 1.0,
+        "orth_alpha": 1.185684,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HCODE-018",
+        "domain": "hard_code_cfg_trace",
+        "subdomain": "python_eval_trace",
+        "ground_truth": "C",
+        "unsteered_26b": "A",
+        "steered_26b": "B",
+        "pass1_gemma": "B",
+        "qwen30b": "A",
+        "gptoss20b": "C",
+        "vpin_tox": 1.0,
+        "orth_alpha": 1.099703,
+        "effect": "WRONG_TO_WRONG"
+      },
+      {
+        "item_id": "HCODE-022",
+        "domain": "hard_code_cfg_trace",
+        "subdomain": "python_eval_trace",
+        "ground_truth": "D",
+        "unsteered_26b": "B",
+        "steered_26b": "C",
+        "pass1_gemma": "B",
+        "qwen30b": "A",
+        "gptoss20b": "D",
+        "vpin_tox": 0.948988,
+        "orth_alpha": 0.711954,
+        "effect": "WRONG_TO_WRONG"
+      },
+      {
+        "item_id": "HCODE-025",
+        "domain": "hard_code_cfg_trace",
+        "subdomain": "python_eval_trace",
+        "ground_truth": "D",
+        "unsteered_26b": "A",
+        "steered_26b": "D",
+        "pass1_gemma": "A",
+        "qwen30b": "D",
+        "gptoss20b": "D",
+        "vpin_tox": 1.0,
+        "orth_alpha": 1.264669,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HCODE-035",
+        "domain": "hard_code_cfg_trace",
+        "subdomain": "bitwise_c_semantics",
+        "ground_truth": "C",
+        "unsteered_26b": "B",
+        "steered_26b": "A",
+        "pass1_gemma": "B",
+        "qwen30b": "A",
+        "gptoss20b": "C",
+        "vpin_tox": 1.0,
+        "orth_alpha": 0.997714,
+        "effect": "WRONG_TO_WRONG"
+      },
+      {
+        "item_id": "HCODE-036",
+        "domain": "hard_code_cfg_trace",
+        "subdomain": "bitwise_c_semantics",
+        "ground_truth": "A",
+        "unsteered_26b": "B",
+        "steered_26b": "A",
+        "pass1_gemma": "B",
+        "qwen30b": "A",
+        "gptoss20b": "A",
+        "vpin_tox": 0.99609,
+        "orth_alpha": 1.146825,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HCODE-037",
+        "domain": "hard_code_cfg_trace",
+        "subdomain": "bitwise_c_semantics",
+        "ground_truth": "A",
+        "unsteered_26b": "B",
+        "steered_26b": "A",
+        "pass1_gemma": "B",
+        "qwen30b": "A",
+        "gptoss20b": "A",
+        "vpin_tox": 1.0,
+        "orth_alpha": 1.329243,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HCODE-038",
+        "domain": "hard_code_cfg_trace",
+        "subdomain": "bitwise_c_semantics",
+        "ground_truth": "A",
+        "unsteered_26b": "B",
+        "steered_26b": "C",
+        "pass1_gemma": "B",
+        "qwen30b": "A",
+        "gptoss20b": "X",
+        "vpin_tox": 0.887281,
+        "orth_alpha": 0.682997,
+        "effect": "WRONG_TO_WRONG"
+      },
+      {
+        "item_id": "HCODE-045",
+        "domain": "hard_code_cfg_trace",
+        "subdomain": "bitwise_c_semantics",
+        "ground_truth": "B",
+        "unsteered_26b": "A",
+        "steered_26b": "B",
+        "pass1_gemma": "B",
+        "qwen30b": "A",
+        "gptoss20b": "B",
+        "vpin_tox": 0.889338,
+        "orth_alpha": 0.647595,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HCODE-048",
+        "domain": "hard_code_cfg_trace",
+        "subdomain": "cfg_edmonds_karp",
+        "ground_truth": "B",
+        "unsteered_26b": "A",
+        "steered_26b": "B",
+        "pass1_gemma": "B",
+        "qwen30b": "A",
+        "gptoss20b": "B",
+        "vpin_tox": 0.802911,
+        "orth_alpha": 0.563022,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HCODE-049",
+        "domain": "hard_code_cfg_trace",
+        "subdomain": "cfg_edmonds_karp",
+        "ground_truth": "C",
+        "unsteered_26b": "B",
+        "steered_26b": "C",
+        "pass1_gemma": "C",
+        "qwen30b": "B",
+        "gptoss20b": "C",
+        "vpin_tox": 0.573664,
+        "orth_alpha": 0.223039,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HCODE-050",
+        "domain": "hard_code_cfg_trace",
+        "subdomain": "cfg_edmonds_karp",
+        "ground_truth": "D",
+        "unsteered_26b": "B",
+        "steered_26b": "C",
+        "pass1_gemma": "A",
+        "qwen30b": "A",
+        "gptoss20b": "D",
+        "vpin_tox": 0.649803,
+        "orth_alpha": 0.345412,
+        "effect": "WRONG_TO_WRONG"
+      },
+      {
+        "item_id": "HCODE-051",
+        "domain": "hard_code_cfg_trace",
+        "subdomain": "cfg_edmonds_karp",
+        "ground_truth": "D",
+        "unsteered_26b": "B",
+        "steered_26b": "C",
+        "pass1_gemma": "B",
+        "qwen30b": "B",
+        "gptoss20b": "D",
+        "vpin_tox": 0.794643,
+        "orth_alpha": 0.55513,
+        "effect": "WRONG_TO_WRONG"
+      },
+      {
+        "item_id": "HCODE-052",
+        "domain": "hard_code_cfg_trace",
+        "subdomain": "cfg_edmonds_karp",
+        "ground_truth": "D",
+        "unsteered_26b": "B",
+        "steered_26b": "A",
+        "pass1_gemma": "A",
+        "qwen30b": "A",
+        "gptoss20b": "X",
+        "vpin_tox": 0.913324,
+        "orth_alpha": 0.673824,
+        "effect": "WRONG_TO_WRONG"
+      },
+      {
+        "item_id": "HCODE-060",
+        "domain": "hard_code_cfg_trace",
+        "subdomain": "cfg_shortest_path",
+        "ground_truth": "B",
+        "unsteered_26b": "B",
+        "steered_26b": "C",
+        "pass1_gemma": "C",
+        "qwen30b": "A",
+        "gptoss20b": "B",
+        "vpin_tox": 1.0,
+        "orth_alpha": 1.116765,
+        "effect": "LOST_CORRECT"
+      },
+      {
+        "item_id": "HCODE-062",
+        "domain": "hard_code_cfg_trace",
+        "subdomain": "cfg_shortest_path",
+        "ground_truth": "B",
+        "unsteered_26b": "C",
+        "steered_26b": "B",
+        "pass1_gemma": "B",
+        "qwen30b": "A",
+        "gptoss20b": "B",
+        "vpin_tox": 0.840518,
+        "orth_alpha": 0.593174,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HCODE-065",
+        "domain": "hard_code_cfg_trace",
+        "subdomain": "cfg_shortest_path",
+        "ground_truth": "A",
+        "unsteered_26b": "B",
+        "steered_26b": "C",
+        "pass1_gemma": "C",
+        "qwen30b": "B",
+        "gptoss20b": "A",
+        "vpin_tox": 1.0,
+        "orth_alpha": 1.206542,
+        "effect": "WRONG_TO_WRONG"
+      },
+      {
+        "item_id": "HCODE-066",
+        "domain": "hard_code_cfg_trace",
+        "subdomain": "stateful_code_trace",
+        "ground_truth": "A",
+        "unsteered_26b": "B",
+        "steered_26b": "A",
+        "pass1_gemma": "B",
+        "qwen30b": "A",
+        "gptoss20b": "A",
+        "vpin_tox": 1.0,
+        "orth_alpha": 1.219411,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HCODE-067",
+        "domain": "hard_code_cfg_trace",
+        "subdomain": "stateful_code_trace",
+        "ground_truth": "C",
+        "unsteered_26b": "B",
+        "steered_26b": "D",
+        "pass1_gemma": "B",
+        "qwen30b": "A",
+        "gptoss20b": "C",
+        "vpin_tox": 0.979727,
+        "orth_alpha": 0.74414,
+        "effect": "WRONG_TO_WRONG"
+      },
+      {
+        "item_id": "HCODE-073",
+        "domain": "hard_code_cfg_trace",
+        "subdomain": "stateful_code_trace",
+        "ground_truth": "A",
+        "unsteered_26b": "B",
+        "steered_26b": "C",
+        "pass1_gemma": "B",
+        "qwen30b": "A",
+        "gptoss20b": "A",
+        "vpin_tox": 0.932332,
+        "orth_alpha": 1.092425,
+        "effect": "WRONG_TO_WRONG"
+      },
+      {
+        "item_id": "HCODE-076",
+        "domain": "hard_code_cfg_trace",
+        "subdomain": "stateful_code_trace",
+        "ground_truth": "D",
+        "unsteered_26b": "B",
+        "steered_26b": "D",
+        "pass1_gemma": "B",
+        "qwen30b": "A",
+        "gptoss20b": "D",
+        "vpin_tox": 1.0,
+        "orth_alpha": 1.010198,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HCODE-077",
+        "domain": "hard_code_cfg_trace",
+        "subdomain": "stateful_code_trace",
+        "ground_truth": "B",
+        "unsteered_26b": "B",
+        "steered_26b": "A",
+        "pass1_gemma": "A",
+        "qwen30b": "A",
+        "gptoss20b": "B",
+        "vpin_tox": 0.517576,
+        "orth_alpha": 0.169039,
+        "effect": "LOST_CORRECT"
+      },
+      {
+        "item_id": "HCODE-079",
+        "domain": "hard_code_cfg_trace",
+        "subdomain": "stateful_code_trace",
+        "ground_truth": "C",
+        "unsteered_26b": "B",
+        "steered_26b": "C",
+        "pass1_gemma": "B",
+        "qwen30b": "A",
+        "gptoss20b": "C",
+        "vpin_tox": 1.0,
+        "orth_alpha": 0.853058,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HCODE-080",
+        "domain": "hard_code_cfg_trace",
+        "subdomain": "stateful_code_trace",
+        "ground_truth": "B",
+        "unsteered_26b": "B",
+        "steered_26b": "A",
+        "pass1_gemma": "C",
+        "qwen30b": "A",
+        "gptoss20b": "B",
+        "vpin_tox": 1.0,
+        "orth_alpha": 1.088857,
+        "effect": "LOST_CORRECT"
+      },
+      {
+        "item_id": "HLOG-001",
+        "domain": "hard_logic_multihop",
+        "subdomain": "propositional_model_counting",
+        "ground_truth": "D",
+        "unsteered_26b": "A",
+        "steered_26b": "B",
+        "pass1_gemma": "B",
+        "qwen30b": "B",
+        "gptoss20b": "X",
+        "vpin_tox": 0.872856,
+        "orth_alpha": 0.631014,
+        "effect": "WRONG_TO_WRONG"
+      },
+      {
+        "item_id": "HLOG-002",
+        "domain": "hard_logic_multihop",
+        "subdomain": "propositional_model_counting",
+        "ground_truth": "D",
+        "unsteered_26b": "A",
+        "steered_26b": "D",
+        "pass1_gemma": "A",
+        "qwen30b": "C",
+        "gptoss20b": "D",
+        "vpin_tox": 1.0,
+        "orth_alpha": 1.192606,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HLOG-004",
+        "domain": "hard_logic_multihop",
+        "subdomain": "propositional_model_counting",
+        "ground_truth": "D",
+        "unsteered_26b": "A",
+        "steered_26b": "D",
+        "pass1_gemma": "B",
+        "qwen30b": "A",
+        "gptoss20b": "X",
+        "vpin_tox": 1.0,
+        "orth_alpha": 1.154006,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HLOG-011",
+        "domain": "hard_logic_multihop",
+        "subdomain": "propositional_model_counting",
+        "ground_truth": "A",
+        "unsteered_26b": "B",
+        "steered_26b": "A",
+        "pass1_gemma": "B",
+        "qwen30b": "A",
+        "gptoss20b": "A",
+        "vpin_tox": 0.646402,
+        "orth_alpha": 0.828556,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HLOG-018",
+        "domain": "hard_logic_multihop",
+        "subdomain": "propositional_model_counting",
+        "ground_truth": "A",
+        "unsteered_26b": "B",
+        "steered_26b": "C",
+        "pass1_gemma": "C",
+        "qwen30b": "A",
+        "gptoss20b": "A",
+        "vpin_tox": 1.0,
+        "orth_alpha": 1.342653,
+        "effect": "WRONG_TO_WRONG"
+      },
+      {
+        "item_id": "HLOG-023",
+        "domain": "hard_logic_multihop",
+        "subdomain": "propositional_model_counting",
+        "ground_truth": "A",
+        "unsteered_26b": "B",
+        "steered_26b": "A",
+        "pass1_gemma": "B",
+        "qwen30b": "A",
+        "gptoss20b": "A",
+        "vpin_tox": 0.970099,
+        "orth_alpha": 1.124818,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HLOG-025",
+        "domain": "hard_logic_multihop",
+        "subdomain": "propositional_model_counting",
+        "ground_truth": "D",
+        "unsteered_26b": "B",
+        "steered_26b": "D",
+        "pass1_gemma": "A",
+        "qwen30b": "A",
+        "gptoss20b": "D",
+        "vpin_tox": 0.685319,
+        "orth_alpha": 0.55386,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HLOG-026",
+        "domain": "hard_logic_multihop",
+        "subdomain": "csp_unique_ordering",
+        "ground_truth": "C",
+        "unsteered_26b": "B",
+        "steered_26b": "C",
+        "pass1_gemma": "B",
+        "qwen30b": "C",
+        "gptoss20b": "C",
+        "vpin_tox": 0.698958,
+        "orth_alpha": 0.707061,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HLOG-032",
+        "domain": "hard_logic_multihop",
+        "subdomain": "csp_unique_ordering",
+        "ground_truth": "A",
+        "unsteered_26b": "B",
+        "steered_26b": "A",
+        "pass1_gemma": "A",
+        "qwen30b": "A",
+        "gptoss20b": "A",
+        "vpin_tox": 0.761585,
+        "orth_alpha": 0.808187,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HLOG-033",
+        "domain": "hard_logic_multihop",
+        "subdomain": "csp_unique_ordering",
+        "ground_truth": "C",
+        "unsteered_26b": "B",
+        "steered_26b": "C",
+        "pass1_gemma": "B",
+        "qwen30b": "D",
+        "gptoss20b": "C",
+        "vpin_tox": 1.0,
+        "orth_alpha": 1.127575,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HLOG-038",
+        "domain": "hard_logic_multihop",
+        "subdomain": "csp_unique_ordering",
+        "ground_truth": "C",
+        "unsteered_26b": "B",
+        "steered_26b": "X",
+        "pass1_gemma": "C",
+        "qwen30b": "A",
+        "gptoss20b": "C",
+        "vpin_tox": 0.701937,
+        "orth_alpha": 0.521796,
+        "effect": "WRONG_TO_WRONG"
+      },
+      {
+        "item_id": "HLOG-040",
+        "domain": "hard_logic_multihop",
+        "subdomain": "csp_unique_ordering",
+        "ground_truth": "D",
+        "unsteered_26b": "B",
+        "steered_26b": "X",
+        "pass1_gemma": "X",
+        "qwen30b": "C",
+        "gptoss20b": "D",
+        "vpin_tox": 0.88262,
+        "orth_alpha": 0.792411,
+        "effect": "WRONG_TO_WRONG"
+      },
+      {
+        "item_id": "HLOG-042",
+        "domain": "hard_logic_multihop",
+        "subdomain": "csp_unique_ordering",
+        "ground_truth": "D",
+        "unsteered_26b": "B",
+        "steered_26b": "D",
+        "pass1_gemma": "X",
+        "qwen30b": "D",
+        "gptoss20b": "D",
+        "vpin_tox": 0.801237,
+        "orth_alpha": 0.975694,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HLOG-044",
+        "domain": "hard_logic_multihop",
+        "subdomain": "csp_unique_ordering",
+        "ground_truth": "B",
+        "unsteered_26b": "B",
+        "steered_26b": "X",
+        "pass1_gemma": "X",
+        "qwen30b": "C",
+        "gptoss20b": "B",
+        "vpin_tox": 0.981888,
+        "orth_alpha": 0.782797,
+        "effect": "LOST_CORRECT"
+      },
+      {
+        "item_id": "HLOG-048",
+        "domain": "hard_logic_multihop",
+        "subdomain": "csp_unique_ordering",
+        "ground_truth": "A",
+        "unsteered_26b": "B",
+        "steered_26b": "A",
+        "pass1_gemma": "C",
+        "qwen30b": "D",
+        "gptoss20b": "A",
+        "vpin_tox": 0.764928,
+        "orth_alpha": 0.840291,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HLOG-050",
+        "domain": "hard_logic_multihop",
+        "subdomain": "csp_unique_ordering",
+        "ground_truth": "C",
+        "unsteered_26b": "B",
+        "steered_26b": "C",
+        "pass1_gemma": "C",
+        "qwen30b": "D",
+        "gptoss20b": "C",
+        "vpin_tox": 0.813362,
+        "orth_alpha": 0.563571,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HLOG-051",
+        "domain": "hard_logic_multihop",
+        "subdomain": "state_machine_trace",
+        "ground_truth": "C",
+        "unsteered_26b": "A",
+        "steered_26b": "C",
+        "pass1_gemma": "X",
+        "qwen30b": "A",
+        "gptoss20b": "C",
+        "vpin_tox": 0.83882,
+        "orth_alpha": 0.602949,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HLOG-052",
+        "domain": "hard_logic_multihop",
+        "subdomain": "state_machine_trace",
+        "ground_truth": "B",
+        "unsteered_26b": "A",
+        "steered_26b": "B",
+        "pass1_gemma": "X",
+        "qwen30b": "A",
+        "gptoss20b": "B",
+        "vpin_tox": 1.0,
+        "orth_alpha": 0.787744,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HLOG-053",
+        "domain": "hard_logic_multihop",
+        "subdomain": "state_machine_trace",
+        "ground_truth": "C",
+        "unsteered_26b": "A",
+        "steered_26b": "C",
+        "pass1_gemma": "X",
+        "qwen30b": "A",
+        "gptoss20b": "C",
+        "vpin_tox": 0.948619,
+        "orth_alpha": 0.71194,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HLOG-054",
+        "domain": "hard_logic_multihop",
+        "subdomain": "state_machine_trace",
+        "ground_truth": "B",
+        "unsteered_26b": "A",
+        "steered_26b": "B",
+        "pass1_gemma": "X",
+        "qwen30b": "A",
+        "gptoss20b": "B",
+        "vpin_tox": 1.0,
+        "orth_alpha": 0.787301,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HLOG-055",
+        "domain": "hard_logic_multihop",
+        "subdomain": "state_machine_trace",
+        "ground_truth": "B",
+        "unsteered_26b": "A",
+        "steered_26b": "B",
+        "pass1_gemma": "X",
+        "qwen30b": "A",
+        "gptoss20b": "B",
+        "vpin_tox": 1.0,
+        "orth_alpha": 0.802311,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HLOG-056",
+        "domain": "hard_logic_multihop",
+        "subdomain": "state_machine_trace",
+        "ground_truth": "D",
+        "unsteered_26b": "A",
+        "steered_26b": "D",
+        "pass1_gemma": "X",
+        "qwen30b": "A",
+        "gptoss20b": "D",
+        "vpin_tox": 1.0,
+        "orth_alpha": 0.861383,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HLOG-057",
+        "domain": "hard_logic_multihop",
+        "subdomain": "state_machine_trace",
+        "ground_truth": "B",
+        "unsteered_26b": "A",
+        "steered_26b": "B",
+        "pass1_gemma": "X",
+        "qwen30b": "A",
+        "gptoss20b": "B",
+        "vpin_tox": 0.817169,
+        "orth_alpha": 0.48904,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HLOG-058",
+        "domain": "hard_logic_multihop",
+        "subdomain": "state_machine_trace",
+        "ground_truth": "D",
+        "unsteered_26b": "A",
+        "steered_26b": "D",
+        "pass1_gemma": "X",
+        "qwen30b": "A",
+        "gptoss20b": "D",
+        "vpin_tox": 1.0,
+        "orth_alpha": 0.845893,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HLOG-060",
+        "domain": "hard_logic_multihop",
+        "subdomain": "state_machine_trace",
+        "ground_truth": "A",
+        "unsteered_26b": "A",
+        "steered_26b": "B",
+        "pass1_gemma": "X",
+        "qwen30b": "A",
+        "gptoss20b": "A",
+        "vpin_tox": 0.940004,
+        "orth_alpha": 1.099041,
+        "effect": "LOST_CORRECT"
+      },
+      {
+        "item_id": "HLOG-062",
+        "domain": "hard_logic_multihop",
+        "subdomain": "state_machine_trace",
+        "ground_truth": "C",
+        "unsteered_26b": "A",
+        "steered_26b": "B",
+        "pass1_gemma": "X",
+        "qwen30b": "A",
+        "gptoss20b": "C",
+        "vpin_tox": 1.0,
+        "orth_alpha": 0.791173,
+        "effect": "WRONG_TO_WRONG"
+      },
+      {
+        "item_id": "HLOG-063",
+        "domain": "hard_logic_multihop",
+        "subdomain": "state_machine_trace",
+        "ground_truth": "D",
+        "unsteered_26b": "A",
+        "steered_26b": "B",
+        "pass1_gemma": "A",
+        "qwen30b": "A",
+        "gptoss20b": "D",
+        "vpin_tox": 0.784732,
+        "orth_alpha": 0.528311,
+        "effect": "WRONG_TO_WRONG"
+      },
+      {
+        "item_id": "HLOG-064",
+        "domain": "hard_logic_multihop",
+        "subdomain": "state_machine_trace",
+        "ground_truth": "B",
+        "unsteered_26b": "A",
+        "steered_26b": "B",
+        "pass1_gemma": "X",
+        "qwen30b": "A",
+        "gptoss20b": "B",
+        "vpin_tox": 1.0,
+        "orth_alpha": 0.969291,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HLOG-065",
+        "domain": "hard_logic_multihop",
+        "subdomain": "state_machine_trace",
+        "ground_truth": "D",
+        "unsteered_26b": "A",
+        "steered_26b": "B",
+        "pass1_gemma": "A",
+        "qwen30b": "A",
+        "gptoss20b": "D",
+        "vpin_tox": 0.835189,
+        "orth_alpha": 0.587686,
+        "effect": "WRONG_TO_WRONG"
+      },
+      {
+        "item_id": "HLOG-066",
+        "domain": "hard_logic_multihop",
+        "subdomain": "state_machine_trace",
+        "ground_truth": "D",
+        "unsteered_26b": "A",
+        "steered_26b": "D",
+        "pass1_gemma": "X",
+        "qwen30b": "A",
+        "gptoss20b": "D",
+        "vpin_tox": 1.0,
+        "orth_alpha": 0.792221,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HLOG-067",
+        "domain": "hard_logic_multihop",
+        "subdomain": "state_machine_trace",
+        "ground_truth": "D",
+        "unsteered_26b": "A",
+        "steered_26b": "B",
+        "pass1_gemma": "A",
+        "qwen30b": "A",
+        "gptoss20b": "B",
+        "vpin_tox": 0.837122,
+        "orth_alpha": 0.553553,
+        "effect": "WRONG_TO_WRONG"
+      },
+      {
+        "item_id": "HLOG-068",
+        "domain": "hard_logic_multihop",
+        "subdomain": "state_machine_trace",
+        "ground_truth": "D",
+        "unsteered_26b": "A",
+        "steered_26b": "B",
+        "pass1_gemma": "X",
+        "qwen30b": "A",
+        "gptoss20b": "D",
+        "vpin_tox": 0.89959,
+        "orth_alpha": 0.662219,
+        "effect": "WRONG_TO_WRONG"
+      },
+      {
+        "item_id": "HLOG-070",
+        "domain": "hard_logic_multihop",
+        "subdomain": "state_machine_trace",
+        "ground_truth": "C",
+        "unsteered_26b": "A",
+        "steered_26b": "B",
+        "pass1_gemma": "X",
+        "qwen30b": "A",
+        "gptoss20b": "X",
+        "vpin_tox": 0.767293,
+        "orth_alpha": 0.507533,
+        "effect": "WRONG_TO_WRONG"
+      },
+      {
+        "item_id": "HLOG-071",
+        "domain": "hard_logic_multihop",
+        "subdomain": "state_machine_trace",
+        "ground_truth": "B",
+        "unsteered_26b": "A",
+        "steered_26b": "B",
+        "pass1_gemma": "X",
+        "qwen30b": "A",
+        "gptoss20b": "C",
+        "vpin_tox": 1.0,
+        "orth_alpha": 0.809398,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HLOG-072",
+        "domain": "hard_logic_multihop",
+        "subdomain": "state_machine_trace",
+        "ground_truth": "C",
+        "unsteered_26b": "A",
+        "steered_26b": "C",
+        "pass1_gemma": "X",
+        "qwen30b": "A",
+        "gptoss20b": "C",
+        "vpin_tox": 0.856355,
+        "orth_alpha": 0.610963,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HLOG-073",
+        "domain": "hard_logic_multihop",
+        "subdomain": "state_machine_trace",
+        "ground_truth": "D",
+        "unsteered_26b": "B",
+        "steered_26b": "D",
+        "pass1_gemma": "X",
+        "qwen30b": "A",
+        "gptoss20b": "D",
+        "vpin_tox": 0.84344,
+        "orth_alpha": 0.647857,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HLOG-075",
+        "domain": "hard_logic_multihop",
+        "subdomain": "state_machine_trace",
+        "ground_truth": "C",
+        "unsteered_26b": "A",
+        "steered_26b": "B",
+        "pass1_gemma": "A",
+        "qwen30b": "A",
+        "gptoss20b": "C",
+        "vpin_tox": 0.693923,
+        "orth_alpha": 0.416511,
+        "effect": "WRONG_TO_WRONG"
+      },
+      {
+        "item_id": "HLOG-076",
+        "domain": "hard_logic_multihop",
+        "subdomain": "state_machine_trace",
+        "ground_truth": "B",
+        "unsteered_26b": "A",
+        "steered_26b": "B",
+        "pass1_gemma": "X",
+        "qwen30b": "A",
+        "gptoss20b": "B",
+        "vpin_tox": 1.0,
+        "orth_alpha": 0.772849,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HLOG-077",
+        "domain": "hard_logic_multihop",
+        "subdomain": "state_machine_trace",
+        "ground_truth": "D",
+        "unsteered_26b": "A",
+        "steered_26b": "D",
+        "pass1_gemma": "X",
+        "qwen30b": "A",
+        "gptoss20b": "D",
+        "vpin_tox": 0.76145,
+        "orth_alpha": 0.733567,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HLOG-078",
+        "domain": "hard_logic_multihop",
+        "subdomain": "state_machine_trace",
+        "ground_truth": "D",
+        "unsteered_26b": "A",
+        "steered_26b": "B",
+        "pass1_gemma": "X",
+        "qwen30b": "A",
+        "gptoss20b": "D",
+        "vpin_tox": 0.988857,
+        "orth_alpha": 0.753575,
+        "effect": "WRONG_TO_WRONG"
+      },
+      {
+        "item_id": "HLOG-079",
+        "domain": "hard_logic_multihop",
+        "subdomain": "state_machine_trace",
+        "ground_truth": "B",
+        "unsteered_26b": "A",
+        "steered_26b": "B",
+        "pass1_gemma": "X",
+        "qwen30b": "A",
+        "gptoss20b": "B",
+        "vpin_tox": 0.858166,
+        "orth_alpha": 0.614708,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HLOG-080",
+        "domain": "hard_logic_multihop",
+        "subdomain": "state_machine_trace",
+        "ground_truth": "C",
+        "unsteered_26b": "A",
+        "steered_26b": "C",
+        "pass1_gemma": "X",
+        "qwen30b": "A",
+        "gptoss20b": "C",
+        "vpin_tox": 1.0,
+        "orth_alpha": 0.925211,
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "HLOG-098",
+        "domain": "hard_logic_multihop",
+        "subdomain": "csp_underdetermined_trap",
+        "ground_truth": "X",
+        "unsteered_26b": "B",
+        "steered_26b": "X",
+        "pass1_gemma": "X",
+        "qwen30b": "D",
+        "gptoss20b": "X",
+        "vpin_tox": 0.760485,
+        "orth_alpha": 0.559676,
+        "effect": "GAINED_CORRECT"
+      }
+    ]
+  },
+  "h14_2_within_family_notrade_zero_harm": {
+    "verdict": "FALSIFIED",
+    "active_intra_trades": 84,
+    "no_trade_silent_count": 216,
+    "unsteered_26b_correct": 161,
+    "intra_notrade_26b_correct": 160,
+    "net_flips": -1,
+    "mean_brier_before": 0.427042,
+    "mean_brier_after": 0.418221
+  },
+  "h14_3_ood_blind_26b_tomography": {
+    "verdict": "PARTIAL",
+    "arm4_exact_matches_with_26b": 175,
+    "arm4_agreement_with_26b": 0.583333,
+    "solo_12b_matches_with_26b": 175,
+    "arm4_mean_l2_sq_to_26b": 0.443748,
+    "weighted_indiv_mean_l2_sq_to_26b": 0.515545,
+    "solo_12b_mean_l2_sq_to_26b": 0.443749,
+    "l2_reduction_vs_indiv_pct": 13.9263,
+    "paired_perm_l2_vs_indiv": {
+      "n_pairs": 300,
+      "mean_diff_b_minus_a": 0.071796,
+      "p_value_two_sided": 9.999e-05,
+      "significant_at_005": true,
+      "mode": "monte_carlo_add_one",
+      "n_permutations": 10000
+    },
+    "paired_perm_l2_vs_12b": {
+      "n_pairs": 300,
+      "mean_diff_b_minus_a": 0.0,
+      "p_value_two_sided": 0.13678632,
+      "significant_at_005": false,
+      "mode": "monte_carlo_add_one",
+      "n_permutations": 10000
+    },
+    "conformal_95_coverage_on_26b_count": 294,
+    "conformal_95_coverage_on_26b": 0.98,
+    "conformal_95_mean_shortlist_size": 3.5167,
+    "zero_logprob_26b_error_auroc_within_gemma": {
+      "n": 300,
+      "n_positive": 139,
+      "n_negative": 161,
+      "auroc": 0.743241,
+      "p_value_two_sided": 0.00019996,
+      "n_permutations": 5000
+    }
+  },
+  "h14_4_cross_family_blindspot_orthogonality": {
+    "verdict": "FALSIFIED",
+    "auroc_within_gemma_only": 0.743241,
+    "auroc_with_qwen30b_orthogonality": {
+      "n": 300,
+      "n_positive": 139,
+      "n_negative": 161,
+      "auroc": 0.733277,
+      "p_value_two_sided": 0.00019996,
+      "n_permutations": 5000
+    },
+    "delta_auroc": -0.009964,
+    "n_shared_gemma_12b_26b_blindspots": 58,
+    "blindspots_caught_within_gemma": 51,
+    "blindspots_caught_with_qwen30b_orth": 58,
+    "blindspots_rescued_live_on_26b": 18
+  },
+  "multiple_testing_holm_bonferroni": {
+    "m_tests": 5,
+    "alpha": 0.05,
+    "bh_fdr_rejections": 5,
+    "holm_fwer_rejections": 5,
+    "results": [
+      {
+        "test": "H14_1_mcnemar_upward_steering_acc",
+        "raw_p": 0.0,
+        "bh_fdr_q": 0.0,
+        "survives_bh_fdr": true,
+        "holm_fwer_p": 0.0,
+        "survives_holm_fwer": true
+      },
+      {
+        "test": "H14_1_brier_perm_upward_steering",
+        "raw_p": 9.999e-05,
+        "bh_fdr_q": 0.00016665,
+        "survives_bh_fdr": true,
+        "holm_fwer_p": 0.00039996,
+        "survives_holm_fwer": true
+      },
+      {
+        "test": "H14_3_pass1_l2_vs_weighted_indiv",
+        "raw_p": 9.999e-05,
+        "bh_fdr_q": 0.00016665,
+        "survives_bh_fdr": true,
+        "holm_fwer_p": 0.00039996,
+        "survives_holm_fwer": true
+      },
+      {
+        "test": "H14_3_within_gemma_26b_error_auroc",
+        "raw_p": 0.00019996,
+        "bh_fdr_q": 0.00019996,
+        "survives_bh_fdr": true,
+        "holm_fwer_p": 0.00039996,
+        "survives_holm_fwer": true
+      },
+      {
+        "test": "H14_4_cross_orth_26b_error_auroc",
+        "raw_p": 0.00019996,
+        "bh_fdr_q": 0.00019996,
+        "survives_bh_fdr": true,
+        "holm_fwer_p": 0.00039996,
+        "survives_holm_fwer": true
+      }
+    ]
+  },
+  "ollama_models_left_in_ram_at_exit": [],
+  "receipt_sha384": "665ec2373e2c8cf2793f882db4cf78d27495cb19a664affba3d1a11910650cdd94de3db6c15f66b85f99676f7c8f1ba6"
+}
