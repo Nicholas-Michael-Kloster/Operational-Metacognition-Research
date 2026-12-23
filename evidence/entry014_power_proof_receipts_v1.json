@@ -1,0 +1,52 @@
+{
+  "entry": "Entry 014",
+  "constitutional": {
+    "axiom": "measurement != evidence != belief update != action",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0,
+    "tokens_used": 0
+  },
+  "theorems": [
+    {
+      "theorem": "P14.1_exact_mcnemar_minimum_flips_and_n300_power",
+      "symbolic_residual": "0",
+      "zero_loss_exact_p_values": {
+        "1": "1",
+        "2": "1/2",
+        "3": "1/4",
+        "4": "1/8",
+        "5": "1/16",
+        "6": "1/32",
+        "7": "1/64",
+        "8": "1/128",
+        "9": "1/256",
+        "10": "1/512"
+      },
+      "min_zero_loss_flips_for_p_lt_005": 6,
+      "entry013_4_0_exact_p": 0.125,
+      "n300_exact_binomial_convolution_power_at_alpha_005": 0.940871,
+      "verified": true
+    },
+    {
+      "theorem": "P14.2_notrade_error_enrichment_odds_law",
+      "symbolic_residual_odds_factorization": "0",
+      "symbolic_residual_rho_derivative": "0",
+      "verified": true
+    },
+    {
+      "theorem": "P14.3_cross_family_blindspot_orthogonality_lower_bound",
+      "symbolic_residual": "0",
+      "strict_nonneg_excess_form": "-4*eps*s1 - 4*eps*s2 + s1**2 + 2*s1 + s2**2 + 2*s2",
+      "lower_bound_at_eps_010": 1.131371,
+      "verified": true
+    }
+  ],
+  "all_zero_residual_verified": true,
+  "receipt_sha384": "f4a03381518f028f49bcc15b396b2bb2cc67fada0627055e54e4361236b67d8872eab5c50ef4017df400a757ff2b0414"
+}
