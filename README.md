@@ -1,10 +1,13 @@
 # Operational Metacognition Research
 
-Detect when a language model is unsure before it answers, then let it answer, abstain, route to another model, or steer it with an advisory hint, all at inference time and without touching its weights.
+**Nicholas Michael Kloster becomes the first person to black-box steer Google's closed-source proprietary AI using the reverse-engineering tool he built (Ablation), fixing 81 mistakes across five rival AIs in the process.**
 
-This repository contains `zoe-mode` (`v2.5.0`), a Python library, CLI, and OpenAI-compatible proxy that implements these gates, plus the complete forensic reproducibility archive across 16 local open-weight models (9 vendor families) and 4 commercial closed-cloud endpoints (`Google Cloud` + `DeepSeek Cloud`). Every hypothesis was written down and git-locked before its experiment ran, and every failed or partial arm stays in the record.
+Technical summary: compiled-binary reverse-engineering passes from `ABLATION` (dominator trees, min-cut, taint tracking) were ported into live LLM reliability, and combined with a conformal `NO_TRADE` routing gate. A local router with no access to target weights or logprobs steered live Google Cloud `gemini-3.5-flash-lite` from `78` to `87` of `90` correct while exposing a hidden server-side thinking switch (`23x` error spike), and the same gate transferred as `81:0` (81 rescues, 0 losses) across five rival local architectures, including a non-Transformer Mamba-2 state-space model. The archive covers `16` open-weight models from `9` vendors and `4` closed-cloud endpoints, `52` machine-checked SymPy proofs, `155/155` offline tests, and a `SHA384SUMS.txt` manifest. Every hypothesis was git-locked before its experiment ran, and every failed arm stays in the record.
+
+The library, `zoe-mode` (`v2.5.0`), is a Python package, CLI, and OpenAI-compatible proxy that detects when a language model is unsure and lets it answer, abstain, route to another model, or take an advisory hint, all at inference time without touching its weights.
 
 > **Start Here (Visual Walkthrough & Forensic Reproduction Kit):**
+> - **[`media/captures/README.md`](./media/captures/README.md):** The raw session record: `50` verbatim screenshots and `7` full-length screencasts (MP4), in chronological order.
 > - **[`STORYBOARD.md`](./STORYBOARD.md):** 10-stop visual walkthrough with animated math GIFs, live terminal recordings, ASCII breakdowns, and every plot twist (`F8`, `F9`, `81:0` local, dual closed clouds, open-ended Python synthesis, and Halbwachs reactive verification).
 > - **[`REPRODUCE.md`](./REPRODUCE.md):** Vulnerability-report-style reproduction playbook with a copy-pasteable prompt for independent AI coding agents.
 > - **`python3 reproduce_results.py`:** Zero-dependency verifier that recomputes every table, flip count, exact McNemar `p`, `F9` Fisher `p`, Track B verdicts, synchronous-observer receipt, and executes all `60/60` (`598` assertions) open-ended Python benchmark tests straight from raw `evidence/` and `benchmarks/`.
@@ -19,6 +22,7 @@ The gates only measure and recommend. They never take an external action on thei
 
 ## Contents
 
+- [Major empirical discoveries](#major-empirical-discoveries--verified-findings)
 - [What it does](#what-it-does)
 - [Quickstart](#quickstart)
 - [Key results](#key-results)
@@ -29,6 +33,37 @@ The gates only measure and recommend. They never take an external action on thei
 - [Repository layout](#repository-layout)
 - [Research process](#research-process)
 - [Citation and license](#citation-and-license)
+
+## Major Empirical Discoveries & Verified Findings
+
+### 1. Reading Inside Closed Black-Box Models Without Target Logprobs (99.2% Error AUROC, 96.5% Guardrail Detection)
+
+Small local models (1B to 12B) predict when a hidden `gemma4:26b` will err at `0.9917` AUROC, recover its hidden runner-up choice `96.5%` of the time within `1.15` options, and flag hidden guardrail clamps at `0.9653` AUROC with `0%` false positives. A blind 3-model readout matches `186/200` against `185/200` for the solo 12B and cuts L2 error `53.9%`. The hard boundary is proven too: by Gustafson partial identification (Theorem 1, `gamma_ID = 0`), raw weights stay unrecoverable through an API.
+
+### 2. Steering Live Proprietary Google Cloud and DeepSeek Cloud Endpoints Upward (32:2) and Exposing Google's Hidden Server-Side Thinking Switch (23x Error Spike)
+
+- `gemini-3.5-flash-lite`: `86.7% -> 96.7%` (`10:1`, `p = 0.0117`) at `50%` silent gating, matching the heavier `gemini-3-flash-preview` (`95.0%`) while cutting active thinking tokens `23.0%`.
+- Counterexample `F9`: Google's server silently sets `thoughts = 0` on `18/90` (`20%`) of hard queries, dropping accuracy `95.8% -> 50.0%` (`23.0x` error odds, Fisher `p = 1.10e-5`). An external prompt gate woke thinking back up (`0 -> 374..929` tokens) and rescued `6/6`.
+- DeepSeek Cloud: `deepseek-v4-pro` `67.8% -> 90.0%` (`21:1`, Holm `p = 6.58e-5`); `deepseek-flash` `1:0`, `0.977` AUROC, and a `0/90` dropout rate with thinking tracking difficulty (Spearman `rho = +0.4557`, `p = 0.00020`).
+
+### 3. External Upward Steering Across Seven Vendors Without Touching Weights (58:7 on Gemma 26B; 81:0 Across Five Rival Architectures, Including a Non-Transformer Mamba-2 SSM)
+
+- Naive hints backfire: `gemma4:26b` fell `93.1% -> 91.5%`. With the `NO_TRADE` gate and cross-family hints it rose `93.1% -> 96.2%` (`4:0`, `N = 130`).
+- Hard `N = 300`: `53.7% -> 70.7%`, `58:7` flips, `+51` net, `p = 4.27e-11`, Brier `-36.8%`. The same-family negative control (`H14.2`) went `9:10` (`-1` net), so outside families are the cause.
+- `v2.3` competence weighting solves counterexample `F8`: slate Brier `-66.2%`, `6/6` dilution losses removed, live `26B` `81.1%` versus `75.6%`.
+- The "same-family coincidence" objection is broken: `57:0` across Alibaba 30B sparse MoE, Mistral 8B dense, and NVIDIA Mamba-2 4B, extended to `81:0` with Microsoft Phi-4 14B and IBM Granite-4 3B over `450` queries at `50%` silent.
+
+### 4. Compiled-Binary Reverse-Engineering Graphs Inside Live LLMs: Breaking Fake-Entity Blindness (0.602 -> 0.881 F1) and Cutting Multi-Turn Snowballs by 83% to 100%
+
+Five `ABLATION` passes were wired into `zoe-mode`: dominator-tree `CLR` taint quarantine plus Hawkes/CUSUM breakers cut multi-turn hallucination snowballs `83.3%` to `100.0%` at `0.13 ms` router CPU (`0.65 ms` WAL cache, `10/10` tamper blocks). Three-family stereo vision lifts free-form fake-entity F1 from `0.602` (solo 26B) to `0.881` (`24:1`, `5.45%` surviving lies).
+
+![ABLATION to Zoe Mode 5-stage fusion](./media/program_analysis_fusion_ascii.png)
+
+### 5. Open-Ended Executable Python Synthesis (598 Sandbox Tests), 52 Machine-Checked SymPy Proofs, and Halbwachs Synchronous Verification (6 -> 3 Bisimulation)
+
+- Naive witness dumps hurt open-ended code (`63.3% -> 55.0%`, `2:7`); the gated witness reached `65.0%` (`4:3`). Gemini `thoughts_tokens` fell `66.4%` (`p = 0.0023`); DeepSeek Flash `rho = +0.4248` (`p = 0.0012`).
+- Honest boundary: local scouts at `0%` to `25%` competence cannot help; cross-cloud peer stereo reached `0.896` and `0.847` AUROC (`p = 0.0002`, `60%` silent).
+- `52` SymPy proofs verify to zero residual, nine counterexamples (`F1` to `F9`) are published, and the Halbwachs synchronous observer shows `0` violations across `10` states with a `6 -> 3` bisimulation.
 
 ## What it does
 
@@ -213,6 +248,7 @@ experiments/      Self-contained Entry 013 replay bundle with a C hot path
 report/           Archived v1/v2 synthesis LaTeX sources and PDFs
 RESEARCH_LOGBOOK.md   Pre-registered hypotheses and results for every entry
 REPRODUCE.md          Forensic reproduction steps and agent prompt
+media/captures/      50 verbatim screenshots and 7 screencasts (MP4) of the sessions
 STORYBOARD.md         10-stop visual walkthrough with GIFs and ASCII boards
 SHA384SUMS.txt        Hash manifest for every tracked file
 ```

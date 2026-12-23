@@ -2,6 +2,7 @@
 
 Want to watch the whole investigation unfold like a visual board game instead of wading through 20 pages of LaTeX? Follow the 9 stops below from start to finish. Every stop shows the exact problem we hit, the visual animation or live terminal recording of what happened, the failures we refused to hide, and the exact raw data file you can inspect to verify it yourself.
 
+- **Raw session record:** [`media/captures/README.md`](./media/captures/README.md) (50 screenshots, 7 screencasts)
 - **Formal research paper:** [`paper/paper.pdf`](./paper/paper.pdf) ([LaTeX source](./paper/paper.tex) | [18-proof `SymPy` verifier](./paper/verify_proof_packet.py))
 - **60-second offline verification & AI-agent playbook:** [`REPRODUCE.md`](./REPRODUCE.md)
 - **Raw data & model SHA-256 digests:** [`DATA_DICTIONARY.md`](./DATA_DICTIONARY.md) | [`models/MODEL_MANIFEST.md`](./models/MODEL_MANIFEST.md)
@@ -68,6 +69,8 @@ Want to watch the whole investigation unfold like a visual board game instead of
 
 ## Stop 2: The 99% X-Ray Bridge (Reading a Hidden 26B Model From Outside)
 
+[Watch full screencast (MP4)](./media/captures/screencasts/vid01_2026-12-22_15-32.mp4)
+
 **The problem:** Closed commercial APIs lock away token log-probabilities (`logprobs`). Can cheap, free local models (`1B, 2B, E2B, E4B, 12B`) act like an external X-ray on a larger hidden target (`26B`) without seeing a single internal number from it?
 
 **The first snag:** When we pooled `1B-12B` naively, four shaky smaller siblings shared the same pretraining blind spots and outvoted `12B` on two close calls (`183/200` vs. solo `12B`'s `185/200`).
@@ -93,6 +96,8 @@ Want to watch the whole investigation unfold like a visual board game instead of
 
 ## Stop 3 & Stop 4: Escaping Distraction Swamp via the `NO_TRADE` Gate
 
+[Watch full screencast (MP4)](./media/captures/screencasts/vid02_2026-12-22_19-54.mp4)
+
 **The trap (Stop 3):** Next, we tried steering `gemma4:26b` upward by whispering `1B-12B` top-2 hints on every question (`N = 130`). It **backfired**: `26B` dropped from **`93.1%` down to `91.5%`** (`-2` right answers lost). On settled questions where `26B` already knew the answer, smaller-model hints only distracted it.
 
 **The escape (Stop 4):** We borrowed a **market microstructure `NO_TRADE` hurdle** (Proposition 3 thin-pool protection). When the local committee collapses onto one settled choice (`A_tau = 1`), the router stays **100% silent** (`0` hints injected, `0` distraction). Only when contested disagreement clears the hurdle does it pull in orthogonal outside model families (`Qwen-30B + GPT-OSS-20B`).
@@ -107,6 +112,8 @@ One honest catch: because `26B` only had `9` errors left in that easy `130`-ques
 ---
 
 ## Stop 5: The Working-Memory Cliff & The `N = 300` Landslide (`p = 4.27e-11`)
+
+[Watch full screencast (MP4)](./media/captures/screencasts/vid03_2026-12-23_02-40.mp4) | [Watch full screencast (MP4)](./media/captures/screencasts/vid04_2026-12-23_04-56.mp4)
 
 We built **`300` 100%-machine-verified algorithmic questions** (`100` modular math, `100` control-flow/graph/bitwise code traces, `100` multi-hop logic), locked our exact pass/fail bars in git (`4c4979ad`) before running a single query, and ran `2,659` live local calls.
 
@@ -153,6 +160,8 @@ Next, we ported compiled-binary reverse-engineering passes (`Edmonds-Karp` max-f
 
 ## Stop 8: Crossing Into Commercial Closed Cloud #1 & Discovering the Hidden `F9` Switch
 
+[Watch full screencast (MP4)](./media/captures/screencasts/vid05_2026-12-23_05-11.mp4) | [Watch full screencast (MP4)](./media/captures/screencasts/vid06_2026-12-23_05-57.mp4)
+
 We aimed our local `1B-12B` + `v2.3` router (`50.0%` silent `NO_TRADE`, `0` cloud weights, `0` cloud logprobs) at live proprietary **Google Cloud `gemini-3.5-flash-lite`** (`N = 90` exact stratified slice):
 - **The win (`H15.2b`, `SUPPORTED`):** Closed-cloud accuracy jumped from **`86.7%` (`78/90`) to `96.7%` (`87/90`, `10` rescues vs. `1` loss, exact McNemar `p = 0.0117`)**, catching `11/12` cloud errors blindly while staying silent on `45/90` settled prompts (`44/45 = 97.8%` accurate) and trimming active hidden `thoughts` tokens by `-23.0%`.
 - **The surprise failure (`H15.1`, `FALSIFIED` -> Counterexample `F9`):** Local uncertainty failed to correlate linearly with raw cloud `thoughts` tokens (`Spearman rho = +0.067`). Auditing the raw JSONL revealed a **hidden server-side binary thinking switch**:
@@ -173,6 +182,8 @@ We aimed our local `1B-12B` + `v2.3` router (`50.0%` silent `NO_TRADE`, `0` clou
 ---
 
 ## Stop 9: Seven-Vendor World Tour (`81:0` Local + Competing DeepSeek Cloud Confirms `F9`!)
+
+[Watch full screencast (MP4)](./media/captures/screencasts/vid07_2026-12-23_07-03.mp4)
 
 A skeptic could still ask: *"Does this only work on Google models?"* So we locked pre-registered runs across **five rival non-Google local vendors** (including a **non-Transformer NVIDIA Mamba-2 state-space model**, Microsoft `Phi-4 14B`, and IBM `Granite-4 3B`) PLUS a **second competing commercial closed cloud (`DeepSeek Cloud`: `deepseek-v4-pro` + `deepseek-flash` with native thinking ON)** on the exact same `N = 90` slice with **strict `0`-vendor overlap**:
 
@@ -218,6 +229,8 @@ sha384sum -c SHA384SUMS.txt                                  # Full-repository c
 ---
 
 ## Stop 10: Open-Ended Executable Code (`N = 60`, `598` Sandbox Tests) & Halbwachs Reactive Verification
+
+[Watch full screencast (MP4)](./media/captures/screencasts/vid07_2026-12-23_07-03.mp4)
 
 No multiple-choice letters. Every model had to synthesize real executable Python functions verified against `598` isolated `-I` sandbox unit tests (graphs/CFG, cryptography/bit-ops, stateful parsers/protocols).
 

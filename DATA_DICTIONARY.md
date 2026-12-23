@@ -65,3 +65,12 @@ for line in Path("evidence/entry017_track_a_telemetry_v1.jsonl").read_text().spl
         print("E17-A ERR", r["item_id"], "pred=", r["pred"], "gt=", r["ground_truth"], "reasoning_tokens=", r.get("reasoning_tokens"))
 PY
 ```
+
+## 4. Session Captures (`media/captures/`)
+
+| Path | Contents |
+| :--- | :--- |
+| `media/captures/screenshots/` | 50 verbatim PNG screenshots, named `NN_YYYY-MM-DD_HH-MM-SS.png`, chronological |
+| `media/captures/screencasts/` | 7 full-length MP4 screencasts (`vidNN_YYYY-MM-DD_HH-MM.mp4`, H.264, re-encoded for size only) plus 7 poster PNGs (`vidNN_poster.png`) |
+| `media/captures/README.md` | Captioned gallery linking every file to its Entry and Storyboard stop |
+
