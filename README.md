@@ -9,7 +9,7 @@ This repository contains `zoe-mode`, a Python library, CLI, and OpenAI-compatibl
 > - **[`REPRODUCE.md`](./REPRODUCE.md):** Vulnerability-report-style reproduction playbook with a copy-pasteable prompt for independent AI coding agents.
 > - **`python3 reproduce_results.py`:** Zero-dependency 60-second verifier that recomputes every table, flip count, exact McNemar `p`, `F9` Fisher `p`, and executes all `60/60` (`598` assertions) open-ended Python benchmark tests straight from raw `evidence/` and `benchmarks/`.
 > - **Full Audit Dossier:** [`models/MODEL_MANIFEST.md`](./models/MODEL_MANIFEST.md) (exact Ollama SHA-256 digests) | [`DATA_DICTIONARY.md`](./DATA_DICTIONARY.md) | [`math/EQUATIONS_AND_THEOREMS.md`](./math/EQUATIONS_AND_THEOREMS.md) | [`logs/PRE_REGISTRATION_AUDIT.md`](./logs/PRE_REGISTRATION_AUDIT.md) | [`logs/SESSION_EXECUTION_LOG_SANITIZED.md`](./logs/SESSION_EXECUTION_LOG_SANITIZED.md).
-> - **Standalone Formal Paper Repo:** [`conformal-llm-routing`](https://github.com/Nicholas-Michael-Kloster/conformal-llm-routing) (cut straight to the point: compiled `paper.pdf`, LaTeX source, figures, and 18-result `SymPy` proof packet).
+> - **Formal Research Paper (Merged In-Repo):** **[`paper/paper.pdf`](./paper/paper.pdf)** | LaTeX source [`paper/paper.tex`](./paper/paper.tex) | 18-proof verifier [`paper/verify_proof_packet.py`](./paper/verify_proof_packet.py) (also mirrored standalone at [`conformal-llm-routing`](https://github.com/Nicholas-Michael-Kloster/conformal-llm-routing)).
 
 ```text
 measurement != evidence != belief update != action

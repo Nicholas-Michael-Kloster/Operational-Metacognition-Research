@@ -1,0 +1,135 @@
+{
+  "contract": "conformal-llm-routing-proofs/v1.4",
+  "all_theorems_zero_residual": true,
+  "n_theorems_verified": 18,
+  "theorems": {
+    "Theorem_1_Gustafson_Partial_ID_and_Weight_NonIdentifiability": {
+      "verified": true,
+      "gamma_id_limit_residual": "0",
+      "variance_floor_residual": "0",
+      "orthogonal_weight_rotation_logit_residual": "0"
+    },
+    "Theorem_2_IEEE754_Binary32_SoftCap_Saturation_Cutoff": {
+      "verified": true,
+      "two_token_tail_identity_residual": "0",
+      "binary32_cutoff_12ln2_residual": "0",
+      "c_crit_float": 8.317766
+    },
+    "Theorem_3_Wiener_Granger_TDTE_Autocorrelation_Masking": {
+      "verified": true,
+      "gaussian_tdte_square_identity_residual": "0",
+      "snowball_latched_masking_residual": "0"
+    },
+    "Theorem_4_Self_Bounding_Online_ACI_Telescoping_Bound": {
+      "verified": true,
+      "telescoping_sum_residual": "0",
+      "unclipped_upper_invariant_residual": "0"
+    },
+    "Theorem_5_BandpassSlate_Rank_Invariance_vs_Creator_Slating": {
+      "verified": true,
+      "interior_order_preservation_residual": "0",
+      "thin_pool_cap_equals_one_residual": "0",
+      "single_expert_12b_one_hot_simplex_residual": "0"
+    },
+    "Theorem_6_Clone_Variance_Floor_vs_Precision_Seniority": {
+      "verified": true,
+      "equicorrelated_variance_identity_residual": "0",
+      "infinite_clone_floor_residual": "0",
+      "nested_filtration_exact_12b_kkt_residuals": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "Theorem_7_Prop3_NoTrade_Bound_and_EQ15_Supernode_Cap": {
+      "verified": true,
+      "static_cap_thin_pool_leak_residual": "0",
+      "eq15_supernode_mass_conservation_residual": "0",
+      "eq15_within_cluster_calibration_ratio_residual": "0"
+    },
+    "Theorem_8_Barycenter_Shadow_and_Stereo_Entity_Collision": {
+      "verified": true,
+      "theorem_g1_barycenter_identity_residual": "0",
+      "three_family_fake_entity_collision_rate": "E_sz**(-2)",
+      "asymptotic_fake_collision_limit": "0"
+    },
+    "Proposition_1_Theorem_2_Graph_Stratum_Risk_Decomposition": {
+      "verified": true,
+      "stratum_total_probability_risk_gap_residual": "0"
+    },
+    "Example_1_Adaptive_Router_Violation_Counterexample": {
+      "verified": true,
+      "fixed_router_risk": "1/5",
+      "adaptive_union_violation_risk": "9/25",
+      "target_alpha": "1/4",
+      "strictly_violates_alpha": true
+    },
+    "Proposition_2iii_NoTrade_Error_Enrichment_Odds_Law": {
+      "verified": true,
+      "odds_factorization_residual": "0",
+      "monotone_enrichment_derivative_residual": "0"
+    },
+    "Theorem_2_2_Cross_Family_Blindspot_Orthogonality_Bound": {
+      "verified": true,
+      "orthogonal_l2_excess_residual": "0",
+      "lower_bound_l2_at_eps_010": 1.131371
+    },
+    "Corollary_2_Competence_Weighted_Dominates_5050_F8_Fix": {
+      "verified": true,
+      "w_star_residual": "0",
+      "mse_dominance_gap_residual": "0",
+      "mse_improvement_formula": "(-s1 + s2)**2/(4*s1 + 4*s2)"
+    },
+    "Proposition_2iv_Zero_Lineage_Target_Independence_Odds_Law": {
+      "verified": true,
+      "zero_lineage_odds_factorization_residual": "0",
+      "zero_collateral_lift_residual": "0"
+    },
+    "Corollary_3_Competence_Weighted_Collateral_Harm_Margin": {
+      "verified": true,
+      "collateral_false_hint_reduction_residual": "0"
+    },
+    "Proposition_3i_Behavioral_Quotient_EQ15_Code_Soundness": {
+      "verified": true,
+      "false_agreement_limit": "0",
+      "dk_two_cluster_residual": "0",
+      "dk_settled_unanimity_residual": "0"
+    },
+    "Proposition_3ii_Super_Additive_Cross_Family_Synergy": {
+      "verified": true,
+      "excess_over_target_residual": "0",
+      "excess_over_helper_residual": "0",
+      "symmetric_zero_harm_synergy_residual": "0"
+    },
+    "Proposition_3iii_Multi_Provider_Conformal_Coverage_Margin": {
+      "verified": true,
+      "rank_bound_residual": "0",
+      "multi_provider_mixture_residual": "0"
+    }
+  },
+  "empirical_receipts": {
+    "companion_repository": "https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research",
+    "companion_version": "2.5.0",
+    "verification_mode": "live_companion_checkout_verified",
+    "verified_receipt_sha384s": {
+      "entry013": "a110e20ff24a36b6a46174928f66bf305976c211a0fd3d73abc0b3b41a9208d97c9643f18786d9c5c828f45743a0614d",
+      "entry014": "665ec2373e2c8cf2793f882db4cf78d27495cb19a664affba3d1a11910650cdd94de3db6c15f66b85f99676f7c8f1ba6",
+      "entry015": "cd160d095c6bc3b7f7ef725b630b39bf043d20ece52d872987a840f55baed6fced6fd3135684689b0ba85a2b484771d9",
+      "entry016": "c139009bd08ab245092de5de750344a188e68f9146ed519243aafcd9920274ea5c9667bc84d315850f44c74152e6f80c",
+      "entry017_track_a": "dde83dda39de1023ba3f2a2aba985996e66a11a595efab9881070fb96a9e84944ccb18e9e46d3af32caad7592ebc33a2"
+    }
+  },
+  "constitutional": {
+    "axiom": "measurement != evidence != belief update != action",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "decompilation_of_W_QKV_claimed": false,
+    "external_actions": 0
+  },
+  "receipt_sha384": "a3b4e47149a7d62a1f23af9cfd282bef18394ff3456dbd5e9ffe98af18b2a3de41ab54a4f4ebba0a7227853ff0c2da4d"
+}

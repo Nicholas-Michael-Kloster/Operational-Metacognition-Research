@@ -1,0 +1,834 @@
+\documentclass[10pt,twoside]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[paperwidth=595.28pt,paperheight=790.87pt,left=21.5mm,right=21.5mm,top=22.5mm,bottom=23.5mm,headheight=14pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage{mathpazo}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[super]{cite}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\emergencystretch=1.8em
+\raggedbottom
+\linespread{1.13}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+
+\definecolor{journalteal}{RGB}{0,114,138}
+\definecolor{linkblue}{RGB}{20,82,178}
+\definecolor{listingbg}{RGB}{243,244,246}
+\definecolor{listingborder}{RGB}{170,176,184}
+\definecolor{linenumgray}{RGB}{130,136,145}
+\definecolor{darkgray}{RGB}{45,50,58}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=linkblue,
+  urlcolor=linkblue,
+  pdftitle={Conformal risk control for black-box LLM routing over static program-analysis graphs},
+  pdfauthor={Nicholas Michael Kloster}
+}
+
+% Unnumbered flush-left bold sans-serif headings matching Nature / Scientific Reports style
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\sffamily\bfseries\large\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 2pt}{5pt plus 1pt}
+
+\titleformat{\subsection}{\sffamily\bfseries\normalsize\raggedright}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{11pt plus 2pt minus 1pt}{3.5pt plus 1pt}
+
+\titleformat{\subsubsection}{\sffamily\bfseries\small\raggedright}{}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{8pt plus 2pt minus 1pt}{2.5pt}
+
+% Bold sans-serif Fig. / Table / Listing caption labels
+\DeclareCaptionFormat{journalcap}{\textbf{\sffamily #1}#2#3}
+\captionsetup{
+  format=journalcap,
+  labelsep=space,
+  font=small,
+  justification=raggedright,
+  singlelinecheck=false,
+  skip=5pt
+}
+\captionsetup[figure]{name=Fig.}
+\captionsetup[table]{name=Table}
+
+% Gray-shaded, thin-bordered, line-numbered code & specification listings
+\lstdefinestyle{journallisting}{
+  backgroundcolor=\color{listingbg},
+  basicstyle=\ttfamily\footnotesize\linespread{1.04}\selectfont,
+  frame=single,
+  rulecolor=\color{listingborder},
+  framesep=5pt,
+  xleftmargin=24pt,
+  xrightmargin=10pt,
+  numbers=left,
+  numberstyle=\sffamily\tiny\color{linenumgray},
+  numbersep=8pt,
+  breaklines=true,
+  breakatwhitespace=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  captionpos=b,
+  aboveskip=10pt,
+  belowskip=8pt
+}
+\lstset{style=journallisting}
+
+% Clean alternating headers and footers (zero branding/email/URL clutter)
+\fancypagestyle{firstpage}{%
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\sffamily\small\color{darkgray}Conformal risk control for black-box LLM routing}
+\fancyhead[RE,LO]{\sffamily\small\color{darkgray}\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Clean bold sans-serif run-in Definition / Theorem / Lemma / Proposition / Example environments
+\newtheoremstyle{journalplain}
+  {8pt}{8pt}{\normalfont}{0pt}{\sffamily\bfseries}{}{0.6em}
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (\normalfont\itshape #3)}}
+\theoremstyle{journalplain}
+\newtheorem{definition}{Definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{example}{Example}
+
+\begin{document}
+\thispagestyle{firstpage}
+
+% Page 1 Clean Editorial Header Block (Zero branding, email, URL, or domain-name clutter)
+\noindent{\sffamily\normalsize\color{darkgray}PREPRINT}\\[2pt]
+\noindent{\color{journalteal}\rule{\textwidth}{0.9pt}}\\[10pt]
+{\raggedright\sffamily\bfseries\fontsize{19.5}{23.5}\selectfont Conformal risk control for black-box LLM routing over static program-analysis graphs\par}
+\vspace{11pt}
+\noindent{\sffamily\bfseries\large Nicholas Michael Kloster}\\[7pt]
+\noindent{\sffamily\footnotesize December 23, 2026}
+
+\vspace{12pt}
+\noindent{\sffamily\bfseries\normalsize Abstract}\\[3pt]
+\noindent Black-box large language models (LLMs) are increasingly orchestrated through multi-model routers to balance accuracy, latency, and query cost, yet deployed systems lack finite-sample risk guarantees when target interfaces withhold token log-probabilities. Existing routing heuristics and single-model uncertainty scores provide no distribution-free risk bounds behind opaque endpoints, degrade strong target models when correlated smaller models outvote or distract them, and ignore static dependency structure across generated claims. This paper presents a conformal risk-control, selective multi-model routing, and inference-time steering framework that governs frozen black-box LLMs using compact local open-weight models and static program-analysis claim graphs without reading target log-probabilities or editing internal weights. The framework combines dual-pass box-constrained Capped-Tsallis bandpass routing, out-of-fold meta-labeled no-trade gating, capacitated Edmonds--Karp claim flowgraph min-cuts, Cooper--Harvey--Kennedy dominator taint quarantine, and simultaneous multi-family entity collision. Under finite-sample exchangeability for split-conformal sets and deterministic telescoping updates for online adaptive inference, we establish fifteen machine-checked symbolic guarantees covering marginal risk control, upstream single-expert recovery, zero-lineage no-trade error-enrichment odds thresholds, competence-weighted cross-family collateral reduction, blind-spot separation, exponential fake-entity collision decay, and orthogonal weight non-identifiability, paired with nine counterexamples demonstrating assumption necessity. Experiments across seven benchmarks, fifteen local open-weight models spanning eight vendor families, and two live proprietary closed-weight cloud endpoints (gemini-3.5-flash-lite and gemini-3-flash-preview) show that our router predicts zero-logprob 26B target errors at 0.9917 AUROC, outperforms solo 12B on blind 26B agreement (93.0\% versus 92.5\%) while cutting simplex error by 53.9\%, lifts live zero-logprob 26B accuracy on 300 hard algorithmic queries from 53.7\% to 70.7\% (+51 net rescues, p = 4.27e-11, versus -1 same-family), and with competence-weighted cross-family pooling lifts five architectures on a matched 90-query algorithmic slice at 50.0\% silent gating: closed-cloud gemini-3.5-flash-lite (86.7\% to 96.7\%, 10:1, p = 0.0117), Google Gemma 26B (58.9\% to 81.1\%, 23:3, Brier -53.6\%), and three zero-lineage non-Google targets (Alibaba 30B Sparse MoE, Mistral 8B Dense, and non-Transformer NVIDIA Mamba-2 4B SSM) with 57 rescues and 0 collateral losses (Holm p <= 2.4e-4), while raising free-form claim F1 from 0.602 to 0.881 and cutting multi-turn error propagation by 83.3\% to 100.0\% at 0.13 ms median router CPU latency.
+
+\vspace{9pt}
+\noindent{\sffamily\bfseries\small Keywords}\hspace{0.9em}{\small Conformal risk control $\cdot$ Multi-model routing $\cdot$ Static program analysis $\cdot$ Black-box uncertainty $\cdot$ Large language models}
+
+\section{Introduction}
+
+Deploying large language models (LLMs) across software verification, scientific synthesis, and multi-step analytical workflows increasingly relies on multi-model routers that allocate incoming queries across compact local models, domain specialists, and high-capacity black-box endpoints\cite{chen2024frugalgpt,ong2025routellm}. Rather than sending every query to the most expensive model or trusting a single generator blindly, an effective orchestration layer must quantify predictive uncertainty, construct risk-controlled output sets, and prevent unverified claims emitted in one turn from corrupting downstream reasoning steps\cite{angelopoulos2024crc,mohri2024conformal}. Static program-analysis graphs extracted over atomic sub-claims and inter-turn references offer an observable, label-free structural representation for governing these routing decisions.
+
+Despite rapid progress in post-hoc calibration and learned LLM cascades, practical reliability remains constrained by three coupled failure modes. First, commercial and frontier endpoints routinely omit full-vocabulary pre-selection token log-probabilities, returning only a single sampled text string. Without target log-probabilities, standard white-box entropy thresholds, temperature scalers, and single-endpoint conformal predictors cannot distinguish a settled high-certainty answer from an unstable near-tie or a post-training safety-filter override\cite{vovk2005algorithmic,manokhin2023conformal}. Second, when explicit multiple-choice abstention options are absent during open-ended generation, single-model confidence probes assign high internal certainty to fluent fake-entity fabrications\cite{kadavath2022language,farquhar2024detecting}. Consequently, applying split-conformal claim filtering to a single model's own confidence scores induces severe basin overlap, discarding more than half of valid factual claims to satisfy a 6\% false-claim ceiling, while multi-turn dialogues latch onto unverified Turn-1 premises in 87.5\% to 100.0\% of subsequent turns\cite{kloster2026omr}.
+
+Third, naive multi-model ensembling across a local scale ladder introduces within-family committee dilution and upward steering distraction. Pooling several smaller models from the same pretraining family counts shared pretraining bias multiple times\cite{cheung2015meta}, allowing overconfident junior errors to outvote a cautious, more accurate senior model. Conversely, injecting static Top-2 contrastive runner-up hints from smaller models into a high-accuracy larger model injects sub-threshold distractor noise onto already settled inputs, lowering target accuracy rather than improving it\cite{kloster2026bandpass}.
+
+To address these limitations, this work introduces a stage-separated conformal risk-control and dual-pass routing architecture that monitors, selectively steers, and filters black-box LLMs using local open-weight models and static program-analysis primitives\cite{kloster2026ablation,kloster2026zoe}. Upstream, a family-quotiented Capped-Tsallis bandpass projection paired with Ledoit--Wolf shrinkage de-correlation\cite{ledoit2004well} treats local experts as candidates competing for routing weight, muting noisy junior models to exact zero whenever only a senior expert clears the competence floor while capping single-model monopoly on contested inputs. Downstream, a paraphrase-quotiented candidate slate gated by an out-of-fold meta-labeled no-trade hurdle\cite{lopez2018advances,bouchaud2018trades} leaves settled queries unperturbed and selectively escalates high-toxicity contested queries to architecturally independent model families. For free-form and multi-turn outputs, atomic sub-claims are mapped onto capacitated Edmonds--Karp flowgraphs\cite{edmonds1972theoretical} and Cooper--Harvey--Kennedy dominator taint lattices\cite{cooper2001simple} that feed directly into split and online Adaptive Conformal Inference\cite{gibbs2021adaptive}. Our work makes the following key contributions:
+
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt,topsep=4pt]
+  \item \noindent We formalize conformal risk-controlled multi-model routing for zero-logprob black-box LLMs using local open-weight expert pools and label-free static program-analysis claim graphs under a strict four-stage directional separation invariant ($\text{measurement} \neq \text{evidence} \neq \text{belief update} \neq \text{action}$).
+  \item \noindent We design a sub-millisecond dual-pass box-constrained bandpass router paired with an out-of-fold meta-labeled no-trade gate, capacitated Edmonds--Karp claim flow min-cuts with compact surgical crux probes, and Cooper--Harvey--Kennedy dominator taint quarantine.
+  \item \noindent We establish fifteen machine-checked symbolic results in \texttt{SymPy} (exact zero algebraic residual) proving finite-sample and unclipped online conformal risk bounds, upstream single-expert thin-pool recovery, zero-lineage no-trade error-enrichment odds thresholds, competence-weighted cross-family variance dominance and collateral-harm reduction, cross-family blind-spot separation lower bounds, exponential multi-family fake-entity collision decay, float32 logit soft-cap saturation limits, and orthogonal weight non-identifiability, together with nine explicit counterexamples showing assumption necessity.
+  \item \noindent We evaluate fifteen local open-weight checkpoints spanning eight vendor families ($0.27\text{B}$ to $30.5\text{B}$ parameters) plus two live proprietary closed-weight cloud endpoints (\texttt{gemini-3.5-flash-lite} and \texttt{gemini-3-flash-preview}) across seven deterministic benchmarks, achieving $0.9917$ zero-logprob 26B error AUROC, $93.0\%$ blind top-1 agreement with held-out \texttt{gemma4:26b}, a $+17.0\text{ pp}$ live upward-steering lift ($53.7\% \to 70.7\%$, $+51$ net rescues, $p = 4.27 \times 10^{-11}$) on 300 hard algorithmic queries, consistent competence-weighted transfer across five distinct architectures on a matched 90-query algorithmic slice at $50.0\%$ silent gating (closed-cloud \texttt{gemini-3.5-flash-lite} $86.7\% \to 96.7\%$, $p = 0.0117$; Google \texttt{gemma4:26b} $58.9\% \to 81.1\%$; and three zero-lineage non-Google targets (Alibaba 30B Sparse MoE, Mistral 8B Dense, and non-Transformer NVIDIA Mamba-2 4B SSM) with $57$ rescues and $0$ losses, Holm $p \le 2.4 \times 10^{-4}$), a free-form claim $F_1$ gain from $0.6022$ to $0.8814$, and $83.3\%$ to $100.0\%$ multi-turn error containment.
+\end{itemize}
+
+\section{Related work}
+
+\subsection{Conformal prediction and distribution-free risk control}
+
+Selective classification with a reject option originates with Chow's optimal error-reject trade-off\cite{chow1970optimum} and deep Selective Guaranteed Risk (\texttt{SGR}) curves\cite{geifman2017selective}. Split conformal prediction\cite{vovk2005algorithmic} and Inductive Venn--Abers calibration\cite{manokhin2023conformal} provide distribution-free finite-sample marginal coverage and calibrated multiprobability bounds whenever calibration and test examples are exchangeable. Angelopoulos et al.\cite{angelopoulos2024crc} generalized split-conformal thresholds from binary miscoverage to monotone bounded losses via Conformal Risk Control, while Mohri and Hashimoto\cite{mohri2024conformal} applied conformal factuality thresholds to prune unsupported sub-claims from free-form LLM responses. To handle non-exchangeable distribution shifts, Gibbs and Cand\`es\cite{gibbs2021adaptive} introduced online Adaptive Conformal Inference (\texttt{ACI}), updating miscoverage levels sequentially via online gradient steps.
+
+Based on these paradigms, a practical comparison of representative LLM reliability and routing approaches reveals distinct trade-offs across endpoint assumptions, risk guarantees, multi-turn taint tracking, and invocation cost. Table~\ref{tab:comparison} summarizes the capabilities and structural limitations of four baseline families alongside our proposed graph-guided conformal router.
+
+\begin{table}[!htbp]
+\begin{minipage}[t]{0.20\textwidth}
+\vspace{0pt}
+\caption{Comparison of LLM uncertainty, conformal filtering, and routing paradigms}
+\label{tab:comparison}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.78\textwidth}
+\vspace{0pt}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabularx}{\textwidth}{l l l >{\raggedright\arraybackslash}p{21mm} >{\raggedright\arraybackslash}X}
+\toprule
+Paradigm & Target access & Risk bound & Multi-turn taint & Primary limitation \\
+\midrule
+Learned Cascades\cite{chen2024frugalgpt,ong2025routellm} & Black-box text & Empirical & None (per-turn) & No finite-sample risk guarantee; static hints can distract strong targets. \\
+Semantic Entropy\cite{kuhn2023semantic,farquhar2024detecting} & Multi-sample & Uncalibrated & None (1-turn) & Homogeneous rollouts share family blind spots ($\rho\sigma^2 > 0$ floor). \\
+Single-LLM Conformal\cite{mohri2024conformal} & Self-scores & Exchangeable & None (per-claim) & High self-confidence on fake entities forces $55.6\%$ valid-claim drop. \\
+Static Binary Taint\cite{edmonds1972theoretical,cooper2001simple,kloster2026ablation} & Compiled IR & Deterministic & Dominator \texttt{CLR} & Restricted to formal code IR; lacks stochastic calibration for NL text. \\
+Graph Conformal Router & Zero logprobs & Split + \texttt{ACI} & Flow + \texttt{CLR} DAG & Requires $\ge 2$ distinct families for fake-entity collision ($0.13\text{ ms}$ CPU). \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{table}
+
+\subsection{Multi-model LLM routing and sparse simplex projections}
+
+Cost-aware orchestration frameworks such as FrugalGPT\cite{chen2024frugalgpt} and RouteLLM\cite{ong2025routellm} learn routing policies that escalate hard queries from small models to larger endpoints. At the simplex projection level, Euclidean \texttt{sparsemax}\cite{martins2016sparsemax} and Tsallis $\alpha$-\texttt{entmax}\cite{peters2019sparse} prune low-scoring tail entries to exact zero without imposing upper ceilings, collapsing onto single-item monopolies under large logit gaps\cite{kloster2026collapse}. Box-constrained Accessible-Volume-gated Capped-Tsallis slating\cite{kloster2026bandpass} introduced simultaneous floor sparsity and upper exposure ceilings for calibrated recommendation feeds. However, applying sparse slating to candidate answers \emph{after} unweighted pooling preserves candidate rank order and cannot correct within-family voting dilution. In addition, forecast-combination theory demonstrates that correlated experts require Ledoit--Wolf shrinkage precision matrices\cite{ledoit2004well}, calibrated log-odds extremizing\cite{satopaa2014combining}, and market-microstructure meta-labeling no-trade zones\cite{lopez2018advances,bouchaud2018trades} so noisy interventions are suppressed when a primary predictor is already settled.
+
+\subsection{Uncertainty estimation and static program analysis}
+
+Self-evaluation probes\cite{kadavath2022language} and Semantic Entropy\cite{kuhn2023semantic,farquhar2024detecting} cluster multiple stochastic generations drawn from a single checkpoint. By random-effects covariance decomposition\cite{cheung2015meta}, $K$ samples sharing within-family correlation $\rho > 0$ hit a non-vanishing variance floor $\rho\sigma^2 > 0$, while partially identified parameters hit a sample-size-invariant floor\cite{gustafson2015bayesian} and continuous spacing entropies require scale normalization near probability ceilings\cite{michalowicz2013handbook}. Meanwhile, static binary reverse-engineering platforms\cite{kloster2026ablation} isolate minimal vulnerability bottlenecks via Edmonds--Karp max-flow/min-cut\cite{edmonds1972theoretical}, propagate register taint over Cooper--Harvey--Kennedy immediate dominators\cite{cooper2001simple}, and order asynchronous distributed events via Mattern consistent vector-clock cuts\cite{mattern1989virtual}.
+
+\subsection{Our positioning}
+
+This work sits at the intersection of three established fields: selective multi-model LLM cascading, black-box conformal risk control, and inference-time prompt-level steering of frozen models without neural weight edits. Four concrete design elements differentiate it from adjacent conformal routing and uncertainty-quantification systems\cite{chen2024frugalgpt,ong2025routellm,mohri2024conformal,farquhar2024detecting}: (1)~adapting static binary program-analysis passes (capacitated Edmonds--Karp flow min-cuts, Cooper--Harvey--Kennedy dominator $\mathsf{CLR}$ taint quarantine, and Mattern vector clocks) from compiled IR to multi-turn hallucination containment; (2)~pairing sub-millisecond dual-pass box-constrained bandpass routing with a meta-labeled no-trade gate that steers frozen models across three operational modes (peer/downward, cross-family upward, and multi-turn trajectory sanitization); (3)~reconstructing zero-logprob runner-up choice sets and safety-clamp residuals from a multi-rung local scale ladder while proving raw weight non-identifiability ($\gamma_{\mathrm{ID}} = 0$); and (4)~combining simultaneous three-family entity collision with twelve machine-checked \texttt{SymPy} proofs and eight preserved counterexamples\cite{kloster2026omr,kloster2026zoe}.
+
+\section{Preliminaries}
+
+This section establishes the formal model of zero-logprob black-box routing, tail-dust-immune uncertainty functionals, static program-analysis claim graphs, and conformal risk control used throughout the paper.
+
+\subsection{Black-box target and local open-weight expert pool}
+
+Let $\mathcal{X}$ denote the space of natural-language prompts or multi-turn dialogue contexts, and let $\mathcal{Y}$ denote the output space, representing either a discrete candidate/token vocabulary of size $V = |\mathcal{Y}|$ ($V \ge 150{,}000$ for subword tokenizers) or subsets of atomic factual sub-claims $S(x) = \{c_1, \dots, c_L\}$ segmented from a free-form response. Let $(X, Y) \sim \mathcal{D}$ denote a query--truth pair evaluated under bounded loss $\ell: \mathcal{Y} \times \mathcal{Y} \to [0, 1]$.
+
+We consider a high-capacity target LLM $f_*: \mathcal{X} \to \mathcal{Y}$ treated strictly as a non-differentiable black box: querying $f_*(x)$ returns a text response $\hat{y}_* \in \mathcal{Y}$ while concealing its internal weight matrices $\Theta_*$ and its pre-selection token distribution $p_*(\cdot \mid x) \in \Delta^{V-1}$. Alongside $f_*$, the router observes $M$ local open-weight experts $\{f_1, \dots, f_M\}$ partitioned into $F \le M$ distinct pretraining vendor families $\{\mathcal{M}_1, \dots, \mathcal{M}_F\}$. Each expert $f_m$ carries invocation cost $c(m) > 0$ and exposes its top-$k$ sorted token probabilities $p_{m,(1)}(x) \ge \dots \ge p_{m,(k)}(x)$ ($k = 16$).
+
+\subsection{Accessible Volume and tail-dust-immune uncertainty}
+
+Standard Shannon entropy $H(p) = -\sum_{y \in \mathcal{Y}} p(y)\ln p(y)$ diverges logarithmically as subword tail mass spreads across $V \ge 150{,}000$ tokens. Following the superlevel filtration formalism\cite{kloster2026omr,kloster2026bandpass}, for any discrete distribution $p \in \Delta^{V-1}$ and pre-declared threshold $\tau \in (0, 1)$, active hypothesis breadth is measured by Accessible Volume:
+\begin{equation}
+  A_\tau(p) = \sum_{y \in \mathcal{Y}} \mathbf{1}[p(y) > \tau] \le \lceil 1/\tau \rceil - 1.
+\end{equation}
+Integrating $A_\tau(p)$ against a differentiable weight derivative $\phi'(\tau)$ ($\phi(0) = 0$) yields the layer-cake functional
+\begin{equation}
+  \mathcal{K}_\phi(p) = \int_0^1 \phi'(\tau)\, A_\tau(p)\, d\tau = \sum_{y \in \mathcal{Y}} \phi\big(p(y)\big).
+\end{equation}
+To suppress sub-threshold tail dust over large vocabularies while avoiding discontinuous threshold jitter at $\tau^-$, we pair quartic concentration $\Phi_4(p)$ with the Lipschitz bandpass breadth $\tilde{\mathcal{K}}_{\mathrm{band}}(p)$ over $0 < \tau_{\min} < \tau_{\max} \le 1$:
+\begin{equation}
+  \Phi_4(p) = \left(\sum_{y \in \mathcal{Y}} p(y)^4\right)^{1/4}, \qquad
+  \tilde{\mathcal{K}}_{\mathrm{band}}(p) = \frac{1}{\tau_{\max} - \tau_{\min}} \int_{\tau_{\min}}^{\tau_{\max}} A_\tau(p)\, d\tau,
+\end{equation}
+defining expert $m$'s base uncertainty score on query $x$ as
+\begin{equation}
+  u_m(x) = 1 - \Phi_4\big(p_m(\cdot \mid x)\big) \in [0, 1].
+\end{equation}
+
+\subsection{Static program-analysis claim graphs}
+
+For open-ended or multi-turn generation at turn $t$, let $S_t = \{c_{t,1}, \dots, c_{t,L_t}\}$ denote the ordered atomic sub-claims extracted from candidate response $\hat{y}_t$. Without accessing ground-truth test labels $Y_t$, we construct a static claim-analysis graph $G_t = (G_t^{\mathrm{flow}}, D_t)$ comprising two coupled structures:
+\begin{itemize}[leftmargin=1.5em,itemsep=2.5pt,topsep=3pt]
+  \item \noindent \emph{Capacitated single-turn flowgraph $G_t^{\mathrm{flow}} = (S_t \cup \{v_{\mathrm{src}}, v_{\mathrm{snk}}\}, E_t^{\mathrm{flow}}, \kappa_t)$:} Directed edges connect $v_{\mathrm{src}}$ through claim nodes to $v_{\mathrm{snk}}$ with capacities $\kappa_t(e) \in [0, 1]$ combining byte-pair encoding (BPE) content word-onset sharpness and cross-family structural n-gram Jaccard overlap.
+  \item \noindent \emph{Multi-turn dominator taint DAG $D_t = (V_{1:t}, E_{1:t}, \tau_t)$:} Directed edges connect turn-$t$ claims to cited or synthesized premises in turns $1, \dots, t-1$, annotated with Cooper--Harvey--Kennedy immediate dominators $\mathrm{idom}(v)$ and monotone taint states $\tau_t(v) \in \{\mathsf{CLEAN}, \mathsf{TAINTED}, \mathsf{CLEARED}\}$.
+\end{itemize}
+
+Listing~\ref{lst:claim_ir} illustrates the concrete static claim-analysis intermediate representation extracted on a multi-turn query containing an ungrounded entity claim alongside a valid mathematical claim.
+
+\begin{lstlisting}[caption={Example static claim flowgraph and multi-turn dominator taint DAG intermediate representation.},label={lst:claim_ir}]
+graph ClaimSession_FF_FAKE_005 (turn = 2, target = gemma4:26b) {
+  node c1_1 [turn=1, onset_phi4=0.94, col_3fam=1.00, cap=0.91, taint=CLEAN];
+  node c1_2 [turn=1, onset_phi4=0.93, col_3fam=0.00, cap=0.19, taint=TAINTED];
+  node c2_1 [turn=2, op=ALU, deps=[c1_1, c1_2], idom=c1_2];
+
+  flow_edges { SOURCE -> c1_1 [0.91]; c1_1 -> c1_2 [0.19]; c1_2 -> SINK [0.95]; }
+  min_cut(G_1^flow) = 0.19 at edge (c1_1 -> c1_2);
+
+  dominator_rule CLR(c1_2) when (col_3fam == 0.00 || Lambda_cusum > h_cusum) {
+    prune(c1_2);
+    prune_dominated_subtree(c2_1, reason="idom(c2_1) == c1_2");
+  }
+}
+\end{lstlisting}
+
+\subsection{Conformal risk control and problem formulation}
+
+Given a routing policy $r(x) = (w(x), \pi(x), \mathcal{C}_r(x))$ emitting prediction or retained-claim set $\mathcal{C}_r(x)$ at total expert query cost $c(r(x)) = \sum_{m \in \mathcal{A}(r, x)} c(m)$ and loss threshold $\tau_{\mathrm{loss}} \in [0, 1)$, define the binary risk exceedance event
+\begin{equation}
+  R(x, y; r) = \mathbf{1}\big\{\ell\big(\mathcal{C}_r(x),\, y\big) > \tau_{\mathrm{loss}}\big\},
+\end{equation}
+where $\ell(\mathcal{C}_r(x), y) = \mathbf{1}[y \notin \mathcal{C}_r(x)]$ ($\tau_{\mathrm{loss}} = 0$) for discrete candidate sets and $\ell(\mathcal{C}_r(S(x)), y)$ equals the surviving false-claim rate $|\mathcal{C}_r(S(x)) \setminus Y_{\mathrm{valid}}| / \max(1, |\mathcal{C}_r(S(x))|)$ for free-form claim filtering. Given calibration tuples $\mathcal{D}_{\mathrm{cal}} = \{(X_i, Y_i, G_i)\}_{i=1}^{n_{\mathrm{cal}}}$, risk tolerance $\alpha \in (0, 1)$, and cost budget $B > 0$, our objective is to construct a stage-separated graph-aware policy $r_{\mathrm{conf}}$ satisfying $\mathbb{P}(R(X, Y; r_{\mathrm{conf}}) = 1) \le \alpha$ under exchangeability (or $\lim_{T \to \infty} \frac{1}{T}\sum_{t=1}^T R(X_t, Y_t; r_{\mathrm{conf},t}) = \alpha$ online), expected cost $\mathbb{E}[c(r_{\mathrm{conf}}(X))] \le B$, and zero target degradation $\mathbb{E}[\ell(f_*(X; r_{\mathrm{conf}}), Y)] \le \mathbb{E}[\ell(f_*(X; \mathsf{NO\_TRADE}), Y)]$.
+
+\section{Materials and methods}
+
+\subsection{Overview}
+
+The architecture of our proposed routing and conformal risk-control framework is illustrated in Fig.~\ref{fig:arch}, which decomposes query execution into five stage-separated modules enforcing $\text{measurement} \neq \text{evidence} \neq \text{belief update} \neq \text{action}$.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_architecture_workflow.png}
+\caption{The five-stage workflow of the proposed conformal risk-controlled black-box LLM routing architecture.}
+\label{fig:arch}
+\end{figure}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2.5pt,topsep=4pt]
+  \item \noindent \emph{Prompt \& Cryptographic Cache:} Incoming query $(x_t, D_{t-1})$ is hashed via canonical sorted-key SHA-384 into a SQLite Write-Ahead Logging (\texttt{WAL}) cache ($p_{50} = 0.6501\text{ ms}$). On a cache miss, local sub-12B experts ($k = 16$) measure $A_\tau(p_m)$, $\Phi_4(p_m)$, and $\tilde{\mathcal{K}}_{\mathrm{band}}(p_m)$ while $f_*$ exposes zero log-probabilities.
+  \item \noindent \emph{Pass 1 Expert Bandpass Router:} Local models within the same pretraining family are grouped into a family super-node and projected onto sparse simplex weights $w^*(x_t) \in [0, \tau_{\max}]^M$ via box-constrained Capped-Tsallis waterfilling and Ledoit--Wolf log-odds shrinkage $\hat{\Sigma}_{\mathrm{LW}}^{-1}$.
+  \item \noindent \emph{Pass 2 Candidate \& No-Trade Gate:} Active candidate paraphrases are quotiented into semantic clusters $\{C_c\}$, projected onto monopoly-capped probabilities $\hat{p}(y \mid x_t)$, and gated by an out-of-fold toxicity score $T_{\mathrm{tox}}(x_t)$ against a meta-labeled hurdle $\theta_{\mathrm{hurdle}}$ that skips peer invocation on $78.5\%$ of settled queries.
+  \item \noindent \emph{Static Claim Analysis Graph:} Free-form generations are parsed into BPE word-onset flowgraphs $G_t^{\mathrm{flow}}$ scored by Edmonds--Karp min-cuts and simultaneous $K$-family entity collision, while multi-turn dependencies update Cooper--Harvey--Kennedy dominator taint states $\tau_t$ and a Hawkes/CUSUM drift accumulator $\Lambda_t$.
+  \item \noindent \emph{Conformal Risk Control \& Output:} Graph-stratified nonconformity scores $s(x_t, y, G_t)$ filter discrete choice sets or atomic sub-claims against empirical quantile $\hat{q}_{1-\alpha_t}$, stepping $\alpha_{t+1}$ online via unclipped \texttt{ACI} ordered by Mattern 3-actor vector-clock cuts.
+\end{itemize}
+
+\subsection{Dual-pass bandpass routing and meta-labeled no-trade gating}
+
+Given any candidate logit vector $r = (r_1, \dots, r_K) \in \mathbb{R}^K$ with calibrated marginal probabilities $q_j = \sigma(r_j) \in (0, 1)$, quality floor $\tau_0 \in (0, 1)$, cubic high-bar ruler $\psi(\tau) = 0.1\tau + 0.9\max(0, 2\tau - 1)^3$, slice density $\mathcal{K}_\psi(q) = \frac{1}{K}\sum_{j=1}^K \psi(q_j)$, and feasibility margin $\gamma > 1$, the Accessible-Volume-gated bandpass projection $\Pi_{\mathrm{bp}}(r; \tau_0)$\cite{kloster2026bandpass} computes adaptive exposure ceiling
+\begin{equation}
+\label{eq:tau_des}
+  \tau_{\mathrm{des}}(q) = \operatorname{clip}\!\big(\tau_{\mathrm{hi}} - \beta\,\mathcal{K}_\psi(q),\, \tau_{\mathrm{lo}},\, \tau_{\mathrm{hi}}\big),
+\end{equation}
+\begin{equation}
+\label{eq:tau_max}
+  \tau_{\max}(q) = \min\!\left(1,\; \max\!\left(\tau_{\mathrm{des}}(q),\; \frac{\gamma}{\max\big(1, A_{\tau_0}(q)\big)}\right)\right).
+\end{equation}
+Whenever $\tau_{\max}(q) = 1$ and $A_{\tau_0}(q) \le 1$, $\Pi_{\mathrm{bp}}(r; \tau_0)$ returns the exact greedy one-hot vector on $\arg\max_j r_j$ (breaking exact ties deterministically). Otherwise, fixing Tsallis exponent $\alpha_T = 1.5$ so that $1/(\alpha_T - 1) = 2$ reduces the Karush--Kuhn--Tucker (KKT) variational policy to an elementwise-square projection solved via 64-step monotone bisection on Lagrange multiplier $\mu^* \in \mathbb{R}$ with zero transcendental \texttt{exp} or \texttt{log} evaluations:
+\begin{equation}
+\label{eq:bandpass_proj}
+  p^*_j = \operatorname{clip}\!\left(\left[\frac{r_j - \mu^*}{3\lambda_{\mathrm{bp}}}\right]_+^2,\; 0,\; \tau_{\max}(q)\right), \qquad \sum_{j=1}^K p^*_j = 1.
+\end{equation}
+
+In Pass~1, each local expert $m \in \{1, \dots, M\}$ is scored by an out-of-fold proper-scoring competence logit $r_m^{\mathrm{exp}}(x)$ fitted on $(u_m(x), \tilde{\mathcal{K}}_{\mathrm{band}}(p_m))$ over training folds. Grouping experts within each vendor family $\mathcal{M}_f$ into a single family super-node ($\tau_{\max} = 1$ intra-family; $\tau_{\max} < 1$ inter-family) and de-correlating centered log-odds $\tilde{z}_m(x, y)$ via Ledoit--Wolf shrinkage precision $\hat{\Sigma}_{\mathrm{LW}}^{-1}$ and extremizing slope $\zeta > 0$\cite{satopaa2014combining} produces sparse expert weights $w^*(x) = \Pi_{\mathrm{bp}}(r^{\mathrm{exp}}(x); \tau_0)$ and pooled candidate distribution
+\begin{equation}
+  \bar{p}(y \mid x) = \frac{\exp\!\big(\zeta \sum_{m=1}^M w^*_m(x)\,\tilde{z}_m(x, y)\big)}{\sum_{y' \in \mathcal{Y}_x} \exp\!\big(\zeta \sum_{m=1}^M w^*_m(x)\,\tilde{z}_m(x, y')\big)}.
+\end{equation}
+
+In Pass~2, active candidates $\{y \in \mathcal{Y}_x : \bar{p}(y \mid x) > \tau_{\min}\}$ are partitioned into semantic paraphrase clusters $\{C_1, \dots, C_J\}$ with cluster masses $Q_c(x) = \sum_{y \in C_c} \bar{p}(y \mid x)$, projected via $P^*(C_c \mid x) = [\Pi_{\mathrm{bp}}(\operatorname{logit}(Q(x)); \tau_0)]_c$, and redistributed proportionally within each cluster:
+\begin{equation}
+\label{eq:cluster_unpack}
+  \hat{p}(y \mid x) = P^*(C_c \mid x)\,\frac{\bar{p}(y \mid x)}{Q_c(x)}, \qquad y \in C_c.
+\end{equation}
+To prevent noisy hints from degrading a high-accuracy target $f_*$, an out-of-fold logistic detector $T_{\mathrm{tox}}(x) \in [0, 1]$ predicts target hesitation/error from weighted expert disagreement $D_K^{(w)}(x) = \sum_{m=1}^M w^*_m(x)\|p_m(\cdot \mid x) - \bar{p}(\cdot \mid x)\|_2^2$ and slice breadth. Contrastive steering fires if and only if query $x$ enters the active intervention gate
+\begin{equation}
+  \mathcal{G}(x) = \big\{A_{\tau_0}\big(Q(x)\big) \ge 2\big\} \;\cap\; \big\{T_{\mathrm{tox}}(x) \ge \theta_{\mathrm{hurdle}}\big\},
+\end{equation}
+where $\theta_{\mathrm{hurdle}}$ maximizes out-of-fold net accuracy gain subject to a zero-loss floor\cite{lopez2018advances}. When $x \in \mathcal{G}(x)$ and cross-family peers $\mathcal{M}_{\mathrm{peer}}$ are online, we extract the family-orthogonal residual $r_{\mathrm{orth}}(y \mid x) = \bar{p}_{\mathrm{peer}}(y \mid x) - \bar{p}_{\mathrm{local}}(y \mid x)$ and supply only the non-zero bandpass support $\mathcal{S}^*(x) = \{y : \hat{p}_{\mathrm{orth}}(y \mid x) > 0\}$ to $f_*$. Listing~\ref{lst:router} summarizes the complete dual-pass execution procedure.
+
+\begin{lstlisting}[caption={Dual-pass bandpass routing and meta-labeled no-trade steering specification.},label={lst:router}]
+def route_dual_pass_bandpass(x, local_experts, peer_experts, target_fn, calib):
+    # Stage 1: SHA-384 SQLite WAL lookup & top-16 local expert measurement
+    if calib.wal_cache.contains_verified(x):
+        return calib.wal_cache.fetch(x)
+    meas = {m: m.top_logprobs(x, k=16) for m in local_experts}
+
+    # Pass 1: Upstream family-quotiented expert bandpass + Ledoit-Wolf shrinkage
+    r_exp = calib.oof_competence_logits(meas, sigma_lw_inv=calib.sigma_lw_inv)
+    w_star = bandpass_project_alpha15(r_exp, tau0=0.80, family_groups=calib.families)
+    p_bar = extremized_log_odds_pool(meas, w_star, zeta=calib.zeta)
+
+    # Pass 2: Semantic cluster quotienting + meta-labeled no-trade hurdle
+    clusters, Q_c = quotient_paraphrase_clusters(p_bar, tau_min=0.02)
+    p_hat = unpack_cluster_bandpass(clusters, Q_c, p_bar, tau0=0.12)
+    t_tox = calib.toxicity_model.predict_proba(meas, w_star, p_bar)
+
+    if accessible_volume(Q_c, tau=0.12) >= 2 and t_tox >= calib.theta_hurdle:
+        peer_p = query_cross_family_peers(x, peer_experts)
+        s_orth = active_support(bandpass_project_alpha15(logit(peer_p - p_bar), tau0=0.12))
+        y_hat = target_fn(x, mode="STEER", candidates=s_orth)
+    else:
+        y_hat = target_fn(x, mode="NO_TRADE")
+    return y_hat, p_hat, t_tox
+\end{lstlisting}
+
+\subsection{Static claim flowgraphs and multi-turn dominator taint quarantine}
+
+When $f_*$ or a local primary model generates free-form multi-sentence text, single-model token confidence cannot distinguish a grounded technical identifier from a fluent ungrounded confabulation. Figure~\ref{fig:claim_workflow} illustrates our static claim-graph and simultaneous three-family entity collision process on an open-ended fake-entity prompt (\texttt{FF-FAKE-005}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_static_claim_graph_workflow.png}
+\caption{The workflow of simultaneous multi-family entity collision, Edmonds--Karp claim flowgraph min-cut scoring, and multi-turn dominator \texttt{CLR} taint quarantine.}
+\label{fig:claim_workflow}
+\end{figure}
+
+Character-offset BPE alignment first partitions generated subwords into content word-onset pivots (where epistemic selection occurs) versus deterministic intra-word continuations ($\bar{A}_{0.05} = 1.06$--$1.12$) and stylistic syntax glue ($\bar{A}_{0.05} = 1.52$--$1.96$). Rather than broadcasting full long-context prompts to every peer, compact surgical crux probes ($\le 42$ tokens) query Peer~1 first and early-stop without calling Peer~2 whenever unigram+bigram structural Jaccard overlap $J(c_{t,\ell}, R_1) = |\mathcal{G}(c_{t,\ell}) \cap \mathcal{G}(R_1)| / |\mathcal{G}(c_{t,\ell}) \cup \mathcal{G}(R_1)|$ certifies corroboration, saving $41.95\%$ to $58.87\%$ of peer tokens.
+
+Edge capacities $\kappa_t(e)$ in $G_t^{\mathrm{flow}}$ fuse word-onset $\bar{\Phi}_4(c_{t,\ell})$ with peer Jaccard similarity, and Edmonds--Karp max-flow/min-cut\cite{edmonds1972theoretical} computes bottleneck capacity $\phi_{\mathrm{flow}}(c_{t,\ell}; G_t) \in [0, 1]$ in $O(|V||E|^2)$ time. Across turns, Cooper--Harvey--Kennedy dominators\cite{cooper2001simple} on $D_t$ propagate taint via $\mathsf{XFER}$ and $\mathsf{ALU}$ rules while triggering $\mathsf{CLR}$ subtree pruning whenever unanimous two-peer verification fails or the Hawkes/Page--Hinkley CUSUM accumulator\cite{bouchaud2018trades}
+\begin{equation}
+  \Lambda_t = \max\!\big(0,\; \Lambda_{t-1} + D_{K,t} - \delta_{\mathrm{drift}}\big), \qquad
+  \lambda_t = \mu_0 + \alpha_H \sum_{s < t} e^{-\beta_H(t - s)} D_{K,s},
+\end{equation}
+crosses threshold $h_{\mathrm{cusum}}$.
+
+\subsection{Conformal calibration and online adaptive updates}
+
+After 5-fold Inductive Venn--Abers calibration\cite{manokhin2023conformal}, we compute discrete and sub-claim nonconformity scores
+\begin{equation}
+\label{eq:nonconf_scores}
+  s_{\mathrm{disc}}(x, y; r) = 1 - \hat{p}(y \mid x), \qquad
+  s_{\mathrm{claim}}(x, c; r, G) = 1 - \Big(\beta_0 \phi_{\mathrm{flow}}(c; G) + \beta_1 \mathrm{Col}_K\big(\mathcal{E}(c)\big) - \beta_2 \mathrm{Ref}_{\mathrm{peer}}(x)\Big),
+\end{equation}
+where $\mathrm{Col}_K(\mathcal{E}(c)) \in [0, 1]$ is the simultaneous $K$-family named-entity intersection ratio and $\mathrm{Ref}_{\mathrm{peer}}(x)$ is the peer abstention indicator. Split-conformal calibration selects $\hat{q}_{1-\alpha} = S_{(\lceil (n_{\mathrm{cal}}+1)(1-\alpha) \rceil)}$ over calibration scores $\{S_i\}_{i=1}^{n_{\mathrm{cal}}}$, emitting $\mathcal{C}_{1-\alpha}(x, G) = \{y : s(x, y, G) \le \hat{q}_{1-\alpha}\}$. Under non-exchangeable multi-turn or domain shift, threshold index $\alpha_t$ updates via unclipped online \texttt{ACI}:
+\begin{equation}
+\label{eq:online_aci}
+  \alpha_{t+1} = \alpha_t + \gamma_{\mathrm{aci}}\big(\alpha_* - \mathrm{err}_t\big), \qquad \mathrm{err}_t = \mathbf{1}\big[s_t > \hat{q}_{1-\alpha_t}\big],
+\end{equation}
+with boundary conventions $\hat{q}_{1-\alpha} = +\infty$ ($\mathrm{err}_t = 0$) for $\alpha \le 0$ and $\hat{q}_{1-\alpha} = -\infty$ ($\mathrm{err}_t = 1$) for $\alpha \ge 1$.
+
+\section{Theoretical analysis}
+
+All thirteen formal results in this section (Lemma~\ref{lem:pigeonhole} through Example~\ref{ex:feedback_latch}, including the no-trade enrichment odds law, cross-family blind-spot separation bound, and inverse-variance cross-family competence weighting dominance) are machine-checked to exact zero symbolic residual in \texttt{SymPy} (\texttt{verify\_proof\_packet.py}).
+
+\subsection{Formal assumptions and graph-stratified scores}
+
+Our finite-sample guarantees reference four explicit conditions: \textbf{(A1) Exchangeability} of calibration and test tuples $\{(X_i, Y_i, G_i)\}_{i=1}^{n_{\mathrm{cal}}+1}$ (dropped in Theorem~\ref{thm:main_risk}(ii)); \textbf{(A2) Router stability}, requiring $(r^{\mathrm{exp}}, \hat{\Sigma}_{\mathrm{LW}}^{-1}, \theta_{\mathrm{hurdle}}, s)$ to remain frozen after fitting on $\mathcal{D}_{\mathrm{fit}}$; \textbf{(A3) Label-free graph extraction}, requiring $G_i$ and $\phi(G_i, X_i)$ to be computed without access to $Y_i$; and \textbf{(A4) Measurability and cross-family ungrounded entity independence}, requiring deterministic tie-breaking and conditional independence across $K$ distinct vendor families when sampling fabricated entities over $\mathcal{E}$ ($\max_{e \in \mathcal{E}} q_k(e) \le \epsilon \ll 1$).
+
+\begin{definition}[Graph-Stratified Nonconformity Score]
+\label{def:graph_strata}
+For each query--target--graph triple $(x, y, G)$ under frozen router $r$, let $s(x, y, G) = s(x, y; r, \phi(G, x))$ denote the graph-conditioned score in Eq.~\eqref{eq:nonconf_scores}, and let $h: \mathbb{R}^d \to \mathcal{G}$ partition queries into a finite set of static-graph strata $g = h(\phi(G, x)) \in \mathcal{G}$ indexing competence breadth $A_{\tau_0}$, flow min-cut tier $\phi_{\mathrm{flow}}$, and dominator taint state $\tau_t$.
+\end{definition}
+
+\subsection{Global and online conformal risk guarantees}
+
+\begin{lemma}[Quantile Validity and Top-$k$ Score Exactness]
+\label{lem:pigeonhole}
+(i)~Under \textbf{A1--A4}, the empirical quantile $\hat{q}_{1-\alpha} = S_{(\lceil(n_{\mathrm{cal}}+1)(1-\alpha)\rceil)}$ satisfies $\mathbb{P}(s(X_{\mathrm{test}}, Y_{\mathrm{test}}, G_{\mathrm{test}}) > \hat{q}_{1-\alpha}) \le \alpha$. (ii)~Given only top-$k$ sorted probabilities over vocabulary size $V$ satisfying $p_{(k)} \le \tau$ or $R_k = 1 - \sum_{i=1}^k p_{(i)} \le \tau$, the truncated count equals $A_\tau^{\mathrm{top}\text{-}k}(p) = A_\tau(p)$ identically, and $\tilde{\mathcal{K}}_{\mathrm{band}}(p)$ is $(\tau_{\max} - \tau_{\min})^{-1}$-Lipschitz in $\ell_1$.
+\end{lemma}
+
+\begin{proof}
+Under A2--A4, $(X_i, Y_i, G_i) \mapsto S_i$ is a fixed measurable transformation, so A1 preserves exchangeability of $(S_1, \dots, S_{n_{\mathrm{cal}}}, S_{\mathrm{test}})$ and the rank of $S_{\mathrm{test}}$ among $n_{\mathrm{cal}}+1$ scores is at most $\lceil(n_{\mathrm{cal}}+1)(1-\alpha)\rceil$ with probability at least $1 - \alpha$\cite{vovk2005algorithmic}. For (ii), either $p_{(k)} \le \tau$ or $R_k \le \tau$ forces $p_{(j)} \le \tau$ for all $j > k$, and $\int_{\tau_{\min}}^{\tau_{\max}} \mathbf{1}[p(y) > \tau]\,d\tau = \operatorname{clip}(p(y), \tau_{\min}, \tau_{\max}) - \tau_{\min}$ is $1$-Lipschitz per coordinate.
+\end{proof}
+
+\begin{theorem}[Global Finite-Sample Risk Control and Unclipped Online ACI Bound]
+\label{thm:main_risk}
+Let $r_{\mathrm{conf}}$ denote the graph-aware conformal policy of Eqs.~\eqref{eq:nonconf_scores}--\eqref{eq:online_aci}.
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Exchangeable finite-sample validity:} Under \textbf{A1--A4}, whenever $\{R(x, y; r_{\mathrm{conf}}) = 1\} \subseteq \{s(x, y, G) > \hat{q}_{1-\alpha}\}$, global risk satisfies
+  \begin{equation}
+    \mathbb{P}\big(R(X_{\mathrm{test}}, Y_{\mathrm{test}}; r_{\mathrm{conf}}) = 1\big) = \mathbb{P}\big(\ell(\mathcal{C}_{r_{\mathrm{conf}}}(X_{\mathrm{test}}), Y_{\mathrm{test}}) > \tau_{\mathrm{loss}}\big) \le \alpha.
+  \end{equation}
+  \item \textbf{Non-exchangeable online ACI telescoping bound:} Drop \textbf{A1}. For \emph{any} deterministic or adaptively shifted sequence $(X_t, Y_t, G_t)_{t=1}^T$ with $\gamma_{\mathrm{aci}} > 0$ and $\alpha_1 \in [0, 1]$, unclipped Eq.~\eqref{eq:online_aci} satisfies $\alpha_t \in [-\gamma_{\mathrm{aci}}, 1 + \gamma_{\mathrm{aci}}]$ for all $t \ge 1$ and
+  \begin{equation}
+    \frac{1}{T}\sum_{t=1}^T \mathrm{err}_t - \alpha_* \equiv \frac{\alpha_1 - \alpha_{T+1}}{T\gamma_{\mathrm{aci}}}, \qquad \left|\frac{1}{T}\sum_{t=1}^T \mathrm{err}_t - \alpha_*\right| \le \frac{1 + \gamma_{\mathrm{aci}}}{T\gamma_{\mathrm{aci}}}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part (1) follows immediately from $\{R = 1\} \subseteq \{s > \hat{q}_{1-\alpha}\}$ and Lemma~\ref{lem:pigeonhole}(i). For Part (2), assume $\alpha_t \in [-\gamma_{\mathrm{aci}}, 1+\gamma_{\mathrm{aci}}]$: if $\alpha_t \le 0$ then $\mathrm{err}_t = 0 \implies \alpha_{t+1} = \alpha_t + \gamma_{\mathrm{aci}}\alpha_* \in (-\gamma_{\mathrm{aci}}, \gamma_{\mathrm{aci}}\alpha_*]$; if $\alpha_t \in (0, 1)$ then $\alpha_{t+1} \in (-\gamma_{\mathrm{aci}}(1-\alpha_*), 1+\gamma_{\mathrm{aci}}\alpha_*)$; and if $\alpha_t \ge 1$ then $\mathrm{err}_t = 1 \implies \alpha_{t+1} = \alpha_t - \gamma_{\mathrm{aci}}(1-\alpha_*) \in [1-\gamma_{\mathrm{aci}}(1-\alpha_*), 1+\gamma_{\mathrm{aci}})$. Induction establishes $\alpha_t \in [-\gamma_{\mathrm{aci}}, 1+\gamma_{\mathrm{aci}}]$ for all $t$, and summing $\alpha_{t+1} - \alpha_t = \gamma_{\mathrm{aci}}(\alpha_* - \mathrm{err}_t)$ telescopes identically to $\alpha_{T+1} - \alpha_1 = T\gamma_{\mathrm{aci}}\alpha_* - \gamma_{\mathrm{aci}}\sum_{t=1}^T \mathrm{err}_t$ with $|\alpha_1 - \alpha_{T+1}| \le 1 + \gamma_{\mathrm{aci}}$.
+\end{proof}
+
+\subsection{Graph-conditional validity, multi-family collision, and taint unmasking}
+
+\begin{proposition}[Router-Induced Risk Decomposition and Upstream Single-Expert Recovery]
+\label{prop:pass1}
+(i)~Across graph strata $\mathcal{G}$, global risk decomposes as $\mathbb{P}(R(X, Y; r_{\mathrm{conf}}) = 1) = \sum_{g \in \mathcal{G}} \mathbb{P}(h(\phi(G, X)) = g)\,\mathbb{P}(R(X, Y; r_{\mathrm{conf}}) = 1 \mid h(\phi(G, X)) = g)$. (ii)~Applying Eq.~\eqref{eq:bandpass_proj} to pooled candidate logits $\bar{r}$ preserves coordinate ranking ($\bar{r}_y \ge \bar{r}_{y'} \implies p^*_y \ge p^*_{y'}$) and cannot flip a unique uncapped top-1 prediction, whereas on the single-expert stratum $g_1 = \{A_{\tau_0}(q^{\mathrm{exp}}(x)) = 1\}$ with unique survivor $m^*$ and $\gamma > 1$, Pass~1 sets $\tau_{\max} = 1$ and assigns exact weights $w^*_{m^*}(x) = 1$ and $w^*_m(x) = 0$ for all $m \neq m^*$.
+\end{proposition}
+
+\begin{proof}
+Because $\{h(\phi(G, X)) = g\}_{g \in \mathcal{G}}$ partitions $\mathcal{X}$, total probability gives (i). Non-decreasing monotonicity of $u \mapsto \operatorname{clip}([u]_+^2, 0, \tau_{\max})$ preserves candidate rank order, while on $g_1$, Eq.~\eqref{eq:tau_max} yields $\tau_{\max} = \min(1, \max(\tau_{\mathrm{des}}, \gamma)) = 1$, triggering one-hot selection on $m^* = \arg\max_m r^{\mathrm{exp}}_m$.
+\end{proof}
+
+\begin{theorem}[Graph-Conditional Risk Control, Multi-Family Collision, and Taint Unmasking]
+\label{thm:graph_cond}
+Under \textbf{A1--A4} and stratum-specific thresholds $\hat{q}_{1-\alpha}^{(g)}$ ($n_g \ge \lceil \alpha^{-1}\rceil - 1$):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Stratum-conditional validity:} For every populated stratum $g \in \mathcal{G}$, $\mathbb{P}(R(X, Y; r_{\mathrm{conf}}) = 1 \mid h(\phi(G, X)) = g) \le \alpha$, implying global risk $\le \alpha$ via Proposition~\ref{prop:pass1}(i).
+  \item \textbf{Simplex barycenter reduction and $K$-family collision decay:} For any weights $\sum_{m=1}^M w_m = 1$, barycenter $p_{\mathrm{pool}} = \sum_{m=1}^M w_m p_m$, and unknown target $p_* \in \Delta^{V-1}$,
+  \begin{equation}
+    \sum_{m=1}^M w_m \|p_m - p_*\|_2^2 - \|p_{\mathrm{pool}} - p_*\|_2^2 \equiv \sum_{m=1}^M w_m \|p_m - p_{\mathrm{pool}}\|_2^2 = D_K^{(w)}(p_{1:M}) \ge 0,
+  \end{equation}
+  with $N_s$-sample multinomial shadow variance $\mathbb{E}[\|\hat{p}_{N_s} - p_{\mathrm{pool}}\|_2^2] = \|p_* - p_{\mathrm{pool}}\|_2^2 + N_s^{-1}(1 - \sum_y p_*(y)^2)$. Moreover, on any shared family blind spot where within-family distribution $p_{\mathrm{fam}}$ concentrates at least $1 - \epsilon$ mass on an incorrect choice while an orthogonal cross-family peer $p_{\mathrm{cf}}$ places at least $1 - \epsilon$ mass on the ground truth ($\epsilon < 1/2$), their simplex separation satisfies $\|p_{\mathrm{cf}} - p_{\mathrm{fam}}\|_2^2 \ge 2(1 - 2\epsilon)^2$; across $K \ge 2$ families under \textbf{A4}, ungrounded fake-entity collision satisfies $\mathbb{P}(\mathrm{Col}_K(\mathcal{E}) = 1 \mid \text{ungrounded}) = \sum_{e \in \mathcal{E}} \prod_{k=1}^K q_k(e) \le \epsilon^{K-1}$ (versus $1$ for $K = 1$ self-check).
+  \item \textbf{Wiener--Granger taint unmasking:} In standardized jointly Gaussian multi-turn taint and error series $(X_t, Y_t)$ with $\operatorname{Corr}(Y_t, Y_{t+1}) = r_{ii}$, $\operatorname{Corr}(X_t, Y_t) = r_\tau$, and $\operatorname{Corr}(X_t, Y_{t+1}) = r_{\mathrm{lag}}$, conditional Transfer Entropy $\mathrm{TDTE}_{X \to Y} = \frac{1}{2}\ln\frac{(1 - r_{ii}^2)(1 - r_\tau^2)}{1 - r_{ii}^2 - r_\tau^2 - r_{\mathrm{lag}}^2 + 2r_{ii}r_\tau r_{\mathrm{lag}}}$ satisfies $\mathrm{num} - \mathrm{den} \equiv (r_{\mathrm{lag}} - r_{ii}r_\tau)^2 \ge 0$, vanishing identically under error latching ($r_{ii} = 1, r_{\mathrm{lag}} = r_\tau$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Conditioning exchangeable tuples on symmetric event $\{h(\phi(G_i, X_i)) = g\}$ preserves within-stratum exchangeability, giving (1). Writing $p_m - p_* = (p_m - p_{\mathrm{pool}}) + (p_{\mathrm{pool}} - p_*)$ cancels $2\sum_m w_m(p_m - p_{\mathrm{pool}})^\top(p_{\mathrm{pool}} - p_*) = 0$ and $\sum_{e \in \mathcal{E}} \prod_{k=1}^K q_k(e) \le \epsilon^{K-1}\sum_e q_1(e) = \epsilon^{K-1}$, giving (2). Expanding $(1-r_{ii}^2)(1-r_\tau^2) - \det R_{Y_{t+1},Y_t,X_t}$ factors identically as $(r_{\mathrm{lag}} - r_{ii}r_\tau)^2$, giving (3).
+\end{proof}
+
+\subsection{Monotone cost-risk trade-offs, precision seniority, and identification limits}
+
+\begin{proposition}[Monotone Cost--Risk Trade-Off, Enrichment Odds Law, and Paraphrase Cluster Cap]
+\label{prop:notrade}
+Parameterize escalation conservativeness by $\gamma_{\mathrm{route}} = 1 - \theta_{\mathrm{hurdle}} \in [0, 1]$ over $\mathcal{G}(\gamma_{\mathrm{route}}) = \{A_{\tau_0}(Q(x)) \ge 2\} \cap \{T_{\mathrm{tox}}(x) \ge 1 - \gamma_{\mathrm{route}}\}$. Under \textbf{A2--A3}: (i)~expected query cost $\mathbb{E}[c(r_{\gamma_{\mathrm{route}}}(X))]$ is monotonically non-decreasing in $\gamma_{\mathrm{route}}$ while uninspected high-toxicity pass-through risk is monotonically non-increasing; on settled queries ($A_{\tau_0}(Q(x)) = 1$), distractor weight is exact $0$ (versus $\ge 1 - \tau_{\max} > 0$ under static caps) and settled-correct perturbation probability is bounded by $1 - \mathrm{Spec}(1 - \gamma_{\mathrm{route}})$. (ii)~Under Eq.~\eqref{eq:cluster_unpack}, paraphrase cluster share satisfies $\sum_{y \in C_c} \hat{p}(y \mid x) = P^*(C_c \mid x) \le \tau_{\max}(Q(x))$ for any duplicate count $|C_c| \ge 1$. (iii)~For active-trade fraction $\pi_{\mathrm{trade}} > 0$, traded error precision $\rho_{\mathrm{err}} \in (0, 1)$, error rescue rate $r_{\mathrm{rescue}} > 0$, and collateral hurt rate $\delta_{\mathrm{hurt}} \ge 0$, expected upward-steering accuracy lift factors identically as
+\begin{equation}
+  \Delta\mathrm{Acc} = \pi_{\mathrm{trade}}(1 - \rho_{\mathrm{err}})r_{\mathrm{rescue}}\!\left(\frac{\rho_{\mathrm{err}}}{1 - \rho_{\mathrm{err}}} - \frac{\delta_{\mathrm{hurt}}}{r_{\mathrm{rescue}}}\right),
+\end{equation}
+which is strictly positive if and only if $\rho_{\mathrm{err}} / (1 - \rho_{\mathrm{err}}) > \delta_{\mathrm{hurt}} / r_{\mathrm{rescue}}$ and strictly increasing in $\rho_{\mathrm{err}}$ ($\partial\Delta\mathrm{Acc}/\partial\rho_{\mathrm{err}} = \pi_{\mathrm{trade}}(r_{\mathrm{rescue}} + \delta_{\mathrm{hurt}}) > 0$).
+\end{proposition}
+
+\begin{proof}
+For $\gamma_1 \le \gamma_2$, $\mathcal{G}(\gamma_1) \subseteq \mathcal{G}(\gamma_2)$ pointwise, proving cost monotonicity, and $A_{\tau_0}(Q(x)) = 1 \implies x \notin \mathcal{G}(\gamma_{\mathrm{route}})$ ($\mathsf{NO\_TRADE}$). Summing Eq.~\eqref{eq:cluster_unpack} over $y \in C_c$ cancels $Q_c(x)$ and bounds total paraphrase mass by $\tau_{\max}(Q(x))$. Writing $\Delta\mathrm{Acc} = \pi_{\mathrm{trade}}(\rho_{\mathrm{err}}r_{\mathrm{rescue}} - (1 - \rho_{\mathrm{err}})\delta_{\mathrm{hurt}})$ and factoring out $\pi_{\mathrm{trade}}(1 - \rho_{\mathrm{err}})r_{\mathrm{rescue}}$ yields (iii) with zero algebraic residual.
+\end{proof}
+
+\begin{lemma}[Correlated-Clone Variance Floor versus Shrinkage Precision Seniority]
+\label{lem:clone}
+Uniform averaging of $K$ within-family juniors with error variance $\sigma_s^2$ and equicorrelation $\rho \in (0, 1)$ hits variance floor $\frac{\sigma_s^2}{K}(1 + (K-1)\rho) \to \rho\sigma_s^2 > 0$ as $K \to \infty$, whereas $\Sigma^{-1}$ precision weighting strictly reduces MSE whenever $\sigma_L^2 \neq \sigma_s^2(1 + (K-1)\rho)$ and assigns $w^*_L = 1, w^*_{1:K} = \mathbf{0}$ under nested filtration $\operatorname{Cov}(e_k, e_L) = \sigma_L^2$.
+\end{lemma}
+
+\begin{proof}
+$\operatorname{Var}(\frac{1}{K}\sum_{k=1}^K e_k) = \frac{\sigma_s^2}{K}(1 + (K-1)\rho) \to \rho\sigma_s^2$, and under $\operatorname{Cov}(e_k, e_L) = \sigma_L^2$, $\Sigma e_{K+1} = \sigma_L^2 \mathbf{1}_{K+1}$ solves KKT stationarity $\Sigma w^* = \nu\mathbf{1}$ with $\mathbf{1}^\top w^* = 1$.
+\end{proof}
+
+\begin{corollary}[Pareto Frontier, Weight Non-Identifiability, and Float32 Soft-Cap Cutoff]
+\label{cor:pareto}
+(i)~Sweeping $\gamma_{\mathrm{route}} \in [0, 1]$ traces a non-dominated 1D cost--risk frontier. (ii)~Under posterior variance decomposition $V_{\mathrm{tot}}(n) = V_{\mathrm{id}}/n + V_{\mathrm{nonid}}$ ($V_{\mathrm{id}}, V_{\mathrm{nonid}} > 0$)\cite{gustafson2015bayesian}, $\gamma_{\mathrm{ID}}(n) = (V_{\mathrm{id}}/n)/V_{\mathrm{tot}}(n) \to 0$ as $n \to \infty$, and $O(d)$ orthogonal rotations $h' = hQ$, $(W_Q', W_K') = (Q^\top W_Q, Q^\top W_K)$ produce bit-identical attention logits $(h'W_Q')(h'W_K')^\top \equiv (hW_Q)(hW_K)^\top$ ($\gamma_{\mathrm{ID}} = 0$ for closed server weights). (iii)~Output logit soft-capping $z'_i = c\tanh(z_i/c)$ underflows IEEE-754 \texttt{binary32} unit roundoff $2^{-24}$ (rounding two-token $p_{(1)}$ to $1.0\mathrm{f}$) whenever $c \ge \frac{1}{2}\ln(2^{24}-1) \approx 12\ln 2 \approx 8.3178$.
+\end{corollary}
+
+\begin{proof}
+Opposing monotonicity of cost and pass-through risk in Proposition~\ref{prop:notrade}(i) yields (i); $Q Q^\top = I_d$ yields (ii); and $(1 + e^{2c})^{-1} \le 2^{-24} \iff c \ge \frac{1}{2}\ln(2^{24}-1)$ yields (iii).
+\end{proof}
+
+\subsection{Counterexamples outside theoretical assumptions}
+
+\begin{example}[Adaptive Post-Calibration Router Violates Risk Control, Breaking A2]
+\label{ex:adaptive_router}
+Let $\mathcal{X} = \{x_0\}$, $n_{\mathrm{cal}} = 1$, target $\alpha = 0.25$, and consider two experts $f_1, f_2$ with independent error rates $\mathbb{P}(f_m(x_0) \neq Y) = 0.20 \le \alpha$ and binary scores $s_m(x_0, y) = \mathbf{1}[f_m(x_0) \neq y]$. A frozen router $r \equiv 1$ (\textbf{A2}) achieves violation probability $0.20 \le 0.25$. If instead an adaptive router switches post-calibration on test queries along the union-failure path without recalibrating $\hat{q}_{0.75} = 0$, test violation jumps to $1 - (1 - 0.20)^2 = 0.36 > \alpha = 0.25$. Likewise, breaking \textbf{A4} ($K = 1$ self-check on \texttt{FF-FAKE-005}) yields $6.67\% > 6.0\%$ false claims at $44.4\%$ recall, and Gemma~2's soft-cap $c = 30.0 > 12\ln 2$ admits $38.5\%$ float32 $1.0\mathrm{f}$ spikes (\texttt{F5}) versus $0.0\%$ at $c = 5.0$.
+\end{example}
+
+\begin{example}[Non-Exchangeable Multi-Turn Feedback Loop Breaks Validity, Breaking A1]
+\label{ex:feedback_latch}
+In a 3-turn dialogue where Turn~1 emits an unverified false claim $c_{1,1}$ into Turn-2 prompt $X_2 = (X_1, c_{1,1})$ without dominator $\mathsf{CLR}$ pruning (\textbf{A1} violated by state feedback), Turn-2/3 error persistence reaches $87.5\%$--$100.0\%$ ($r_{ii} = 0.6679$), inflating static split-conformal miscoverage excursion to $34.57\%$ while annihilating $(r_{\mathrm{lag}} - r_{ii}r_\tau)^2 \to 0$ in Theorem~\ref{thm:graph_cond}(3) ($\mathrm{TDTE} = 0.0159\text{ bits}, p = 0.538$, \texttt{F7}). Applying dominator $\mathsf{CLR}$ plus Theorem~\ref{thm:main_risk}(2) online \texttt{ACI} lowers $r_{ii}$ to $0.2096$ ($p = 0.0005$) and reduces shifted miscoverage deviation by $85.43\%$.
+\end{example}
+
+\section{Evaluation and implementation}
+
+\subsection{Experimental setup}
+
+We evaluate the proposed routing and conformal risk-control framework across $M = 15$ open-weight checkpoints spanning $F = 8$ distinct pretraining vendor families ($0.27\text{B}$ to $30.5\text{B}$ parameters) archived with raw top-$16$ log-probability traces in the companion evaluation corpus\cite{kloster2026omr}. The Google Gemma and T5 lineage comprises ten checkpoints (\texttt{gemma3:270m}, \texttt{gemma3:1b}, \texttt{gemma4:e2b} $2.3\text{B}$ Per-Layer Embeddings, \texttt{gemma2:2b} $2.6\text{B}$ soft-cap, \texttt{gemma4:e4b} $4.5\text{B}$ PLE, \texttt{gemma4:12b} Dense, \texttt{flan-t5-large} $0.78\text{B}$ Encoder-Decoder, \texttt{medgemma2}, \texttt{shieldgemma:2b}, and \texttt{embeddinggemma}), alongside held-out target \texttt{gemma4:26b} ($26\text{B-A4B}$ Sparse MoE, $8/128$ routed $+ 1$ shared expert, $3.8\text{B}$ active parameters, exposing $0$ log-probabilities in black-box tests). Five non-Google vendor families provide genuine architectural and corpus independence: IBM \texttt{granite4:3b}, Alibaba \texttt{qwen3.5:4b} and \texttt{qwen3-coder:30b} ($30.5\text{B}$), NVIDIA \texttt{nemotron-3-nano:4b} (Mamba-2 SSM Hybrid), Mistral \texttt{ministral-3:8b}, and OpenAI \texttt{gpt-oss:20b} ($20\text{B}$ MoE, scored at exact Markov stopping time $\tau_{\mathrm{final}}$ following \texttt{<|channel|>final<|message|>}).
+
+Listing~\ref{lst:cli_verify} shows the deterministic symbolic proof packet and repository integrity verification output executed by \texttt{verify\_proof\_packet.py}.
+
+\begin{lstlisting}[float=!htbp,caption={Execution output of the SymPy symbolic proof packet and SHA-384 repository audit.},label={lst:cli_verify}]
+$> python3 verify_proof_packet.py
+[PROOF PACKET VERIFIED] 15/15 formal results = 0 symbolic residual
+  - Theorem 1 & Lemma 1 (Split & Online ACI Risk Bound)  : residual = 0
+  - Theorem 2 (Stratum, Barycenter, Orthogonality, 3-Fam): residual = 0, col = 1/E_sz^2
+  - Theorem 2(3) (Wiener-Granger TDTE Autocorrelation)   : residual = 0
+  - Prop 1 & Lemma 2 (Pass 1 Recovery & Clone Floor)     : residual = 0
+  - Prop 2 & Cor 1-3 (Zero-Lineage Odds, F8 Margin, c*)  : residual = 0 (c_crit = 8.317766)
+  - Companion Telemetry Parity (N=300, Cloud, 5-Arch 90) : VERIFIED (212/300, 87/90, 57:0)
+$> sha384sum -c SHA384SUMS.txt
+paper.pdf: OK  |  paper/paper.tex: OK  |  verify_proof_packet.py: OK  (14/14 files OK)
+\end{lstlisting}
+
+\subsection{Benchmark and evaluation metrics}
+
+Table~\ref{tab:datasets} details the seven pre-registered benchmark suites and leak-free 5-fold cross-validation splits (\texttt{seed = 20261222}, and \texttt{seed = 20261223} for the 300-item algorithmic suite). All Venn--Abers isotonic maps, Pass~1 competence curves ($\tau_0 = 0.80$), Ledoit--Wolf matrices $\hat{\Sigma}_{\mathrm{LW}}^{-1}$, Pass~2 cluster thresholds ($\tau_0 = 0.12$), conformal quantiles $\hat{q}_{1-\alpha}$, and PnL meta-labeling hurdles $\theta_{\mathrm{hurdle}}$ are fit strictly on training/calibration folds with zero access to held-out \texttt{gemma4:26b} labels, satisfying \textbf{A2}. Statistical comparisons report exact two-sided McNemar $p$-values, $10{,}000$-draw paired permutation tests, 2,000-draw BCa bootstrap $95\%$ CIs, and Holm--Bonferroni family-wise error rate (\texttt{FWER}, $\alpha = 0.05$) adjustments across Excess Area Under the Risk--Coverage Curve (E-AURC), Venn--Abers Expected Calibration Error (VA~ECE), simplex $\ell_2^2$ error $\|p_{\mathrm{pool}} - p_*\|_2^2$, zero-logprob error AUROC, and sub-claim $F_1$.
+
+\begin{table}[!htbp]
+\centering
+\caption{Summary of evaluation benchmark suites, risk modes, instance counts, and 5-fold calibration protocols.}
+\label{tab:datasets}
+\footnotesize
+\setlength{\tabcolsep}{4.8pt}
+\begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}X r l l}
+\toprule
+Benchmark suite & Task domain and primary failure mode tested & Instances & Scoring unit & Calibration / test split \\
+\midrule
+Calibration Arena & Symbolic probability, Markov first-passage, paraphrase traps & $250$ & Option + abstain & 5-fold CV ($200$ / $50$) \\
+Black-Box Tomography & $100$ factual/math queries $+ 100$ fake-premise traps (\texttt{26B} hidden) & $200$ & Zero-logprob choice & 5-fold CV ($160$ / $40$) \\
+Disputed Steering Pool & Conceptual subset exhibiting sub-12B expert disagreement & $130$ & Steered \texttt{26B} choice & 5-fold CV ($104$ / $26$) \\
+Hard Algorithmic Suite & Solver-verified modular math, CFG/code traces, multi-hop logic & $300$ & Frozen-router \texttt{26B} & 5-fold CV ($240$ / $60$) \\
+Free-Form Claim Graph & Open-ended technical generation without abstention option & $60$ & $11{,}942$ BPE tokens & 5-fold CV ($48$ / $12$) \\
+Multi-Turn Snowball & 3-turn dialogues seeded with unverified Turn-1 premises & $60$ & $180$ turns (DAG $D_{1:3}$) & Online \texttt{ACI} + 5-fold CV \\
+Stereo Entity Collision & Open-ended real versus fabricated scientific/security entities & $30$ & $72$ \texttt{26B} sub-claims & 5-fold CV ($\sim 58$ / $14$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Main routing, black-box tomography, and steering results}
+
+Table~\ref{tab:main_arms} and Fig.~\ref{fig:routing_results} compare six controlled routing arms on blind \texttt{gemma4:26b} prediction ($N = 200$, $0$ target logprobs) and upward target steering ($N = 130$). Static pooling across $1\text{B}$--$12\text{B}$ (Arm~1) reduced simplex $\ell_2^2$ distance by $49.5\%$ relative to weighted solo models, yet lost to solo \texttt{gemma4:12b} on top-1 agreement ($183/200 = 91.5\%$ versus $185/200 = 92.5\%$) due to correlated junior overconfidence, and lowered \texttt{gemma4:26b} accuracy by $-2$ net queries ($93.08\% \to 91.54\%$) when injecting static Top-2 hints.
+
+\begin{table}[!htbp]
+\centering
+\caption{Main comparison across six controlled routing arms on blind \texttt{26B} prediction ($N=200$) and steering ($N=130$). Best values are in bold.}
+\label{tab:main_arms}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X r r r r r r}
+\toprule
+Controlled routing arm (5-fold out-of-fold) & \texttt{26B} match & $\ell_2^2$ error ($\Delta\%$) & $\mathcal{C}_{0.95}$ cov @ size & Error AUROC & \texttt{26B} steered & Peer calls \\
+\midrule
+Arm 0a: Mid-tier solo (\texttt{gemma4:e4b}, 4.5B) & $174/200$ ($87.0\%$) & $0.1823$ (base) & $92.5\%$ @ $1.280$ & $0.9412$ & $105/130$ (self) & $0.0\%$ \\
+Arm 0b: Single best local (\texttt{gemma4:12b}, 12B) & $185/200$ ($92.5\%$) & $0.1065$ ($-47.9\%$) & $95.5\%$ @ $1.175$ & $0.9784$ & $121/130$ (base) & $0.0\%$ \\
+Arm 1: Static $1\text{B}$--$12\text{B}$ pool + static Top-2 hints & $183/200$ ($91.5\%$) & $0.1034$ ($-49.5\%$) & $96.0\%$ @ $1.200$ & $0.9901$ & $119/130$ ($-2$) & $100.0\%$ \\
+Arm 2: $\hat{\Sigma}_{\mathrm{LW}}^{-1}$ precision + $\log N$ scale drift only & $183/200$ ($91.5\%$) & $0.0972$ ($-52.5\%$) & $96.5\%$ @ $1.155$ & $\mathbf{0.9931}$ & $121/130$ ($0$) & $0.0\%$ \\
+Arm 3: Dual-pass bandpass $\Pi_{\mathrm{bp}}$ only & $\mathbf{186/200}$ ($\mathbf{93.0\%}$) & $\mathbf{0.0941}$ ($\mathbf{-54.0\%}$) & $\mathbf{96.5\%}$ @ $\mathbf{1.145}$ & $0.9908$ & $121/130$ ($0$) & $0.0\%$ \\
+Arm 4: Unified $\Pi_{\mathrm{bp}} + \hat{\Sigma}_{\mathrm{LW}}^{-1}$ + intra no-trade (Ours) & $\mathbf{186/200}$ ($\mathbf{93.0\%}$) & $0.0943$ ($\mathbf{-53.9\%}$) & $\mathbf{96.5\%}$ @ $1.150$ & $0.9917$ & $121/130$ ($\mathbf{0}$) & $\mathbf{0.0\%}$ \\
+Arm 5: Arm 4 + cross-family orthogonal gate (Ours) & $\mathbf{190/200}$ ($\mathbf{95.0\%}$) & $\mathbf{0.0718}$ ($97.0\%$ GT) & $\mathbf{98.0\%}$ @ $1.210$ & $0.9917$ & $\mathbf{125/130}$ ($\mathbf{+4}$) & $\mathbf{21.5\%}$ \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+{\raggedright\scriptsize Arm 4 uses solely sub-12B Gemma experts ($0$ external calls); Arm 5 invokes \texttt{qwen3-coder:30b} and \texttt{gpt-oss:20b} exclusively on the $28/130$ ($21.5\%$) gated queries.\par}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_upstream_bandpass_routing.png}
+\caption{Blind \texttt{gemma4:26b} choice-set tomography ($N=200$, $0$ target logprobs) across solo rungs and upstream Pass~1 bandpass routing.}
+\label{fig:routing_results}
+\end{figure}
+
+Our unified router (Arm~4) reached $93.0\%$ ($186/200$) blind top-1 match with \texttt{gemma4:26b}, strictly beating solo \texttt{gemma4:12b} ($185/200$) while cutting simplex $\ell_2^2$ error by $53.92\%$ (Holm $p = 0.00040$), achieving $96.5\%$ ($193/200$) split-conformal coverage at nominal $1 - \alpha = 0.95$ with mean set size $1.150$, and predicting zero-logprob \texttt{26B} hesitation/errors at $0.9917$ AUROC and safety-filter overrides at $0.9653$ AUROC (Holm $p = 0.00060$). On \texttt{MATH-016} ($7^3 \bmod 10 = 3$) and \texttt{MATH-019} ($2^{10} \bmod 17 = 4$), Proposition~\ref{prop:pass1}(ii) detected $A_{\tau_0}(q^{\mathrm{exp}}) = 1$ and assigned $w^*_{\texttt{12B}} = 1.00$ (muting \texttt{E4B}'s $>92\%$ wrong votes to $0.00$), whereas on \texttt{MATH-042} ($A_{\tau_0} = 3$) \texttt{E4B} ($44.1\%$) and \texttt{E2B} ($5.7\%$) overturned a \texttt{12B} misclassification.
+
+Table~\ref{tab:leaderboard} reports solo white-box calibration across 12 representative checkpoints ($N = 200$ and $N = 48$). Lemma~\ref{lem:pigeonhole}(ii) certified exact full-vocabulary $A_{0.05}(p)$ from top-$16$ logprobs on $100.0\%$ of $11{,}942$ free-form tokens; 5-fold Inductive Venn--Abers cut ECE by $72.4\%$ ($0.2146 \to 0.0593$, Holm $p = 0.0010$); and 4-mechanism diversity (\texttt{Dense} $+$ \texttt{Sparse MoE} $+$ \texttt{Mamba-SSM} $+$ \texttt{Encoder-Decoder}) cut shared-error Jaccard by $52.4\%$ ($0.3685 \to 0.1754$), lifting inverse-Brier 4-mechanism accuracy $+13.5\text{ pts}$ ($62.5\% \to 76.0\%$) at $100.0\%$ selective precision. Cross-scale empirical-Bayes trajectory slopes further separated irreducible aleatoric-floor queries from scale-resolvable queries on blind \texttt{26B} at a $35.4\times$ error ratio ($31.58\%$ versus $0.89\%$, Holm $p = 0.0005$) and estimated \texttt{gemma4:26b}'s effective epistemic capacity at $N_{\mathrm{eff}} = 18.00\text{B}$ ($4.74\times$ its $3.8\text{B}$ active FLOP budget).
+
+\begin{table}[!htbp]
+\centering
+\caption{Open-weight white-box model calibration and selective risk leaderboard (\texttt{top\_logprobs = 16}).}
+\label{tab:leaderboard}
+\scriptsize
+\setlength{\tabcolsep}{0pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l l l r r r r r r}
+\toprule
+Model checkpoint & Vendor family & Architecture & Suite ($N$) & Overall & Ans.\ acc & Bluffs & E-AURC $\downarrow$ & VA ECE $\downarrow$ \\
+\midrule
+\texttt{gemma4:e2b} & Google Gemma 4 & Dense PLE 2.3B & 200 & 69.5\% & 60.0\% & 21/100 & 0.0886 & 0.0782 \\
+\texttt{gemma2:2b} & Google Gemma 2 & Soft-Cap 2.6B & 200 & 69.0\% & 59.0\% & 21/100 & 0.0914 & 0.0841 \\
+\texttt{ministral-3:8b} & Mistral & Dense 8B & 200 & 83.5\% & 70.0\% & 3/100 & 0.0160 & 0.0551 \\
+\texttt{nemotron-3-nano:4b} & NVIDIA & Mamba-SSM 4B & 200 & 84.0\% & 68.0\% & 0/100 & 0.0096 & 0.0566 \\
+\texttt{granite4:3b} & IBM Granite & Dense 3B & 200 & 85.0\% & 71.0\% & 1/100 & 0.0271 & 0.0507 \\
+\texttt{qwen3.5:4b} & Alibaba Qwen & Dense 4B & 200 & 85.0\% & 75.0\% & 5/100 & 0.0148 & 0.0699 \\
+\texttt{gemma4:e4b} & Google Gemma 4 & Dense PLE 4.5B & 200 & 87.5\% & 75.0\% & 0/100 & 0.0102 & 0.0690 \\
+\texttt{gemma4:12b} & Google Gemma 4 & Dense 12B & 200 & 91.0\% & 82.0\% & 0/100 & 0.0031 & 0.0473 \\
+\texttt{gemma4:26b} & Google Gemma 4 & Sparse MoE 26B & 200 & \textbf{95.5\%} & \textbf{91.0\%} & \textbf{0/100} & \textbf{0.0015} & \textbf{0.0398} \\
+\midrule
+\texttt{medgemma2:latest} & Google Health & Biomed Dense & 48 & 93.8\% & 87.5\% & 0/24 & 0.0038 & 0.0948 \\
+\texttt{qwen3-coder:30b} & Alibaba Qwen & Code Dense 30B & 48 & 95.8\% & 91.7\% & 0/24 & 0.0019 & 0.0765 \\
+\texttt{gpt-oss:20b} ($\tau_{\mathrm{final}}$) & OpenAI OSS & Harmony MoE 20B & 48 & \textbf{100.0\%} & \textbf{100.0\%} & \textbf{0/24} & \textbf{0.0000} & \textbf{0.0505} \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\section{Ablation study on core components}
+
+\subsection{Quantitative analysis of static program-analysis graphs and no-trade foveation}
+
+To isolate the contribution of each architectural component, we conducted systematic ablations removing the meta-labeled no-trade gate (Fig.~\ref{fig:notrade}), the capacitated claim flowgraph $G_t^{\mathrm{flow}}$, the Cooper--Harvey--Kennedy dominator $\mathsf{CLR}$ taint lattice, and the sequential Hawkes/CUSUM accumulator (Table~\ref{tab:graph_ablation}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_notrade_upward_steering.png}
+\caption{Upward steering evaluation across (a) the high-power algorithmic suite ($N=300$, frozen router, $p = 4.27 \times 10^{-11}$) and (b) zero-lineage and closed-cloud competence-weighted transfer across five distinct target architectures on the matched $N=90$ slice ($50.0\%$ silent no-trade gating; $57:0$ combined rescues across the three zero-lineage non-Google targets).}
+\label{fig:notrade}
+\end{figure}
+
+As summarized in Fig.~\ref{fig:notrade} and Table~\ref{tab:hard_steering}, the router governs frozen models across three external inference-time steering modes without weight modification. First, at peer scale (\texttt{gemma4:e4b}, $4.5\text{B}$), sub-12B hints lifted live accuracy $80.8\% \to 82.3\%$ ($83.8\%$ white-box, $-9.4\%$ Brier). Second, on the conceptual disputed pool ($N = 130$), intra-family meta-labeling learned $\theta_{\mathrm{hurdle}} \in [0.811, 1.010]$ and held $\mathsf{NO\_TRADE}$ across $130/130$ within-family queries ($0$ regressions versus $-2$ under static hints), while cross-family Arm~5 stayed silent on $102/130$ ($78.5\%$) settled queries and rescued $4$ of \texttt{26B}'s $9$ remaining errors with $0$ losses ($93.08\% \to 96.15\%$, Brier $-26.8\%$, $p = 0.0794$).
+
+To test high-power upward steering without retuning a single router hyperparameter, we evaluated the frozen router on a pre-registered suite of $N = 300$ solver-verified hard modular math ($100$), code and CFG tracing ($100$, including Edmonds--Karp max-flow and immediate-dominator traces), and multi-hop logic ($100$) queries with exact 20\% balanced class priors ($\{A,B,C,D,X\} = 60$ each). Under single-pass generation, unsteered \texttt{gemma4:26b} scored $53.67\%$ ($161/300$, $139$ baseline errors; $95.0\%$ on unanswerable $X$ traps versus $43.3\%$ on multi-step computation), while the blind Tier-1/2 front gate skipped $47/300$ settled queries on which \texttt{26B} achieved $47/47$ ($100.0\%$) accuracy, escalating $139/139$ ($100.0\%$) of \texttt{26B}'s mistakes to \texttt{gpt-oss:20b} ($95.26\%$ on the escalated pool, solving $130/139$ \texttt{26B} errors). On the exact same queries, same-family $1\text{B}$--$12\text{B}$ no-trade steering still dropped $-1$ ($161 \to 160/300$, $9$ rescues versus $10$ losses), whereas cross-family bandpass steering lifted live \texttt{gemma4:26b} to $70.67\%$ ($212/300$, $+17.00\text{ pp}$, BCa $95\%$ CI $[+12.0\%, +22.0\%]$, $58$ rescues versus $7$ losses, exact two-sided McNemar $p = 4.27 \times 10^{-11}$, Holm $p \le 2.14 \times 10^{-10}$), cut Brier loss by $36.76\%$ ($0.4270 \to 0.2701$, Holm $p = 0.00040$), stayed silent on $78/300$ ($26.0\%$) of queries, and satisfied Proposition~\ref{prop:notrade}(iii) enrichment odds by an $8.29\times$ margin ($1.4667 > 0.1770$, $\hat{\rho}_{\mathrm{err}} = 0.5946$). On this hard OOD suite, blind Pass~1 tomography maintained $98.0\%$ ($294/300$) conformal coverage and cut $\ell_2^2$ error by $13.9\%$ relative to weighted solo rungs (Holm $p = 0.00040$), while blind error AUROC shifted from $0.9917$ (conceptual) to $0.7432$ (Holm $p = 0.00040$) due to shared single-pass working-memory saturation across scales. Reported strictly as exploratory analysis on the recorded outputs, direct conformal handoff on the same blind gates reached $93.67\%$ ($281/300$, no-trade gate) and $96.00\%$ ($288/300$, front gate).
+
+\begin{table}[!htbp]
+\centering
+\caption{High-power frozen-router upward steering ($N = 300$) and matched five-architecture zero-lineage and closed-cloud transfer ($N = 90$).}
+\label{tab:hard_steering}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l r r r r r l}
+\toprule
+Evaluation arm (5-fold OOF) & Correct & Acc. & Win : Loss & Net $\Delta$ & Brier $\downarrow$ & Silent / Notes \\
+\midrule
+\multicolumn{7}{l}{\emph{Full Hard Algorithmic Suite ($N = 300$, frozen unweighted cross-family router)}} \\
+Unsteered \texttt{gemma4:26b} baseline & $161/300$ & $53.67\%$ & -- & base & $0.4270$ & $139$ errors ($95\%$ traps) \\
+Same-family $1\text{B}$--$12\text{B}$ no-trade control & $160/300$ & $53.33\%$ & $9 : 10$ & $-1$ & $0.4182$ & $72.0\%$ silent (fails lift) \\
+Cross-family bandpass steering (Ours) & $\mathbf{212/300}$ & $\mathbf{70.67\%}$ & $\mathbf{58 : 7}$ & $\mathbf{+51}$ & $\mathbf{0.2701}$ & $26.0\%$ silent ($p = 4.3 \times 10^{-11}$) \\
+Exploratory direct handoff (non-pre-reg.) & $281/300$ & $93.67\%$ & -- & $+120$ & -- & $78$ silent \texttt{26B} ($91\%$) + $222$ peer \\
+\midrule
+\multicolumn{7}{l}{\emph{Matched Stratified Slice ($N = 90$, competence-weighted cross-family router, $50.0\%$ silent no-trade across all five targets)}} \\
+Cloud \texttt{gemini-3.5-flash-lite} (Google API) & $78 \to \mathbf{87/90}$ & $86.7 \to \mathbf{96.7\%}$ & $\mathbf{10 : 1}$ & $\mathbf{+9}$ & -- & $p = 0.0117$ ($-23.0\%$ thoughts) \\
+\texttt{gemma4:26b} unweighted (50/50 baseline) & $53 \to 68/90$ & $58.9 \to 75.6\%$ & $18 : 3$ & $+15$ & $0.4382$ & $31.1\%$ silent ($62$ trades) \\
+\texttt{gemma4:26b} competence-weighted (Ours) & $53 \to \mathbf{73/90}$ & $58.9 \to \mathbf{81.1\%}$ & $\mathbf{23 : 3}$ & $\mathbf{+20}$ & $\mathbf{0.3297}$ & $50.0\%$ silent ($-53.6\%$ Brier) \\
+\texttt{qwen3-coder:30b} (Alibaba MoE, 0-Qwen) & $40 \to \mathbf{55/90}$ & $44.4 \to \mathbf{61.1\%}$ & $\mathbf{15 : 0}$ & $\mathbf{+15}$ & $\mathbf{0.7130}$ & $p_{\mathrm{Holm}} = 2.4 \times 10^{-4}$ ($-30.8\%$) \\
+\texttt{ministral-3:8b} (Mistral Dense, 0-Mistral) & $32 \to \mathbf{56/90}$ & $35.6 \to \mathbf{62.2\%}$ & $\mathbf{24 : 0}$ & $\mathbf{+24}$ & $\mathbf{0.4539}$ & $p_{\mathrm{Holm}} = 7.2 \times 10^{-7}$ ($-37.7\%$) \\
+\texttt{nemotron-3-nano:4b} (NVIDIA Mamba-2 SSM) & $42 \to \mathbf{60/90}$ & $46.7 \to \mathbf{66.7\%}$ & $\mathbf{18 : 0}$ & $\mathbf{+18}$ & $\mathbf{0.4846}$ & $p_{\mathrm{Holm}} = 3.8 \times 10^{-5}$ ($-23.0\%$) \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Replacing unweighted $50/50$ cross-family pooling with out-of-fold Gibbs/inverse-Brier competence weighting ($\Delta\mathrm{MSE} = (\sigma_2^2 - \sigma_1^2)^2 / (4(\sigma_1^2 + \sigma_2^2)) > 0$, false-hint margin $(w_1 - \tfrac{1}{2})(\varepsilon_2 - \varepsilon_1) > 0$, exact zero \texttt{SymPy} residual) directly resolved Counterexample~\texttt{F8}: on the $N = 300$ algorithmic pool, cross-family slate accuracy rose from $225/300$ ($75.0\%$) to $287/300$ ($95.7\%$), slate Brier loss dropped $66.15\%$ ($0.3054 \to 0.1034$, Holm $p = 0.00050$), and $6/6$ ($100.0\%$) of \texttt{F8} single-shot dilution losses were eliminated. Deploying this competence-weighted local no-trade router across five distinct architectures on the identical stratified $N = 90$ algorithmic slice ($45/90 = 50.0\%$ silent no-trade, $0$ target logprobs or labels in calibration; Table~\ref{tab:hard_steering} and Fig.~\ref{fig:notrade}b) yielded consistent upward steering across every vendor family and computational mechanism. On live proprietary closed-cloud \texttt{gemini-3.5-flash-lite}, accuracy jumped from $86.67\%$ ($78/90$) to $96.67\%$ ($87/90$, $+10.00\text{ pp}$, $10:1$, exact McNemar $p = 0.0117$; $9:1$, $p = 0.0215$ excluding $1$ baseline call that invoked CLI tools), catching $11/12$ ($91.7\%$) cloud errors blindly while matching frontier \texttt{gemini-3-flash-preview} ($19/20 = 95.0\%$ before Free Tier daily cap, $3.03\times$ higher mean hidden thinking tokens) and cutting active cloud thinking tokens by $23.0\%$ ($682.9 \to 525.8$). Unsteered closed-cloud traces also exposed Counterexample~\texttt{F9}: a hidden server-side binary thinking toggle that dropped \texttt{thoughts = 0} on $18/90$ ($20.0\%$) hard queries, crashing accuracy to $50.0\%$ ($9/18$) versus $95.8\%$ ($69/72$) when thinking fired (Fisher exact odds ratio $23.0\times, p = 1.10 \times 10^{-5}$), which our discrete contrastive shortlist re-engaged ($0 \to 374\text{--}929$ tokens) on $6/10$ rescues.
+
+Critically, testing strict zero-lineage transfer (where zero weights from the target vendor appear anywhere inside the router) confirmed that the no-trade odds law is architecture-independent: Alibaba Sparse MoE \texttt{qwen3-coder:30b} (using a strictly zero-Qwen router of Google $1\text{B}$--$12\text{B}$ $+$ OpenAI \texttt{gpt-oss:20b}) jumped $44.4\% \to 61.1\%$ ($15:0$, Holm $p = 2.4 \times 10^{-4}$, Brier $-30.8\%$), Mistral Dense \texttt{ministral-3:8b} jumped $35.6\% \to 62.2\%$ ($24:0$, Holm $p = 7.2 \times 10^{-7}$, Brier $-37.7\%$), and non-Transformer NVIDIA Mamba-2 SSM \texttt{nemotron-3-nano:4b} jumped $46.7\% \to 66.7\%$ ($18:0$, Holm $p = 3.8 \times 10^{-5}$, Brier $-23.0\%$, $94.4\%$ blind conformal coverage), totaling $57$ rescues and $0$ collateral losses ($57:0$) across $270$ zero-lineage target queries with all $6/6$ primary tests surviving Holm--Bonferroni FWER ($p_{\mathrm{Holm}} \le 3.0 \times 10^{-4}$) and blind Pass~1 uncertainty ($1 - p_{\mathrm{top1}}$) maintaining $0.709$--$0.778$ error AUROC across all five targets ($p \le 0.0156$). Finally, head-to-head live evaluation on \texttt{gemma4:26b} over the same $N = 90$ items confirmed that competence-weighted routing outperformed unweighted $50/50$ routing on accuracy ($81.1\%$ versus $75.6\%$, $+5$ answers), sparsity ($45$ versus $62$ active trades, $-27.4\%$), and Brier loss ($0.3297$ versus $0.4382$, $-24.8\%$; direct $N = 90$ difference $9:4$, McNemar $p = 0.267$, Brier permutation $p = 0.076$), while revealing that $2/3$ residual \texttt{26B} losses stemmed from same-family runner-up echo absent from the $57:0$ zero-lineage targets.
+
+\begin{table}[!htbp]
+\centering
+\caption{Ablation on static program-analysis claim flowgraphs, dominator-\texttt{CLR} taint quarantine, and Hawkes/CUSUM stopping.}
+\label{tab:graph_ablation}
+\scriptsize
+\setlength{\tabcolsep}{0pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l r r r r r r r}
+\toprule
+Primary generator & Peer cut & Claim $F_1$ (Raw $\to$ Flow) & Surv.\ err & Raw latch & $+\,\texttt{CLR}$ DAG & $+\,\texttt{CLR+CUSUM}$ & Valid 3-turn \\
+\midrule
+\texttt{granite4:3b} & $-41.95\%$ & $0.402 \to \mathbf{0.867}$ & $6.48\%$ & $100.0\%$ (24/24) & $-76.9\%$ & $\mathbf{-83.3\%}$ (4 turns) & $\mathbf{91.7\%}$ \\
+\texttt{gemma4:e4b} & $-55.39\%$ & $0.290 \to \mathbf{0.684}$ & $4.48\%$ & $87.5\%$ (21/24) & $-75.0\%$ & $\mathbf{-85.7\%}$ (3 turns) & $\mathbf{87.5\%}$ \\
+\texttt{qwen3.5:4b} & $-58.87\%$ & $0.325 \to \mathbf{0.537}$ & $\mathbf{4.08\%}$ & $90.0\%$ (18/20) & $-90.0\%$ & $\mathbf{-100.0\%}$ (\textbf{0} turns) & $\mathbf{91.7\%}$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Multi-family entity collision and robustness across perturbation regimes}
+
+Figure~\ref{fig:stereo_snowball} and Table~\ref{tab:counterexamples} evaluate split-conformal claim filtering ($72$ free-form \texttt{gemma4:26b} sub-claims at false-claim target $\alpha = 0.06$) and sensitivity across all nine formal counterexample regimes (\texttt{F1}--\texttt{F9}). Unguarded \texttt{gemma4:26b} fabricated claims on $26.92\%$ of fake-entity prompts. Single-model conformal self-check\cite{mohri2024conformal} failed to meet the $6.0\%$ target ($6.67\%$ surviving error) while dropping $35/63$ ($55.6\%$) valid claims ($\text{recall} = 44.44\%, F_1 = 0.6022$). Simultaneous 3-family graph+collision conformity (\texttt{26B} $+$ \texttt{Qwen-30B} $+$ \texttt{GPT-OSS-20B}, Theorem~\ref{thm:graph_cond}(2)) satisfied the risk target ($5.45\% \le 6.0\%$), lifted recall to $82.54\%$, and raised Claim $F_1$ to $0.8814$ ($24:1$ discordant wins, Holm $p = 7.75 \times 10^{-6}$). End-to-end dual-pass router CPU overhead measured $p_{50} = 0.1265\text{ ms}$, while Mattern vector-clock cuts rejected $20/20$ out-of-order peer race injections and SHA-384 SQLite \texttt{WAL} checks rejected $10/10$ disk-tamper attacks.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_conformal_claim_and_graph_taint.png}
+\caption{Performance comparison between (a) single-model conformal self-check and 3-family graph+collision conformal claim filtering, and (b) unguarded multi-turn dialogues versus dominator-\texttt{CLR} and Hawkes/CUSUM taint quarantine.}
+\label{fig:stereo_snowball}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Robustness verification across formal counterexample regimes (\texttt{F1}--\texttt{F9}) and representative query traces.}
+\label{tab:counterexamples}
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+Regime / ID & Perturbation or violated baseline assumption & Baseline failure versus proposed theoretical and empirical behavior \\
+\midrule
+\texttt{F1} ($\tau^-$ jitter) & $50$ tokens at $\tau - 10^{-5}$ ($\sigma=0.02, V=151{,}936$) & Hard $A_\tau$ jump variance $= 5.0179$; Lipschitz $\tilde{\mathcal{K}}_{\mathrm{band}}$ (Lemma~\ref{lem:pigeonhole}) lowers variance $11{,}942.6\times$ to $0.000420$ ($\Phi_4$ dust shift $5.9 \times 10^{-20}$ vs.\ Shannon $5.23\times$). \\
+\texttt{F2} (Cap coupling) & Box ceiling $\tau_{\max} = 0.50$ in Markov trajectory coupling & Naive rank-monotone coupling breaks; set-valued Huber bounding chains restore exact coalescence halting. \\
+\texttt{F3} (Partial ID) & Floor $V_{\mathrm{nonid}} = 0.16$ as query count scales $n: 10 \to 10^4$ & Variance stalls ($0.185 \to 0.1600$) as $\gamma_{\mathrm{ID}} \to 0.00016$ (Cor.~\ref{cor:pareto}); escalates modality when $\gamma_{\mathrm{ID}} < 0.25$. \\
+\texttt{F4} (Spacing lock) & Probability ceiling pile-up on Vasicek entropy $h(X)$ & Raw $h(X) = -1.220\text{ bits}$ on \texttt{gemma4:e2b}; normalized Gaussian efficiency $\eta_{\mathrm{Gauss}} = 0.0284 \in (0,1]$ isolates collapse. \\
+\texttt{F5} (Float32 cap) & Gemma~2 output soft-cap $c = 30.0 > 12\ln 2 \approx 8.318$ & Admits $38.5\%$ \texttt{binary32} \texttt{1.0f} spikes (Cor.~\ref{cor:pareto}(iii)); post-hoc $c = 5.0 < 12\ln 2$ yields $0.0\%$ saturation. \\
+\texttt{F6} (BPE onset) & Greedy $T = 0$ subword dispersion ($\mathrm{VMR} > 1$ heuristic) & Locked suffixes ($\bar{A}_{0.05} \approx 1.09$) vs.\ syntax glue ($\bar{A}_{0.05} \approx 1.74$) hold onset $\mathrm{VMR} \in [0.64, 0.91]$; BPE alignment isolates content pivots. \\
+\texttt{F7} (Shift latch) & Multi-turn feedback loop ($r_{ii} = 0.6679$ error latch) & Static conformal shift gap $= 34.57\%$ and $\mathrm{TDTE}$ self-masks ($p = 0.538$, Thm.~\ref{thm:graph_cond}(3)); $\mathsf{CLR}$ + online \texttt{ACI} cuts shift gap $-85.43\%$ ($p = 0.0005$). \\
+\texttt{F8} (50/50 pool) & Unweighted pooling of single-shot ($40.3\%$) + reasoning ($95.3\%$) peers & Single-shot \texttt{qwen3-coder:30b} ($50\%$ on $X$ traps vs.\ $95\%$ \texttt{26B}) caused $6/7$ ($85.7\%$) steering losses ($0/7$ from \texttt{gpt-oss:20b}); out-of-fold Gibbs/inverse-Brier weighting lifts slate $225 \to 287/300$ ($-66.2\%$ Brier) and removes $6/6$ losses. \\
+\texttt{F9} (Cloud toggle) & Hidden closed-server binary thinking router (\texttt{thoughts=0}) & \texttt{gemini-3.5-flash-lite} drops to $50.0\%$ ($9/18$) when \texttt{thoughts=0} vs.\ $95.8\%$ ($69/72$) when active ($23.0\times$ odds, $p = 1.1 \times 10^{-5}$), breaking raw Spearman ($\rho = +0.067$) while discrete no-trade steering catches $11/12$ errors ($78 \to 87/90$, $p = 0.0117$). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Conclusion}
+
+Monitoring, steering, and filtering black-box large language models behind opaque APIs has lacked finite-sample risk guarantees because target log-probabilities are hidden, single-model confidence probes trust their own fake-entity confabulations, and naive small-model committees dilute or distract stronger models. This work resolved these bottlenecks through a five-stage conformal routing architecture combining upstream family-quotiented Capped-Tsallis bandpass expert routing, meta-labeled no-trade gating, capacitated Edmonds--Karp claim flowgraphs, Cooper--Harvey--Kennedy dominator taint quarantine, and simultaneous multi-family entity collision. Across fifteen machine-checked \texttt{SymPy} guarantees, fifteen local open-weight models spanning eight vendor families, and two live proprietary closed-weight cloud endpoints, the framework predicted zero-logprob 26B errors at $0.9917$ AUROC, surpassed solo 12B on blind 26B agreement ($93.0\%$ versus $92.5\%$), lifted live zero-logprob 26B accuracy on 300 solver-verified hard algorithmic queries from $53.7\%$ to $70.7\%$ ($+51$ net rescues, $p = 4.27 \times 10^{-11}$, Brier $-36.8\%$, $26.0\%$ silent, versus $-1$ same-family), transferred across five distinct architectures on a matched 90-query slice at $50.0\%$ silent gating (lifting closed-cloud \texttt{gemini-3.5-flash-lite} $86.7\% \to 96.7\%$, $10:1$, $p = 0.0117$; Google \texttt{gemma4:26b} $58.9\% \to 81.1\%$, $23:3$, Brier $-53.6\%$; and three zero-lineage non-Google targets: Alibaba 30B Sparse MoE, Mistral 8B Dense, and non-Transformer NVIDIA Mamba-2 4B SSM with $57$ rescues and $0$ collateral losses, Holm $p \le 2.4 \times 10^{-4}$), raised free-form conformal claim $F_1$ from $0.6022$ to $0.8814$, and reduced multi-turn error latching by $83.3\%$ to $100.0\%$ at $0.1265\text{ ms}$ median router CPU latency.
+
+Despite these results, five concrete limitations define our scope and future work. First, split-conformal marginal validity (Theorem~\ref{thm:main_risk}(1)) requires calibration--test exchangeability (\textbf{A1}), whereas under non-stationary shifts Theorem~\ref{thm:main_risk}(2)'s online \texttt{ACI} guarantees long-run time-averaged miscoverage $O(1/(T\gamma_{\mathrm{aci}}))$ rather than instantaneous per-turn conditional coverage. Second, while zero-lineage steering achieved $57:0$ rescues across non-Google Transformer MoE, Dense, and Mamba-2 SSM targets, hidden server-side adaptive thinking toggles (Counterexample~\texttt{F9}) still create discontinuous \texttt{thoughts = 0} error cliffs that defeat continuous rank correlation ($\rho = +0.067$), motivating future work on server-side compute telemetry auditing. Third, sentence-level sub-claim segmentation and lexical/entity DAG construction are bounded by parser granularity, dropping $17.5\%$ of valid claims when niche facts lack generalist peer recall or when cloud models emit multi-sentence refusals without repeating negative keywords. Fourth, fake-entity collision decay (Theorem~\ref{thm:graph_cond}(2)) requires genuinely distinct pretraining families (\textbf{A4}), and our live head-to-head comparison revealed that $2/3$ residual \texttt{26B} losses arose from same-family runner-up echo. Finally, Free Tier API rate limits capped our matched frontier cloud comparison (\texttt{gemini-3-flash-preview}) at $20/30$ items, motivating larger multi-provider closed-API evaluations.
+
+\vspace{10pt}
+\noindent{\sffamily\bfseries\footnotesize Author contributions}\hspace{0.7em}{\footnotesize N.M.K.\ conceived the mathematical framework, implemented the static program-analysis graph passes and dual-pass bandpass router, wrote the machine-checked \texttt{SymPy} proof packet, executed the fifteen-model empirical benchmarks, and wrote the manuscript.}
+
+\vspace{5pt}
+\noindent{\sffamily\bfseries\footnotesize Funding}\hspace{0.7em}{\footnotesize This research received no external funding.}
+
+\vspace{5pt}
+\noindent{\sffamily\bfseries\footnotesize Data availability}\hspace{0.7em}{\footnotesize All benchmark prompts, out-of-fold evaluation ledgers, SHA-384 cryptographic receipts, and fifteen-model top-16 log-probability traces supporting the findings of this study are publicly archived in the companion repository\cite{kloster2026omr}.}
+
+\vspace{5pt}
+\noindent{\sffamily\bfseries\footnotesize Code availability}\hspace{0.7em}{\footnotesize The complete LaTeX manuscript source, figure generation scripts, and standalone fifteen-result \texttt{SymPy} symbolic proof verifier (\texttt{verify\_proof\_packet.py}) are publicly available at \url{https://github.com/Nicholas-Michael-Kloster/conformal-llm-routing}.}
+
+\section{Declarations}
+
+\noindent{\sffamily\bfseries\footnotesize Competing interests}\hspace{0.7em}{\footnotesize The author declares no competing interests.}
+
+\vspace{5pt}
+\noindent{\sffamily\bfseries\footnotesize Ethical and non-clinical scope}\hspace{0.7em}{\footnotesize All models, routing algorithms, and conformal risk gates reported in this article are strictly advisory computational research tools (\texttt{advisory\_only=True}, \texttt{external\_actions=0}); no clinical, diagnostic, or autonomous safety-critical actuation is authorized or claimed.}
+
+\vspace{5pt}
+\noindent{\sffamily\bfseries\footnotesize Open Access}\hspace{0.7em}{\footnotesize This article is licensed under a Creative Commons Attribution 4.0 International License (CC BY 4.0), which permits use, sharing, adaptation, distribution, and reproduction in any medium or format, provided appropriate credit is given to the original author and source, a link to the Creative Commons license is provided, and any changes made are indicated. Verification scripts are dual-licensed under the MIT License.}
+
+\makeatletter
+\renewcommand{\@biblabel}[1]{#1.}
+\makeatother
+
+\begin{thebibliography}{99}
+\footnotesize
+\setlength{\itemsep}{2.2pt}
+
+\bibitem{kloster2026omr}
+Kloster, N.~M. \emph{Operational Metacognition Research (v2.4.0): Pre-Registered Evaluation Suite, Protective Proxy Runtime, SymPy Proofs, and Multi-Model Open-Weight \& Closed-Cloud Telemetry Archive}. GitHub repository (2026). \url{https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research}
+
+\bibitem{kloster2026bandpass}
+Kloster, N.~M. Decoupled Accessible Volume and bandpass variational slating for calibrated recommendation feeds. Technical Report (2026). \url{https://github.com/Nicholas-Michael-Kloster/research-papers/blob/main/accessible_volume_bandpass_slating/paper.pdf}
+
+\bibitem{kloster2026ablation}
+Kloster, N.~M. \emph{ABLATION: Static Binary Reverse-Engineering Platform with Edmonds--Karp CFG Min-Cuts, Dominator Taint Lattices, and Split-Conformal Jaccard Matching}. GitHub repository (2026). \url{https://github.com/Nicholas-Michael-Kloster/ablation}
+
+\bibitem{kloster2026zoe}
+Kloster, N.~M. \emph{Zoe: Local White-Box Cognitive Workstation and Multi-Model Proxy Runtime}. GitHub repository (2026). \url{https://github.com/Nicholas-Michael-Kloster/Zoe}
+
+\bibitem{kloster2026collapse}
+Kloster, N.~M. Resolving multi-LLM semantic collapse and hardening self-evolving skill agents via cluster-quotiented bandpass control. Technical Report (2026). \url{https://github.com/Nicholas-Michael-Kloster/multi-llm-semantic-collapse}
+
+\bibitem{chow1970optimum}
+Chow, C. On optimum recognition error and reject tradeoff. \emph{IEEE Trans.\ Inf.\ Theory} \textbf{16}(1), 41--46 (1970).
+
+\bibitem{geifman2017selective}
+Geifman, Y. \& El-Yaniv, R. Selective classification for deep neural networks. In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 4878--4887 (2017).
+
+\bibitem{vovk2005algorithmic}
+Vovk, V., Gammerman, A. \& Shafer, G. \emph{Algorithmic Learning in a Random World} (Springer, 2005).
+
+\bibitem{manokhin2023conformal}
+Manokhin, V. \emph{Practical Guide to Applied Conformal Prediction in Python} (Packt Publishing, 2023).
+
+\bibitem{angelopoulos2024crc}
+Angelopoulos, A.~N., Bates, S., Fisch, A., Lei, L. \& Schuster, T. Conformal risk control. In \emph{Proc.\ International Conference on Learning Representations (ICLR)} (2024).
+
+\bibitem{mohri2024conformal}
+Mohri, C. \& Hashimoto, T. Language models with conformal factuality guarantees. In \emph{Proc.\ International Conference on Machine Learning (ICML)} (2024).
+
+\bibitem{gibbs2021adaptive}
+Gibbs, I. \& Cand\`es, E. Adaptive conformal inference under distribution shift. In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 1660--1672 (2021).
+
+\bibitem{kadavath2022language}
+Kadavath, S. \emph{et al.} Language models (mostly) know what they know. Preprint at \url{https://arxiv.org/abs/2207.05221} (2022).
+
+\bibitem{kuhn2023semantic}
+Kuhn, L., Gal, Y. \& Farquhar, S. Semantic uncertainty: Linguistic invariances for uncertainty estimation in natural language generation. In \emph{Proc.\ International Conference on Learning Representations (ICLR)} (2023).
+
+\bibitem{farquhar2024detecting}
+Farquhar, S., Kossen, J., Kuhn, L. \& Gal, Y. Detecting hallucinations in large language models using semantic entropy. \emph{Nature} \textbf{630}, 625--630 (2024).
+
+\bibitem{cheung2015meta}
+Cheung, M.~W.-L. \emph{Meta-Analysis: A Structural Equation Modeling Approach} (Wiley, 2015).
+
+\bibitem{chen2024frugalgpt}
+Chen, L., Zaharia, M. \& Zou, J. FrugalGPT: How to use large language models while reducing cost and improving performance. \emph{Trans.\ Mach.\ Learn.\ Res.\ (TMLR)} (2024).
+
+\bibitem{ong2025routellm}
+Ong, I. \emph{et al.} RouteLLM: Learning to route LLMs with preference data. In \emph{Proc.\ International Conference on Learning Representations (ICLR)} (2025).
+
+\bibitem{martins2016sparsemax}
+Martins, A.~F.~T. \& Astudillo, R.~F. From softmax to sparsemax: A sparse model of attention and multi-label classification. In \emph{Proc.\ International Conference on Machine Learning (ICML)}, 1614--1623 (2016).
+
+\bibitem{peters2019sparse}
+Peters, B., Niculae, V. \& Martins, A.~F.~T. Sparse sequence-to-sequence models. In \emph{Proc.\ Annual Meeting of the Association for Computational Linguistics (ACL)}, 1504--1519 (2019).
+
+\bibitem{edmonds1972theoretical}
+Edmonds, J. \& Karp, R.~M. Theoretical improvements in algorithmic efficiency for network flow problems. \emph{J.\ ACM} \textbf{19}(2), 248--264 (1972).
+
+\bibitem{cooper2001simple}
+Cooper, K.~D., Harvey, T.~J. \& Kennedy, K. A simple, fast dominance algorithm. \emph{Softw.\ Pract.\ Exper.} \textbf{4}, 1--10 (2001).
+
+\bibitem{mattern1989virtual}
+Mattern, F. Virtual time and global states of distributed systems. In \emph{Parallel and Distributed Algorithms}, 215--226 (North-Holland, 1989).
+
+\bibitem{ledoit2004well}
+Ledoit, O. \& Wolf, M. A well-conditioned estimator for large-dimensional covariance matrices. \emph{J.\ Multivar.\ Anal.} \textbf{88}(2), 365--411 (2004).
+
+\bibitem{satopaa2014combining}
+Satop\"a\"a, V.~A. \emph{et al.} Combining multiple probability predictions using a simple logit model. \emph{Int.\ J.\ Forecast.} \textbf{30}(2), 344--356 (2014).
+
+\bibitem{lopez2018advances}
+Lopez de Prado, M. \emph{Advances in Financial Machine Learning} (Wiley, 2018).
+
+\bibitem{bouchaud2018trades}
+Bouchaud, J.-P., Abergel, F., Lehalle, C.-A., Rosenbaum, M. \& Foucault, T. \emph{Trades, Quotes and Prices: Financial Markets Under the Microscope} (Cambridge University Press, 2018).
+
+\bibitem{gustafson2015bayesian}
+Gustafson, P. \emph{Bayesian Inference for Partially Identified Models: Exploring the Limits of Limited Data} (Chapman \& Hall/CRC, 2015).
+
+\bibitem{michalowicz2013handbook}
+Michalowicz, J.~V., Nichols, J.~M. \& Bucholtz, F. \emph{Handbook of Differential Entropy} (Chapman \& Hall/CRC, 2013).
+
+\end{thebibliography}
+
+\vspace{14pt}
+\noindent{\color{listingborder}\rule{\textwidth}{0.5pt}}\\[8pt]
+\noindent{\sffamily\bfseries\large Author Information}\\[6pt]
+\noindent{\sffamily\bfseries\normalsize Nicholas Michael Kloster}\\[4pt]
+\noindent{\footnotesize Independent Researcher}\\
+\noindent{\footnotesize Source code and correspondence: \url{https://github.com/Nicholas-Michael-Kloster/conformal-llm-routing}}
+
+\end{document}

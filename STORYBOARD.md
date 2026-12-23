@@ -2,7 +2,7 @@
 
 Want to watch the whole investigation unfold like a visual board game instead of wading through 20 pages of LaTeX? Follow the 9 stops below from start to finish. Every stop shows the exact problem we hit, the visual animation or live terminal recording of what happened, the failures we refused to hide, and the exact raw data file you can inspect to verify it yourself.
 
-- **Standalone formal paper repository:** [`conformal-llm-routing`](https://github.com/Nicholas-Michael-Kloster/conformal-llm-routing)
+- **Formal research paper:** [`paper/paper.pdf`](./paper/paper.pdf) ([LaTeX source](./paper/paper.tex) | [18-proof `SymPy` verifier](./paper/verify_proof_packet.py))
 - **60-second offline verification & AI-agent playbook:** [`REPRODUCE.md`](./REPRODUCE.md)
 - **Raw data & model SHA-256 digests:** [`DATA_DICTIONARY.md`](./DATA_DICTIONARY.md) | [`models/MODEL_MANIFEST.md`](./models/MODEL_MANIFEST.md)
 
