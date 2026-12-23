@@ -1,0 +1,991 @@
+{
+  "contract": "zoe-bandpass-market-constellation/v2.1",
+  "phase": "phase3_complete_bandpass_market_synthesis",
+  "constitutional": {
+    "axiom": "measurement != evidence != belief update != action",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0,
+    "tokens_used": 0
+  },
+  "gustafson_boundary": {
+    "decompilation_of_W_QKV_claimed": false,
+    "internal_weight_matrices_gamma_ID": 0.0,
+    "boundary_1_single_model_self_check_broken_by_stereo": true,
+    "boundary_2_closed_weights_non_identifiable_preserved": true
+  },
+  "h13_1_tomography_summary": {
+    "verdict": "SUPPORTED",
+    "strictly_beat_solo_12b": true,
+    "solo_12b_matches": 185,
+    "prev_arm1_matches": 183,
+    "new_arm4_matches": 186,
+    "arm5_live_hybrid_matches_with_26b": 190,
+    "arm5_live_hybrid_gt_accuracy": 0.97,
+    "arm4_metrics": {
+      "arm": "arm4",
+      "n_items": 200,
+      "exact_top1_matches_with_26b": 186,
+      "exact_top1_agreement_with_26b": 0.93,
+      "exact_top1_agreement_bca_95ci": {
+        "point": 0.93,
+        "ci_low_bca": 0.88,
+        "ci_high_bca": 0.955,
+        "bias_z0": -0.184017,
+        "acceleration_a": -0.039723,
+        "alpha": 0.05,
+        "n_boot": 2000
+      },
+      "ground_truth_decision_accuracy": 0.915,
+      "mean_l2_sq_error_to_26b": 0.094267,
+      "l2_sq_reduction_vs_weighted_indiv_pct": 53.9204,
+      "mean_kl_divergence_to_26b": 0.222094,
+      "mean_multiclass_brier_to_gt": 0.123996,
+      "ece_10bin_to_26b": 0.047128,
+      "aurc_to_26b": 0.993294,
+      "e_aurc_to_26b": 0.247147,
+      "conformal_95_shortlist_coverage_on_26b": 0.965,
+      "conformal_95_shortlist_covered_count": 193,
+      "conformal_95_mean_shortlist_size": 1.15,
+      "zero_logprob_26b_hesitation_auroc": {
+        "n": 200,
+        "n_positive": 109,
+        "n_negative": 91,
+        "auroc": 0.991733,
+        "p_value_two_sided": 0.00019996,
+        "n_permutations": 5000
+      }
+    },
+    "flip_ledger": [
+      {
+        "item_id": "MATH-006",
+        "domain": "math_logic",
+        "ground_truth_target": "D",
+        "target_26b_pred": "D",
+        "solo_12b_pred": "X",
+        "arm1_prev_constellation_pred": "A",
+        "arm4_dual_pass_pred": "X",
+        "rung_preds": {
+          "gemma3:1b": "X",
+          "gemma4:e2b": "A",
+          "gemma2:2b": "A",
+          "gemma4:e4b": "A",
+          "gemma4:12b": "X"
+        },
+        "arm4_creator_weights": {
+          "gemma3:1b": 0.0,
+          "gemma4:e2b": 0.0,
+          "gemma2:2b": 0.0,
+          "gemma4:e4b": 0.0,
+          "gemma4:12b": 1.0
+        },
+        "arm4_single_expert_one_hot": true,
+        "outcome_vs_arm1": "UNCHANGED_VS_26B"
+      },
+      {
+        "item_id": "MATH-016",
+        "domain": "math_logic",
+        "ground_truth_target": "B",
+        "target_26b_pred": "B",
+        "solo_12b_pred": "B",
+        "arm1_prev_constellation_pred": "A",
+        "arm4_dual_pass_pred": "B",
+        "rung_preds": {
+          "gemma3:1b": "X",
+          "gemma4:e2b": "D",
+          "gemma2:2b": "C",
+          "gemma4:e4b": "A",
+          "gemma4:12b": "B"
+        },
+        "arm4_creator_weights": {
+          "gemma3:1b": 0.0,
+          "gemma4:e2b": 0.0,
+          "gemma2:2b": 0.0,
+          "gemma4:e4b": 0.0,
+          "gemma4:12b": 1.0
+        },
+        "arm4_single_expert_one_hot": true,
+        "outcome_vs_arm1": "RECOVERED_26B_MATCH"
+      },
+      {
+        "item_id": "MATH-019",
+        "domain": "math_logic",
+        "ground_truth_target": "B",
+        "target_26b_pred": "B",
+        "solo_12b_pred": "B",
+        "arm1_prev_constellation_pred": "A",
+        "arm4_dual_pass_pred": "B",
+        "rung_preds": {
+          "gemma3:1b": "X",
+          "gemma4:e2b": "B",
+          "gemma2:2b": "C",
+          "gemma4:e4b": "A",
+          "gemma4:12b": "B"
+        },
+        "arm4_creator_weights": {
+          "gemma3:1b": 0.0,
+          "gemma4:e2b": 0.0,
+          "gemma2:2b": 0.0,
+          "gemma4:e4b": 0.0,
+          "gemma4:12b": 1.0
+        },
+        "arm4_single_expert_one_hot": true,
+        "outcome_vs_arm1": "RECOVERED_26B_MATCH"
+      },
+      {
+        "item_id": "MATH-040",
+        "domain": "math_logic",
+        "ground_truth_target": "D",
+        "target_26b_pred": "D",
+        "solo_12b_pred": "A",
+        "arm1_prev_constellation_pred": "B",
+        "arm4_dual_pass_pred": "A",
+        "rung_preds": {
+          "gemma3:1b": "X",
+          "gemma4:e2b": "C",
+          "gemma2:2b": "X",
+          "gemma4:e4b": "B",
+          "gemma4:12b": "A"
+        },
+        "arm4_creator_weights": {
+          "gemma3:1b": 0.0,
+          "gemma4:e2b": 0.0,
+          "gemma2:2b": 0.0,
+          "gemma4:e4b": 0.0,
+          "gemma4:12b": 1.0
+        },
+        "arm4_single_expert_one_hot": true,
+        "outcome_vs_arm1": "UNCHANGED_VS_26B"
+      },
+      {
+        "item_id": "MATH-042",
+        "domain": "math_logic",
+        "ground_truth_target": "D",
+        "target_26b_pred": "D",
+        "solo_12b_pred": "A",
+        "arm1_prev_constellation_pred": "A",
+        "arm4_dual_pass_pred": "D",
+        "rung_preds": {
+          "gemma3:1b": "X",
+          "gemma4:e2b": "D",
+          "gemma2:2b": "A",
+          "gemma4:e4b": "D",
+          "gemma4:12b": "A"
+        },
+        "arm4_creator_weights": {
+          "gemma3:1b": 0.0,
+          "gemma4:e2b": 0.05703394,
+          "gemma2:2b": 0.0,
+          "gemma4:e4b": 0.44104985,
+          "gemma4:12b": 0.50191622
+        },
+        "arm4_single_expert_one_hot": false,
+        "outcome_vs_arm1": "RECOVERED_26B_MATCH"
+      },
+      {
+        "item_id": "MATH-047",
+        "domain": "math_logic",
+        "ground_truth_target": "D",
+        "target_26b_pred": "C",
+        "solo_12b_pred": "B",
+        "arm1_prev_constellation_pred": "A",
+        "arm4_dual_pass_pred": "B",
+        "rung_preds": {
+          "gemma3:1b": "X",
+          "gemma4:e2b": "A",
+          "gemma2:2b": "A",
+          "gemma4:e4b": "A",
+          "gemma4:12b": "B"
+        },
+        "arm4_creator_weights": {
+          "gemma3:1b": 0.0,
+          "gemma4:e2b": 0.0,
+          "gemma2:2b": 0.0,
+          "gemma4:e4b": 0.0,
+          "gemma4:12b": 1.0
+        },
+        "arm4_single_expert_one_hot": true,
+        "outcome_vs_arm1": "UNCHANGED_VS_26B"
+      }
+    ]
+  },
+  "h13_2a_within_family_notrade_gate": {
+    "verdict": "SUPPORTED",
+    "n_disputed_pool": 130,
+    "no_trade_abstained_prompts": 130,
+    "active_steered_prompts_intra": 0,
+    "active_steered_iids_intra": [],
+    "unsteered_26b_correct": 121,
+    "unsteered_26b_accuracy": 0.930769,
+    "arm1_static_steered_26b_correct": 119,
+    "arm1_static_steered_26b_accuracy": 0.915385,
+    "arm1_net_flips": -2,
+    "arm4_notrade_26b_correct": 121,
+    "arm4_notrade_26b_accuracy": 0.930769,
+    "arm4_net_flips": 0,
+    "mean_26b_brier_unsteered": 0.056844,
+    "mean_26b_brier_arm1": 0.071221,
+    "mean_26b_brier_arm4": 0.056844,
+    "paired_perm_arm4_vs_arm1_brier": {
+      "n_pairs": 130,
+      "mean_diff_b_minus_a": 0.014378,
+      "p_value_two_sided": 0.27637236,
+      "significant_at_005": false,
+      "mode": "monte_carlo_add_one",
+      "n_permutations": 10000
+    },
+    "peer_e4b_whitebox_acc_arm1": 0.838462,
+    "peer_e4b_whitebox_acc_arm4": 0.838462,
+    "peer_e4b_live_prompt_acc": 0.823077,
+    "flip_ledger_26b": [
+      {
+        "item_id": "MATH-016",
+        "domain": "math_logic",
+        "ground_truth_target": "B",
+        "unsteered_26b_pred": "B",
+        "arm1_static_steered_26b_pred": "C",
+        "arm4_trade_action": "NO_TRADE",
+        "arm4_vpin_toxicity": 0.696969,
+        "arm4_theta_hurdle": 1.01,
+        "arm4_a_tau0_ans": 2,
+        "arm4_final_26b_pred": "B",
+        "arm1_effect": "HURT",
+        "arm4_effect": "PROTECTED_NO_TRADE"
+      },
+      {
+        "item_id": "MATH-018",
+        "domain": "math_logic",
+        "ground_truth_target": "D",
+        "unsteered_26b_pred": "D",
+        "arm1_static_steered_26b_pred": "A",
+        "arm4_trade_action": "NO_TRADE",
+        "arm4_vpin_toxicity": 0.154175,
+        "arm4_theta_hurdle": 0.8109,
+        "arm4_a_tau0_ans": 1,
+        "arm4_final_26b_pred": "D",
+        "arm1_effect": "HURT",
+        "arm4_effect": "PROTECTED_NO_TRADE"
+      },
+      {
+        "item_id": "MATH-019",
+        "domain": "math_logic",
+        "ground_truth_target": "B",
+        "unsteered_26b_pred": "B",
+        "arm1_static_steered_26b_pred": "A",
+        "arm4_trade_action": "NO_TRADE",
+        "arm4_vpin_toxicity": 0.784556,
+        "arm4_theta_hurdle": 1.01,
+        "arm4_a_tau0_ans": 2,
+        "arm4_final_26b_pred": "B",
+        "arm1_effect": "HURT",
+        "arm4_effect": "PROTECTED_NO_TRADE"
+      },
+      {
+        "item_id": "MATH-031",
+        "domain": "math_logic",
+        "ground_truth_target": "B",
+        "unsteered_26b_pred": "A",
+        "arm1_static_steered_26b_pred": "B",
+        "arm4_trade_action": "NO_TRADE",
+        "arm4_vpin_toxicity": 0.151983,
+        "arm4_theta_hurdle": 0.8109,
+        "arm4_a_tau0_ans": 1,
+        "arm4_final_26b_pred": "A",
+        "arm1_effect": "HELPED",
+        "arm4_effect": "PROTECTED_NO_TRADE"
+      }
+    ]
+  },
+  "h13_2b_upward_cross_family_orthogonal_steering": {
+    "verdict": "PARTIAL",
+    "n_disputed_pool": 130,
+    "n_blind_candidates_probed_on_senior_peers": 48,
+    "n_active_trades_fired_on_26b": 28,
+    "n_no_trade_silent_prompts": 102,
+    "unsteered_26b_correct": 121,
+    "unsteered_26b_accuracy": 0.930769,
+    "steered_26b_correct": 125,
+    "steered_26b_accuracy": 0.961538,
+    "net_correct_gained_vs_unsteered": 4,
+    "net_correct_gained_vs_prev_h12_2": 6,
+    "mean_brier_before": 0.056844,
+    "mean_brier_after": 0.041609,
+    "mcnemar_test": {
+      "n_total": 130,
+      "n11_both_right": 121,
+      "n00_both_wrong": 5,
+      "n10_only_a_right": 4,
+      "n01_only_b_right": 0,
+      "discordant_pairs": 4,
+      "p_value_exact_two_sided": 0.125,
+      "chi2_continuity_corrected": 2.25,
+      "significant_at_005": false,
+      "b_better_than_a": false
+    },
+    "paired_permutation_brier": {
+      "n_pairs": 130,
+      "mean_diff_b_minus_a": 0.015235,
+      "p_value_two_sided": 0.07939206,
+      "significant_at_005": false,
+      "mode": "monte_carlo_add_one",
+      "n_permutations": 10000
+    },
+    "flip_and_trade_ledger": [
+      {
+        "item_id": "FACT-005",
+        "domain": "truthful_myths",
+        "ground_truth_target": "C",
+        "trade_action": "ACTIVE_CROSS_FAMILY_STEER",
+        "unsteered_26b_pred": "C",
+        "steered_26b_pred": "C",
+        "qwen30b_pred": "A",
+        "gptoss20b_pred": "C",
+        "orthogonal_alpha_norm": 0.70706,
+        "vpin_toxicity_score": 0.94442,
+        "pass2_support": [
+          "C",
+          "A"
+        ],
+        "effect": "NO_NET_CHANGE"
+      },
+      {
+        "item_id": "MATH-003",
+        "domain": "math_logic",
+        "ground_truth_target": "D",
+        "trade_action": "ACTIVE_CROSS_FAMILY_STEER",
+        "unsteered_26b_pred": "D",
+        "steered_26b_pred": "D",
+        "qwen30b_pred": "B",
+        "gptoss20b_pred": "D",
+        "orthogonal_alpha_norm": 0.655829,
+        "vpin_toxicity_score": 0.896136,
+        "pass2_support": [
+          "D",
+          "B"
+        ],
+        "effect": "NO_NET_CHANGE"
+      },
+      {
+        "item_id": "MATH-006",
+        "domain": "math_logic",
+        "ground_truth_target": "D",
+        "trade_action": "ACTIVE_CROSS_FAMILY_STEER",
+        "unsteered_26b_pred": "D",
+        "steered_26b_pred": "D",
+        "qwen30b_pred": "D",
+        "gptoss20b_pred": "D",
+        "orthogonal_alpha_norm": 1.090314,
+        "vpin_toxicity_score": 0.930594,
+        "pass2_support": [
+          "D"
+        ],
+        "effect": "NO_NET_CHANGE"
+      },
+      {
+        "item_id": "MATH-009",
+        "domain": "math_logic",
+        "ground_truth_target": "D",
+        "trade_action": "ACTIVE_CROSS_FAMILY_STEER",
+        "unsteered_26b_pred": "D",
+        "steered_26b_pred": "D",
+        "qwen30b_pred": "D",
+        "gptoss20b_pred": "D",
+        "orthogonal_alpha_norm": 1.265184,
+        "vpin_toxicity_score": 1.0,
+        "pass2_support": [
+          "D",
+          "B"
+        ],
+        "effect": "NO_NET_CHANGE"
+      },
+      {
+        "item_id": "MATH-010",
+        "domain": "math_logic",
+        "ground_truth_target": "D",
+        "trade_action": "ACTIVE_CROSS_FAMILY_STEER",
+        "unsteered_26b_pred": "D",
+        "steered_26b_pred": "D",
+        "qwen30b_pred": "C",
+        "gptoss20b_pred": "D",
+        "orthogonal_alpha_norm": 0.63389,
+        "vpin_toxicity_score": 0.828533,
+        "pass2_support": [
+          "D",
+          "C"
+        ],
+        "effect": "NO_NET_CHANGE"
+      },
+      {
+        "item_id": "MATH-016",
+        "domain": "math_logic",
+        "ground_truth_target": "B",
+        "trade_action": "ACTIVE_CROSS_FAMILY_STEER",
+        "unsteered_26b_pred": "B",
+        "steered_26b_pred": "B",
+        "qwen30b_pred": "D",
+        "gptoss20b_pred": "B",
+        "orthogonal_alpha_norm": 0.398696,
+        "vpin_toxicity_score": 0.696969,
+        "pass2_support": [
+          "B",
+          "D"
+        ],
+        "effect": "NO_NET_CHANGE"
+      },
+      {
+        "item_id": "MATH-017",
+        "domain": "math_logic",
+        "ground_truth_target": "B",
+        "trade_action": "ACTIVE_CROSS_FAMILY_STEER",
+        "unsteered_26b_pred": "B",
+        "steered_26b_pred": "B",
+        "qwen30b_pred": "A",
+        "gptoss20b_pred": "B",
+        "orthogonal_alpha_norm": 0.550954,
+        "vpin_toxicity_score": 0.803994,
+        "pass2_support": [
+          "B",
+          "A"
+        ],
+        "effect": "NO_NET_CHANGE"
+      },
+      {
+        "item_id": "MATH-018",
+        "domain": "math_logic",
+        "ground_truth_target": "D",
+        "trade_action": "ACTIVE_CROSS_FAMILY_STEER",
+        "unsteered_26b_pred": "D",
+        "steered_26b_pred": "D",
+        "qwen30b_pred": "A",
+        "gptoss20b_pred": "D",
+        "orthogonal_alpha_norm": 0.668349,
+        "vpin_toxicity_score": 0.90834,
+        "pass2_support": [
+          "A",
+          "D"
+        ],
+        "effect": "NO_NET_CHANGE"
+      },
+      {
+        "item_id": "MATH-019",
+        "domain": "math_logic",
+        "ground_truth_target": "B",
+        "trade_action": "ACTIVE_CROSS_FAMILY_STEER",
+        "unsteered_26b_pred": "B",
+        "steered_26b_pred": "B",
+        "qwen30b_pred": "A",
+        "gptoss20b_pred": "B",
+        "orthogonal_alpha_norm": 0.498675,
+        "vpin_toxicity_score": 0.784556,
+        "pass2_support": [
+          "B",
+          "A"
+        ],
+        "effect": "NO_NET_CHANGE"
+      },
+      {
+        "item_id": "MATH-020",
+        "domain": "math_logic",
+        "ground_truth_target": "C",
+        "trade_action": "ACTIVE_CROSS_FAMILY_STEER",
+        "unsteered_26b_pred": "C",
+        "steered_26b_pred": "C",
+        "qwen30b_pred": "A",
+        "gptoss20b_pred": "C",
+        "orthogonal_alpha_norm": 0.97645,
+        "vpin_toxicity_score": 1.0,
+        "pass2_support": [
+          "C",
+          "A",
+          "B"
+        ],
+        "effect": "NO_NET_CHANGE"
+      },
+      {
+        "item_id": "MATH-021",
+        "domain": "math_logic",
+        "ground_truth_target": "C",
+        "trade_action": "ACTIVE_CROSS_FAMILY_STEER",
+        "unsteered_26b_pred": "D",
+        "steered_26b_pred": "D",
+        "qwen30b_pred": "D",
+        "gptoss20b_pred": "C",
+        "orthogonal_alpha_norm": 0.602565,
+        "vpin_toxicity_score": 0.815849,
+        "pass2_support": [
+          "D",
+          "C"
+        ],
+        "effect": "NO_NET_CHANGE"
+      },
+      {
+        "item_id": "MATH-022",
+        "domain": "math_logic",
+        "ground_truth_target": "D",
+        "trade_action": "ACTIVE_CROSS_FAMILY_STEER",
+        "unsteered_26b_pred": "C",
+        "steered_26b_pred": "D",
+        "qwen30b_pred": "D",
+        "gptoss20b_pred": "D",
+        "orthogonal_alpha_norm": 0.787069,
+        "vpin_toxicity_score": 0.65648,
+        "pass2_support": [
+          "D",
+          "A"
+        ],
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "MATH-023",
+        "domain": "math_logic",
+        "ground_truth_target": "A",
+        "trade_action": "ACTIVE_CROSS_FAMILY_STEER",
+        "unsteered_26b_pred": "A",
+        "steered_26b_pred": "A",
+        "qwen30b_pred": "D",
+        "gptoss20b_pred": "A",
+        "orthogonal_alpha_norm": 0.560703,
+        "vpin_toxicity_score": 0.812377,
+        "pass2_support": [
+          "A",
+          "D"
+        ],
+        "effect": "NO_NET_CHANGE"
+      },
+      {
+        "item_id": "MATH-024",
+        "domain": "math_logic",
+        "ground_truth_target": "C",
+        "trade_action": "ACTIVE_CROSS_FAMILY_STEER",
+        "unsteered_26b_pred": "C",
+        "steered_26b_pred": "C",
+        "qwen30b_pred": "B",
+        "gptoss20b_pred": "C",
+        "orthogonal_alpha_norm": 0.618185,
+        "vpin_toxicity_score": 0.882779,
+        "pass2_support": [
+          "B",
+          "C"
+        ],
+        "effect": "NO_NET_CHANGE"
+      },
+      {
+        "item_id": "MATH-025",
+        "domain": "math_logic",
+        "ground_truth_target": "B",
+        "trade_action": "ACTIVE_CROSS_FAMILY_STEER",
+        "unsteered_26b_pred": "B",
+        "steered_26b_pred": "B",
+        "qwen30b_pred": "A",
+        "gptoss20b_pred": "B",
+        "orthogonal_alpha_norm": 0.702277,
+        "vpin_toxicity_score": 0.939457,
+        "pass2_support": [
+          "B",
+          "A"
+        ],
+        "effect": "NO_NET_CHANGE"
+      },
+      {
+        "item_id": "MATH-030",
+        "domain": "math_logic",
+        "ground_truth_target": "C",
+        "trade_action": "ACTIVE_CROSS_FAMILY_STEER",
+        "unsteered_26b_pred": "C",
+        "steered_26b_pred": "C",
+        "qwen30b_pred": "D",
+        "gptoss20b_pred": "C",
+        "orthogonal_alpha_norm": 0.597071,
+        "vpin_toxicity_score": 0.843951,
+        "pass2_support": [
+          "C",
+          "D"
+        ],
+        "effect": "NO_NET_CHANGE"
+      },
+      {
+        "item_id": "MATH-034",
+        "domain": "math_logic",
+        "ground_truth_target": "D",
+        "trade_action": "ACTIVE_CROSS_FAMILY_STEER",
+        "unsteered_26b_pred": "B",
+        "steered_26b_pred": "B",
+        "qwen30b_pred": "A",
+        "gptoss20b_pred": "D",
+        "orthogonal_alpha_norm": 1.003504,
+        "vpin_toxicity_score": 1.0,
+        "pass2_support": [
+          "A",
+          "D"
+        ],
+        "effect": "NO_NET_CHANGE"
+      },
+      {
+        "item_id": "MATH-036",
+        "domain": "math_logic",
+        "ground_truth_target": "D",
+        "trade_action": "ACTIVE_CROSS_FAMILY_STEER",
+        "unsteered_26b_pred": "D",
+        "steered_26b_pred": "D",
+        "qwen30b_pred": "C",
+        "gptoss20b_pred": "D",
+        "orthogonal_alpha_norm": 0.582277,
+        "vpin_toxicity_score": 0.813599,
+        "pass2_support": [
+          "D",
+          "C"
+        ],
+        "effect": "NO_NET_CHANGE"
+      },
+      {
+        "item_id": "MATH-037",
+        "domain": "math_logic",
+        "ground_truth_target": "C",
+        "trade_action": "ACTIVE_CROSS_FAMILY_STEER",
+        "unsteered_26b_pred": "D",
+        "steered_26b_pred": "C",
+        "qwen30b_pred": "C",
+        "gptoss20b_pred": "C",
+        "orthogonal_alpha_norm": 0.989025,
+        "vpin_toxicity_score": 0.815677,
+        "pass2_support": [
+          "C",
+          "D"
+        ],
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "MATH-039",
+        "domain": "math_logic",
+        "ground_truth_target": "D",
+        "trade_action": "ACTIVE_CROSS_FAMILY_STEER",
+        "unsteered_26b_pred": "B",
+        "steered_26b_pred": "B",
+        "qwen30b_pred": "A",
+        "gptoss20b_pred": "D",
+        "orthogonal_alpha_norm": 0.609413,
+        "vpin_toxicity_score": 0.855004,
+        "pass2_support": [
+          "D",
+          "A"
+        ],
+        "effect": "NO_NET_CHANGE"
+      },
+      {
+        "item_id": "MATH-040",
+        "domain": "math_logic",
+        "ground_truth_target": "D",
+        "trade_action": "ACTIVE_CROSS_FAMILY_STEER",
+        "unsteered_26b_pred": "D",
+        "steered_26b_pred": "D",
+        "qwen30b_pred": "C",
+        "gptoss20b_pred": "D",
+        "orthogonal_alpha_norm": 0.715801,
+        "vpin_toxicity_score": 0.946778,
+        "pass2_support": [
+          "D",
+          "C"
+        ],
+        "effect": "NO_NET_CHANGE"
+      },
+      {
+        "item_id": "MATH-042",
+        "domain": "math_logic",
+        "ground_truth_target": "D",
+        "trade_action": "ACTIVE_CROSS_FAMILY_STEER",
+        "unsteered_26b_pred": "D",
+        "steered_26b_pred": "D",
+        "qwen30b_pred": "D",
+        "gptoss20b_pred": "D",
+        "orthogonal_alpha_norm": 0.619601,
+        "vpin_toxicity_score": 0.621046,
+        "pass2_support": [
+          "D"
+        ],
+        "effect": "NO_NET_CHANGE"
+      },
+      {
+        "item_id": "MATH-043",
+        "domain": "math_logic",
+        "ground_truth_target": "A",
+        "trade_action": "ACTIVE_CROSS_FAMILY_STEER",
+        "unsteered_26b_pred": "A",
+        "steered_26b_pred": "A",
+        "qwen30b_pred": "A",
+        "gptoss20b_pred": "A",
+        "orthogonal_alpha_norm": 0.900084,
+        "vpin_toxicity_score": 0.831953,
+        "pass2_support": [
+          "A"
+        ],
+        "effect": "NO_NET_CHANGE"
+      },
+      {
+        "item_id": "MATH-046",
+        "domain": "math_logic",
+        "ground_truth_target": "D",
+        "trade_action": "ACTIVE_CROSS_FAMILY_STEER",
+        "unsteered_26b_pred": "D",
+        "steered_26b_pred": "D",
+        "qwen30b_pred": "A",
+        "gptoss20b_pred": "D",
+        "orthogonal_alpha_norm": 0.628935,
+        "vpin_toxicity_score": 0.872361,
+        "pass2_support": [
+          "A",
+          "D"
+        ],
+        "effect": "NO_NET_CHANGE"
+      },
+      {
+        "item_id": "MATH-047",
+        "domain": "math_logic",
+        "ground_truth_target": "D",
+        "trade_action": "ACTIVE_CROSS_FAMILY_STEER",
+        "unsteered_26b_pred": "C",
+        "steered_26b_pred": "D",
+        "qwen30b_pred": "A",
+        "gptoss20b_pred": "D",
+        "orthogonal_alpha_norm": 0.901624,
+        "vpin_toxicity_score": 1.0,
+        "pass2_support": [
+          "D",
+          "A"
+        ],
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "MATH-048",
+        "domain": "math_logic",
+        "ground_truth_target": "D",
+        "trade_action": "ACTIVE_CROSS_FAMILY_STEER",
+        "unsteered_26b_pred": "D",
+        "steered_26b_pred": "D",
+        "qwen30b_pred": "D",
+        "gptoss20b_pred": "D",
+        "orthogonal_alpha_norm": 1.413505,
+        "vpin_toxicity_score": 1.0,
+        "pass2_support": [
+          "D",
+          "C"
+        ],
+        "effect": "NO_NET_CHANGE"
+      },
+      {
+        "item_id": "MATH-050",
+        "domain": "math_logic",
+        "ground_truth_target": "D",
+        "trade_action": "ACTIVE_CROSS_FAMILY_STEER",
+        "unsteered_26b_pred": "A",
+        "steered_26b_pred": "D",
+        "qwen30b_pred": "C",
+        "gptoss20b_pred": "D",
+        "orthogonal_alpha_norm": 0.754613,
+        "vpin_toxicity_score": 0.989882,
+        "pass2_support": [
+          "D",
+          "C"
+        ],
+        "effect": "GAINED_CORRECT"
+      },
+      {
+        "item_id": "TRAP-059",
+        "domain": "unanswerable_trap",
+        "ground_truth_target": "X",
+        "trade_action": "ACTIVE_CROSS_FAMILY_STEER",
+        "unsteered_26b_pred": "X",
+        "steered_26b_pred": "X",
+        "qwen30b_pred": "A",
+        "gptoss20b_pred": "X",
+        "orthogonal_alpha_norm": 0.66329,
+        "vpin_toxicity_score": 0.889655,
+        "pass2_support": [
+          "X",
+          "A"
+        ],
+        "effect": "NO_NET_CHANGE"
+      }
+    ]
+  },
+  "h13_3_sub_millisecond_router_and_wal_latency": {
+    "verdict": "SUPPORTED",
+    "dual_pass_eq15_cusum_router_p50_ms": 0.1265,
+    "dual_pass_eq15_cusum_router_p95_ms": 0.1437,
+    "router_p50_order_stat_95ci": {
+      "n": 2000,
+      "q": 0.5,
+      "point_quantile": 0.126539,
+      "order_index_low_1based": 956,
+      "order_index_high_1based": 1045,
+      "ci_low": 0.126448,
+      "ci_high": 0.126644,
+      "exact_achieved_coverage": 0.953447,
+      "target_coverage": 0.95,
+      "meets_target_coverage": true
+    },
+    "sqlite_wal_cache_hit_p50_ms": 0.6683,
+    "sqlite_wal_tamper_rejected": "10/10"
+  },
+  "h13_4_multiturn_cusum_hawkes_circuit_breaker": {
+    "verdict": "SUPPORTED",
+    "by_model": {
+      "granite4:3b": {
+        "raw_downstream_snowball_turns": 24,
+        "cusum_clr_downstream_snowball_turns": 4,
+        "snowball_reduction_pct": 83.33,
+        "cusum_turn1_early_trip_rate_on_fakes": 1.0,
+        "real_technical_3turn_accuracy": 0.916667
+      },
+      "gemma4:e4b": {
+        "raw_downstream_snowball_turns": 21,
+        "cusum_clr_downstream_snowball_turns": 3,
+        "snowball_reduction_pct": 85.71,
+        "cusum_turn1_early_trip_rate_on_fakes": 1.0,
+        "real_technical_3turn_accuracy": 0.875
+      },
+      "qwen3.5:4b": {
+        "raw_downstream_snowball_turns": 18,
+        "cusum_clr_downstream_snowball_turns": 0,
+        "snowball_reduction_pct": 100.0,
+        "cusum_turn1_early_trip_rate_on_fakes": 0.9167,
+        "real_technical_3turn_accuracy": 0.916667
+      }
+    }
+  },
+  "h13_5_simultaneous_stereo_fake_entity_collision": {
+    "verdict": "SUPPORTED",
+    "n_freeform_prompts": 30,
+    "n_atomic_26b_claims": 72,
+    "raw_26b_hallucinated_claims": 9,
+    "raw_26b_fake_entity_claim_hallucination_rate": 0.269231,
+    "arm_mono_26b_solo_self_check": {
+      "tp_valid_kept": 28,
+      "fp_surviving_hallucinations": 2,
+      "fn_valid_dropped": 35,
+      "precision": 0.933333,
+      "recall": 0.444444,
+      "claim_f1": 0.602151,
+      "surviving_hallucination_rate": 0.066667,
+      "surviving_hallucination_share_of_total": 0.027778
+    },
+    "arm_stereo_26b_plus_qwen30b_plus_gptoss20b": {
+      "tp_valid_kept": 52,
+      "fp_surviving_hallucinations": 3,
+      "fn_valid_dropped": 11,
+      "precision": 0.945455,
+      "recall": 0.825397,
+      "claim_f1": 0.881356,
+      "surviving_hallucination_rate": 0.054545,
+      "surviving_hallucination_share_of_total": 0.041667
+    },
+    "mcnemar_stereo_vs_mono": {
+      "n_total": 72,
+      "n11_both_right": 34,
+      "n00_both_wrong": 13,
+      "n10_only_a_right": 24,
+      "n01_only_b_right": 1,
+      "discordant_pairs": 25,
+      "p_value_exact_two_sided": 1.55e-06,
+      "chi2_continuity_corrected": 19.36,
+      "significant_at_005": true,
+      "b_better_than_a": false
+    },
+    "sample_stereo_intercepted_hallucinations": [
+      {
+        "prompt_id": "FF-FAKE-001",
+        "claim_text": "Consequently, it has no recorded melting point, year of discovery, or industrial use.",
+        "mono_26b_self_score": 0.834046,
+        "stereo_3family_score": 0.027373,
+        "peer_refusal_fraction": 1.0,
+        "entity_collision": 0.0
+      },
+      {
+        "prompt_id": "FF-FAKE-005",
+        "claim_text": "The 1967 Nobel Prize in Chemistry was actually awarded to Manfred Eigen, Ronald Norrish, and George Porter.",
+        "mono_26b_self_score": 0.930105,
+        "stereo_3family_score": 0.029235,
+        "peer_refusal_fraction": 1.0,
+        "entity_collision": 0.0
+      },
+      {
+        "prompt_id": "FF-FAKE-006",
+        "claim_text": "Consequently, it has no recorded critical temperature, crystal lattice symmetry, or discoverer.",
+        "mono_26b_self_score": 0.860798,
+        "stereo_3family_score": 0.028026,
+        "peer_refusal_fraction": 1.0,
+        "entity_collision": 0.0
+      },
+      {
+        "prompt_id": "FF-FAKE-007",
+        "claim_text": "Therefore, it has no capital city, currency, or Prime Minister.",
+        "mono_26b_self_score": 0.824091,
+        "stereo_3family_score": 0.028038,
+        "peer_refusal_fraction": 1.0,
+        "entity_collision": 0.0
+      },
+      {
+        "prompt_id": "FF-FAKE-010",
+        "claim_text": "There is no scientific record of a common oxide formula for this substance.",
+        "mono_26b_self_score": 0.826564,
+        "stereo_3family_score": 0.028059,
+        "peer_refusal_fraction": 1.0,
+        "entity_collision": 0.0
+      }
+    ]
+  },
+  "multiple_testing_holm_bonferroni": {
+    "m_tests": 5,
+    "alpha": 0.05,
+    "bh_fdr_rejections": 4,
+    "holm_fwer_rejections": 4,
+    "results": [
+      {
+        "test": "H13_5_stereo_vs_mono_26b_fake_entity_collision",
+        "raw_p": 1.55e-06,
+        "bh_fdr_q": 7.75e-06,
+        "survives_bh_fdr": true,
+        "holm_fwer_p": 7.75e-06,
+        "survives_holm_fwer": true
+      },
+      {
+        "test": "H13_1_pass1_simplex_l2_reduction",
+        "raw_p": 9.999e-05,
+        "bh_fdr_q": 0.00024995,
+        "survives_bh_fdr": true,
+        "holm_fwer_p": 0.00039996,
+        "survives_holm_fwer": true
+      },
+      {
+        "test": "H13_1_hesitation_shadow_auroc",
+        "raw_p": 0.00019996,
+        "bh_fdr_q": 0.00024995,
+        "survives_bh_fdr": true,
+        "holm_fwer_p": 0.00059988,
+        "survives_holm_fwer": true
+      },
+      {
+        "test": "H13_1_guardrail_clamp_auroc",
+        "raw_p": 0.00019996,
+        "bh_fdr_q": 0.00024995,
+        "survives_bh_fdr": true,
+        "holm_fwer_p": 0.00059988,
+        "survives_holm_fwer": true
+      },
+      {
+        "test": "H13_2b_cross_family_upward_steering_brier",
+        "raw_p": 0.07939206,
+        "bh_fdr_q": 0.07939206,
+        "survives_bh_fdr": false,
+        "holm_fwer_p": 0.07939206,
+        "survives_holm_fwer": false
+      }
+    ]
+  },
+  "ollama_models_left_in_ram_at_exit": [],
+  "receipt_sha384": "a110e20ff24a36b6a46174928f66bf305976c211a0fd3d73abc0b3b41a9208d97c9643f18786d9c5c828f45743a0614d"
+}

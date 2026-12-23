@@ -237,7 +237,10 @@ def seal_sha384_sums() -> int:
             rel == "SHA384SUMS.txt"
             or rel.startswith(".git/")
             or "__pycache__" in rel
-            or rel.endswith(".pyc")
+            or ".egg-info/" in rel
+            or ".pytest_cache/" in rel
+            or rel.startswith(("dist/", "build/", ".venv/"))
+            or rel.endswith((".pyc", ".pyo", ".pyd", ".so", ".tmp"))
             or (
                 rel == "evidence/open_weight_6family_telemetry_v1.jsonl"
                 and not (REPO_ROOT / "evidence/open_weight_6family_leaderboard_v1.json").is_file()

@@ -1,0 +1,68 @@
+{
+  "contract": "zoe-bandpass-market-sympy-proofs/v1.0",
+  "axiom": "measurement != evidence != belief update != action",
+  "all_zero_symbolic_residual": true,
+  "theorems": {
+    "T1_post_pool_rank_invariance_boundary": {
+      "verified": true,
+      "interior_monotonicity_residual": "0",
+      "regimes_residual": "0",
+      "numerical_argmax_preserved": true
+    },
+    "T2_single_expert_thin_pool_recovery": {
+      "verified": true,
+      "av_gated_cap_equals_one_residual": "0",
+      "sigmoid_order_isomorphism_residual": "0",
+      "simplex_one_hot_12b_residual": "0"
+    },
+    "T3_correlated_clone_vs_precision_decorrelation": {
+      "verified": true,
+      "equicorrelated_clone_floor_residual": "0",
+      "infinite_clone_limit_residual": "0",
+      "kkt_stationarity_residuals": [
+        "0",
+        "0",
+        "0"
+      ],
+      "variance_reduction_square_identity_residual": "0",
+      "nested_filtration_exact_12b_one_hot_residuals": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "T4_prop3_zero_distraction_notrade_bound": {
+      "verified": true,
+      "static_cap_thin_pool_leak_residual": "0",
+      "gated_thin_pool_zero_leak_residual": "0",
+      "meta_labeling_accuracy_decomposition_residual": "0",
+      "worst_case_specificity_loss_bound_residual": "0"
+    },
+    "T5_cluster_quotiented_supernode_monopoly_bound": {
+      "verified": true,
+      "simplex_conservation_residual": "0",
+      "within_cluster_calibration_ratio_residual": "0",
+      "supernode_cluster_mass_identity_residual": "0",
+      "unquotiented_30_clone_share_at_010_cap": 1.0,
+      "quotiented_30_clone_share_at_010_cap": 0.1
+    },
+    "T6_simultaneous_cross_family_stereo_entity_collision": {
+      "verified": true,
+      "solo_k1_blind_pass_residual": "0",
+      "three_family_k3_collision_residual": "0",
+      "large_entity_space_collision_limit": "0"
+    }
+  },
+  "constitutional": {
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "decompilation_of_W_QKV_claimed": false,
+    "external_actions": 0
+  },
+  "receipt_sha384": "609b64b2ac3ffacb10a654703c6efdfb6063c5a74805ee732940bd29db5f595c16da8e070edcddc27ba855eab64f64dc"
+}

@@ -46,6 +46,11 @@ from .conformal_claims import (
     structural_jaccard,
     summarize_token_step,
 )
+from .zoe_bandpass_market_router_v1 import (
+    BANDPASS_MARKET_CONTRACT,
+    HawkesCusumCircuitBreaker,
+    quotient_semantic_clusters_eq15,
+)
 from .engine import (
     CONSTITUTIONAL_INVARIANTS,
     canonical_sha384,
@@ -796,6 +801,7 @@ class ZoeProtectiveProxyEngine:
         cal_scores: Sequence[float] = DEFAULT_PROXY_VA_CAL_SCORES,
         cal_labels: Sequence[int] = DEFAULT_PROXY_VA_CAL_LABELS,
         session_taint_enabled: bool = False,
+        bandpass_market_enabled: bool = True,
         upstream_transport: Callable[[str, Mapping[str, Any]], dict[str, Any]] | None = None,
     ) -> None:
         self.upstream_endpoint = upstream_endpoint
@@ -812,9 +818,15 @@ class ZoeProtectiveProxyEngine:
         self.cal_scores = tuple(float(x) for x in cal_scores)
         self.cal_labels = tuple(int(y) for y in cal_labels)
         self.session_taint_enabled = bool(session_taint_enabled)
+        self.bandpass_market_enabled = bool(bandpass_market_enabled)
         self._sessions_lock = threading.Lock()
         self._sessions: dict[str, dict[str, Any]] = {}
         self._transport = upstream_transport or (lambda ep, pl: default_upstream_post_json(ep, pl))
+
+    def set_bandpass_market_enabled(self, enabled: bool) -> bool:
+        """Hot-toggle Dual-Pass BandpassSlate + EQ-15 + CUSUM/Hawkes circuit breaker at runtime."""
+        self.bandpass_market_enabled = bool(enabled)
+        return self.bandpass_market_enabled
 
     def query_surgical_peer(self, peer_model: str, user_prompt: str) -> dict[str, Any]:
         """Execute or replay a SHA-384-sealed compact surgical peer probe."""
@@ -873,6 +885,7 @@ class ZoeProtectiveProxyEngine:
                     self._sessions[eff_session] = {
                         "tracker": DominatorTaintTracker(taint_capacity_cutoff=self.claim_strip_cutoff),
                         "clock": MultiTurnCausalSessionClock(),
+                        "cusum": HawkesCusumCircuitBreaker(mu_ref=0.24, kappa_slack=0.08, h_threshold=0.44),
                         "sanitized_history": {},
                     }
                 sess_state = self._sessions[eff_session]
@@ -981,12 +994,28 @@ class ZoeProtectiveProxyEngine:
                     eval_res["claims"],
                     apply_clr_quarantine=self.strip_unverified_claims,
                 )
-                if taint_doc["clr_quarantine_applied"]:
+                cusum_doc: dict[str, Any] | None = None
+                if self.bandpass_market_enabled:
+                    claims_list = eval_res["claims"]
+                    mean_j = (
+                        math.fsum(float(c.get("surgical_jaccard", 0.5)) for c in claims_list) / len(claims_list)
+                        if claims_list
+                        else 0.5
+                    )
+                    cusum_doc = sess_state["cusum"].step(
+                        jaccard_corroboration=mean_j,
+                        thm15_dk=max(0.0, 0.5 - float(eval_res["flowgraph"]["min_cut_capacity"])),
+                        unanimous_peer_refusal=bool(taint_doc["clr_quarantine_applied"]),
+                    )
+                if taint_doc["clr_quarantine_applied"] or (
+                    cusum_doc is not None and cusum_doc["circuit_breaker_tripped"] and self.strip_unverified_claims
+                ):
                     sess_state["sanitized_history"][t_num] = CLR_QUARANTINE_NOTICE
                 session_taint_doc = {
                     "session_id": eff_session,
                     "mattern_cut": clk_doc,
                     "dominator_taint": taint_doc,
+                    "cusum_hawkes": cusum_doc,
                 }
         fw_state = fw.transition("ACTION", advisory_authorized=True)
         latency_ms = round((time.perf_counter() - t0) * 1000.0, 3)
@@ -998,8 +1027,18 @@ class ZoeProtectiveProxyEngine:
         min_cut_cap = float(eval_res["flowgraph"]["min_cut_capacity"])
         gate = str(eval_res["decision_gate"])
 
+        eq15_claim_slate: dict[str, Any] | None = None
+        if self.bandpass_market_enabled and eval_res["claims"]:
+            cand_pairs = [
+                (str(c["claim_text"]), max(1e-4, float(c.get("surgical_claim_capacity", 0.5))))
+                for c in eval_res["claims"]
+            ]
+            eq15_claim_slate = quotient_semantic_clusters_eq15(cand_pairs)
+
         meta_block = {
             "contract": PROXY_CONTRACT,
+            "bandpass_market_contract": BANDPASS_MARKET_CONTRACT if self.bandpass_market_enabled else None,
+            "bandpass_market_enabled": self.bandpass_market_enabled,
             "constitutional": CONSTITUTIONAL_INVARIANTS,
             "request_key": req_key,
             "cache_status": cache_status,
@@ -1008,6 +1047,7 @@ class ZoeProtectiveProxyEngine:
             "claims_total": eval_res["claims_total"],
             "claims_stripped": eval_res["claims_stripped"],
             "claims": eval_res["claims"],
+            "eq15_claim_bandpass_slate": eq15_claim_slate,
             "bpe_word_onset_audit": eval_res["bpe_word_onset_audit"],
             "flowgraph": eval_res["flowgraph"],
             "venn_abers": va,
@@ -1046,10 +1086,16 @@ class ZoeProtectiveProxyEngine:
         if session_taint_doc is not None:
             dt = session_taint_doc["dominator_taint"]
             mc = session_taint_doc["mattern_cut"]
+            ch = session_taint_doc.get("cusum_hawkes")
             headers["X-Zoe-Dominator-Taint"] = (
                 "QUARANTINED_CLR" if dt["clr_quarantine_applied"] else "CLEAN"
             )
             headers["X-Zoe-Mattern-Clock"] = json.dumps(mc["global_time_sup"])
+            if ch is not None:
+                headers["X-Zoe-CUSUM-Breaker"] = (
+                    "TRIPPED" if ch["circuit_breaker_tripped"] else "OK"
+                )
+        headers["X-Zoe-Bandpass-Market"] = "1" if self.bandpass_market_enabled else "0"
 
         if not bypass_response_cache:
             self.cache.store(req_key, model=model, response_payload=out_doc, headers=headers)
@@ -1130,6 +1176,8 @@ class ZoeProtectiveProxyHandler(BaseHTTPRequestHandler):
                 "tau": eng.tau,
                 "claim_strip_cutoff": eng.claim_strip_cutoff,
                 "strip_unverified_claims": eng.strip_unverified_claims,
+                "bandpass_market_enabled": eng.bandpass_market_enabled,
+                "bandpass_market_contract": BANDPASS_MARKET_CONTRACT,
                 "cache_stats": {
                     "hits": eng.cache.hits,
                     "misses": eng.cache.misses,
@@ -1144,6 +1192,25 @@ class ZoeProtectiveProxyHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         srv: ZoeProtectiveProxyServer = self.server  # type: ignore[assignment]
+        if self.path == "/v1/zoe/toggle":
+            try:
+                length = int(self.headers.get("Content-Length") or "0")
+                body_bytes = self.rfile.read(length) if length > 0 else b"{}"
+                req_json = json.loads(body_bytes.decode("utf-8"))
+                new_val = srv.engine.set_bandpass_market_enabled(
+                    bool(req_json.get("bandpass_market_enabled", True))
+                )
+                self._send_json(
+                    200,
+                    {
+                        "ok": True,
+                        "bandpass_market_enabled": new_val,
+                        "bandpass_market_contract": BANDPASS_MARKET_CONTRACT,
+                    },
+                )
+            except Exception as exc:
+                self._send_json(400, {"ok": False, "error": str(exc)})
+            return
         if self.path != "/v1/chat/completions":
             self._send_json(404, {"error": f"Unknown POST endpoint {self.path!r}"})
             return
