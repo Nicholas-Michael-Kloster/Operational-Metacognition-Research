@@ -2,14 +2,14 @@
 
 Detect when a language model is unsure before it answers, then let it answer, abstain, route to another model, or steer it with an advisory hint, all at inference time and without touching its weights.
 
-This repository contains `zoe-mode`, a Python library, CLI, and OpenAI-compatible proxy that implements these gates, plus the complete forensic reproducibility archive across 17 local open-weight models (7 vendor families) and 4 commercial closed-cloud endpoints (`Google Cloud` + `DeepSeek Cloud`). Every hypothesis was written down and git-locked before its experiment ran, and every failed arm stays in the record.
+This repository contains `zoe-mode` (`v2.5.0`), a Python library, CLI, and OpenAI-compatible proxy that implements these gates, plus the complete forensic reproducibility archive across 16 local open-weight models (9 vendor families) and 4 commercial closed-cloud endpoints (`Google Cloud` + `DeepSeek Cloud`). Every hypothesis was written down and git-locked before its experiment ran, and every failed or partial arm stays in the record.
 
 > **Start Here (Visual Walkthrough & Forensic Reproduction Kit):**
-> - **[`STORYBOARD.md`](./STORYBOARD.md):** Entertaining 9-stop visual walkthrough with animated math GIFs, live terminal recordings, ASCII breakdowns, and every plot twist (`F8`, `F9`, `81:0` local, dual closed clouds).
+> - **[`STORYBOARD.md`](./STORYBOARD.md):** 10-stop visual walkthrough with animated math GIFs, live terminal recordings, ASCII breakdowns, and every plot twist (`F8`, `F9`, `81:0` local, dual closed clouds, open-ended Python synthesis, and Halbwachs reactive verification).
 > - **[`REPRODUCE.md`](./REPRODUCE.md):** Vulnerability-report-style reproduction playbook with a copy-pasteable prompt for independent AI coding agents.
-> - **`python3 reproduce_results.py`:** Zero-dependency 60-second verifier that recomputes every table, flip count, exact McNemar `p`, `F9` Fisher `p`, and executes all `60/60` (`598` assertions) open-ended Python benchmark tests straight from raw `evidence/` and `benchmarks/`.
+> - **`python3 reproduce_results.py`:** Zero-dependency verifier that recomputes every table, flip count, exact McNemar `p`, `F9` Fisher `p`, Track B verdicts, synchronous-observer receipt, and executes all `60/60` (`598` assertions) open-ended Python benchmark tests straight from raw `evidence/` and `benchmarks/`.
 > - **Full Audit Dossier:** [`models/MODEL_MANIFEST.md`](./models/MODEL_MANIFEST.md) (exact Ollama SHA-256 digests) | [`DATA_DICTIONARY.md`](./DATA_DICTIONARY.md) | [`math/EQUATIONS_AND_THEOREMS.md`](./math/EQUATIONS_AND_THEOREMS.md) | [`logs/PRE_REGISTRATION_AUDIT.md`](./logs/PRE_REGISTRATION_AUDIT.md) | [`logs/SESSION_EXECUTION_LOG_SANITIZED.md`](./logs/SESSION_EXECUTION_LOG_SANITIZED.md).
-> - **Formal Research Paper (Merged In-Repo):** **[`paper/paper.pdf`](./paper/paper.pdf)** | LaTeX source [`paper/paper.tex`](./paper/paper.tex) | 18-proof verifier [`paper/verify_proof_packet.py`](./paper/verify_proof_packet.py) (also mirrored standalone at [`conformal-llm-routing`](https://github.com/Nicholas-Michael-Kloster/conformal-llm-routing)).
+> - **Formal Research Paper (Merged In-Repo):** **[`paper/paper.pdf`](./paper/paper.pdf)** (`v1.4.0`) | LaTeX source [`paper/paper.tex`](./paper/paper.tex) | 19-proof verifier [`paper/verify_proof_packet.py`](./paper/verify_proof_packet.py) (also mirrored standalone at [`conformal-llm-routing`](https://github.com/Nicholas-Michael-Kloster/conformal-llm-routing)).
 
 ```text
 measurement != evidence != belief update != action
@@ -115,7 +115,10 @@ All numbers come from pre-registered experiments ("Entries") and are backed by J
 | :--- | :---: | :---: | :--- | :--- |
 | Cross-family peers steer a larger model upward | 014 | 300 hard math, code-trace, and logic | `gemma4:26b` 53.7% -> 70.7% (58 rescued / 7 lost) | Exact McNemar p = 4.3e-11, Holm-adjusted |
 | Same gate steers a closed cloud model with no logprobs | 015 | 90 | `gemini-3.5-flash-lite` 86.7% -> 96.7% (10 / 1) | Exact McNemar p = 0.012, single test |
-| Transfer to three unrelated architectures, no retuning | 016 | 90 each | Qwen3 30B MoE 44.4% -> 61.1%, Ministral 8B 35.6% -> 62.2%, Nemotron Mamba-2 4B 46.7% -> 66.7% (57 / 0 combined) | Holm p <= 2.4e-4 for each |
+| Transfer across five unrelated local architectures, no retuning | 016, 017A | 90 each (450 total) | Qwen3 30B `15:0`, Ministral 8B `24:0`, Nemotron SSM 4B `18:0`, Microsoft Phi-4 14B `12:0`, IBM Granite 3B `12:0` (`81:0` combined) | Holm p <= 0.0015 for each |
+| Two commercial closed-cloud providers with zero logprobs | 015, 017A | 90 each (270 total) | `gemini-3.5-flash-lite` `10:1`, `deepseek-v4-pro` `21:1` (`67.8% -> 90.0%`, Holm `p = 6.6e-5`), `deepseek-flash` `1:0` (`rho = +0.456` vs hidden reasoning) | Combined `32:2` (`p = 6.94e-8`) |
+| Open-ended Python code synthesis (598 sandbox assertions) | 017B | 60 tasks | Un-gated dumps drop `deepseek-v4-pro` `63.3% -> 55.0%` (`2:7`) vs gated witness `65.0%` (`4:3`, `H17.5 SUPPORTED`); Cross-Cloud Peer Stereo hits `0.896`/`0.847` blind error AUROC (`p = 0.0002`, `60%` silent) | `H17.5 SUPPORTED`; `H17.2/3/4/6 PARTIAL` |
+| Synchronous observer and weak-bisimulation kernel verification | 018 | 6-state kernel | `0` violations across 10 reachable `(state, memory)` pairs, `6 -> 3` deterministic quotient, both flawed variants caught | SymPy `P18.1-P18.3` 0 residual |
 | Small models predict a hidden 26B model's errors without its logprobs | 013 | 200 | AUROC 0.992 | Holm p = 0.0006 |
 | Three model families cross-check fabricated entities | 013 | Free-form claims | Claim F1 0.602 -> 0.881 (24 wins / 1 loss) | Holm p = 7.8e-6 |
 | Multi-turn "snowball" suppression | 013 | 3-turn dialogues | Compounding false answers cut 83% to 100% on three 3B-4.5B models | See logbook |
@@ -142,7 +145,7 @@ All nine counterexamples (F1 to F9) and their fixes are listed in the logbook.
 ## Limitations
 
 - **Direct routing beats steering when a strong model is available.** In Entry 014, sending contested items straight to the strongest peer (`gpt-oss:20b`) instead of hinting the target reaches 93.7% to 96.0%, against 70.7% for steering. This comparison was exploratory, not pre-registered. Steering is the right tool only when the target model must stay the final generator.
-- **Most benchmarks are multiple choice, and this repository built them.** They are generated by the `scripts/build_*.py` scripts and machine-verified, but they are not standard public benchmarks. Results on open-ended generation are still being tested (Entry 017).
+- **Open-ended code synthesis exposes a sharp competence-gap boundary (Entry 017 Track B).** When tiny 3B-30B local scouts solve only `0%-25%` of `598`-test Python synthesis tasks against `63%-90%` cloud targets, local `NO_TRADE` silence collapses (`3.3%-11.7%`) and local-to-cloud steering flattens (`15:13`, `p = 0.851`). Pairing matched cross-cloud peers (`Google <-> DeepSeek`) restores `60.0%` silence and `0.847-0.896` blind error AUROC (`p = 0.0002`), while `N = 60` remains underpowered for pass@1 significance (`8:5`, `p = 0.581`).
 - **Sample sizes are modest.** The closed-cloud and transfer experiments use 90 items each. The Gemini result (p = 0.012) rests on 11 discordant items.
 - **Local models ran through Ollama** on one 30 GB workstation, one model in memory at a time. Other quantizations or serving stacks may behave differently.
 - **One author designed, ran, and analyzed every experiment.** Pre-registration and sealed receipts reduce, but do not remove, that risk. Independent replication is welcome.
@@ -173,7 +176,8 @@ Every evaluation produces a canonical JSON record hashed with SHA-384, so the sa
 | `zoe_bandpass_market_router_v1.py` | The tiered router, `NO_TRADE` gate, and multi-family cross-check |
 | `taint_aci.py` | Multi-turn taint tracking and online adaptive conformal inference |
 | `proxy.py` | OpenAI-compatible proxy with a tamper-evident SQLite cache |
-| `code_steering_v1.py` | Open-ended code steering (Entry 017, in progress) |
+| `code_steering_v1.py` | Open-ended executable Python code behavioral clustering and witness steering (Entry 017 Track B) |
+| `synchronous_observer_v1.py` | Halbwachs-style past-time safety observers, causality DAG check, and weak-bisimulation reduction (Entry 018) |
 
 ## Reproducing the results
 
@@ -193,21 +197,23 @@ python3 scripts/record_scientific_test_run.py --skip-live-llm
 sha384sum -c SHA384SUMS.txt
 ```
 
-Re-running the live experiments needs a local Ollama server and the listed models. Each runner is `scripts/run_entryNNN_*.py`, and seeds, model rosters, and memory controls are documented in [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
+Re-running the live experiments needs a local Ollama server and the listed models. Each runner is `scripts/run_entryNNN_*.py`, and seeds, model rosters, and memory controls are documented in [REPRODUCE.md](REPRODUCE.md).
 
 ## Repository layout
 
 ```text
-src/zoe_mode/     Library, CLI, and proxy
-tests/            Unit, socket, and proof-check tests
-benchmarks/       JSONL benchmark suites (multiple choice, free-form, multi-turn, code)
+src/zoe_mode/     Library, CLI, proxy, code steering, and synchronous observer kernel
+tests/            Unit, socket, and proof-check tests (26 suites)
+benchmarks/       JSONL benchmark suites (multiple choice, free-form, multi-turn, 598-test code)
 scripts/          Benchmark builders and experiment runners, one per entry
-evidence/         Sealed JSON receipts and raw logprob telemetry
-proofs/           SymPy verification scripts
+evidence/         Sealed JSON receipts and raw logprob/code telemetry
+proofs/           SymPy verification scripts (14 scripts)
+paper/            Publication manuscript (paper.pdf v1.4.0, paper.tex, 6 figures, 19-proof verifier)
 experiments/      Self-contained Entry 013 replay bundle with a C hot path
-report/           LaTeX sources and PDFs
+report/           Archived v1/v2 synthesis LaTeX sources and PDFs
 RESEARCH_LOGBOOK.md   Pre-registered hypotheses and results for every entry
-REPRODUCIBILITY.md    Environment, seeds, and full rebuild steps
+REPRODUCE.md          Forensic reproduction steps and agent prompt
+STORYBOARD.md         10-stop visual walkthrough with GIFs and ASCII boards
 SHA384SUMS.txt        Hash manifest for every tracked file
 ```
 

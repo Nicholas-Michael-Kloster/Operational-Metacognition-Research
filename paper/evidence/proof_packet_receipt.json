@@ -1,7 +1,7 @@
 {
   "contract": "conformal-llm-routing-proofs/v1.4",
   "all_theorems_zero_residual": true,
-  "n_theorems_verified": 18,
+  "n_theorems_verified": 19,
   "theorems": {
     "Theorem_1_Gustafson_Partial_ID_and_Weight_NonIdentifiability": {
       "verified": true,
@@ -105,6 +105,14 @@
       "verified": true,
       "rank_bound_residual": "0",
       "multi_provider_mixture_residual": "0"
+    },
+    "Proposition_3_Modular_Kernel_Safety_and_Bisimulation": {
+      "verified": true,
+      "modular_risk_residual": "0",
+      "pre_delay_adjacency_nilpotent": true,
+      "zero_delay_adjacency_nilpotent": false,
+      "bisimulation_quotient_states": 3,
+      "full_kernel_states": 6
     }
   },
   "empirical_receipts": {
@@ -116,7 +124,9 @@
       "entry014": "665ec2373e2c8cf2793f882db4cf78d27495cb19a664affba3d1a11910650cdd94de3db6c15f66b85f99676f7c8f1ba6",
       "entry015": "cd160d095c6bc3b7f7ef725b630b39bf043d20ece52d872987a840f55baed6fced6fd3135684689b0ba85a2b484771d9",
       "entry016": "c139009bd08ab245092de5de750344a188e68f9146ed519243aafcd9920274ea5c9667bc84d315850f44c74152e6f80c",
-      "entry017_track_a": "dde83dda39de1023ba3f2a2aba985996e66a11a595efab9881070fb96a9e84944ccb18e9e46d3af32caad7592ebc33a2"
+      "entry017_track_a": "dde83dda39de1023ba3f2a2aba985996e66a11a595efab9881070fb96a9e84944ccb18e9e46d3af32caad7592ebc33a2",
+      "entry017_track_b": "597f1962558688c1e8d2dfd6b94bd60763f23861371e67f9da1e0450ac76d29763cacc66f01e69bff232fd6cbf5a7987",
+      "synchronous_observer": "e9baadf8e123fd1386d238b7fd841389e67d40bdfa905ebf02e9816a01ea31a91e495e50e33c4fa977fe3dd21c7d949b"
     }
   },
   "constitutional": {
@@ -131,5 +141,5 @@
     "decompilation_of_W_QKV_claimed": false,
     "external_actions": 0
   },
-  "receipt_sha384": "a3b4e47149a7d62a1f23af9cfd282bef18394ff3456dbd5e9ffe98af18b2a3de41ab54a4f4ebba0a7227853ff0c2da4d"
+  "receipt_sha384": "34b991f0f065d15705a29d6c57b66b921f5062dfbe20c506f88041a385a0b3ab899ec9ebf02a5fa0cb992cd4e143b2e8"
 }

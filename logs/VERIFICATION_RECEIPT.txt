@@ -6,6 +6,8 @@
   [OK] entry015_closed_cloud_gemini_v1.json             sha384=cd160d095c6bc3b7f7ef...
   [OK] entry016_zero_lineage_transfer_v1.json           sha384=c139009bd08ab245092d...
   [OK] entry017_track_a_multivendor_cloud_v1.json       sha384=dde83dda39de1023ba3f...
+  [OK] entry017_track_b_open_ended_code_v1.json         sha384=597f1962558688c1e8d2...
+  [OK] synchronous_observer_bisimulation_v1.json        sha384=e9baadf8e123fd1386d2...
 
 == [2/5] Independent Raw Recomputation: Entry 014 High-Power N=300 ==
   [PASS] H14.1 Cross-family 26B: 161->212/300 (58:7, net=+51, p=4.27e-11, Brier=-38.08%, silent=26.0%)
@@ -29,6 +31,12 @@
   [PASS] Executed 60/60 reference solutions in isolated -I sandbox: 60/60 PASS (598 assertions)
 
 == [5/5] Entry 017 Track B Open-Ended Code Telemetry Audit ==
-  [INFO] Track B sealed telemetry not yet bundled (active run in progress; Checks 1-4 verified 100%).
+  [PASS] B1_nemotron_4b_ssm               | base= 3 -> steer= 7/60 (4:0)
+  [PASS] B2_gemma4_e4b                    | base=15 -> steer=12/60 (1:4)
+  [PASS] B3_deepseek_v4_pro               | base=38 -> steer=39/60 (4:3)
+  [PASS] B4_deepseek_flash_think          | base=54 -> steer=52/60 (2:4)
+  [PASS] B5_google_gemini_35_flash_lite   | base=45 -> steer=48/60 (9:6)
+  [PASS] H17.5 Naive Dump Control         | base=38 | witness=39 | naive_dump=33
+  [PASS] H17.6 Cross-Cloud Peer Stereo    | DS 38->41/60 | GG 45->45/60 | p=0.5811
 
 ALL INDEPENDENT FORENSIC REPRODUCTION CHECKS PASSED (EXIT 0).

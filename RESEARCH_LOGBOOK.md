@@ -535,3 +535,31 @@ This logbook tracks every completed experiment, preserved negative control, acti
      - Pairs two competing peer-strength commercial closed clouds (`Google Cloud gemini-3.5-flash-lite` <-> `DeepSeek Cloud deepseek-v4-pro`, `0` vendor overlap, `0` hidden tests, `0` raw code dumps) under exact `EQ-15_code` behavioral equivalence quotienting on `public_examples` + unlabeled `public_probes`.
      - Pass criteria: both competing closed clouds achieve `net_flips > 0`, combined exact two-sided McNemar `p < 0.05`, `NO_TRADE` silent rate `>= 25.0%` (`>= 15/60`), and at least one steered cloud achieves `P17.2` Super-Additive Synergy (`steer_pass@1 > max(base_gemini, base_deepseek_v4_pro)`).
 - **Track B Hardware Recovery Note:** During the initial Track B pass, an orphaned `9.7 GiB` `/tmp/tmpz1g22xg7` `tmpfs` directory left only `14 GiB` available RAM, causing Linux OOM to kill `ollama` when loading `qwen3-coder:30b` (`18 GiB`) and generating `180` silent `ConnectionRefusedError` (`ok_call=False`) rows plus `118` degraded `cloud_steer_witness` rows. `/tmp/tmpz1g22xg7` was verified free of repository files and removed (`23 GiB` RAM reclaimed), `query_ollama_code` was hardened to retry/raise and never cache `ok_call=False`, all `379` intact `ok_call=True` baseline/control rows were preserved, and Track B was relaunched cleanly with `qwen3-coder:30b` intact alongside pre-registered `H17.6`.
+
+### Entry 017 Track A & Track B Final Sealed Outcomes (`v2.5.0`)
+
+- **Track A (`H17.1` — `SUPPORTED`, `evidence/entry017_track_a_multivendor_cloud_v1.json`, `SHA-384: dde83dda39de...`, `540` rows, `ollama_models_left_in_ram_at_exit = []`):**
+  - Microsoft `phi4:14b` (`0`-Microsoft): `42 -> 54/90` (`46.7% -> 60.0%`, **`12:0`**, `Holm p = 0.00146`, Brier `-21.4%`, AUROC `0.675`).
+  - IBM `granite4:3b` (`0`-IBM): `22 -> 34/90` (`24.4% -> 37.8%`, **`12:0`**, `Holm p = 0.00146`, Brier `-26.3%`, AUROC `0.838`).
+  - Combined 5-vendor local zero-lineage tally (Entries 016 + 017A, `450` queries, `50.0%` silent): **`81:0`**.
+  - DeepSeek Cloud `deepseek-v4-pro`: `61 -> 81/90` (`67.8% -> 90.0%`, **`21:1`**, `Holm p = 6.58e-05`, `13.5x` error enrichment, `95.6%` conformal coverage).
+  - DeepSeek Cloud `deepseek-flash` (thinking ON, `0/90` dropouts): `88 -> 89/90` (`97.8% -> 98.9%`, **`1:0`**), blind AUROC `0.977` (`p = 0.0064`), **`Spearman rho = +0.4557` (`p = 0.00020`)** vs. hidden `reasoning_tokens`.
+  - Combined 2-provider commercial closed-cloud tally (`270` queries): **`32:2` (`p = 6.94e-08`)**.
+- **Track B (`evidence/entry017_track_b_open_ended_code_v1.json`, `SHA-384: 597f19625586...`, `804` rows, `N = 60`, `598` isolated sandbox assertions, `3h 10m 38s`, `ollama_models_left_in_ram_at_exit = []`, `google_cloud_gemini_tool_calls_total = 2`):**
+  - Scout baselines: `granite4:3b 0/60 (0.0%)`, `nemotron-3-nano:4b 3/60 (5.0%)`, `qwen3-coder:30b 13/60 (21.7%)`, `gemma4:e4b 15/60 (25.0%)`.
+  - **`H17.5` Naive Code Dump Control — `SUPPORTED`:** `deepseek-v4-pro` base `38/60 (63.3%)` vs. naive dump `33/60 (55.0%, 2:7, -8.3 pp)` vs. `NO_TRADE + Witness` `39/60 (65.0%, 4:3)` (witness beat naive dump `9:3`, `p = 0.1460`).
+  - **`H17.2` Blind Open-Ended Code Tomography — `PARTIAL`:** `3/5` targets survived Holm-Bonferroni FWER (`p < 0.05`): `nemotron-3-nano:4b` `0.865` (`Holm p = 0.042`), `gemma4:e4b` `0.762` (`Holm p = 0.003`), `deepseek-v4-pro` `0.696` (`Holm p = 0.022`); `gemini-3.5-flash-lite` `0.638` (`p = 0.061`); `deepseek-flash` `0.548` (`p = 0.661`). Hidden `reasoning_tokens` correlation replicated on `deepseek-flash` (`Spearman rho = +0.4248, p = 0.0012`; `791` silent vs. `2,252` active tokens, `p = 0.0010`).
+  - **`H17.3` Local Open-Ended Code Steering — `PARTIAL`:** `nemotron-3-nano:4b` `3 -> 7/60` (`4:0`, `p = 0.125`), `gemma4:e4b` `15 -> 12/60` (`1:4`, `p = 0.375`), combined `5:4` (`p = 1.00`).
+  - **`H17.4` Cloud Open-Ended Code Steering (Local Scouts) — `PARTIAL`:** `gemini-3.5-flash-lite` `45 -> 48/60` (`75.0% -> 80.0%`, `9:6`, `P17.2` super-additive=True) while cutting `thoughts_tokens` `-66.4%` (`4,398 -> 1,480`, `p = 0.0023`); `deepseek-v4-pro` `38 -> 39/60` (`4:3`, `P17.2=True`); `deepseek-flash` `54 -> 52/60` (`2:4`); combined `15:13` (`p = 0.851`). Demonstrates the competence-gap boundary where `0%-25%` scouts collapse `NO_TRADE` to `3.3%-11.7%`.
+  - **`H17.6` Cross-Cloud Peer Stereo (`Google <-> DeepSeek`) — `PARTIAL`:** Restored `NO_TRADE` silence to `36/60 (60.0%)`, raised blind error AUROC to **`0.896` (`p = 0.0002`, `9.5x` enrichment)** on DeepSeek and **`0.847` (`p = 0.0002`, `9.7x` enrichment)** on Gemini, lifting DeepSeek `38 -> 41/60` (`4:1`, `+5.0 pp`) and holding Gemini `45 -> 45/60` (`4:4`), combined `8:5` (`p = 0.581`, below `p < 0.05` and `75.0%` super-additivity bar at `N = 60`).
+
+---
+
+## Entry 018: Halbwachs (1993) Synchronous Observer Verification & Weak-Bisimulation Reduction (`v2.5.0`)
+
+- **Module & Proof:** `src/zoe_mode/synchronous_observer_v1.py`, `proofs/verify_synchronous_observer_bisimulation_v1.py`, `tests/test_26_synchronous_observer_bisimulation.py`, sealed at `evidence/synchronous_observer_bisimulation_v1.json` (`SHA-384: e9baadf8e123...`).
+- **Results (`P18.1`-`P18.3` all `0` residual in `SymPy`):**
+  - Modeled the conformal router + ABLATION taint quarantine as a deterministic 6-state Mealy/Argos reactive kernel under modular conformal contract `assert C_conf`.
+  - Lesar-style exhaustive BFS over `10` reachable `(state, observer-memory)` pairs (`33` transitions) verified **`0` violations** across 4 Lustre-style past-time observers (`OBS_1` no tainted emit, `OBS_2` no-trade silence, `OBS_3` bounded containment, `OBS_4` `pre`-delay causality DAG with nilpotent instantaneous adjacency).
+  - Flawed v1 kernel (accepting `commit` during taint latch) failed loudly with shortest counterexample `['taint?/quarantine!', 'commit?/emit_ok!']`; zero-delay calibration loop failed statically with cycle witness `['decision', 'err', 'threshold', 'decision']`.
+  - Auto-style `tau`-saturation + partition refinement collapsed `6 -> 3` deterministic safety classes (`C0_READY`, `C1_ESCALATED`, `C2_CONTAINED`) in `2` rounds with identical weak traces up to depth `6` (rendered as monochrome symmetric Fig. 3 in `paper/paper.pdf` `v1.4.0`).

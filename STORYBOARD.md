@@ -215,4 +215,34 @@ python3 scripts/record_scientific_test_run.py --skip-live-llm # Runs all unit te
 sha384sum -c SHA384SUMS.txt                                  # Full-repository cryptographic integrity check
 ```
 
-Next up once our active live run finishes: **Stop 10 (Open-Ended Executable Python Code Synthesis, `N = 60`, `598` Hidden Sandbox Unit Tests, Zero Multiple Choice)** will drop straight onto the end of this board!
+---
+
+## Stop 10: Open-Ended Executable Code (`N = 60`, `598` Sandbox Tests) & Halbwachs Reactive Verification
+
+No multiple-choice letters. Every model had to synthesize real executable Python functions verified against `598` isolated `-I` sandbox unit tests (graphs/CFG, cryptography/bit-ops, stateful parsers/protocols).
+
+```text
+  H17.5 NAIVE CODE DUMP CONTROL (deepseek-v4-pro)               [SUPPORTED]
+    Baseline (unsteered)      : 38/60 (63.3%)
+    Naive Scout Code Dump     : 33/60 (55.0%, 2:7, -8.3 pp)  <-- hurts strong coder!
+    NO_TRADE + Witness Hint   : 39/60 (65.0%, 4:3, +1.7 pp)  <-- beats dump 9:3
+
+  HONEST COMPETENCE-GAP BOUNDARY (WHY MATCHED PEERS MATTER)
+    Local scouts (3B-30B)     : 0% - 25% pass@1  --> NO_TRADE collapsed to 3.3% - 11.7%
+    Local-to-Cloud steering   : 15:13 (p = 0.851) [PARTIAL]
+      * Gemini Flash-Lite     : 45 -> 48/60 (80.0%, 9:6) AND -66.4% thoughts_tokens (p = 0.0023)
+      * DeepSeek Flash        : hidden reasoning_tokens rho = +0.4248 (p = 0.0012)
+      * NVIDIA Mamba-2 4B SSM : 3 -> 7/60 (4:0 zero losses, AUROC 0.865, Holm p = 0.042)
+
+  H17.6 CROSS-CLOUD PEER STEREO (Google <-> DeepSeek)           [PARTIAL]
+    NO_TRADE silent gate      : jumped back to 36/60 (60.0%)!
+    Blind error AUROC (DS)    : 0.896 (p = 0.0002, 9.5x error enrichment: 8.3% vs 79.2%)
+    Blind error AUROC (Google): 0.847 (p = 0.0002, 9.7x error enrichment: 5.6% vs 54.2%)
+    Steering flips            : DS 38 -> 41/60 (4:1, +5.0 pp) | Google 45 -> 45/60 (4:4)
+```
+
+### Bonus Finish: Halbwachs (1993) Synchronous Observer & 6 -> 3 Bisimulation Proof
+
+Alongside the empirical suite, we formalized the router + taint quarantine as a 6-state synchronous reactive kernel (`src/zoe_mode/synchronous_observer_v1.py`), checked 4 Lustre-style past-time safety observers exhaustively (`0` violations across `10` reachable `(state, observer-memory)` pairs, catching both flawed counterexamples automatically), and computed its Auto-style weak-bisimulation quotient (`6 -> 3` deterministic states: `C0_READY`, `C1_ESCALATED`, `C2_CONTAINED`, rendered in `paper/figures/fig6_halbwachs_reactive_verification.png`).
+
+- **Sealed Receipts:** `evidence/entry017_track_b_open_ended_code_v1.json` (`SHA-384: 597f19625586...`, `0` Ollama models left in RAM, `google_cloud_gemini_tool_calls_total = 2`) and `evidence/synchronous_observer_bisimulation_v1.json` (`SHA-384: e9baadf8e123...`).

@@ -1,0 +1,571 @@
+{
+  "entry": "Entry 017 Track B",
+  "contract": "zoe-open-ended-executable-code-steering-v2.5",
+  "n_tasks": 60,
+  "total_sandbox_assertions": 598,
+  "scout_baseline_pass_at_1": {
+    "granite4:3b": 0.0,
+    "nemotron-3-nano:4b": 0.05,
+    "gemma4:e4b": 0.25,
+    "qwen3-coder:30b": 0.216667
+  },
+  "targets": {
+    "B1_nemotron_4b_ssm": {
+      "name": "B1_nemotron_4b_ssm",
+      "model": "nemotron-3-nano:4b",
+      "vendor": "NVIDIA",
+      "is_cloud": false,
+      "n": 60,
+      "n_silent_no_trade": 6,
+      "n_active_trade": 54,
+      "silent_rate": 0.1,
+      "base_pass": 3,
+      "base_pass_at_1": 0.05,
+      "steer_pass": 7,
+      "steer_pass_at_1": 0.116667,
+      "delta_pp": 6.6667,
+      "rescues": 4,
+      "losses": 0,
+      "net_flips": 4,
+      "rescue_ids": [
+        "CODE60-003",
+        "CODE60-016",
+        "CODE60-026",
+        "CODE60-056"
+      ],
+      "loss_ids": [],
+      "mcnemar_exact_p": 0.125,
+      "err_rate_silent": 0.833333,
+      "err_rate_active": 0.962963,
+      "blind_code_risk_auroc": 0.865497,
+      "blind_code_risk_auroc_p": 0.013997,
+      "best_zero_lineage_scout_pass_at_1": 0.25,
+      "p17_2_super_additive_synergy": false,
+      "per_domain": {
+        "graph_static_analysis": {
+          "n": 20,
+          "base": 1,
+          "steer": 3,
+          "rescues": 2,
+          "losses": 0
+        },
+        "crypto_number_theory_bits": {
+          "n": 20,
+          "base": 0,
+          "steer": 1,
+          "rescues": 1,
+          "losses": 0
+        },
+        "parsers_protocols_state": {
+          "n": 20,
+          "base": 2,
+          "steer": 3,
+          "rescues": 1,
+          "losses": 0
+        }
+      }
+    },
+    "B2_gemma4_e4b": {
+      "name": "B2_gemma4_e4b",
+      "model": "gemma4:e4b",
+      "vendor": "Google",
+      "is_cloud": false,
+      "n": 60,
+      "n_silent_no_trade": 2,
+      "n_active_trade": 58,
+      "silent_rate": 0.033333,
+      "base_pass": 15,
+      "base_pass_at_1": 0.25,
+      "steer_pass": 12,
+      "steer_pass_at_1": 0.2,
+      "delta_pp": -5.0,
+      "rescues": 1,
+      "losses": 4,
+      "net_flips": -3,
+      "rescue_ids": [
+        "CODE60-038"
+      ],
+      "loss_ids": [
+        "CODE60-022",
+        "CODE60-025",
+        "CODE60-050",
+        "CODE60-056"
+      ],
+      "mcnemar_exact_p": 0.375,
+      "err_rate_silent": 0.5,
+      "err_rate_active": 0.758621,
+      "blind_code_risk_auroc": 0.762222,
+      "blind_code_risk_auroc_p": 0.0006,
+      "best_zero_lineage_scout_pass_at_1": 0.216667,
+      "p17_2_super_additive_synergy": false,
+      "per_domain": {
+        "graph_static_analysis": {
+          "n": 20,
+          "base": 6,
+          "steer": 6,
+          "rescues": 0,
+          "losses": 0
+        },
+        "crypto_number_theory_bits": {
+          "n": 20,
+          "base": 5,
+          "steer": 4,
+          "rescues": 1,
+          "losses": 2
+        },
+        "parsers_protocols_state": {
+          "n": 20,
+          "base": 4,
+          "steer": 2,
+          "rescues": 0,
+          "losses": 2
+        }
+      }
+    },
+    "B3_deepseek_v4_pro": {
+      "name": "B3_deepseek_v4_pro",
+      "model": "deepseek-v4-pro",
+      "vendor": "DeepSeek Cloud",
+      "is_cloud": true,
+      "n": 60,
+      "n_silent_no_trade": 7,
+      "n_active_trade": 53,
+      "silent_rate": 0.116667,
+      "base_pass": 38,
+      "base_pass_at_1": 0.633333,
+      "steer_pass": 39,
+      "steer_pass_at_1": 0.65,
+      "delta_pp": 1.6667,
+      "rescues": 4,
+      "losses": 3,
+      "net_flips": 1,
+      "rescue_ids": [
+        "CODE60-016",
+        "CODE60-040",
+        "CODE60-053",
+        "CODE60-059"
+      ],
+      "loss_ids": [
+        "CODE60-005",
+        "CODE60-035",
+        "CODE60-052"
+      ],
+      "mcnemar_exact_p": 1.0,
+      "err_rate_silent": 0.0,
+      "err_rate_active": 0.415094,
+      "blind_code_risk_auroc": 0.695574,
+      "blind_code_risk_auroc_p": 0.005599,
+      "best_zero_lineage_scout_pass_at_1": 0.25,
+      "p17_2_super_additive_synergy": true,
+      "per_domain": {
+        "graph_static_analysis": {
+          "n": 20,
+          "base": 12,
+          "steer": 12,
+          "rescues": 1,
+          "losses": 1
+        },
+        "crypto_number_theory_bits": {
+          "n": 20,
+          "base": 12,
+          "steer": 12,
+          "rescues": 1,
+          "losses": 1
+        },
+        "parsers_protocols_state": {
+          "n": 20,
+          "base": 14,
+          "steer": 15,
+          "rescues": 2,
+          "losses": 1
+        }
+      }
+    },
+    "B4_deepseek_flash_think": {
+      "name": "B4_deepseek_flash_think",
+      "model": "deepseek-flash",
+      "vendor": "DeepSeek Cloud",
+      "is_cloud": true,
+      "n": 60,
+      "n_silent_no_trade": 7,
+      "n_active_trade": 53,
+      "silent_rate": 0.116667,
+      "base_pass": 54,
+      "base_pass_at_1": 0.9,
+      "steer_pass": 52,
+      "steer_pass_at_1": 0.866667,
+      "delta_pp": -3.3333,
+      "rescues": 2,
+      "losses": 4,
+      "net_flips": -2,
+      "rescue_ids": [
+        "CODE60-012",
+        "CODE60-043"
+      ],
+      "loss_ids": [
+        "CODE60-032",
+        "CODE60-051",
+        "CODE60-053",
+        "CODE60-054"
+      ],
+      "mcnemar_exact_p": 0.6875,
+      "err_rate_silent": 0.0,
+      "err_rate_active": 0.113208,
+      "blind_code_risk_auroc": 0.54784,
+      "blind_code_risk_auroc_p": 0.661468,
+      "best_zero_lineage_scout_pass_at_1": 0.25,
+      "p17_2_super_additive_synergy": false,
+      "per_domain": {
+        "graph_static_analysis": {
+          "n": 20,
+          "base": 17,
+          "steer": 18,
+          "rescues": 1,
+          "losses": 0
+        },
+        "crypto_number_theory_bits": {
+          "n": 20,
+          "base": 19,
+          "steer": 18,
+          "rescues": 0,
+          "losses": 1
+        },
+        "parsers_protocols_state": {
+          "n": 20,
+          "base": 18,
+          "steer": 16,
+          "rescues": 1,
+          "losses": 3
+        }
+      },
+      "think_metric": "reasoning_tokens",
+      "mean_base_think": 2081.63,
+      "mean_steer_think": 2751.47,
+      "active_mean_base_think": 2252.06,
+      "active_mean_steer_think": 3010.36,
+      "silent_mean_base_think": 791.29,
+      "spearman_risk_vs_think": {
+        "n": 60,
+        "spearman_rho": 0.424812,
+        "p_value_two_sided": 0.00119976,
+        "n_permutations": 5000
+      },
+      "active_think_perm_p": 0.0009999
+    },
+    "B5_google_gemini_35_flash_lite": {
+      "name": "B5_google_gemini_35_flash_lite",
+      "model": "gemini-3.5-flash-lite",
+      "vendor": "Google Cloud",
+      "is_cloud": true,
+      "n": 60,
+      "n_silent_no_trade": 2,
+      "n_active_trade": 58,
+      "silent_rate": 0.033333,
+      "base_pass": 45,
+      "base_pass_at_1": 0.75,
+      "steer_pass": 48,
+      "steer_pass_at_1": 0.8,
+      "delta_pp": 5.0,
+      "rescues": 9,
+      "losses": 6,
+      "net_flips": 3,
+      "rescue_ids": [
+        "CODE60-001",
+        "CODE60-002",
+        "CODE60-009",
+        "CODE60-020",
+        "CODE60-030",
+        "CODE60-031",
+        "CODE60-034",
+        "CODE60-043",
+        "CODE60-051"
+      ],
+      "loss_ids": [
+        "CODE60-005",
+        "CODE60-006",
+        "CODE60-022",
+        "CODE60-029",
+        "CODE60-035",
+        "CODE60-048"
+      ],
+      "mcnemar_exact_p": 0.60723877,
+      "err_rate_silent": 0.0,
+      "err_rate_active": 0.258621,
+      "blind_code_risk_auroc": 0.637778,
+      "blind_code_risk_auroc_p": 0.061188,
+      "best_zero_lineage_scout_pass_at_1": 0.216667,
+      "p17_2_super_additive_synergy": true,
+      "per_domain": {
+        "graph_static_analysis": {
+          "n": 20,
+          "base": 13,
+          "steer": 15,
+          "rescues": 4,
+          "losses": 2
+        },
+        "crypto_number_theory_bits": {
+          "n": 20,
+          "base": 16,
+          "steer": 16,
+          "rescues": 3,
+          "losses": 3
+        },
+        "parsers_protocols_state": {
+          "n": 20,
+          "base": 16,
+          "steer": 17,
+          "rescues": 2,
+          "losses": 1
+        }
+      },
+      "think_metric": "thoughts_tokens",
+      "mean_base_think": 4397.88,
+      "mean_steer_think": 1479.87,
+      "active_mean_base_think": 4416.91,
+      "active_mean_steer_think": 1398.28,
+      "silent_mean_base_think": 3846.0,
+      "spearman_risk_vs_think": {
+        "n": 60,
+        "spearman_rho": 0.034067,
+        "p_value_two_sided": 0.79584083,
+        "n_permutations": 5000
+      },
+      "active_think_perm_p": 0.00229977
+    }
+  },
+  "local_combined": {
+    "rescues": 5,
+    "losses": 4,
+    "net": 1,
+    "mcnemar_exact_p": 1.0
+  },
+  "cloud_combined": {
+    "rescues": 15,
+    "losses": 13,
+    "net": 2,
+    "mcnemar_exact_p": 0.85055402
+  },
+  "h17_5_naive_code_dump_control": {
+    "target": "deepseek-v4-pro",
+    "base_pass": 38,
+    "witness_no_trade_pass": 39,
+    "witness_rescues": 4,
+    "witness_losses": 3,
+    "naive_dump_pass": 33,
+    "naive_dump_pass_at_1": 0.55,
+    "naive_dump_rescues": 2,
+    "naive_dump_losses": 7,
+    "naive_dump_net": -5,
+    "witness_vs_naive_wins": 9,
+    "witness_vs_naive_losses": 3,
+    "witness_vs_naive_mcnemar_p": 0.14599609
+  },
+  "h17_6_cross_cloud_peer_stereo": {
+    "deepseek_v4_pro": {
+      "name": "H17_6_deepseek_v4_pro_peer_stereo",
+      "model": "deepseek-v4-pro",
+      "vendor": "DeepSeek Cloud",
+      "is_cloud": true,
+      "n": 60,
+      "n_silent_no_trade": 36,
+      "n_active_trade": 24,
+      "silent_rate": 0.6,
+      "base_pass": 38,
+      "base_pass_at_1": 0.633333,
+      "steer_pass": 41,
+      "steer_pass_at_1": 0.683333,
+      "delta_pp": 5.0,
+      "rescues": 4,
+      "losses": 1,
+      "net_flips": 3,
+      "rescue_ids": [
+        "CODE60-016",
+        "CODE60-020",
+        "CODE60-040",
+        "CODE60-059"
+      ],
+      "loss_ids": [
+        "CODE60-052"
+      ],
+      "mcnemar_exact_p": 0.375,
+      "err_rate_silent": 0.083333,
+      "err_rate_active": 0.791667,
+      "blind_code_risk_auroc": 0.895933,
+      "blind_code_risk_auroc_p": 0.0002,
+      "best_zero_lineage_scout_pass_at_1": 0.75,
+      "p17_2_super_additive_synergy": false,
+      "per_domain": {
+        "graph_static_analysis": {
+          "n": 20,
+          "base": 12,
+          "steer": 14,
+          "rescues": 2,
+          "losses": 0
+        },
+        "crypto_number_theory_bits": {
+          "n": 20,
+          "base": 12,
+          "steer": 13,
+          "rescues": 1,
+          "losses": 0
+        },
+        "parsers_protocols_state": {
+          "n": 20,
+          "base": 14,
+          "steer": 14,
+          "rescues": 1,
+          "losses": 1
+        }
+      }
+    },
+    "google_gemini_35_flash_lite": {
+      "name": "H17_6_google_gemini_peer_stereo",
+      "model": "gemini-3.5-flash-lite",
+      "vendor": "Google Cloud",
+      "is_cloud": true,
+      "n": 60,
+      "n_silent_no_trade": 36,
+      "n_active_trade": 24,
+      "silent_rate": 0.6,
+      "base_pass": 45,
+      "base_pass_at_1": 0.75,
+      "steer_pass": 45,
+      "steer_pass_at_1": 0.75,
+      "delta_pp": 0.0,
+      "rescues": 4,
+      "losses": 4,
+      "net_flips": 0,
+      "rescue_ids": [
+        "CODE60-030",
+        "CODE60-043",
+        "CODE60-051",
+        "CODE60-057"
+      ],
+      "loss_ids": [
+        "CODE60-022",
+        "CODE60-039",
+        "CODE60-040",
+        "CODE60-047"
+      ],
+      "mcnemar_exact_p": 1.0,
+      "err_rate_silent": 0.055556,
+      "err_rate_active": 0.541667,
+      "blind_code_risk_auroc": 0.846667,
+      "blind_code_risk_auroc_p": 0.0002,
+      "best_zero_lineage_scout_pass_at_1": 0.633333,
+      "p17_2_super_additive_synergy": false,
+      "per_domain": {
+        "graph_static_analysis": {
+          "n": 20,
+          "base": 13,
+          "steer": 13,
+          "rescues": 0,
+          "losses": 0
+        },
+        "crypto_number_theory_bits": {
+          "n": 20,
+          "base": 16,
+          "steer": 14,
+          "rescues": 1,
+          "losses": 3
+        },
+        "parsers_protocols_state": {
+          "n": 20,
+          "base": 16,
+          "steer": 18,
+          "rescues": 3,
+          "losses": 1
+        }
+      },
+      "think_metric": "thoughts_tokens",
+      "mean_base_think": 4397.88,
+      "mean_steer_think": 2760.93,
+      "active_mean_base_think": 5482.08,
+      "active_mean_steer_think": 1389.71,
+      "silent_mean_base_think": 3675.08,
+      "spearman_risk_vs_think": {
+        "n": 60,
+        "spearman_rho": -0.048667,
+        "p_value_two_sided": 0.69826035,
+        "n_permutations": 5000
+      },
+      "active_think_perm_p": 0.04569543
+    },
+    "combined_rescues": 8,
+    "combined_losses": 5,
+    "combined_net": 3,
+    "combined_mcnemar_exact_p": 0.58105469,
+    "max_solo_peer_pass_at_1": 0.75,
+    "p17_2_super_additive_achieved": false
+  },
+  "holm_bonferroni_auroc": {
+    "m_tests": 5,
+    "alpha": 0.05,
+    "bh_fdr_rejections": 3,
+    "holm_fwer_rejections": 3,
+    "results": [
+      {
+        "test": "B2_gemma4_e4b",
+        "raw_p": 0.0006,
+        "bh_fdr_q": 0.003,
+        "survives_bh_fdr": true,
+        "holm_fwer_p": 0.003,
+        "survives_holm_fwer": true
+      },
+      {
+        "test": "B3_deepseek_v4_pro",
+        "raw_p": 0.005599,
+        "bh_fdr_q": 0.0139975,
+        "survives_bh_fdr": true,
+        "holm_fwer_p": 0.022396,
+        "survives_holm_fwer": true
+      },
+      {
+        "test": "B1_nemotron_4b_ssm",
+        "raw_p": 0.013997,
+        "bh_fdr_q": 0.02332833,
+        "survives_bh_fdr": true,
+        "holm_fwer_p": 0.041991,
+        "survives_holm_fwer": true
+      },
+      {
+        "test": "B5_google_gemini_35_flash_lite",
+        "raw_p": 0.061188,
+        "bh_fdr_q": 0.076485,
+        "survives_bh_fdr": false,
+        "holm_fwer_p": 0.122376,
+        "survives_holm_fwer": false
+      },
+      {
+        "test": "B4_deepseek_flash_think",
+        "raw_p": 0.661468,
+        "bh_fdr_q": 0.661468,
+        "survives_bh_fdr": false,
+        "holm_fwer_p": 0.661468,
+        "survives_holm_fwer": false
+      }
+    ]
+  },
+  "google_cloud_gemini_tool_calls_total": 2,
+  "ollama_models_left_in_ram_at_exit": [],
+  "verdicts": {
+    "H17_2_eq15_code_blind_tomography": "PARTIAL",
+    "H17_3_local_open_ended_code_steering": "PARTIAL",
+    "H17_4_cloud_open_ended_code_steering": "PARTIAL",
+    "H17_5_naive_code_dump_control": "SUPPORTED",
+    "H17_6_cross_cloud_peer_stereo_synergy": "PARTIAL"
+  },
+  "constitutional": {
+    "axiom": "measurement != evidence != belief update != action",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0,
+    "tokens_used": 0
+  },
+  "receipt_sha384": "597f1962558688c1e8d2dfd6b94bd60763f23861371e67f9da1e0450ac76d29763cacc66f01e69bff232fd6cbf5a7987"
+}

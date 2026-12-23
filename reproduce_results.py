@@ -99,6 +99,7 @@ def verify_sha384_receipts() -> None:
         "entry016_zero_lineage_transfer_v1.json",
         "entry017_track_a_multivendor_cloud_v1.json",
         "entry017_track_b_open_ended_code_v1.json",
+        "synchronous_observer_bisimulation_v1.json",
     ]
     verified = 0
     for fn in targets:
@@ -113,7 +114,7 @@ def verify_sha384_receipts() -> None:
         assert comp == saved, f"SHA-384 MISMATCH in {p.name}"
         verified += 1
         print(f"  [OK] {p.name:48s} sha384={saved[:20]}...")
-    assert verified >= 7, f"Expected >= 7 SHA-384 receipts, found {verified}"
+    assert verified >= 9, f"Expected >= 9 SHA-384 receipts, found {verified}"
 
 
 def verify_entry014_from_raw() -> None:

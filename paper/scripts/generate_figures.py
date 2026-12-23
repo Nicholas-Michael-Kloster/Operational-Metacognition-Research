@@ -498,6 +498,138 @@ def make_fig5_conformal_claim_and_graph_taint() -> Path:
     return out
 
 
+def make_fig6_halbwachs_reactive_verification() -> Path:
+    """Two-panel monochrome figure in the style of Halbwachs (1993): (a) modular verification
+    wrapper with the conformal contract replacing the black-box LLM, (b) the weak-bisimulation
+    quotient of the router kernel as a symmetric three-state automaton."""
+    import json
+    from matplotlib.patches import Circle, Rectangle, FancyArrowPatch
+    from matplotlib.path import Path as MPath
+
+    ink = "#111111"
+    lw = 1.0
+    serif = {"family": "DejaVu Serif"}
+    mono = {"family": "DejaVu Sans Mono"}
+
+    receipt_path = REPO_ROOT.parent / "evidence" / "synchronous_observer_bisimulation_v1.json"
+    full_states, quot_states, reachable = 6, 3, 10
+    if receipt_path.exists():
+        doc = json.loads(receipt_path.read_text(encoding="utf-8"))
+        full_states = doc["bisimulation"]["full_states"]
+        quot_states = doc["bisimulation"]["quotient_states"]
+        reachable = doc["valid_kernel"]["reachable_states"]
+        assert sorted(doc["bisimulation"]["blocks"]) == ["C0_READY", "C1_ESCALATED", "C2_CONTAINED"]
+
+    fig, (axa, axb) = plt.subplots(1, 2, figsize=(12.6, 5.1), gridspec_kw={"width_ratios": [0.9, 1.1]})
+    fig.patch.set_facecolor("white")
+    fig.subplots_adjust(left=0.01, right=0.99, top=0.99, bottom=0.10, wspace=0.02)
+
+    def box(ax, x0, y0, x1, y1, dashed=False, z=2):
+        ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fill=False, edgecolor=ink, linewidth=lw,
+                               linestyle=(0, (5, 3)) if dashed else "-", zorder=z))
+
+    def arrow(ax, a, b, rad=0.0, patchA=None, patchB=None):
+        ax.add_patch(FancyArrowPatch(a, b, arrowstyle="-|>", mutation_scale=11, linewidth=lw, color=ink,
+                                     connectionstyle=f"arc3,rad={rad}", patchA=patchA, patchB=patchB,
+                                     shrinkA=0, shrinkB=0, zorder=3))
+
+    # ---- Panel (a): modular verification wrapper ----
+    axa.set_xlim(0, 12.4)
+    axa.set_ylim(0, 8.2)
+    axa.set_aspect("equal")
+    axa.axis("off")
+    box(axa, 1.3, 0.7, 10.9, 5.4, dashed=True)
+    axa.text(1.55, 5.05, "P'", fontsize=13, style="italic", va="top", **serif)
+    box(axa, 2.1, 1.3, 5.1, 3.3)
+    axa.text(3.6, 2.55, "P", fontsize=14, ha="center", va="center", style="italic", **serif)
+    axa.text(3.6, 1.8, "router kernel", fontsize=8.6, ha="center", va="center", **serif)
+    box(axa, 7.7, 1.3, 10.3, 3.3)
+    axa.text(9.0, 2.55, "B", fontsize=14, ha="center", va="center", style="italic", **serif)
+    axa.text(9.0, 1.8, "observer", fontsize=8.6, ha="center", va="center", **serif)
+    arrow(axa, (5.1, 2.3), (7.7, 2.3))
+    axa.text(6.4, 2.55, "inputs, outputs", fontsize=7.6, ha="center", va="bottom", **mono)
+    arrow(axa, (10.3, 2.3), (12.1, 2.3))
+    axa.text(11.55, 2.55, "OK", fontsize=10, ha="center", va="bottom", **serif)
+    arrow(axa, (0.2, 2.3), (2.1, 2.3))
+    axa.text(0.58, 2.02, "events", fontsize=7.6, ha="center", va="top", **mono)
+    box(axa, 2.0, 3.95, 5.2, 4.95)
+    axa.text(3.6, 4.62, "assert C_conf", fontsize=8.6, ha="center", va="center", **mono)
+    axa.text(3.6, 4.2, "P(not C) <= alpha", fontsize=7.4, ha="center", va="center", **mono)
+    arrow(axa, (3.6, 3.95), (3.6, 3.3))
+    box(axa, 2.0, 6.5, 5.2, 7.7)
+    axa.text(3.6, 7.1, "Q", fontsize=14, ha="center", va="center", style="italic", **serif)
+    axa.text(3.6, 6.7, "black-box LLM", fontsize=8.6, ha="center", va="center", **serif)
+    axa.annotate("", xy=(3.6, 4.95), xytext=(3.6, 6.5),
+                 arrowprops=dict(arrowstyle="-|>", color=ink, lw=lw, linestyle=(0, (2, 2)), shrinkA=0, shrinkB=0))
+    axa.text(3.85, 5.72, "replaced by", fontsize=8.0, ha="left", va="center", style="italic", **serif)
+    axa.text(6.2, 0.95, "%d reachable (state, memory) pairs, 0 violations" % reachable,
+             fontsize=8.0, ha="center", va="center", **serif)
+
+    # ---- Panel (b): reduced automaton ----
+    axb.set_xlim(-10.8, 10.8)
+    axb.set_ylim(-4.5, 10.6)
+    axb.set_aspect("equal")
+    axb.axis("off")
+    r = 0.92
+    pos = {"C0": (-3.6, -0.2), "C1": (3.6, -0.2), "C2": (0.0, 6.03)}
+    circ = {}
+    legend = {"C0": "ready", "C1": "escalated", "C2": "contained"}
+    for name, (x, y) in pos.items():
+        c = Circle((x, y), r, fill=False, edgecolor=ink, linewidth=lw, zorder=2)
+        axb.add_patch(c)
+        circ[name] = c
+        axb.text(x, y + 0.22, name, fontsize=12.5, ha="center", va="center", **serif)
+        axb.text(x, y - 0.38, legend[name], fontsize=7.0, ha="center", va="center", style="italic", **serif)
+    axb.add_patch(FancyArrowPatch((-6.4, 1.2), (pos["C0"][0] - 0.66, pos["C0"][1] + 0.66), arrowstyle="-|>",
+                                  mutation_scale=11, linewidth=lw, color=ink, zorder=3))
+
+    def link(a, b, rad):
+        arrow(axb, pos[a], pos[b], rad=rad, patchA=circ[a], patchB=circ[b])
+
+    link("C0", "C1", 0.28)    # contested? / peer_call!   (below)
+    link("C1", "C0", 0.28)    # commit?, reset?           (above)
+    link("C0", "C2", -0.24)   # taint? / quarantine!      (outer left)
+    link("C2", "C0", -0.22)   # reset? / clear!           (inner)
+    link("C1", "C2", 0.24)    # taint?, peer_disagree?    (outer right)
+
+    def loop(name, angle_deg, size):
+        x, y = pos[name]
+        th = np.deg2rad(angle_deg)
+        d = np.deg2rad(20)
+        p0 = (x + r * np.cos(th - d), y + r * np.sin(th - d))
+        p3 = (x + r * np.cos(th + d), y + r * np.sin(th + d))
+        c1 = (x + size * np.cos(th - 0.75 * d), y + size * np.sin(th - 0.75 * d))
+        c2 = (x + size * np.cos(th + 0.75 * d), y + size * np.sin(th + 0.75 * d))
+        path = MPath([p0, c1, c2, p3], [MPath.MOVETO, MPath.CURVE4, MPath.CURVE4, MPath.CURVE4])
+        axb.add_patch(FancyArrowPatch(path=path, arrowstyle="-|>", mutation_scale=11, linewidth=lw,
+                                      color=ink, fill=False, zorder=3))
+
+    loop("C0", 210, 3.0)
+    loop("C1", -30, 3.0)
+    loop("C2", 90, 3.0)
+
+    def lab(x, y, text, ha="center", va="center", fs=7.3):
+        axb.text(x, y, text, fontsize=fs, ha=ha, va=va, linespacing=1.4, **mono)
+
+    lab(-6.1, -1.4, "settled? / silent_pass!\ncommit? / emit_ok!\nreset? / clear!", ha="right")
+    lab(6.1, -1.4, "settled? / await!\ncontested? / await!", ha="left")
+    lab(0.0, 9.6, "settled?, contested?, commit?,\ntaint? / abstain!")
+    lab(0.0, -2.15, "contested? / peer_call!")
+    lab(0.60, 1.55, "commit? / emit_ok!\nreset? / clear!", fs=6.9)
+    lab(-3.3, 3.5, "taint? / quarantine!", ha="right")
+    lab(3.3, 3.5, "taint?, peer_disagree?\n/ quarantine!", ha="left")
+    lab(0.45, 3.55, "reset?\n/ clear!", ha="left", fs=6.9)
+    axb.text(0.0, -3.5, "%d kernel states reduced to %d by weak bisimulation" % (full_states, quot_states),
+             fontsize=8.0, ha="center", va="top", **serif)
+    fig.text(0.255, 0.04, "(a)", fontsize=11, ha="center", va="center", **serif)
+    fig.text(0.735, 0.04, "(b)", fontsize=11, ha="center", va="center", **serif)
+
+    out = FIG_DIR / "fig6_halbwachs_reactive_verification.png"
+    fig.savefig(out, dpi=300, facecolor="white", bbox_inches="tight", pad_inches=0.06)
+    plt.close(fig)
+    return out
+
+
 def main() -> int:
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     for old in FIG_DIR.glob("*.png"):
@@ -508,6 +640,7 @@ def main() -> int:
         make_fig3_upstream_bandpass_routing(),
         make_fig4_notrade_upward_steering(),
         make_fig5_conformal_claim_and_graph_taint(),
+        make_fig6_halbwachs_reactive_verification(),
     ]
     for f in outs:
         print(f"Generated {f.relative_to(REPO_ROOT)} ({f.stat().st_size:,} bytes)")
