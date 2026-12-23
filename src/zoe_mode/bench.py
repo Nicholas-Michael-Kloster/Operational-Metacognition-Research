@@ -207,14 +207,26 @@ def query_openai_compat_logprobs(
         "top_logprobs": top_logprobs,
         "reasoning_effort": eff_reasoning,
     }
-    headers = {"Content-Type": "application/json"}
+    headers = {"Content-Type": "application/json", "Connection": "close"}
     if api_key:
         headers["Authorization"] = f"Bearer {api_key}"
 
+    body_bytes = json.dumps(payload).encode("utf-8")
     t0 = time.perf_counter()
-    req = urllib.request.Request(endpoint, data=json.dumps(payload).encode("utf-8"), headers=headers)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
+    data: dict[str, Any] | None = None
+    last_exc: Exception | None = None
+    for attempt in range(4):
+        try:
+            req = urllib.request.Request(endpoint, data=body_bytes, headers=headers)
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            break
+        except (OSError, TimeoutError) as exc:
+            last_exc = exc
+            if attempt == 3:
+                raise
+            time.sleep(1.5 * (attempt + 1))
+    assert data is not None
     latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
 
     choice = data["choices"][0]

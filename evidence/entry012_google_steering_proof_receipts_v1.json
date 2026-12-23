@@ -1,0 +1,39 @@
+{
+  "contract": "zoe-mode-entry012-google-steering-proofs/v2.0",
+  "sympy_version": "1.14.0",
+  "constitutional": {
+    "axiom": "measurement != evidence != belief update != action",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0,
+    "tokens_used": 0
+  },
+  "n_theorems_verified": 3,
+  "all_zero_symbolic_residual": true,
+  "theorems": [
+    {
+      "theorem": "G1_Constellation_Barycenter_Diversity_Reduction_Identity",
+      "symbolic_residual_barycenter_identity": "0",
+      "symbolic_residual_simplex_preservation": "0",
+      "verified": true
+    },
+    {
+      "theorem": "G2_PreSelection_LogOdds_Steering_Monotonicity",
+      "symbolic_residual_margin_derivative": "0",
+      "margin_derivative_formula": "(Q_GC(y*) - Q_GC(y_err)) - (Q_target(y*) - Q_target(y_err))",
+      "verified": true
+    },
+    {
+      "theorem": "G3_Zero_Logprob_Multinomial_Shadow_Bias_Decomposition",
+      "symbolic_residual_trace_bias": "0",
+      "symbolic_residual_full_decomposition": "0",
+      "verified": true
+    }
+  ],
+  "receipt_sha384": "dfb74554888efc13de359eb1d70e3eff85fea28a82cb837cc1763437aba257feb61464354d803a894a616d0acd256f29"
+}

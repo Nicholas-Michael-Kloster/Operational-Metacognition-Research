@@ -138,6 +138,16 @@ from .taint_aci import (
     evaluate_multiturn_te_drift,
     should_trigger_unanimous_clr_quarantine,
 )
+from .google_constellation import (
+    GOOGLE_CONSTELLATION_CONTRACT,
+    GOOGLE_SCALE_CONSTELLATION,
+    binary_auroc_with_permutation,
+    build_zero_label_contrastive_crux_prompt,
+    fit_constellation_rung_weights,
+    multinomial_shadow_bias_corrected_l2,
+    predict_constellation_choice_geometry,
+    steer_whitebox_preselection_bandpass,
+)
 
 __all__ = [
     "OPTION_LETTERS",
@@ -232,6 +242,14 @@ __all__ = [
     "MultiTurnCausalSessionClock",
     "evaluate_multiturn_te_drift",
     "should_trigger_unanimous_clr_quarantine",
+    "GOOGLE_CONSTELLATION_CONTRACT",
+    "GOOGLE_SCALE_CONSTELLATION",
+    "binary_auroc_with_permutation",
+    "build_zero_label_contrastive_crux_prompt",
+    "fit_constellation_rung_weights",
+    "multinomial_shadow_bias_corrected_l2",
+    "predict_constellation_choice_geometry",
+    "steer_whitebox_preselection_bandpass",
     "CONSTITUTIONAL_INVARIANTS",
     "ENGINE_VERSION",
     "STRONG_SOURCE_KINDS",

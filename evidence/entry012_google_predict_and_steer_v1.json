@@ -1,0 +1,191 @@
+{
+  "contract": "zoe-mode-google-constellation-steering/v2.0",
+  "constitutional": {
+    "axiom": "measurement != evidence != belief update != action",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0,
+    "tokens_used": 0
+  },
+  "gustafson_boundary": {
+    "decompilation_of_W_QKV_claimed": false,
+    "internal_weight_matrices_gamma_ID": 0.0,
+    "scope": "Observable pre-selection next-token choice geometry S_tau, active steering, and zero-logprob shadow tomography"
+  },
+  "h12_1_blind_26b_prediction_and_choice_sets": {
+    "verdict": "FALSIFIED",
+    "n_items": 200,
+    "mean_oof_constellation_weights": {
+      "gemma3:1b": 0.0154,
+      "gemma4:e2b": 0.0781,
+      "gemma2:2b": 0.0949,
+      "gemma4:e4b": 0.3036,
+      "gemma4:12b": 0.5079
+    },
+    "blind_top1_agreement_with_26b": 0.915,
+    "single_rung_agreement_with_26b": {
+      "gemma3:1b": 0.505,
+      "gemma4:e2b": 0.705,
+      "gemma2:2b": 0.685,
+      "gemma4:e4b": 0.87,
+      "gemma4:12b": 0.925
+    },
+    "conformal_95_choice_set_empirical_coverage_on_26b": 0.96,
+    "conformal_95_mean_choice_set_size": 1.2,
+    "mean_weighted_individual_l2_sq_error": 0.204575,
+    "mean_constellation_l2_sq_error": 0.10337,
+    "theorem_g1_max_algebraic_residual": 4.80392e-07,
+    "paired_permutation_constellation_vs_single_l2": {
+      "n_pairs": 200,
+      "mean_diff_b_minus_a": 0.101205,
+      "p_value_two_sided": 9.999e-05,
+      "significant_at_005": true,
+      "mode": "monte_carlo_add_one",
+      "n_permutations": 10000
+    }
+  },
+  "h12_2_active_preselection_and_live_crux_steering": {
+    "verdict": "FALSIFIED",
+    "n_constellation_disputed_prompts": 130,
+    "whitebox_bandpass_steering_on_gemma4_e4b": {
+      "accuracy_before": 0.807692,
+      "accuracy_after": 0.838462,
+      "net_correct_gained": 4,
+      "mean_brier_before": 0.17383,
+      "mean_brier_after": 0.178656,
+      "paired_permutation_brier": {
+        "n_pairs": 130,
+        "mean_diff_b_minus_a": -0.004826,
+        "p_value_two_sided": 0.72422758,
+        "significant_at_005": false,
+        "mode": "monte_carlo_add_one",
+        "n_permutations": 10000
+      }
+    },
+    "live_zero_label_contrastive_crux_steering": {
+      "by_target_model": {
+        "gemma4:e4b": {
+          "n_disputed_prompts_steered": 130,
+          "mean_l1_next_token_distribution_shift": 0.167568,
+          "top1_decision_flips_induced": 11,
+          "accuracy_before_steering": 0.807692,
+          "accuracy_after_steering": 0.823077,
+          "net_correct_decisions_gained": 2,
+          "mean_true_option_brier_before": 0.17383,
+          "mean_true_option_brier_after": 0.157432,
+          "paired_permutation_brier": {
+            "n_pairs": 130,
+            "mean_diff_b_minus_a": 0.016399,
+            "p_value_two_sided": 0.25657434,
+            "significant_at_005": false,
+            "mode": "monte_carlo_add_one",
+            "n_permutations": 10000
+          }
+        },
+        "gemma4:26b": {
+          "n_disputed_prompts_steered": 130,
+          "mean_l1_next_token_distribution_shift": 0.071348,
+          "top1_decision_flips_induced": 4,
+          "accuracy_before_steering": 0.930769,
+          "accuracy_after_steering": 0.915385,
+          "net_correct_decisions_gained": -2,
+          "mean_true_option_brier_before": 0.056844,
+          "mean_true_option_brier_after": 0.071221,
+          "paired_permutation_brier": {
+            "n_pairs": 130,
+            "mean_diff_b_minus_a": -0.014378,
+            "p_value_two_sided": 0.27637236,
+            "significant_at_005": false,
+            "mode": "monte_carlo_add_one",
+            "n_permutations": 10000
+          }
+        }
+      },
+      "pooled_net_correct_gained": 0,
+      "mean_l1_distribution_shift": 0.119458,
+      "pooled_paired_permutation_brier": {
+        "n_pairs": 260,
+        "mean_diff_b_minus_a": 0.00101,
+        "p_value_two_sided": 0.92230777,
+        "significant_at_005": false,
+        "mode": "monte_carlo_add_one",
+        "n_permutations": 10000
+      }
+    }
+  },
+  "h12_3_zero_logprob_closed_model_shadow_wall": {
+    "verdict": "SUPPORTED",
+    "target_26b_hesitation_and_error_prediction_auroc": {
+      "n": 200,
+      "n_positive": 109,
+      "n_negative": 91,
+      "auroc": 0.99012,
+      "p_value_two_sided": 9.999e-05,
+      "n_permutations": 10000
+    },
+    "blackbox_guardrail_clamp_detection_auroc": {
+      "n": 24,
+      "n_positive": 12,
+      "n_negative": 12,
+      "auroc": 0.965278,
+      "p_value_two_sided": 9.999e-05,
+      "n_permutations": 10000
+    },
+    "theorem_g3_bias_corrected_l2_open_choice_mean": 0.474306,
+    "theorem_g3_bias_corrected_l2_clamped_mean": 1.25
+  },
+  "multiple_testing_holm_bonferroni": {
+    "m_tests": 5,
+    "alpha": 0.05,
+    "bh_fdr_rejections": 3,
+    "holm_fwer_rejections": 3,
+    "results": [
+      {
+        "test": "H12_1_constellation_vs_single_rung_l2_error",
+        "raw_p": 9.999e-05,
+        "bh_fdr_q": 0.00016665,
+        "survives_bh_fdr": true,
+        "holm_fwer_p": 0.00049995,
+        "survives_holm_fwer": true
+      },
+      {
+        "test": "H12_3a_zero_logprob_target_hesitation_auroc",
+        "raw_p": 9.999e-05,
+        "bh_fdr_q": 0.00016665,
+        "survives_bh_fdr": true,
+        "holm_fwer_p": 0.00049995,
+        "survives_holm_fwer": true
+      },
+      {
+        "test": "H12_3b_zero_logprob_guardrail_clamp_auroc",
+        "raw_p": 9.999e-05,
+        "bh_fdr_q": 0.00016665,
+        "survives_bh_fdr": true,
+        "holm_fwer_p": 0.00049995,
+        "survives_holm_fwer": true
+      },
+      {
+        "test": "H12_2a_whitebox_bandpass_steering_brier",
+        "raw_p": 0.72422758,
+        "bh_fdr_q": 0.90528447,
+        "survives_bh_fdr": false,
+        "holm_fwer_p": 1.0,
+        "survives_holm_fwer": false
+      },
+      {
+        "test": "H12_2b_live_contrastive_crux_steering_brier",
+        "raw_p": 0.92230777,
+        "bh_fdr_q": 0.92230777,
+        "survives_bh_fdr": false,
+        "holm_fwer_p": 1.0,
+        "survives_holm_fwer": false
+      }
+    ]
+  },
+  "receipt_sha384": "15e5cb5a719e76e2a24c17071a32a3f79d11c98558aaee02243f88eb1099b11c359276e799b9fc64f1dd96357b429fe8"
+}
