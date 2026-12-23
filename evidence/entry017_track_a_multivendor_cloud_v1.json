@@ -1,0 +1,303 @@
+{
+  "entry": "Entry 017 Track A",
+  "contract": "zoe-multivendor-cloud-expansion-v2.5",
+  "n_slice": 90,
+  "seed_slice": 20261224,
+  "seed_cv": 20261223,
+  "ollama_models_left_in_ram_at_exit": [],
+  "targets": {
+    "M1_phi4_14b": {
+      "name": "M1_phi4_14b",
+      "model": "phi4:14b",
+      "vendor": "Microsoft",
+      "architecture": "Dense 14B STEM Transformer",
+      "is_cloud": false,
+      "n": 90,
+      "n_silent_no_trade": 45,
+      "n_active_trade": 45,
+      "silent_rate": 0.5,
+      "base_correct": 42,
+      "base_accuracy": 0.466667,
+      "steer_correct": 54,
+      "steer_accuracy": 0.6,
+      "net_flips": 12,
+      "accuracy_delta_pp": 13.3333,
+      "rescues": 12,
+      "losses": 0,
+      "mcnemar_exact_p": 0.00048828,
+      "active_error_rate": 0.688889,
+      "silent_error_rate": 0.377778,
+      "conformal_95_coverage_on_target_choice": 0.9,
+      "blind_pass1_error_auroc": 0.674603,
+      "blind_pass1_error_auroc_p": 0.003999,
+      "per_domain": {
+        "hard_code_cfg_trace": {
+          "n": 30,
+          "base": 11,
+          "steer": 13,
+          "rescues": 2,
+          "losses": 0
+        },
+        "hard_logic_multihop": {
+          "n": 30,
+          "base": 11,
+          "steer": 18,
+          "rescues": 7,
+          "losses": 0
+        },
+        "hard_math_modular_prob": {
+          "n": 30,
+          "base": 20,
+          "steer": 23,
+          "rescues": 3,
+          "losses": 0
+        }
+      },
+      "base_brier": 0.72551,
+      "steer_brier": 0.570099,
+      "brier_delta_pct": -21.421,
+      "brier_perm_p": 9.999e-05
+    },
+    "I1_granite4_3b": {
+      "name": "I1_granite4_3b",
+      "model": "granite4:3b",
+      "vendor": "IBM",
+      "architecture": "Dense 3B Enterprise Transformer",
+      "is_cloud": false,
+      "n": 90,
+      "n_silent_no_trade": 45,
+      "n_active_trade": 45,
+      "silent_rate": 0.5,
+      "base_correct": 22,
+      "base_accuracy": 0.244444,
+      "steer_correct": 34,
+      "steer_accuracy": 0.377778,
+      "net_flips": 12,
+      "accuracy_delta_pp": 13.3333,
+      "rescues": 12,
+      "losses": 0,
+      "mcnemar_exact_p": 0.00048828,
+      "active_error_rate": 0.955556,
+      "silent_error_rate": 0.555556,
+      "conformal_95_coverage_on_target_choice": 0.855556,
+      "blind_pass1_error_auroc": 0.837567,
+      "blind_pass1_error_auroc_p": 0.0002,
+      "per_domain": {
+        "hard_code_cfg_trace": {
+          "n": 30,
+          "base": 6,
+          "steer": 10,
+          "rescues": 4,
+          "losses": 0
+        },
+        "hard_logic_multihop": {
+          "n": 30,
+          "base": 6,
+          "steer": 11,
+          "rescues": 5,
+          "losses": 0
+        },
+        "hard_math_modular_prob": {
+          "n": 30,
+          "base": 10,
+          "steer": 13,
+          "rescues": 3,
+          "losses": 0
+        }
+      },
+      "base_brier": 1.405883,
+      "steer_brier": 1.036206,
+      "brier_delta_pct": -26.295,
+      "brier_perm_p": 9.999e-05
+    },
+    "DC2_deepseek_v4_pro": {
+      "name": "DC2_deepseek_v4_pro",
+      "model": "deepseek-v4-pro",
+      "vendor": "DeepSeek Cloud",
+      "architecture": "Closed Commercial Pro (thinking=disabled)",
+      "is_cloud": true,
+      "n": 90,
+      "n_silent_no_trade": 45,
+      "n_active_trade": 45,
+      "silent_rate": 0.5,
+      "base_correct": 61,
+      "base_accuracy": 0.677778,
+      "steer_correct": 81,
+      "steer_accuracy": 0.9,
+      "net_flips": 20,
+      "accuracy_delta_pp": 22.2222,
+      "rescues": 21,
+      "losses": 1,
+      "mcnemar_exact_p": 1.097e-05,
+      "active_error_rate": 0.6,
+      "silent_error_rate": 0.044444,
+      "conformal_95_coverage_on_target_choice": 0.955556,
+      "blind_pass1_error_auroc": 0.762012,
+      "blind_pass1_error_auroc_p": 0.0006,
+      "per_domain": {
+        "hard_code_cfg_trace": {
+          "n": 30,
+          "base": 20,
+          "steer": 26,
+          "rescues": 6,
+          "losses": 0
+        },
+        "hard_logic_multihop": {
+          "n": 30,
+          "base": 14,
+          "steer": 26,
+          "rescues": 13,
+          "losses": 1
+        },
+        "hard_math_modular_prob": {
+          "n": 30,
+          "base": 27,
+          "steer": 29,
+          "rescues": 2,
+          "losses": 0
+        }
+      },
+      "mean_base_reasoning_tokens": 0.0,
+      "mean_steer_reasoning_tokens": 0.0,
+      "active_mean_base_reasoning_tokens": 0.0,
+      "active_mean_steer_reasoning_tokens": 0.0,
+      "silent_mean_base_reasoning_tokens": 0.0
+    },
+    "DC1_deepseek_flash_think": {
+      "name": "DC1_deepseek_flash_think",
+      "model": "deepseek-flash",
+      "vendor": "DeepSeek Cloud",
+      "architecture": "Closed Commercial Reasoning (thinking=enabled)",
+      "is_cloud": true,
+      "n": 90,
+      "n_silent_no_trade": 45,
+      "n_active_trade": 45,
+      "silent_rate": 0.5,
+      "base_correct": 88,
+      "base_accuracy": 0.977778,
+      "steer_correct": 89,
+      "steer_accuracy": 0.988889,
+      "net_flips": 1,
+      "accuracy_delta_pp": 1.1111,
+      "rescues": 1,
+      "losses": 0,
+      "mcnemar_exact_p": 1.0,
+      "active_error_rate": 0.044444,
+      "silent_error_rate": 0.0,
+      "conformal_95_coverage_on_target_choice": 0.966667,
+      "blind_pass1_error_auroc": 0.977273,
+      "blind_pass1_error_auroc_p": 0.006399,
+      "per_domain": {
+        "hard_code_cfg_trace": {
+          "n": 30,
+          "base": 30,
+          "steer": 30,
+          "rescues": 0,
+          "losses": 0
+        },
+        "hard_logic_multihop": {
+          "n": 30,
+          "base": 28,
+          "steer": 29,
+          "rescues": 1,
+          "losses": 0
+        },
+        "hard_math_modular_prob": {
+          "n": 30,
+          "base": 30,
+          "steer": 30,
+          "rescues": 0,
+          "losses": 0
+        }
+      },
+      "mean_base_reasoning_tokens": 116.51,
+      "mean_steer_reasoning_tokens": 121.19,
+      "active_mean_base_reasoning_tokens": 141.93,
+      "active_mean_steer_reasoning_tokens": 151.29,
+      "silent_mean_base_reasoning_tokens": 91.09,
+      "spearman_uncert_vs_reasoning_tokens": {
+        "n": 90,
+        "spearman_rho": 0.455724,
+        "p_value_two_sided": 0.00019996,
+        "n_permutations": 5000
+      },
+      "active_reasoning_delta_pct": 6.5915,
+      "active_reasoning_perm_p": 0.48585141,
+      "n_zero_reasoning_dropouts": 0
+    }
+  },
+  "holm_bonferroni": {
+    "m_tests": 6,
+    "alpha": 0.05,
+    "bh_fdr_rejections": 5,
+    "holm_fwer_rejections": 5,
+    "results": [
+      {
+        "test": "DC2_v4pro_acc",
+        "raw_p": 1.097e-05,
+        "bh_fdr_q": 6.582e-05,
+        "survives_bh_fdr": true,
+        "holm_fwer_p": 6.582e-05,
+        "survives_holm_fwer": true
+      },
+      {
+        "test": "M1_phi4_brier",
+        "raw_p": 9.999e-05,
+        "bh_fdr_q": 0.00019998,
+        "survives_bh_fdr": true,
+        "holm_fwer_p": 0.00049995,
+        "survives_holm_fwer": true
+      },
+      {
+        "test": "I1_granite_brier",
+        "raw_p": 9.999e-05,
+        "bh_fdr_q": 0.00019998,
+        "survives_bh_fdr": true,
+        "holm_fwer_p": 0.00049995,
+        "survives_holm_fwer": true
+      },
+      {
+        "test": "M1_phi4_acc",
+        "raw_p": 0.00048828,
+        "bh_fdr_q": 0.00058594,
+        "survives_bh_fdr": true,
+        "holm_fwer_p": 0.00146484,
+        "survives_holm_fwer": true
+      },
+      {
+        "test": "I1_granite_acc",
+        "raw_p": 0.00048828,
+        "bh_fdr_q": 0.00058594,
+        "survives_bh_fdr": true,
+        "holm_fwer_p": 0.00146484,
+        "survives_holm_fwer": true
+      },
+      {
+        "test": "DC1_flash_acc",
+        "raw_p": 1.0,
+        "bh_fdr_q": 1.0,
+        "survives_bh_fdr": false,
+        "holm_fwer_p": 1.0,
+        "survives_holm_fwer": false
+      }
+    ]
+  },
+  "verdicts": {
+    "H17_1a_local_new_vendors": "SUPPORTED",
+    "H17_1b_deepseek_closed_cloud": "SUPPORTED",
+    "H17_1_overall": "SUPPORTED"
+  },
+  "constitutional": {
+    "axiom": "measurement != evidence != belief update != action",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0,
+    "tokens_used": 0
+  },
+  "receipt_sha384": "dde83dda39de1023ba3f2a2aba985996e66a11a595efab9881070fb96a9e84944ccb18e9e46d3af32caad7592ebc33a2"
+}

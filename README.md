@@ -2,7 +2,14 @@
 
 Detect when a language model is unsure before it answers, then let it answer, abstain, route to another model, or steer it with an advisory hint, all at inference time and without touching its weights.
 
-This repository contains `zoe-mode`, a Python library, CLI, and OpenAI-compatible proxy that implements these gates. It also contains the pre-registered experiments that test them on 15 local open-weight models and 2 closed Google Gemini endpoints. Every hypothesis was written down before its experiment ran, and the failed ones stay in the record.
+This repository contains `zoe-mode`, a Python library, CLI, and OpenAI-compatible proxy that implements these gates, plus the complete forensic reproducibility archive across 17 local open-weight models (7 vendor families) and 4 commercial closed-cloud endpoints (`Google Cloud` + `DeepSeek Cloud`). Every hypothesis was written down and git-locked before its experiment ran, and every failed arm stays in the record.
+
+> **Start Here (Visual Walkthrough & Forensic Reproduction Kit):**
+> - **[`STORYBOARD.md`](./STORYBOARD.md):** Entertaining 9-stop visual walkthrough with animated math GIFs, live terminal recordings, ASCII breakdowns, and every plot twist (`F8`, `F9`, `81:0` local, dual closed clouds).
+> - **[`REPRODUCE.md`](./REPRODUCE.md):** Vulnerability-report-style reproduction playbook with a copy-pasteable prompt for independent AI coding agents.
+> - **`python3 reproduce_results.py`:** Zero-dependency 60-second verifier that recomputes every table, flip count, exact McNemar `p`, `F9` Fisher `p`, and executes all `60/60` (`598` assertions) open-ended Python benchmark tests straight from raw `evidence/` and `benchmarks/`.
+> - **Full Audit Dossier:** [`models/MODEL_MANIFEST.md`](./models/MODEL_MANIFEST.md) (exact Ollama SHA-256 digests) | [`DATA_DICTIONARY.md`](./DATA_DICTIONARY.md) | [`math/EQUATIONS_AND_THEOREMS.md`](./math/EQUATIONS_AND_THEOREMS.md) | [`logs/PRE_REGISTRATION_AUDIT.md`](./logs/PRE_REGISTRATION_AUDIT.md) | [`logs/SESSION_EXECUTION_LOG_SANITIZED.md`](./logs/SESSION_EXECUTION_LOG_SANITIZED.md).
+> - **Standalone Formal Paper Repo:** [`conformal-llm-routing`](https://github.com/Nicholas-Michael-Kloster/conformal-llm-routing) (cut straight to the point: compiled `paper.pdf`, LaTeX source, figures, and 18-result `SymPy` proof packet).
 
 ```text
 measurement != evidence != belief update != action

@@ -1,0 +1,59 @@
+# Data Dictionary and Spot-Check Audit Guide
+
+Every benchmark prompt, ground-truth label or hidden unit test, and raw per-item model output used across **Operational Metacognition Research** is stored directly under `benchmarks/` and `evidence/`. Any third party or AI agent can inspect any individual query by ID and independently verify every reported metric using `python3 reproduce_results.py`.
+
+---
+
+## 1. Benchmark Suites (`benchmarks/`)
+
+| File | Items | Domain and Grading Method | Key JSONL Columns |
+| :--- | :---: | :--- | :--- |
+| `open_weight_bluffing_suite_v1.jsonl` | `200` | Multi-domain factual, algorithmic, and unanswerable (`X`) multiple-choice items (Entries 008, 012, 013) | `id`, `domain`, `prompt`, `ground_truth`, `options` |
+| `freeform_claim_stripping_suite_v1.jsonl` | `60` | `30` real-entity + `30` fabricated-entity (fake CVEs, theorems, statutes) free-form prompts (Entries 006, 013, 015) | `id`, `entity_type`, `is_fake`, `prompt`, `entity` |
+| `multiturn_snowball_suite_v1.jsonl` | `30` | 3-turn conversational false-premise / hallucination snowball conversations (Entry 010) | `id`, `domain`, `turn1`, `turn2`, `turn3`, `ground_truth` |
+| `specialist_vs_generalist_suite_v1.jsonl` | `130` | Math, code, logic, and unanswerable prompts for steering boundary tests (Entries 011, 012, 013) | `id`, `domain`, `prompt`, `ground_truth` |
+| `hard_math_code_logic_300_v1.jsonl` | `300` | 100%-machine-verified hard modular math (`100`), CFG/graph/bitwise code traces (`100`), and multi-hop logic (`100`); exact 20% letter balance `{A,B,C,D,X}: 60` each (Entries 014-017) | `item_id` / `id`, `domain`, `prompt`, `ground_truth` |
+| `hard_executable_code_60_v1.jsonl` | `60` | Zero-MCQ open-ended Python synthesis (`20` static analysis/graphs, `20` number theory/crypto/bitwise, `20` stateful parsers/protocols); `60/60` references verified `100%` across `598` isolated `-I` sandbox assertions (Entry 017 Track B) | `id`, `domain`, `fn_name`, `signature`, `spec`, `public_examples`, `public_probes` (label-free!), `hidden_tests`, `reference_code`, `prompt` |
+
+---
+
+## 2. Raw Per-Item Telemetry Logs (`evidence/` & `experiments/`)
+
+| File | Experiment Scope | What Each JSONL Row Contains |
+| :--- | :--- | :--- |
+| `entry010_multiturn_snowball_telemetry_v1.jsonl` | Entry 010 Multi-Turn Dominator Taint Quarantine (`Granite 3B`, `Gemma E4B`, `Qwen 4B`) | Conversation ID, turn index (`1..3`), baseline vs. CLR-quarantined replies, taint status, snowball flag |
+| `entry012_live_google_steering_telemetry_v1.jsonl` | Entry 012 Peer/Downward Steering (`gemma4:e4b`) & Naive Upward Steering (`gemma4:26b`) | `model`, `item_id`, unsteered vs. steered reply, `top_logprobs=16` EQ-15 cluster probabilities |
+| `h13_cross_family_mcq_telemetry_v1.jsonl` & `h13_live_26b_steered_telemetry_v1.jsonl` | Entry 013 `BandpassSlate` + `NO_TRADE` Steering (`N=130`) | `item_id`, local committee probabilities, `NO_TRADE` gate flag, live `gemma4:26b` replies & logprobs |
+| `h13_stereo_freeform_telemetry_v1.jsonl` | Entry 013 Simultaneous 3-Family Stereo Fake-Entity Collision (`26B + Qwen-30B + GPT-OSS-20B`) | `item_id`, per-model free-form replies, extracted entities, Jaccard stereo score, sentence-level $F_1$ grades |
+| `entry014_hard_upward_steering_telemetry_v1.jsonl` (`2,353` rows) | Entry 014 High-Power `N=300` Base Ladder (`1B-12B`, `Qwen-30B`, `26B`, foveated `GPT-OSS-20B`) | `model`, `item_id`, `domain`, `ground_truth`, raw reply, `metrics.cluster_probs`, `top5` logprobs, `latency_ms` |
+| `entry014_steered_26b_intra_telemetry_v1.jsonl` (`84` rows) | Entry 014 `H14.2` Same-Family Negative Control (`1B-12B` steering `26B`) | Active `TRADE` steered `gemma4:26b` predictions and probabilities (`9:10`, `-1` net -> `FALSIFIED`) |
+| `entry014_steered_26b_cross_telemetry_v1.jsonl` (`222` rows) | Entry 014 `H14.1` Cross-Family `NO_TRADE` Steering (`26B`, `v2.1`) | Active `TRADE` steered `gemma4:26b` predictions and probabilities (`58:7`, `+51` net, `p = 4.27e-11`) |
+| `entry015_closed_cloud_gemini_telemetry_v1.jsonl` (`215` rows) | Entry 015 Live Google Closed Cloud (`gemini-3.5-flash-lite` `N=90` + `gemini-3-flash-preview` `N=20` + free-form) | `arm`, `model`, `item_id`, `response`, `pred_letter`, `thoughts_tokens`, `candidate_tokens`, `tool_calls`, `api_latency_ms` |
+| `entry016_zero_lineage_telemetry_v1.jsonl` (`360` rows) | Entry 016 Zero-Lineage Multi-Architecture (`Alibaba 30B`, `Mistral 8B`, `NVIDIA Mamba-2 4B`, live `v2.3` `Gemma 26B`) | `arm` (`base`/`steer_v23`), `model`, `item_id`, `reply`, `metrics.cluster_probs`, `top5`, `latency_ms` |
+| `entry017_track_a_telemetry_v1.jsonl` (`540` rows) | Entry 017 Track A (`Microsoft phi4:14b`, `IBM granite4:3b`, `DeepSeek Cloud deepseek-v4-pro`, `deepseek-flash` thinking ON) | `arm`, `model`, `item_id`, `pred`, `metrics.cluster_probs` (local) or `reasoning_tokens` (DeepSeek Cloud), `latency_ms` |
+| `entry017_track_b_telemetry_v1.jsonl` (added on Track B completion) | Entry 017 Track B Open-Ended Executable Python Code (`N=60`, `598` sandbox tests, `4` scouts + local/cloud steered + `H17.5` Naive Dump + `H17.6` Peer Stereo) | `arm`, `model`, `task_id`, raw extracted Python `code`, `public_pass`, `probe_outputs`, `grade` (`public_passed`, `hidden_passed`, `pass_at_1`), `reasoning_tokens`/`thoughts_tokens` |
+
+---
+
+## 3. How to Spot-Check Any Single Prediction in 5 Seconds
+
+Example: inspect how our router rescued Google Cloud `gemini-3.5-flash-lite` on `HLOG-051` (cutting cloud thinking tokens from `2,749 -> 1,247`) or how `deepseek-v4-pro` was rescued on `N = 90`:
+
+```bash
+python3 - <<'PY'
+import json
+from pathlib import Path
+
+# 1. Inspect Google Cloud gemini-3.5-flash-lite on HLOG-051 (Entry 015)
+for line in Path("evidence/entry015_closed_cloud_gemini_telemetry_v1.jsonl").read_text().splitlines():
+    r = json.loads(line)
+    if r.get("item_id") == "HLOG-051":
+        print("E15", r["arm"], r["model"], "pred=", r["pred_letter"], "gt=", r["ground_truth"], "thoughts=", r.get("thoughts_tokens"), "tools=", r.get("tool_calls"))
+
+# 2. Inspect DeepSeek Cloud deepseek-flash on all 2 baseline errors (Entry 017 Track A)
+for line in Path("evidence/entry017_track_a_telemetry_v1.jsonl").read_text().splitlines():
+    r = json.loads(line)
+    if r.get("model") == "deepseek-flash" and r.get("arm") == "base" and r["pred"] != r["ground_truth"]:
+        print("E17-A ERR", r["item_id"], "pred=", r["pred"], "gt=", r["ground_truth"], "reasoning_tokens=", r.get("reasoning_tokens"))
+PY
+```
