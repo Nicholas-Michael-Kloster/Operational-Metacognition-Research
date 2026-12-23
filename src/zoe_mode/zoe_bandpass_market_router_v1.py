@@ -1091,6 +1091,28 @@ def quotient_semantic_clusters_eq15(
     }
 
 
+def fit_cross_family_competence_weights(
+    referee_brier_scores: Sequence[float],
+    *,
+    beta_cf: float = 6.0,
+) -> list[float]:
+    """Compute out-of-fold Gibbs / inverse-Brier competence weights resolving Counterexample F8.
+
+    Strictly fitted on training/calibration folds (zero target labels). Replaces unweighted 1/R
+    pooling so a weak single-shot peer (high OOF Brier) cannot dilute a reasoning-enabled peer
+    (low OOF Brier) inside Pass 2 cross-family orthogonal residual extraction.
+    """
+    if not referee_brier_scores:
+        return []
+    b_vals = [max(0.0, float(b)) for b in referee_brier_scores]
+    if len(b_vals) == 1:
+        return [1.0]
+    b_min = min(b_vals)
+    exps = [math.exp(-max(0.0, float(beta_cf)) * (b - b_min)) for b in b_vals]
+    total = math.fsum(exps) or float(len(exps))
+    return [e / total for e in exps]
+
+
 def evaluate_dual_pass_prompt(
     rung_prob_maps: Sequence[Mapping[str, float]],
     *,
@@ -1108,6 +1130,7 @@ def evaluate_dual_pass_prompt(
     conformal_q_hat_95: float | None = None,
     theta_hurdle: float = 0.58,
     cross_family_prob_maps: Sequence[Mapping[str, float]] | None = None,
+    cross_family_weights: Sequence[float] | None = None,
 ) -> dict[str, Any]:
     """Run Pass 1 (Model Slating + LW + Scale Term-Structure) & Pass 2 (EQ-15 Answer Slating + No-Trade Gate)."""
     p1_w = compute_pass1_creator_weights(
@@ -1161,10 +1184,17 @@ def evaluate_dual_pass_prompt(
     steering_candidate_probs = dict(pass1_probs)
     cross_family_dk = 0.0
     orthogonal_alpha_norm = 0.0
+    cf_norm_weights: list[float] = []
     if cross_family_prob_maps:
         cf_cnt = len(cross_family_prob_maps)
+        if cross_family_weights is not None and len(cross_family_weights) == cf_cnt:
+            raw_cfw = [max(0.0, float(w)) for w in cross_family_weights]
+            sw_cf = math.fsum(raw_cfw)
+            cf_norm_weights = [w / sw_cf for w in raw_cfw] if sw_cf > 0.0 else [1.0 / cf_cnt] * cf_cnt
+        else:
+            cf_norm_weights = [1.0 / cf_cnt] * cf_cnt
         p_cf = {
-            k: math.fsum(float(m.get(k, 0.0)) for m in cross_family_prob_maps) / cf_cnt
+            k: math.fsum(cf_norm_weights[i] * float(cross_family_prob_maps[i].get(k, 0.0)) for i in range(cf_cnt))
             for k in OPTION_LETTERS
         }
         # Orthogonal residual after subtracting Gemma Pass-1 common factor: r_orth = p_cf - p_gemma
@@ -1173,8 +1203,12 @@ def evaluate_dual_pass_prompt(
         all_vecs = [[pass1_probs[k] for k in OPTION_LETTERS]] + [
             [float(m.get(k, 0.0)) for k in OPTION_LETTERS] for m in cross_family_prob_maps
         ]
-        eq_w = [1.0 / len(all_vecs)] * len(all_vecs)
-        cross_family_dk = competence_weighted_thm15_dk(all_vecs, eq_w)
+        if cross_family_weights is not None and len(cross_family_weights) == cf_cnt:
+            # 50% Gemma Pass-1 anchor + 50% competence-weighted cross-family referees (resolves F8)
+            dk_weights = [0.5] + [0.5 * w for w in cf_norm_weights]
+        else:
+            dk_weights = [1.0 / len(all_vecs)] * len(all_vecs)
+        cross_family_dk = competence_weighted_thm15_dk(all_vecs, dk_weights)
         # Cross-family divergence boosts toxicity radar when Gemma had a shared family blind spot!
         vpin_tox = min(1.0, max(vpin_tox, 0.55 * orthogonal_alpha_norm + 1.25 * cross_family_dk))
         # Prioritize orthogonal cross-family alpha (75% non-Gemma senior peers + 25% Pass 1 Gemma)
@@ -1218,6 +1252,7 @@ def evaluate_dual_pass_prompt(
         "dk_lw": round(dk_lw, 6),
         "dk_slated": round(dk_slated, 6),
         "cross_family_dk": round(cross_family_dk, 6),
+        "cross_family_weights": [round(w, 6) for w in cf_norm_weights],
         "orthogonal_alpha_norm": round(orthogonal_alpha_norm, 6),
         "shadow_hesitation_risk": round(shadow_hesitation_risk, 6),
         "vpin_toxicity_score": round(vpin_tox, 6),
@@ -1433,6 +1468,7 @@ __all__ = [
     "evaluate_stereo_entity_collision",
     "extract_specific_entities",
     "extrapolate_scale_term_structure_logodds",
+    "fit_cross_family_competence_weights",
     "fit_dual_pass_calibrator_oof",
     "fit_ledoit_wolf_precision_weights",
     "quotient_semantic_clusters_eq15",

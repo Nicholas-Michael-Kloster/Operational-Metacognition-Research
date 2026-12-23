@@ -1,0 +1,44 @@
+{
+  "entry": "Entry 015",
+  "constitutional": {
+    "axiom": "measurement != evidence != belief update != action",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0,
+    "tokens_used": 0
+  },
+  "theorems": [
+    {
+      "theorem": "P15.1_competence_weighted_dominates_5050_f8_resolution",
+      "w_star_formula": "s2/(s1 + s2)",
+      "mse_improvement_formula": "(-s1 + s2)**2/(4*s1 + 4*s2)",
+      "w_star_residual": "0",
+      "mse_gap_residual": "0",
+      "zero_dilution_limit_w": "1",
+      "verified": true
+    },
+    {
+      "theorem": "P15.2_cross_boundary_thinking_budget_correlation_bound",
+      "correlation_formula": "rho/sqrt(1 + sig_xi**2/(c1**2*sig_cld**2))",
+      "correlation_residual": "0",
+      "rho_derivative_residual": "0",
+      "verified": true
+    },
+    {
+      "theorem": "P15.3_hybrid_cloud_local_3family_stereo_collision_bound",
+      "solo_self_check_rate": "1",
+      "hybrid_uniform_rate": "E_sz**(-2)",
+      "uniform_residual": "0",
+      "asymptotic_limit": "0",
+      "general_eps2_bound_residual": "0",
+      "verified": true
+    }
+  ],
+  "all_zero_residual_verified": true,
+  "receipt_sha384": "289ae3364e9a0b3488e9d847d6084eb39054f35320c11c7f8f08d32c7ee04a9cb8443b1f11104e777cc3f39b914fddbc"
+}
