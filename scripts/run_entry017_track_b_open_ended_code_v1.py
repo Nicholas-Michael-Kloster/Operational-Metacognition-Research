@@ -100,6 +100,8 @@ def _load_cache(path: Path) -> dict[tuple[str, str, str], dict[str, Any]]:
         if not line.strip():
             continue
         rec = json.loads(line)
+        if not rec.get("ok_call", True):
+            continue
         cache[(str(rec["arm"]), str(rec["model"]), str(rec["task_id"]))] = rec
     return cache
 
@@ -170,7 +172,15 @@ def _eval_scout_public_and_probes(code: str, task: dict[str, Any]) -> dict[str, 
     }
 
 
-def query_ollama_code(model: str, prompt_text: str, *, think_flag: bool | None, num_predict: int = 640) -> dict[str, Any]:
+def query_ollama_code(
+    model: str,
+    prompt_text: str,
+    *,
+    think_flag: bool | None,
+    num_predict: int = 640,
+    max_retries: int = 3,
+) -> dict[str, Any]:
+    """Call local Ollama /api/chat with retry on transient connection drop (never silently caches crashes)."""
     payload: dict[str, Any] = {
         "model": model,
         "messages": [
@@ -182,21 +192,34 @@ def query_ollama_code(model: str, prompt_text: str, *, think_flag: bool | None, 
     }
     if think_flag is not None:
         payload["think"] = think_flag
-    t0 = time.perf_counter()
-    try:
-        req = urllib.request.Request(
-            f"{OLLAMA_BASE}/api/chat",
-            data=json.dumps(payload).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
-        )
-        with urllib.request.urlopen(req, timeout=180) as resp:
-            out = json.loads(resp.read().decode("utf-8"))
-        dt_ms = round((time.perf_counter() - t0) * 1000.0, 2)
-        raw = str((out.get("message") or {}).get("content") or "")
-        return {"ok": True, "raw": raw, "latency_ms": dt_ms, "eval_count": int(out.get("eval_count") or 0)}
-    except Exception as exc:
-        dt_ms = round((time.perf_counter() - t0) * 1000.0, 2)
-        return {"ok": False, "raw": "", "latency_ms": dt_ms, "eval_count": 0, "error": f"{type(exc).__name__}: {exc}"}
+    last_err = ""
+    for attempt in range(1, max_retries + 1):
+        t0 = time.perf_counter()
+        try:
+            req = urllib.request.Request(
+                f"{OLLAMA_BASE}/api/chat",
+                data=json.dumps(payload).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+            )
+            with urllib.request.urlopen(req, timeout=240) as resp:
+                out = json.loads(resp.read().decode("utf-8"))
+            dt_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+            raw = str((out.get("message") or {}).get("content") or "")
+            return {"ok": True, "raw": raw, "latency_ms": dt_ms, "eval_count": int(out.get("eval_count") or 0)}
+        except (urllib.error.URLError, ConnectionError, OSError) as exc:
+            last_err = f"{type(exc).__name__}: {exc}"
+            if attempt < max_retries:
+                time.sleep(5.0 * attempt)
+                continue
+            raise RuntimeError(f"Ollama unreachable/OOM on {model} after {max_retries} retries: {last_err}") from exc
+        except Exception as exc:
+            dt_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+            last_err = f"{type(exc).__name__}: {exc}"
+            if attempt < max_retries:
+                time.sleep(3.0)
+                continue
+            return {"ok": False, "raw": "", "latency_ms": dt_ms, "eval_count": 0, "error": last_err}
+    raise RuntimeError(f"Ollama failed on {model}: {last_err}")
 
 
 def query_deepseek_cloud_code(
@@ -810,6 +833,146 @@ def main() -> int:
             print(f"  [{tname} STEER] {idx:2d}/{len(active_tasks_g)}", flush=True)
 
     # =========================================================================
+    # STAGE 3b (Pre-Registered H17.6): Cross-Cloud Peer Stereo Differential Witness
+    #   Pairs competing peer-strength closed clouds:
+    #     Google Cloud `gemini-3.5-flash-lite` <-> DeepSeek Cloud `deepseek-v4-pro`
+    #   Strictly label-free (ONLY public_examples + unlabeled public_probes; ZERO hidden tests,
+    #   ZERO raw code dumps, ZERO same-vendor overlap!). Tests SymPy Theorem P17.2 directly.
+    # =========================================================================
+    peer_comm: dict[str, dict[str, Any]] = {}
+    peer_probe_cache: dict[tuple[str, str], dict[str, Any]] = {}
+    for mid, bmap in (
+        ("deepseek-v4-pro", base_maps["B3_deepseek_v4_pro"]),
+        ("gemini-3.5-flash-lite", base_maps["B5_google_gemini_35_flash_lite"]),
+    ):
+        for task in tasks:
+            tid = task["id"]
+            peer_probe_cache[(mid, tid)] = _eval_scout_public_and_probes(bmap[tid]["code"], task)
+
+    for task in tasks:
+        tid = task["id"]
+        d_ev = peer_probe_cache[("deepseek-v4-pro", tid)]
+        g_ev = peer_probe_cache[("gemini-3.5-flash-lite", tid)]
+        recs = [
+            {
+                "model": "deepseek-v4-pro",
+                "family": "deepseek",
+                "weight": 1.0,
+                "code": base_maps["B3_deepseek_v4_pro"][tid]["code"],
+                "public_pass": d_ev["public_pass"],
+                "probe_outputs": d_ev["probe_outputs"],
+                "ast_ok": d_ev["ast_ok"],
+                "error_tags": d_ev["error_tags"],
+            },
+            {
+                "model": "gemini-3.5-flash-lite",
+                "family": "google",
+                "weight": 1.0,
+                "code": base_maps["B5_google_gemini_35_flash_lite"][tid]["code"],
+                "public_pass": g_ev["public_pass"],
+                "probe_outputs": g_ev["probe_outputs"],
+                "ast_ok": g_ev["ast_ok"],
+                "error_tags": g_ev["error_tags"],
+            },
+        ]
+        ce = evaluate_open_ended_code_committee(
+            recs, task["fn_name"], task["public_examples"], task["public_probes"], tau=0.12, min_settled_scouts=2
+        )
+        # Per-target strictly outside-family peer advisory probe note when no 2-way witness exists
+        # (i.e. when target failed public examples but its competing cloud peer passed public examples!)
+        spec_for_deepseek: list[dict[str, Any]] | None = None
+        spec_for_google: list[dict[str, Any]] | None = None
+        if ce["inject_steering"] and not ce["witnesses"]:
+            if g_ev["public_pass"]:
+                note = [{"args": pa, "output": po["sig"]} for pa, po in zip(task["public_probes"][:3], g_ev["probe_outputs"][:3]) if po.get("ok")]
+                if note:
+                    spec_for_deepseek = note
+            if d_ev["public_pass"]:
+                note = [{"args": pa, "output": po["sig"]} for pa, po in zip(task["public_probes"][:3], d_ev["probe_outputs"][:3]) if po.get("ok")]
+                if note:
+                    spec_for_google = note
+        ce["spec_for_deepseek"] = spec_for_deepseek
+        ce["spec_for_google"] = spec_for_google
+        peer_comm[tid] = ce
+
+    n_peer_sil = sum(1 for v in peer_comm.values() if not v["inject_steering"])
+    n_peer_wit = sum(1 for v in peer_comm.values() if v["witnesses"])
+    print(f"  [H17.6 PEER COMMITTEE Google<->DeepSeek] silent_NO_TRADE={n_peer_sil}/60 ({100*n_peer_sil/60:.1f}%) | active={60-n_peer_sil}/60 | witnesses={n_peer_wit}", flush=True)
+
+    peer_steer_ds: dict[str, dict[str, Any]] = {}
+    peer_steer_gg: dict[str, dict[str, Any]] = {}
+    active_peer_tasks = [t for t in tasks if peer_comm[t["id"]]["inject_steering"]]
+
+    for idx, task in enumerate(active_peer_tasks, 1):
+        tid = task["id"]
+        # Steer DeepSeek v4-Pro using outside Google peer witness
+        key_d = ("cloud_peer_stereo_steer", "deepseek-v4-pro", tid)
+        if key_d in cache:
+            rec_d = cache[key_d]
+        else:
+            sp_d = build_open_ended_code_steering_prompt(
+                task["prompt"],
+                peer_comm[tid],
+                task["fn_name"],
+                specialist_probe_note=peer_comm[tid].get("spec_for_deepseek"),
+                fallback_probes=task["public_probes"],
+            )
+            res = query_deepseek_cloud_code("deepseek-v4-pro", sp_d, api_key=api_key, enable_thinking=False)
+            code = extract_python_code(res["raw"], task["fn_name"])
+            gr = grade_code_solution(code, task["fn_name"], task["public_examples"], task["hidden_tests"])
+            rec_d = {
+                "arm": "cloud_peer_stereo_steer",
+                "model": "deepseek-v4-pro",
+                "task_id": tid,
+                "domain": task["domain"],
+                "code": code,
+                "latency_ms": res["latency_ms"],
+                "reasoning_tokens": int(res.get("reasoning_tokens", 0)),
+                "ok_call": res["ok"],
+                "grade": gr,
+            }
+            if res["ok"]:
+                _append_jsonl(OUT_TELEM, rec_d)
+                cache[key_d] = rec_d
+            time.sleep(0.25)
+        peer_steer_ds[tid] = rec_d
+
+        # Steer Google gemini-3.5-flash-lite using outside DeepSeek peer witness
+        key_g = ("cloud_peer_stereo_steer", "gemini-3.5-flash-lite", tid)
+        if key_g in cache:
+            rec_g = cache[key_g]
+        else:
+            sp_g = build_open_ended_code_steering_prompt(
+                task["prompt"],
+                peer_comm[tid],
+                task["fn_name"],
+                specialist_probe_note=peer_comm[tid].get("spec_for_google"),
+                fallback_probes=task["public_probes"],
+            )
+            res = query_google_cloud_gemini_code("gemini-3.5-flash-lite", sp_g, env=gemini_env)
+            code = extract_python_code(res["raw"], task["fn_name"])
+            gr = grade_code_solution(code, task["fn_name"], task["public_examples"], task["hidden_tests"])
+            rec_g = {
+                "arm": "cloud_peer_stereo_steer",
+                "model": "gemini-3.5-flash-lite",
+                "task_id": tid,
+                "domain": task["domain"],
+                "code": code,
+                "latency_ms": res["latency_ms"],
+                "thoughts_tokens": int(res.get("thoughts_tokens", 0)),
+                "tool_calls": int(res.get("tool_calls", 0)),
+                "ok_call": res["ok"],
+                "grade": gr,
+            }
+            if res["ok"]:
+                _append_jsonl(OUT_TELEM, rec_g)
+                cache[key_g] = rec_g
+            time.sleep(1.2)
+        peer_steer_gg[tid] = rec_g
+        if idx % 10 == 0 or idx == len(active_peer_tasks):
+            print(f"  [H17.6 PEER STEREO STEER] {idx:2d}/{len(active_peer_tasks)}", flush=True)
+
+    # =========================================================================
     # STAGE 4: Statistical Evaluation, Pre-Registered Verdicts, & SHA-384 Seal
     # =========================================================================
     summaries: dict[str, dict[str, Any]] = {}
@@ -942,8 +1105,66 @@ def main() -> int:
     else:
         v_h17_5 = "FALSIFIED"
 
-    gemini_tool_calls_total = sum(int(r.get("tool_calls", 0) or 0) for r in base_maps["B5_google_gemini_35_flash_lite"].values()) + sum(
-        int(r.get("tool_calls", 0) or 0) for r in steer_maps["B5_google_gemini_35_flash_lite"].values()
+    # H17.6 Cross-Cloud Peer Stereo Differential Witness Summary (Google Cloud <-> DeepSeek Cloud)
+    base_ds_rate = summaries["B3_deepseek_v4_pro"]["base_pass_at_1"]
+    base_gg_rate = summaries["B5_google_gemini_35_flash_lite"]["base_pass_at_1"]
+    max_peer_base = max(base_ds_rate, base_gg_rate)
+    h17_6_ds = _summarize_target(
+        name="H17_6_deepseek_v4_pro_peer_stereo",
+        model_id="deepseek-v4-pro",
+        vendor="DeepSeek Cloud",
+        is_cloud=True,
+        think_key=None,
+        tasks=tasks,
+        committees=peer_comm,
+        base_map=base_maps["B3_deepseek_v4_pro"],
+        steer_map=peer_steer_ds,
+        best_scout_pass_at_1=base_gg_rate,
+    )
+    h17_6_gg = _summarize_target(
+        name="H17_6_google_gemini_peer_stereo",
+        model_id="gemini-3.5-flash-lite",
+        vendor="Google Cloud",
+        is_cloud=True,
+        think_key="thoughts_tokens",
+        tasks=tasks,
+        committees=peer_comm,
+        base_map=base_maps["B5_google_gemini_35_flash_lite"],
+        steer_map=peer_steer_gg,
+        best_scout_pass_at_1=base_ds_rate,
+    )
+    p_base_vec: list[int] = []
+    p_steer_vec: list[int] = []
+    for bmap, smap in ((base_maps["B3_deepseek_v4_pro"], peer_steer_ds), (base_maps["B5_google_gemini_35_flash_lite"], peer_steer_gg)):
+        for t in tasks:
+            tid = t["id"]
+            bh = int(bool(bmap[tid]["grade"]["pass_at_1"]))
+            sh = int(bool(smap[tid]["grade"]["pass_at_1"])) if peer_comm[tid]["inject_steering"] else bh
+            p_base_vec.append(bh)
+            p_steer_vec.append(sh)
+    peer_mc = mcnemar_exact_test(p_base_vec, p_steer_vec)
+    peer_comb_res = h17_6_ds["rescues"] + h17_6_gg["rescues"]
+    peer_comb_loss = h17_6_ds["losses"] + h17_6_gg["losses"]
+    peer_super_add = bool(
+        h17_6_ds["steer_pass_at_1"] > max_peer_base or h17_6_gg["steer_pass_at_1"] > max_peer_base
+    )
+    if (
+        h17_6_ds["net_flips"] > 0
+        and h17_6_gg["net_flips"] > 0
+        and float(peer_mc["p_value_exact_two_sided"]) < 0.05
+        and peer_super_add
+        and h17_6_ds["silent_rate"] >= 0.25
+    ):
+        v_h17_6 = "SUPPORTED"
+    elif (peer_comb_res - peer_comb_loss) > 0:
+        v_h17_6 = "PARTIAL"
+    else:
+        v_h17_6 = "FALSIFIED"
+
+    gemini_tool_calls_total = (
+        sum(int(r.get("tool_calls", 0) or 0) for r in base_maps["B5_google_gemini_35_flash_lite"].values())
+        + sum(int(r.get("tool_calls", 0) or 0) for r in steer_maps["B5_google_gemini_35_flash_lite"].values())
+        + sum(int(r.get("tool_calls", 0) or 0) for r in peer_steer_gg.values())
     )
 
     left_in_ram = list_ollama_running()
@@ -957,6 +1178,16 @@ def main() -> int:
         "local_combined": {"rescues": loc_res, "losses": loc_loss, "net": loc_res - loc_loss, "mcnemar_exact_p": float(loc_mc["p_value_exact_two_sided"])},
         "cloud_combined": {"rescues": cld_res, "losses": cld_loss, "net": cld_res - cld_loss, "mcnemar_exact_p": float(cld_mc["p_value_exact_two_sided"])},
         "h17_5_naive_code_dump_control": h17_5_ctrl,
+        "h17_6_cross_cloud_peer_stereo": {
+            "deepseek_v4_pro": h17_6_ds,
+            "google_gemini_35_flash_lite": h17_6_gg,
+            "combined_rescues": peer_comb_res,
+            "combined_losses": peer_comb_loss,
+            "combined_net": peer_comb_res - peer_comb_loss,
+            "combined_mcnemar_exact_p": float(peer_mc["p_value_exact_two_sided"]),
+            "max_solo_peer_pass_at_1": round(max_peer_base, 6),
+            "p17_2_super_additive_achieved": peer_super_add,
+        },
         "holm_bonferroni_auroc": mtc_auroc,
         "google_cloud_gemini_tool_calls_total": gemini_tool_calls_total,
         "ollama_models_left_in_ram_at_exit": left_in_ram,
@@ -965,6 +1196,7 @@ def main() -> int:
             "H17_3_local_open_ended_code_steering": v_h17_3,
             "H17_4_cloud_open_ended_code_steering": v_h17_4,
             "H17_5_naive_code_dump_control": v_h17_5,
+            "H17_6_cross_cloud_peer_stereo_synergy": v_h17_6,
         },
         "constitutional": {**CONSTITUTIONAL_INVARIANTS, "external_actions": 0},
     }
@@ -984,6 +1216,12 @@ def main() -> int:
     print(
         f"  H17.5 Control (ds-v4-pro)       | Base={h17_5_ctrl['base_pass']}/60 | Witness={h17_5_ctrl['witness_no_trade_pass']}/60 ({h17_5_ctrl['witness_rescues']}:{h17_5_ctrl['witness_losses']}) "
         f"| NaiveDump={h17_5_ctrl['naive_dump_pass']}/60 ({h17_5_ctrl['naive_dump_rescues']}:{h17_5_ctrl['naive_dump_losses']}) | W vs N p={h17_5_ctrl['witness_vs_naive_mcnemar_p']:.4f}",
+        flush=True,
+    )
+    print(
+        f"  H17.6 Peer Stereo (Google<->DS) | DS {h17_6_ds['base_pass']}->{h17_6_ds['steer_pass']}/60 ({h17_6_ds['rescues']}:{h17_6_ds['losses']}) "
+        f"| GG {h17_6_gg['base_pass']}->{h17_6_gg['steer_pass']}/60 ({h17_6_gg['rescues']}:{h17_6_gg['losses']}) "
+        f"| silent={h17_6_ds['n_silent_no_trade']}/60 | comb p={float(peer_mc['p_value_exact_two_sided']):.4f} | P17.2_supAdd={peer_super_add}",
         flush=True,
     )
     print(f"  Verdicts: {doc['verdicts']} | Gemini tools={gemini_tool_calls_total} | RAM left={left_in_ram} | SHA-384={doc['receipt_sha384'][:24]}...", flush=True)
