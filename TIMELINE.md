@@ -1,0 +1,401 @@
+# Operational Metacognition and Ablation: Chronological Research Timeline
+
+**Nicholas Michael Kloster becomes the first person to black-box steer Google's closed-source proprietary AI using the reverse-engineering tool he built (Ablation), fixing 81 mistakes across five rival AIs in the process.**
+
+A reading path through the whole investigation in the order it happened (Dec 22 to Dec 23, 2026). Each milestone links to its screenshots, screencasts, machine-checked proofs, raw telemetry, benchmarks, and runner scripts. Every number below traces to a file in this repository.
+
+[README](./README.md) | [Paper PDF](./paper/paper.pdf) | [Storyboard](./STORYBOARD.md) | [Captures gallery](./media/captures/README.md) | [Reproduce](./REPRODUCE.md) | [Research logbook](./RESEARCH_LOGBOOK.md) | [SHA-384 manifest](./SHA384SUMS.txt)
+
+| Google Cloud Gemini | 5 rival local AIs | DeepSeek Cloud v4-pro | Local router |
+| :--- | :--- | :--- | :--- |
+| 86.7% -> 96.7% (10:1, p = 0.0117, -23% thoughts) | 81:0 over 450 queries | 67.8% -> 90.0% (21:1) | 0.13 ms; 52 proofs; 155/155 tests |
+
+## Jump index
+
+| # | When / Entry | Milestone | Key metric | Artifacts |
+| :-: | :--- | :--- | :--- | :--- |
+| 01 | Dec 22, 11:18-11:19 / Entries 001-004 | [Naming the Field, the 250-Question Arena, and Honesty Standards](#01-dec-22-1118-1119--entries-001-004-naming-the-field-the-250-question-arena-and-honesty-standards) | 63/63 integrity tests; 0.0% blind-commit on Arms C and D | 4 shots, 0 videos, 12 data/proof/code files |
+| 02 | Dec 22, 12:41 / Entry 005 | [Differential Entropy Ingestion and Live Arena Audit](#02-dec-22-1241--entry-005-differential-entropy-ingestion-and-live-arena-audit) | 56/56 book pages and 203/203 images archived privately | 1 shots, 0 videos, 4 data/proof/code files |
+| 03 | Dec 22, 13:24-13:26 / Entry 006 | [Ablation BERT + 4-Gram Jaccard Link and Conformal Factuality](#03-dec-22-1324-1326--entry-006-ablation-bert--4-gram-jaccard-link-and-conformal-factuality) | |C(x)| = A_tau(p) identity | 2 shots, 0 videos, 5 data/proof/code files |
+| 04 | Dec 22 / Entry 007 | [Architectural Mechanisms: Softcap, Sparse MoE, and Transfer Entropy](#04-dec-22--entry-007-architectural-mechanisms-softcap-sparse-moe-and-transfer-entropy) | Mechanism receipts v4 | 0 shots, 0 videos, 5 data/proof/code files |
+| 05 | Dec 22, 13:51-15:32 / Entry 008 | [Gustafson Boundary and 100x Shadow White-Box Tomography](#05-dec-22-1351-1532--entry-008-gustafson-boundary-and-100x-shadow-white-box-tomography) | gamma_ID = 0; 270M to 26B scale ladder | 4 shots, 1 videos, 6 data/proof/code files |
+| 06 | Dec 22 / Entry 009 | [Protective Proxy Arena and Live BPE Gate (zoe-mode proxy)](#06-dec-22--entry-009-protective-proxy-arena-and-live-bpe-gate-zoe-mode-proxy) | OpenAI-compatible proxy | 0 shots, 0 videos, 5 data/proof/code files |
+| 07 | Dec 22 / Entry 010 | [Dominator-Tree CLR Taint Firewall and Hawkes/CUSUM Multi-Turn Breaker](#07-dec-22--entry-010-dominator-tree-clr-taint-firewall-and-hawkescusum-multi-turn-breaker) | -83.3% to -100.0% multi-turn snowballs | 0 shots, 0 videos, 7 data/proof/code files |
+| 08 | Dec 22, 17:47 / Entry 011 | [Specialist vs. Generalist, 0.658 ms WAL Cache, and the Execution Lock-In](#08-dec-22-1747--entry-011-specialist-vs-generalist-0658-ms-wal-cache-and-the-execution-lock-in) | 0.658 ms WAL cache | 1 shots, 0 videos, 7 data/proof/code files |
+| 09 | Dec 22, 19:12-19:15 / Entry 012 | [Google Constellation Scorecard: 99% X-Ray and the First Steering Boundary](#09-dec-22-1912-1915--entry-012-google-constellation-scorecard-99-x-ray-and-the-first-steering-boundary) | 0.9901 AUROC; steering 26B upward failed (93.1% -> 91.5%) | 6 shots, 0 videos, 5 data/proof/code files |
+| 10 | Dec 22, 19:52-21:26 / Entry 013 | [Breaking the Three Industry Walls](#10-dec-22-1952-2126--entry-013-breaking-the-three-industry-walls) | 99.2% AUROC; F1 0.602 -> 0.881; 93.1% -> 96.2% (4:0) | 3 shots, 1 videos, 3 data/proof/code files |
+| 11 | Dec 23, 00:33-02:40 / Entry 014 setup | [Working-Memory Cliff and the 5-Stage Ablation to Zoe Mode Fusion](#11-dec-23-0033-0240--entry-014-setup-working-memory-cliff-and-the-5-stage-ablation-to-zoe-mode-fusion) | 95.0% on X traps vs. 43.3% on one-pass multi-step | 6 shots, 1 videos, 2 data/proof/code files |
+| 12 | Dec 23, 02:39-03:07 / Literature audit | [Scientific Positioning and Four Unique Contributions](#12-dec-23-0239-0307--literature-audit-scientific-positioning-and-four-unique-contributions) | 4 combined mechanisms with no prior combination found | 5 shots, 0 videos, 0 data/proof/code files |
+| 13 | Dec 23, 04:13-05:09 / Entry 014 | [The N = 300 Landslide: 53.7% -> 70.7% (+51 net, p = 4.27e-11)](#13-dec-23-0413-0509--entry-014-the-n--300-landslide-537---707-51-net-p--427e-11) | 58 rescues : 7 losses; same-family control 9 : 10 | 5 shots, 1 videos, 7 data/proof/code files |
+| 14 | Dec 23, 05:09-05:59 / Entry 015 | [Counterexample F8 Solved (v2.3) and a Live Closed-Cloud Google Gemini](#14-dec-23-0509-0559--entry-015-counterexample-f8-solved-v23-and-a-live-closed-cloud-google-gemini) | 86.7% -> 96.7% (10:1, p = 0.0117); F9: 23x error odds | 4 shots, 2 videos, 5 data/proof/code files |
+| 15 | Dec 23, 06:57-08:28 / Entries 016 and 017 Track A | [Five Rival Architectures at 81:0, Plus DeepSeek Cloud](#15-dec-23-0657-0828--entries-016-and-017-track-a-five-rival-architectures-at-810-plus-deepseek-cloud) | 81 rescues, 0 losses over 450 queries; DeepSeek v4-pro 67.8% -> 90.0% | 3 shots, 1 videos, 8 data/proof/code files |
+| 16 | Dec 23 / Entry 017 Track B | [Open-Ended Executable Python Synthesis (N = 60, 598 Sandbox Tests)](#16-dec-23--entry-017-track-b-open-ended-executable-python-synthesis-n--60-598-sandbox-tests) | Naive dumps hurt (2:7); gated witness 4:3 | 0 shots, 0 videos, 7 data/proof/code files |
+| 17 | Dec 23, 13:45-13:54 / Entry 018 | [Halbwachs (1993) Synchronous Reactive Verification](#17-dec-23-1345-1354--entry-018-halbwachs-1993-synchronous-reactive-verification) | 6 -> 3 bisimulation; 0 violations over 10 states; 52 proofs; 155/155 tests | 6 shots, 0 videos, 7 data/proof/code files |
+
+## 01. Dec 22, 11:18-11:19 | Entries 001-004: Naming the Field, the 250-Question Arena, and Honesty Standards
+
+Defined Operational Metacognition across four named machine-learning subfields (selective prediction, uncertainty quantification and calibration, white-box logit gating with conformal risk control, heterogeneous multi-model ensembling). The 250-question arena (200 real questions, 50 impossible traps) passed 63/63 math and code integrity tests. Arms C and D caught 50/50 traps (0.0% unsafe blind-commit) and Arm D reached the best AURC (0.0988).
+
+**Key metric:** 63/63 integrity tests; 0.0% blind-commit on Arms C and D
+
+- A raw probability score is a measurement. It is not proof and it is not permission to act.
+- Logged weak spots openly: ECE 0.18 to 0.21 is still too high, and external benchmarks, separate calibration splits, and bootstrap confidence intervals were listed as the next gaps.
+
+![screenshot 01](./media/captures/screenshots/01_2026-12-22_11-18-37.png)
+
+<details><summary>Screenshots, screencasts, proofs, and data</summary>
+
+- **Screenshots:** [01](./media/captures/screenshots/01_2026-12-22_11-18-37.png) [02](./media/captures/screenshots/02_2026-12-22_11-19-00.png) [03](./media/captures/screenshots/03_2026-12-22_11-19-19.png) [04](./media/captures/screenshots/04_2026-12-22_11-19-40.png)
+- **Figures:** [`layer_cake_vs_shannon_pole.gif`](./media/layer_cake_vs_shannon_pole.gif), [`threshold_filtration_animation.gif`](./media/threshold_filtration_animation.gif)
+- **Proof scripts:** [`verify_four_book_upgrades_v2.py`](./proofs/verify_four_book_upgrades_v2.py)
+- **Evidence:** [`arena_statistical_significance_and_calibration.json`](./evidence/arena_statistical_significance_and_calibration.json), [`five_book_arena_ablation_summary.json`](./evidence/five_book_arena_ablation_summary.json), [`four_book_proof_receipts_v2.json`](./evidence/four_book_proof_receipts_v2.json), [`sympy_proof_receipts.json`](./evidence/sympy_proof_receipts.json), [`phase_diagram_sweep.json`](./evidence/phase_diagram_sweep.json), [`blind_multifamily_thm15_dk_study.json`](./evidence/blind_multifamily_thm15_dk_study.json), [`open_weight_6family_leaderboard_v1.json`](./evidence/open_weight_6family_leaderboard_v1.json), [`open_weight_6family_telemetry_v1.jsonl`](./evidence/open_weight_6family_telemetry_v1.jsonl)
+- **Benchmarks:** [`open_weight_bluffing_suite_v1.jsonl`](./benchmarks/open_weight_bluffing_suite_v1.jsonl)
+- **Runner scripts:** [`evaluate_arena_calibration_and_significance.py`](./scripts/evaluate_arena_calibration_and_significance.py), [`build_open_weight_bluffing_suite_v1.py`](./scripts/build_open_weight_bluffing_suite_v1.py)
+
+</details>
+
+## 02. Dec 22, 12:41 | Entry 005: Differential Entropy Ingestion and Live Arena Audit
+
+Read the Handbook of Differential Entropy through Folio into private scratch (no book text is in this repository) and used it to ground Accessible Volume, heavy-tail count entropies, and time-delayed transfer entropy for token-stream cascades.
+
+**Key metric:** 56/56 book pages and 203/203 images archived privately
+
+- Discrete versus continuous entropy and typical-set volume motivate the accessible-volume count A_tau(p).
+- Closed-form heavy-tail and count entropies (negative binomial, Yule-Simon, Zeta, Pareto) were checked against the arena data.
+
+![screenshot 05](./media/captures/screenshots/05_2026-12-22_12-41-23.png)
+
+<details><summary>Screenshots, screencasts, proofs, and data</summary>
+
+- **Screenshots:** [05](./media/captures/screenshots/05_2026-12-22_12-41-23.png)
+- **Proof scripts:** [`verify_differential_entropy_upgrades_v3.py`](./proofs/verify_differential_entropy_upgrades_v3.py)
+- **Evidence:** [`differential_entropy_live_arena_audit.json`](./evidence/differential_entropy_live_arena_audit.json), [`differential_entropy_proof_receipts_v3.json`](./evidence/differential_entropy_proof_receipts_v3.json)
+- **Runner scripts:** [`evaluate_differential_entropy_on_arena.py`](./scripts/evaluate_differential_entropy_on_arena.py)
+
+</details>
+
+## 03. Dec 22, 13:24-13:26 | Entry 006: Ablation BERT + 4-Gram Jaccard Link and Conformal Factuality
+
+Showed that split-conformal set size equals Accessible Volume at tau = 1 - q_hat, then bridged the Ablation signature matcher (BERT embeddings plus a 4-gram Jaccard structural floor of 0.15) into long-text conformal claim stripping.
+
+**Key metric:** |C(x)| = A_tau(p) identity
+
+- Hand-tuned thresholds in Ablation become a formal (1 - alpha) coverage guarantee once calibrated with split conformal.
+- Free-form claims are stripped when their semantic score and structural corroboration fall below the conformal cutoff.
+
+![screenshot 06](./media/captures/screenshots/06_2026-12-22_13-24-21.png)
+
+<details><summary>Screenshots, screencasts, proofs, and data</summary>
+
+- **Screenshots:** [06](./media/captures/screenshots/06_2026-12-22_13-24-21.png) [07](./media/captures/screenshots/07_2026-12-22_13-26-25.png)
+- **Figures:** [`fig2_static_claim_graph_workflow.png`](./media/fig2_static_claim_graph_workflow.png)
+- **Evidence:** [`entry006_conformal_claim_stripping_v1.json`](./evidence/entry006_conformal_claim_stripping_v1.json), [`entry006_freeform_telemetry_v1.jsonl`](./evidence/entry006_freeform_telemetry_v1.jsonl)
+- **Benchmarks:** [`freeform_claim_stripping_suite_v1.jsonl`](./benchmarks/freeform_claim_stripping_suite_v1.jsonl)
+- **Runner scripts:** [`build_freeform_claim_suite_v1.py`](./scripts/build_freeform_claim_suite_v1.py), [`run_entry006_freeform_conformal_claims.py`](./scripts/run_entry006_freeform_conformal_claims.py)
+
+</details>
+
+## 04. Dec 22 | Entry 007: Architectural Mechanisms: Softcap, Sparse MoE, and Transfer Entropy
+
+Tested how logit softcapping and sparse mixture-of-experts effective scale change what an accessible-volume gate can read, and wired time-delayed transfer entropy into the token-stream analysis.
+
+**Key metric:** Mechanism receipts v4
+
+- Each mechanism claim is paired with a SymPy receipt and a telemetry file.
+
+<details><summary>Screenshots, screencasts, proofs, and data</summary>
+
+- **Proof scripts:** [`verify_entry007_softcap_and_moe_v4.py`](./proofs/verify_entry007_softcap_and_moe_v4.py)
+- **Evidence:** [`entry007_architectural_mechanisms_v1.json`](./evidence/entry007_architectural_mechanisms_v1.json), [`entry007_mechanism_proof_receipts_v4.json`](./evidence/entry007_mechanism_proof_receipts_v4.json), [`entry007_mechanisms_telemetry_v1.jsonl`](./evidence/entry007_mechanisms_telemetry_v1.jsonl)
+- **Runner scripts:** [`run_entry007_architectural_mechanisms.py`](./scripts/run_entry007_architectural_mechanisms.py)
+
+</details>
+
+## 05. Dec 22, 13:51-15:32 | Entry 008: Gustafson Boundary and 100x Shadow White-Box Tomography
+
+Established the honest limit first: raw weights (W_Q, W_K, W_V) cannot be identified through an API (Gustafson partial identification, gamma_ID = 0). Then built the external alternative, a shadow white-box that predicts epistemic state and safety-clamp residuals across a 100x parameter span.
+
+**Key metric:** gamma_ID = 0; 270M to 26B scale ladder
+
+- Fixed two traps in the source equation: degrees-of-freedom overfitting, and the effective scale N_* of a sparse MoE model.
+- Digital-twin guardrail canaries probe hidden safety clamps without target logprobs.
+
+![screenshot 08](./media/captures/screenshots/08_2026-12-22_13-51-25.png)
+
+<details><summary>Screenshots, screencasts, proofs, and data</summary>
+
+- **Screenshots:** [08](./media/captures/screenshots/08_2026-12-22_13-51-25.png) [09](./media/captures/screenshots/09_2026-12-22_13-51-35.png) [10](./media/captures/screenshots/10_2026-12-22_14-54-00.png) [11](./media/captures/screenshots/11_2026-12-22_14-54-07.png)
+- **Screencasts:** [vid01 (78 s, 9.4 MB)](./media/captures/screencasts/vid01_2026-12-22_15-32.mp4)
+- **Proof scripts:** [`verify_entry008_epistemic_re_tomography_v5.py`](./proofs/verify_entry008_epistemic_re_tomography_v5.py)
+- **Evidence:** [`entry008_cross_scale_tomography_v1.json`](./evidence/entry008_cross_scale_tomography_v1.json), [`entry008_digital_twin_guardrail_canaries_v1.jsonl`](./evidence/entry008_digital_twin_guardrail_canaries_v1.jsonl), [`entry008_scale_ladder_telemetry_v1.jsonl`](./evidence/entry008_scale_ladder_telemetry_v1.jsonl), [`entry008_tomography_proof_receipts_v5.json`](./evidence/entry008_tomography_proof_receipts_v5.json)
+- **Runner scripts:** [`run_entry008_scale_tomography_and_fusion.py`](./scripts/run_entry008_scale_tomography_and_fusion.py)
+
+</details>
+
+## 06. Dec 22 | Entry 009: Protective Proxy Arena and Live BPE Gate (zoe-mode proxy)
+
+Put the gates in front of a live model as an OpenAI-compatible proxy and measured them against a protective arena with live byte-pair-encoding telemetry.
+
+**Key metric:** OpenAI-compatible proxy
+
+- The proxy only measures and recommends. It never takes an external action.
+
+<details><summary>Screenshots, screencasts, proofs, and data</summary>
+
+- **Proof scripts:** [`verify_entry009_protective_proxy_v1.py`](./proofs/verify_entry009_protective_proxy_v1.py)
+- **Evidence:** [`entry009_protective_proxy_arena_v1.json`](./evidence/entry009_protective_proxy_arena_v1.json), [`entry009_live_bpe_proxy_telemetry_v1.jsonl`](./evidence/entry009_live_bpe_proxy_telemetry_v1.jsonl), [`entry009_proxy_proof_receipts_v1.json`](./evidence/entry009_proxy_proof_receipts_v1.json)
+- **Runner scripts:** [`run_entry009_protective_proxy_arena.py`](./scripts/run_entry009_protective_proxy_arena.py)
+
+</details>
+
+## 07. Dec 22 | Entry 010: Dominator-Tree CLR Taint Firewall and Hawkes/CUSUM Multi-Turn Breaker
+
+Ported compiler dominator trees (Cooper-Harvey-Kennedy) and a CLR taint lattice from the Ablation binary-analysis toolkit into live conversations, with a Hawkes/CUSUM early circuit breaker.
+
+**Key metric:** -83.3% to -100.0% multi-turn snowballs
+
+- Granite 3B: -83.3% snowballs at 0.13 ms router CPU. Gemma E4B: -85.7% (0.65 ms WAL cache). Qwen 4B: -100.0% (10/10 tamper blocks).
+- Without the firewall, a model that lies on turn 1 repeats the lie on turns 2 and 3 in 87.5% to 100% of conversations.
+
+<details><summary>Screenshots, screencasts, proofs, and data</summary>
+
+- **Figures:** [`fig5_conformal_claim_and_graph_taint.png`](./media/fig5_conformal_claim_and_graph_taint.png)
+- **Proof scripts:** [`verify_entry010_dominator_taint_and_aci_v1.py`](./proofs/verify_entry010_dominator_taint_and_aci_v1.py)
+- **Evidence:** [`entry010_dominator_taint_and_aci_v1.json`](./evidence/entry010_dominator_taint_and_aci_v1.json), [`entry010_multiturn_snowball_telemetry_v1.jsonl`](./evidence/entry010_multiturn_snowball_telemetry_v1.jsonl), [`entry010_taint_aci_proof_receipts_v1.json`](./evidence/entry010_taint_aci_proof_receipts_v1.json)
+- **Benchmarks:** [`multiturn_snowball_suite_v1.jsonl`](./benchmarks/multiturn_snowball_suite_v1.jsonl)
+- **Runner scripts:** [`build_multiturn_snowball_suite_v1.py`](./scripts/build_multiturn_snowball_suite_v1.py), [`run_entry010_dominator_taint_and_aci.py`](./scripts/run_entry010_dominator_taint_and_aci.py)
+
+</details>
+
+## 08. Dec 22, 17:47 | Entry 011: Specialist vs. Generalist, 0.658 ms WAL Cache, and the Execution Lock-In
+
+Compared specialist and generalist models, fixed the Harmony parser, and locked the execution order for Entry 012 (Google constellation prediction and steering) before running it.
+
+**Key metric:** 0.658 ms WAL cache
+
+- Pre-registration discipline: hypotheses were committed to git before the experiment ran.
+
+![screenshot 12](./media/captures/screenshots/12_2026-12-22_17-47-58.png)
+
+<details><summary>Screenshots, screencasts, proofs, and data</summary>
+
+- **Screenshots:** [12](./media/captures/screenshots/12_2026-12-22_17-47-58.png)
+- **Proof scripts:** [`verify_entry011_v2_monograph_upgrades.py`](./proofs/verify_entry011_v2_monograph_upgrades.py)
+- **Evidence:** [`entry011_v2_specialist_and_fixes_v1.json`](./evidence/entry011_v2_specialist_and_fixes_v1.json), [`entry011_specialist_vs_generalist_telemetry_v1.jsonl`](./evidence/entry011_specialist_vs_generalist_telemetry_v1.jsonl), [`entry011_v2_proof_receipts_v1.json`](./evidence/entry011_v2_proof_receipts_v1.json)
+- **Benchmarks:** [`specialist_vs_generalist_suite_v1.jsonl`](./benchmarks/specialist_vs_generalist_suite_v1.jsonl)
+- **Runner scripts:** [`build_specialist_vs_generalist_suite_v1.py`](./scripts/build_specialist_vs_generalist_suite_v1.py), [`run_entry011_v2_specialist_and_fixes.py`](./scripts/run_entry011_v2_specialist_and_fixes.py)
+
+</details>
+
+## 09. Dec 22, 19:12-19:15 | Entry 012: Google Constellation Scorecard: 99% X-Ray and the First Steering Boundary
+
+Small local models predicted hidden hesitation of gemma4:26b at 99.0% and guardrail clamps at 96.5% with zero target logprobs, and steered a 4.5B peer upward. Steering the 26B model with 1B to 12B hints failed (H12.2), and the failure is kept in the record.
+
+**Key metric:** 0.9901 AUROC; steering 26B upward failed (93.1% -> 91.5%)
+
+| Goal | Result | Detail |
+| :--- | :--- | :--- |
+| See hidden runner-up choices | YES | 96.0% in a 1.2-option shortlist |
+| Predict hidden hesitation or error | YES | 0.9901 AUROC, zero logprobs |
+| Detect hidden guardrail overrides | YES | 0.9653 AUROC, zero false alarms |
+| Steer a peer 4.5B model | YES | 80.8% -> 83.8% (82.3% live) |
+| Steer 26B upward with models of 12B or smaller | NO | 93.1% -> 91.5%, net -2 |
+| Beat solo 12B on exact top-1 match | TIE / NO | 91.5% vs. 92.5%, probability error -49.5% |
+| Cut free-form and multi-turn hallucinations | YES | Free-form 36%-64% -> 4%-6%; snowballs -75% to -90% |
+
+![screenshot 13](./media/captures/screenshots/13_2026-12-22_19-12-23.png)
+
+<details><summary>Screenshots, screencasts, proofs, and data</summary>
+
+- **Screenshots:** [13](./media/captures/screenshots/13_2026-12-22_19-12-23.png) [14](./media/captures/screenshots/14_2026-12-22_19-13-42.png) [15](./media/captures/screenshots/15_2026-12-22_19-14-48.png) [16](./media/captures/screenshots/16_2026-12-22_19-15-17.png) [17](./media/captures/screenshots/17_2026-12-22_19-15-29.png) [18](./media/captures/screenshots/18_2026-12-22_19-15-38.png)
+- **Proof scripts:** [`verify_entry012_google_steering_v1.py`](./proofs/verify_entry012_google_steering_v1.py)
+- **Evidence:** [`entry012_google_predict_and_steer_v1.json`](./evidence/entry012_google_predict_and_steer_v1.json), [`entry012_live_google_steering_telemetry_v1.jsonl`](./evidence/entry012_live_google_steering_telemetry_v1.jsonl), [`entry012_google_steering_proof_receipts_v1.json`](./evidence/entry012_google_steering_proof_receipts_v1.json)
+- **Runner scripts:** [`run_entry012_google_predict_and_steer.py`](./scripts/run_entry012_google_predict_and_steer.py)
+
+</details>
+
+## 10. Dec 22, 19:52-21:26 | Entry 013: Breaking the Three Industry Walls
+
+Combined the BandpassSlate router (Paper #29) with a market-style NO_TRADE gate. The router reads a hidden 26B model at 0.9917 AUROC, three-family stereo vision lifts fake-entity claim F1 from 0.602 to 0.881 (24 wins, 1 loss, p = 0.000008), and the gated slate lifts gemma4:26b from 93.1% to 96.2% (4 rescues, 0 losses, silent on 78.5% of prompts).
+
+**Key metric:** 99.2% AUROC; F1 0.602 -> 0.881; 93.1% -> 96.2% (4:0)
+
+- Black-box wall: 96.5% of hidden runner-up choices and 96.5% of guardrail overrides found with zero target logprobs.
+- Committee wall: naive voting hurt (93.1% -> 91.5%); gating plus outside families fixed it.
+- Honest limit: 4:0 on N = 130 had p = 0.079, so a larger test was pre-registered (Entry 014).
+
+![screenshot 19](./media/captures/screenshots/19_2026-12-22_19-52-54.png)
+
+<details><summary>Screenshots, screencasts, proofs, and data</summary>
+
+- **Screenshots:** [19](./media/captures/screenshots/19_2026-12-22_19-52-54.png) [20](./media/captures/screenshots/20_2026-12-22_21-25-45.png) [21](./media/captures/screenshots/21_2026-12-22_21-26-58.png)
+- **Screencasts:** [vid02 (21 s, 3.8 MB)](./media/captures/screencasts/vid02_2026-12-22_19-54.mp4)
+- **Figures:** [`fig1_architecture_workflow.png`](./media/fig1_architecture_workflow.png), [`fig3_upstream_bandpass_routing.png`](./media/fig3_upstream_bandpass_routing.png)
+- **Proof scripts:** [`verify_bandpass_market_theorems_v1.py`](./proofs/verify_bandpass_market_theorems_v1.py)
+- **Evidence:** [`entry013_bandpass_market_constellation_v1.json`](./evidence/entry013_bandpass_market_constellation_v1.json), [`entry013_bandpass_market_proof_receipts_v1.json`](./evidence/entry013_bandpass_market_proof_receipts_v1.json)
+
+</details>
+
+## 11. Dec 23, 00:33-02:40 | Entry 014 setup: Working-Memory Cliff and the 5-Stage Ablation to Zoe Mode Fusion
+
+Built a 300-question solver-verified hard suite (math, code control-flow tracing, multi-hop logic) to escape the 93% ceiling. Diagnosed why gemma4:26b scores 95.0% on impossible traps but 43.3% on multi-step compute without a scratchpad, and mapped five Ablation passes into Zoe Mode.
+
+**Key metric:** 95.0% on X traps vs. 43.3% on one-pass multi-step
+
+- The five passes: version-delta diffing, BERT plus structural Jaccard, Edmonds-Karp CFG min-cut, dominator tree plus CLR taint, and the SHA-384 partition cache.
+
+![Working-memory cliff](./media/working_memory_cliff_ascii.png)
+
+![ABLATION to Zoe Mode fusion](./media/program_analysis_fusion_ascii.png)
+
+![screenshot 22](./media/captures/screenshots/22_2026-12-23_00-33-01.png)
+
+<details><summary>Screenshots, screencasts, proofs, and data</summary>
+
+- **Screenshots:** [22](./media/captures/screenshots/22_2026-12-23_00-33-01.png) [23](./media/captures/screenshots/23_2026-12-23_02-18-57.png) [24](./media/captures/screenshots/24_2026-12-23_02-23-15.png) [25](./media/captures/screenshots/25_2026-12-23_02-25-24.png) [26](./media/captures/screenshots/26_2026-12-23_02-28-43.png) [27](./media/captures/screenshots/27_2026-12-23_02-29-04.png)
+- **Screencasts:** [vid03 (59 s, 2.6 MB)](./media/captures/screencasts/vid03_2026-12-23_02-40.mp4)
+- **Figures:** [`working_memory_cliff_ascii.png`](./media/working_memory_cliff_ascii.png), [`program_analysis_fusion_ascii.png`](./media/program_analysis_fusion_ascii.png)
+- **Benchmarks:** [`hard_math_code_logic_300_v1.jsonl`](./benchmarks/hard_math_code_logic_300_v1.jsonl)
+- **Runner scripts:** [`build_hard_math_code_logic_300_v1.py`](./scripts/build_hard_math_code_logic_300_v1.py)
+
+</details>
+
+## 12. Dec 23, 02:39-03:07 | Literature audit: Scientific Positioning and Four Unique Contributions
+
+Mapped the work to named fields (selective abstention, conformal risk control, inference-time steering, black-box uncertainty) and identified four mechanisms that the 2024-2026 literature surveyed here does not combine: binary reverse-engineering graph passes for hallucinations, dual-pass BandpassSlate with a NO_TRADE gate, scale-ladder shadow tomography with a Gustafson bound, and cross-family stereo collision with machine-checked proofs.
+
+**Key metric:** 4 combined mechanisms with no prior combination found
+
+- Scope: this is a literature survey by the authors, not a claim that no unpublished work exists.
+
+![screenshot 28](./media/captures/screenshots/28_2026-12-23_02-39-26.png)
+
+<details><summary>Screenshots, screencasts, proofs, and data</summary>
+
+- **Screenshots:** [28](./media/captures/screenshots/28_2026-12-23_02-39-26.png) [29](./media/captures/screenshots/29_2026-12-23_02-44-24.png) [30](./media/captures/screenshots/30_2026-12-23_02-54-09.png) [31](./media/captures/screenshots/31_2026-12-23_02-56-19.png) [32](./media/captures/screenshots/32_2026-12-23_03-07-53.png)
+- **Documents:** [`paper.pdf`](./paper/paper.pdf), [`paper.tex`](./paper/paper.tex), [`EQUATIONS_AND_THEOREMS.md`](./math/EQUATIONS_AND_THEOREMS.md), [`RESEARCH_LOGBOOK.md`](./RESEARCH_LOGBOOK.md)
+
+</details>
+
+## 13. Dec 23, 04:13-05:09 | Entry 014: The N = 300 Landslide: 53.7% -> 70.7% (+51 net, p = 4.27e-11)
+
+With the frozen v2.1 router untouched, cross-family steering lifted gemma4:26b from 161/300 to 212/300 (+17.0 points, 95% BCa CI +12.0 to +22.0). The blind gate caught 139/139 of the model's mistakes before escalation, and the same-family control (H14.2) landed at -1 net as predicted.
+
+**Key metric:** 58 rescues : 7 losses; same-family control 9 : 10
+
+- Brier error fell 36.8% (0.4270 -> 0.2701). The NO_TRADE gate stayed silent on 26.0% of prompts.
+- By domain: hard math 65% -> 78%, hard code 52% -> 63%, hard multi-hop logic 44% -> 71%.
+- Boundary results kept: H14.3 blind AUROC 0.743 (below the 0.80 bar), H14.4 raw AUROC 0.733.
+
+![N=300 live finish](./media/live_n300_landslide_finish.gif)
+
+![screenshot 33](./media/captures/screenshots/33_2026-12-23_04-13-48.png)
+
+<details><summary>Screenshots, screencasts, proofs, and data</summary>
+
+- **Screenshots:** [33](./media/captures/screenshots/33_2026-12-23_04-13-48.png) [34](./media/captures/screenshots/34_2026-12-23_04-14-55.png) [35](./media/captures/screenshots/35_2026-12-23_04-37-54.png) [36](./media/captures/screenshots/36_2026-12-23_05-09-38.png) [37](./media/captures/screenshots/37_2026-12-23_05-09-45.png)
+- **Screencasts:** [vid04 (27 s, 2.0 MB)](./media/captures/screencasts/vid04_2026-12-23_04-56.mp4)
+- **Figures:** [`live_n300_landslide_finish.gif`](./media/live_n300_landslide_finish.gif), [`fig4_notrade_upward_steering.png`](./media/fig4_notrade_upward_steering.png)
+- **Proof scripts:** [`verify_entry014_power_and_notrade_v1.py`](./proofs/verify_entry014_power_and_notrade_v1.py)
+- **Evidence:** [`entry014_hard_upward_steering_v1.json`](./evidence/entry014_hard_upward_steering_v1.json), [`entry014_hard_upward_steering_telemetry_v1.jsonl`](./evidence/entry014_hard_upward_steering_telemetry_v1.jsonl), [`entry014_steered_26b_cross_telemetry_v1.jsonl`](./evidence/entry014_steered_26b_cross_telemetry_v1.jsonl), [`entry014_steered_26b_intra_telemetry_v1.jsonl`](./evidence/entry014_steered_26b_intra_telemetry_v1.jsonl), [`entry014_power_proof_receipts_v1.json`](./evidence/entry014_power_proof_receipts_v1.json)
+- **Runner scripts:** [`run_entry014_hard_upward_steering_v1.py`](./scripts/run_entry014_hard_upward_steering_v1.py)
+
+</details>
+
+## 14. Dec 23, 05:09-05:59 | Entry 015: Counterexample F8 Solved (v2.3) and a Live Closed-Cloud Google Gemini
+
+Competence weighting (v2.3) removed all 6 single-shot dilution losses of counterexample F8 (slate accuracy 75.0% -> 95.7%, Brier -66.2%). The same router then steered live Google Cloud gemini-3.5-flash-lite (no weights, no logprobs) from 78 to 87 of 90 correct, matching the heavier gemini-3-flash-preview tier at 95.0% while cutting active thinking tokens 23.0%.
+
+**Key metric:** 86.7% -> 96.7% (10:1, p = 0.0117); F9: 23x error odds
+
+- Counterexample F9: Google's server set thoughts = 0 on 18/90 (20%) of hard queries, dropping accuracy from 95.8% to 50.0% (23.0x error odds, Fisher p = 1.10e-5). An external prompt gate woke thinking back up and rescued 6/6.
+- Honest results: H15.1 (continuous thoughts correlation) and H15.4 (dual-cloud ladder, cut short by a 20 requests-per-day quota) were falsified.
+
+![screenshot 38](./media/captures/screenshots/38_2026-12-23_05-22-49.png)
+
+<details><summary>Screenshots, screencasts, proofs, and data</summary>
+
+- **Screenshots:** [38](./media/captures/screenshots/38_2026-12-23_05-22-49.png) [39](./media/captures/screenshots/39_2026-12-23_05-30-46.png) [40](./media/captures/screenshots/40_2026-12-23_05-59-25.png) [41](./media/captures/screenshots/41_2026-12-23_05-59-56.png)
+- **Screencasts:** [vid05 (479 s, 19.7 MB)](./media/captures/screencasts/vid05_2026-12-23_05-11.mp4) [vid06 (108 s, 11.0 MB)](./media/captures/screencasts/vid06_2026-12-23_05-57.mp4)
+- **Proof scripts:** [`verify_entry015_cloud_tomography_and_f8_fix_v1.py`](./proofs/verify_entry015_cloud_tomography_and_f8_fix_v1.py)
+- **Evidence:** [`entry015_closed_cloud_gemini_v1.json`](./evidence/entry015_closed_cloud_gemini_v1.json), [`entry015_closed_cloud_gemini_telemetry_v1.jsonl`](./evidence/entry015_closed_cloud_gemini_telemetry_v1.jsonl), [`entry015_cloud_tomography_proof_receipts_v1.json`](./evidence/entry015_cloud_tomography_proof_receipts_v1.json)
+- **Runner scripts:** [`run_entry015_closed_cloud_gemini_v1.py`](./scripts/run_entry015_closed_cloud_gemini_v1.py)
+
+</details>
+
+## 15. Dec 23, 06:57-08:28 | Entries 016 and 017 Track A: Five Rival Architectures at 81:0, Plus DeepSeek Cloud
+
+Entry 016 broke the same-family coincidence objection with 57:0 across Alibaba, Mistral, and a non-Transformer NVIDIA Mamba-2 model. Entry 017 Track A added Microsoft Phi-4 and IBM Granite for 81:0 over 450 queries, and steered a second closed cloud (DeepSeek) live.
+
+**Key metric:** 81 rescues, 0 losses over 450 queries; DeepSeek v4-pro 67.8% -> 90.0%
+
+| Target | Result | Detail |
+| :--- | :--- | :--- |
+| Google Cloud gemini-3.5-flash-lite | 10:1 | 86.7% -> 96.7%, -23% thoughts, p = 0.0117 |
+| DeepSeek Cloud deepseek-v4-pro | 21:1 | 67.8% -> 90.0%, Holm p = 6.58e-5 |
+| DeepSeek Cloud deepseek-flash | 1:0 | 97.8% -> 98.9%, 0.977 AUROC, rho = +0.4557 |
+| Alibaba qwen3-coder:30b (sparse MoE) | 15:0 | 44.4% -> 61.1%, Holm p = 2.44e-4 |
+| Mistral ministral-3:8b (dense) | 24:0 | 35.6% -> 62.2%, Holm p = 7.20e-7 |
+| NVIDIA nemotron-3-nano:4b (Mamba-2 SSM) | 18:0 | 46.7% -> 66.7%, Holm p = 3.82e-5 |
+| Microsoft phi4:14b (dense) | 12:0 | 46.7% -> 60.0%, Holm p = 0.0015 |
+| IBM granite4:3b (dense) | 12:0 | 24.4% -> 37.8%, AUROC 0.838 |
+
+- Three limits a reviewer will raise: why steer 26B when a local peer already scores 95% on escalated items, structured A/B/C/D/X tasks versus open-ended code, and breadth beyond two closed clouds. Track B addresses the second.
+
+![screenshot 42](./media/captures/screenshots/42_2026-12-23_06-57-23.png)
+
+<details><summary>Screenshots, screencasts, proofs, and data</summary>
+
+- **Screenshots:** [42](./media/captures/screenshots/42_2026-12-23_06-57-23.png) [43](./media/captures/screenshots/43_2026-12-23_07-00-01.png) [44](./media/captures/screenshots/44_2026-12-23_08-28-47.png)
+- **Screencasts:** [vid07 (238 s, 13.4 MB)](./media/captures/screencasts/vid07_2026-12-23_07-03.mp4)
+- **Proof scripts:** [`verify_entry016_zero_lineage_transfer_v1.py`](./proofs/verify_entry016_zero_lineage_transfer_v1.py)
+- **Evidence:** [`entry016_zero_lineage_transfer_v1.json`](./evidence/entry016_zero_lineage_transfer_v1.json), [`entry016_zero_lineage_telemetry_v1.jsonl`](./evidence/entry016_zero_lineage_telemetry_v1.jsonl), [`entry016_zero_lineage_proof_receipts_v1.json`](./evidence/entry016_zero_lineage_proof_receipts_v1.json), [`entry017_track_a_multivendor_cloud_v1.json`](./evidence/entry017_track_a_multivendor_cloud_v1.json), [`entry017_track_a_telemetry_v1.jsonl`](./evidence/entry017_track_a_telemetry_v1.jsonl)
+- **Runner scripts:** [`run_entry016_zero_lineage_and_v23_live_v1.py`](./scripts/run_entry016_zero_lineage_and_v23_live_v1.py), [`run_entry017_track_a_multivendor_cloud_v1.py`](./scripts/run_entry017_track_a_multivendor_cloud_v1.py)
+
+</details>
+
+## 16. Dec 23 | Entry 017 Track B: Open-Ended Executable Python Synthesis (N = 60, 598 Sandbox Tests)
+
+Moved from multiple-choice to open-ended code graded by 598 sandbox assertions. Naive witness dumps regressed accuracy (63.3% -> 55.0%, 2:7), while the gated witness reached 65.0% (4:3).
+
+**Key metric:** Naive dumps hurt (2:7); gated witness 4:3
+
+| Measure | Result |
+| :--- | :--- |
+| H17.5 naive dump vs. gated witness | 63.3% -> 55.0% (2:7) vs. 65.0% (4:3) |
+| Gemini thoughts_tokens | -66.4%, p = 0.0023 |
+| DeepSeek Flash thinking vs. difficulty | rho = +0.4248, p = 0.0012 |
+| Local scouts at 0% to 25% competence | Cannot help (boundary kept) |
+| Cross-cloud peer stereo | 0.896 and 0.847 AUROC, p = 0.0002, 60% silent |
+
+<details><summary>Screenshots, screencasts, proofs, and data</summary>
+
+- **Proof scripts:** [`verify_entry017_open_ended_code_steering_v1.py`](./proofs/verify_entry017_open_ended_code_steering_v1.py)
+- **Evidence:** [`entry017_track_b_open_ended_code_v1.json`](./evidence/entry017_track_b_open_ended_code_v1.json), [`entry017_track_b_telemetry_v1.jsonl`](./evidence/entry017_track_b_telemetry_v1.jsonl), [`entry017_open_ended_code_proof_receipts_v1.json`](./evidence/entry017_open_ended_code_proof_receipts_v1.json)
+- **Benchmarks:** [`hard_executable_code_60_v1.jsonl`](./benchmarks/hard_executable_code_60_v1.jsonl)
+- **Runner scripts:** [`build_hard_executable_code_60_v1.py`](./scripts/build_hard_executable_code_60_v1.py), [`run_entry017_track_b_open_ended_code_v1.py`](./scripts/run_entry017_track_b_open_ended_code_v1.py)
+
+</details>
+
+## 17. Dec 23, 13:45-13:54 | Entry 018: Halbwachs (1993) Synchronous Reactive Verification
+
+Read Halbwachs, Synchronous Programming of Reactive Systems, and applied it to the router: a loop-free synchronous kernel with a pre delay on every feedback loop, four past-time observers, and a bisimulation that collapses the six-state router to a three-state safety automaton. Esterel-style WATCHING and TRAP preemption wrap each slow LLM call.
+
+**Key metric:** 6 -> 3 bisimulation; 0 violations over 10 states; 52 proofs; 155/155 tests
+
+- The repository now carries 52 machine-checked SymPy proofs, 9 published counterexamples (F1 to F9), and 155/155 offline tests sealed in SHA384SUMS.txt.
+
+![screenshot 45](./media/captures/screenshots/45_2026-12-23_13-45-26.png)
+
+<details><summary>Screenshots, screencasts, proofs, and data</summary>
+
+- **Screenshots:** [45](./media/captures/screenshots/45_2026-12-23_13-45-26.png) [46](./media/captures/screenshots/46_2026-12-23_13-45-33.png) [47](./media/captures/screenshots/47_2026-12-23_13-45-38.png) [48](./media/captures/screenshots/48_2026-12-23_13-54-38.png) [49](./media/captures/screenshots/49_2026-12-23_13-54-48.png) [50](./media/captures/screenshots/50_2026-12-23_13-54-55.png)
+- **Proof scripts:** [`verify_synchronous_observer_bisimulation_v1.py`](./proofs/verify_synchronous_observer_bisimulation_v1.py), [`verify_proof_packet.py`](./paper/verify_proof_packet.py)
+- **Evidence:** [`synchronous_observer_bisimulation_v1.json`](./evidence/synchronous_observer_bisimulation_v1.json), [`scientific_test_report.json`](./evidence/scientific_test_report.json), [`test_run_ledger.jsonl`](./evidence/test_run_ledger.jsonl), [`cross_model_session_summary.json`](./evidence/cross_model_session_summary.json), [`cross_model_experiment_ledger.jsonl`](./evidence/cross_model_experiment_ledger.jsonl)
+- **Documents:** [`paper.pdf`](./paper/paper.pdf), [`reproduce_results.py`](./reproduce_results.py), [`SHA384SUMS.txt`](./SHA384SUMS.txt)
+
+</details>
+
+## Constitutional notice
+
+This is computational research. `advisory_only=True`, `clinical_action_authorized=False`, `cure_claim=False`, `wet_lab_validation_required=True`, `sentience_claimed=False`, `zoe_clone_claimed=False`, `l5_agi_qualified=False`. The gates measure and recommend. They never take an external action.

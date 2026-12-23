@@ -74,3 +74,10 @@ PY
 | `media/captures/screencasts/` | 7 full-length MP4 screencasts (`vidNN_YYYY-MM-DD_HH-MM.mp4`, H.264, re-encoded for size only) plus 7 poster PNGs (`vidNN_poster.png`) |
 | `media/captures/README.md` | Captioned gallery linking every file to its Entry and Storyboard stop |
 
+## 5. Timeline and Link Validator
+
+| Path | Contents |
+| :--- | :--- |
+| `TIMELINE.md` | 17 chronological milestones (Entries 001 to 018), each linking its screenshots, screencasts, proofs, evidence, benchmarks, and runner scripts |
+| `scripts/validate_timeline_links.py` | Checks that every relative link in `TIMELINE.md` resolves and that all 50 screenshots, 7 screencasts, 14 proof scripts, and 6 benchmarks are linked |
+
