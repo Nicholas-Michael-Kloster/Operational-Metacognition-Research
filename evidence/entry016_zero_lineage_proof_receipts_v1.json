@@ -1,0 +1,31 @@
+{
+  "entry": "Entry 016",
+  "constitutional": {
+    "axiom": "measurement != evidence != belief update != action",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0,
+    "tokens_used": 0
+  },
+  "theorems": [
+    {
+      "theorem": "P16.1_zero_lineage_notrade_enrichment_independence",
+      "factorization_residual": "0",
+      "enrichment_derivative_residual": "0",
+      "verified": true
+    },
+    {
+      "theorem": "P16.2_v23_vs_v21_false_hint_collateral_reduction",
+      "reduction_formula": "(-eps1 + eps2)*(w1 - 1/2)",
+      "symbolic_residual": "0",
+      "verified": true
+    }
+  ],
+  "all_zero_residual_verified": true,
+  "receipt_sha384": "8d4d5d60e4190d3ceac05f62bfc0d3fa0f36766a423d40492bb07fee20d827ff0858941029bcd0389f45903bcd33c3b5"
+}
