@@ -2,12 +2,12 @@
 
 **Nicholas Michael Kloster becomes the first person to black-box steer Google's closed-source proprietary AI using the reverse-engineering tool he built (Ablation), fixing 81 mistakes across five rival AIs in the process.**
 
-Technical summary: compiled-binary reverse-engineering passes from `ABLATION` (dominator trees, min-cut, taint tracking) were ported into live LLM reliability, and combined with a conformal `NO_TRADE` routing gate. A local router with no access to target weights or logprobs steered live Google Cloud `gemini-3.5-flash-lite` from `78` to `87` of `90` correct while exposing a hidden server-side thinking switch (`23x` error spike), and the same gate transferred as `81:0` (81 rescues, 0 losses) across five rival local architectures, including a non-Transformer Mamba-2 state-space model. The archive covers `16` open-weight models from `9` vendors and `4` closed-cloud endpoints, `52` machine-checked SymPy proofs, `155/155` offline tests, and a `SHA384SUMS.txt` manifest. Every hypothesis was git-locked before its experiment ran, and every failed arm stays in the record.
+Technical summary: compiled-binary reverse-engineering passes from `ABLATION` (dominator trees, min-cut, taint tracking) were ported into live LLM reliability, and combined with a conformal `NO_TRADE` routing gate. A local router with no access to target weights or logprobs steered live Google Cloud `gemini-3.5-flash-lite` from `78` to `87` of `90` correct while exposing a hidden server-side thinking switch (`23x` error spike), and the same gate transferred as `81:0` (81 rescues, 0 losses) across five rival local architectures, including a non-Transformer Mamba-2 state-space model. The archive covers `16` open-weight models from `9` vendors and `4` closed-cloud endpoints, `52` machine-checked SymPy proofs, `180/180` offline tests, and a `SHA384SUMS.txt` manifest. Every hypothesis was git-locked before its experiment ran, and every failed arm stays in the record.
 
 The library, `zoe-mode` (`v2.5.0`), is a Python package, CLI, and OpenAI-compatible proxy that detects when a language model is unsure and lets it answer, abstain, route to another model, or take an advisory hint, all at inference time without touching its weights.
 
 > **Start Here (Visual Walkthrough & Forensic Reproduction Kit):**
-> - **[`TIMELINE.md`](./TIMELINE.md):** Chronological timeline of all 17 milestones (Entries 001 to 018) with links to every screenshot, screencast, proof, dataset, and runner script.
+> - **[`TIMELINE.md`](./TIMELINE.md):** Chronological timeline of all 18 milestones (Entries 001 to 018 plus Caustic v1.0) with links to every screenshot, screencast, proof, dataset, and runner script.
 > - **[`media/captures/README.md`](./media/captures/README.md):** The raw session record: `50` verbatim screenshots and `7` full-length screencasts (MP4), in chronological order.
 > - **[`STORYBOARD.md`](./STORYBOARD.md):** 10-stop visual walkthrough with animated math GIFs, live terminal recordings, ASCII breakdowns, and every plot twist (`F8`, `F9`, `81:0` local, dual closed clouds, open-ended Python synthesis, and Halbwachs reactive verification).
 > - **[`REPRODUCE.md`](./REPRODUCE.md):** Vulnerability-report-style reproduction playbook with a copy-pasteable prompt for independent AI coding agents.
@@ -26,6 +26,7 @@ The gates only measure and recommend. They never take an external action on thei
 - [Major empirical discoveries](#major-empirical-discoveries--verified-findings)
 - [What it does](#what-it-does)
 - [Quickstart](#quickstart)
+- [Caustic optical bench](#caustic-native-optical-bench-caustic)
 - [Key results](#key-results)
 - [What did not work](#what-did-not-work)
 - [Limitations](#limitations)
@@ -143,6 +144,33 @@ zoe-mode bench \
   --top-logprobs 16
 ```
 
+## Caustic: native optical bench (`caustic`)
+
+`caustic` turns this research into software. Every pink stochastic signal (scout tokens, top-k logprobs, router decisions, Halbwachs transitions, target tokens) streams live into a hash-chained blue log while the model is still running, instead of reaching you as a parsed summary afterwards.
+
+![Caustic three-column window during a live F9 wake-up run](./media/caustic/caustic_three_column_f9_wakeup.png)
+
+| Column | Contents |
+| :--- | :--- |
+| Blue (left) | Deterministic log of every event, search and phase filter, `Chart` toggle for the Cairo refraction/caustic plot and the Halbwachs `6 -> 3` automaton, per-event JSON and SHA-384 receipt |
+| Black (center) | Live console: scouts, router gate, Halbwachs step, baseline vs steered target, sealed receipt; prompt box with Baseline, F9 Guard, and Proprioception (pre) switches; `Run` and `Cancel` |
+| Pink (right) | Raw stochastic stream (tokens, distributions), Model Rack (local Ollama, cloud, curated families, Hugging Face search and download), Gateway and Replay |
+
+Clicking a row in one column selects the matching moment in the other two and redraws both canvases at that point in the run. Proprioception is a deterministic readout of the previous sealed turn (`A_tau`, `Phi_4`, `VPIN`, `D_K`, Halbwachs state) appended to the target prompt; a turn never reads its own output (`pre` delay).
+
+```bash
+export PYTHONPATH=$PWD/src          # or: pip install -e .  (adds the `caustic` command)
+python3 -m caustic.cli doctor       # environment, models, GTK3, Halbwachs kernel
+python3 -m caustic.cli demo         # 5 verified offline replay demos, SHA-384 chain check
+python3 -m caustic.cli gui          # three-column GTK3 workbench (needs PyGObject, GTK 3, PyCairo)
+python3 -m caustic.cli gui --self-test   # end-to-end window check, exits 0
+python3 -m caustic.cli steer "<prompt>" --target ollama/gemma4:26b --scouts ollama/qwen3-coder:30b,ollama/gpt-oss:20b --compare --proprioception --stream
+python3 -m caustic.cli models list|search <query>|pull <ollama/tag | hf/org/repo>
+python3 -m caustic.cli gateway --port 8790   # OpenAI-compatible, loopback only
+```
+
+Sessions are written to `~/.local/share/caustic/sessions/<id>/events.jsonl` and downloaded models to `~/.local/share/caustic/models`, both outside this repository. Limits: the pink stream shows what each provider exposes. Ollama streams tokens and top-k logprobs natively, OpenAI-compatible endpoints stream tokens, and Gemini, Gemini CLI, Anthropic, and replay demos deliver word-level chunks after the response completes. Caustic reads output-side signals only and does not read hidden activations.
+
 ## Key results
 
 All numbers come from pre-registered experiments ("Entries") and are backed by JSON receipts in [`evidence/`](evidence/). Accuracy pairs read *unsteered -> steered* on the same items. "Rescued / lost" counts items the gate fixed versus items it broke.
@@ -238,8 +266,9 @@ Re-running the live experiments needs a local Ollama server and the listed model
 ## Repository layout
 
 ```text
-src/zoe_mode/     Library, CLI, proxy, code steering, and synchronous observer kernel
-tests/            Unit, socket, and proof-check tests (26 suites)
+src/zoe_mode/     Library, CLI, proxy, code steering, synchronous observer kernel, providers, streaming steerer
+src/caustic/      Optical bench: GTK3 window, Cairo canvases, event ledger, model rack, gateway, CLI
+tests/            Unit, socket, and proof-check tests (28 suites)
 benchmarks/       JSONL benchmark suites (multiple choice, free-form, multi-turn, 598-test code)
 scripts/          Benchmark builders and experiment runners, one per entry
 evidence/         Sealed JSON receipts and raw logprob/code telemetry
@@ -250,6 +279,7 @@ report/           Archived v1/v2 synthesis LaTeX sources and PDFs
 RESEARCH_LOGBOOK.md   Pre-registered hypotheses and results for every entry
 REPRODUCE.md          Forensic reproduction steps and agent prompt
 TIMELINE.md           Chronological milestone timeline linking all evidence
+media/caustic/       Caustic window screenshot
 media/captures/      50 verbatim screenshots and 7 screencasts (MP4) of the sessions
 STORYBOARD.md         10-stop visual walkthrough with GIFs and ASCII boards
 SHA384SUMS.txt        Hash manifest for every tracked file

@@ -327,3 +327,37 @@ __all__ = [
     "grade_code_solution",
     "static_ast_safety_check",
 ]
+
+from .providers import (
+    DEMO_PRESETS,
+    auto_detect_environment,
+    estimate_model_scale_b,
+    estimate_prior_brier,
+    list_ollama_models,
+    parse_model_spec,
+    query_model,
+    select_diverse_scouts,
+    stream_query_model,
+)
+from .steer import (
+    BlackBoxSteerer,
+    detect_prompt_mode,
+    extract_mcq_letter,
+    format_proprioception_banner,
+)
+
+__all__ += [
+    "DEMO_PRESETS",
+    "auto_detect_environment",
+    "estimate_model_scale_b",
+    "estimate_prior_brier",
+    "list_ollama_models",
+    "parse_model_spec",
+    "query_model",
+    "select_diverse_scouts",
+    "stream_query_model",
+    "BlackBoxSteerer",
+    "detect_prompt_mode",
+    "extract_mcq_letter",
+    "format_proprioception_banner",
+]

@@ -1,0 +1,102 @@
+"""Test Suite 28: Caustic Cairo canvases render offscreen; GTK3 three-column window runs live end to end."""
+from __future__ import annotations
+
+import os
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+SRC = Path(__file__).resolve().parents[1] / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+import cairo  # noqa: E402
+
+from caustic.optics_canvas import (  # noqa: E402
+    derive_canvas_state,
+    new_canvas_state,
+    render_halbwachs,
+    render_optics,
+)
+from zoe_mode import DEMO_PRESETS, BlackBoxSteerer  # noqa: E402
+
+
+def _drawn_pixels(fn, state) -> int:
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, 480, 320)
+    fn(cairo.Context(surf), 480, 320, state)
+    data = bytes(surf.get_data())
+    bg = data[:4]
+    return sum(1 for i in range(0, len(data), 4) if data[i:i + 4] != bg)
+
+
+def _events() -> list[dict]:
+    out: list[dict] = []
+    p = DEMO_PRESETS[0]
+    BlackBoxSteerer({"demo_chunk_delay_s": 0.0}).steer(p["prompt"], target=p["target"], scouts=["demo/gemma4:e4b", "demo/qwen3-coder:30b", "demo/gpt-oss:20b"], on_event=out.append)
+    return out
+
+
+class TestCanvases(unittest.TestCase):
+    def test_empty_state_renders_without_error(self) -> None:
+        for fn in (render_optics, render_halbwachs):
+            self.assertGreater(_drawn_pixels(fn, new_canvas_state()), 0)
+
+    def test_degenerate_sizes_are_safe(self) -> None:
+        for fn in (render_optics, render_halbwachs):
+            surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, 4, 4)
+            fn(cairo.Context(surf), 4, 4, new_canvas_state())
+
+    def test_live_state_changes_the_picture(self) -> None:
+        st = derive_canvas_state(_events())
+        self.assertEqual(st["halbwachs"], "C1_ESCALATED")
+        self.assertTrue(st["simplex"])
+        self.assertGreater(_drawn_pixels(render_optics, st), _drawn_pixels(render_optics, new_canvas_state()))
+
+    def test_derive_state_is_deterministic_and_prefix_stable(self) -> None:
+        evs = _events()
+        self.assertEqual(derive_canvas_state(evs), derive_canvas_state(list(evs)))
+        self.assertEqual(derive_canvas_state(evs[:2])["halbwachs"], "C0_READY")
+
+
+@unittest.skipUnless(os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"), "no display server")
+class TestWindow(unittest.TestCase):
+    def test_three_columns_live_run_and_sync(self) -> None:
+        os.environ["CAUSTIC_CONFIG_DIR"] = tempfile.mkdtemp(prefix="caustic_cfg_")
+        import gi
+
+        gi.require_version("Gtk", "3.0")
+        from gi.repository import Gtk
+
+        if not Gtk.init_check()[0]:
+            self.skipTest("GTK could not initialise")
+        from caustic.events import CausticSession
+        from caustic.gtk_app import CausticWindow, pump
+
+        win = CausticWindow(CausticSession(session_dir=Path(tempfile.mkdtemp(prefix="caustic_s_")) / "t"), demo_delay_s=0.0)
+        try:
+            win.show_all()
+            win.chart_toggle.set_active(True)
+            self.assertTrue(win.chart_box.get_visible())
+            for pane in (win.left_blue, win.center_console, win.right_pink):
+                self.assertGreater(pane.get_allocated_width(), 10)
+            p = DEMO_PRESETS[0]
+            win.target_spec = p["target"]
+            win.run_turn(p["prompt"])
+            self.assertTrue(pump(until=lambda: win.sealed_count >= 1, timeout=40.0))
+            self.assertGreaterEqual(len(win.blue_store), 6)
+            self.assertGreaterEqual(len(win.pink_store), 4)
+            ok, n = win.session.verify_chain()
+            self.assertTrue(ok)
+            self.assertEqual(n, len(win.events))
+            win.select_seq(win.blue_store[0][0])
+            self.assertIsNotNone(win.blue_tree.get_selection().get_selected()[1])
+            self.assertIsNotNone(win.pink_tree.get_selection().get_selected()[1])
+            win._apply_layout("2col")
+            self.assertFalse(win.center_console.get_visible())
+        finally:
+            win.destroy()
+
+
+if __name__ == "__main__":
+    unittest.main()
