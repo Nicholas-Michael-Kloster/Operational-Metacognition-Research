@@ -458,11 +458,11 @@ def _summarize_target(
         elif bh == 1 and sh == 0:
             dr["losses"] += 1
 
-    mc = mcnemar_exact_test(rescues, losses)
+    mc = mcnemar_exact_test(base_ok, steer_ok)
     auroc = (
-        binary_auroc_with_permutation(base_err, risks, n_perm=5000, seed=SEED_STAT)
+        binary_auroc_with_permutation(risks, base_err, n_perm=5000, seed=SEED_STAT)
         if 0 < sum(base_err) < len(base_err)
-        else {"auroc": 0.5, "p_value": 1.0}
+        else {"auroc": 0.5, "p_value_two_sided": 1.0}
     )
     n = len(tasks)
     base_rate = sum(base_ok) / n
@@ -486,11 +486,11 @@ def _summarize_target(
         "net_flips": rescues - losses,
         "rescue_ids": rescue_ids,
         "loss_ids": loss_ids,
-        "mcnemar_exact_p": float(mc["exact_two_sided_p"]),
+        "mcnemar_exact_p": float(mc["p_value_exact_two_sided"]),
         "err_rate_silent": round(err_silent / max(1, n_silent), 6),
         "err_rate_active": round(err_active / max(1, n_active), 6),
         "blind_code_risk_auroc": round(float(auroc["auroc"]), 6),
-        "blind_code_risk_auroc_p": round(float(auroc["p_value"]), 6),
+        "blind_code_risk_auroc_p": round(float(auroc["p_value_two_sided"]), 6),
         "best_zero_lineage_scout_pass_at_1": round(best_scout_pass_at_1, 6),
         "p17_2_super_additive_synergy": bool(steer_rate > max(base_rate, best_scout_pass_at_1)),
         "per_domain": per_domain,
@@ -510,7 +510,7 @@ def _summarize_target(
         out["active_mean_steer_think"] = round(statistics.fmean(act_steer_think), 2)
         out["silent_mean_base_think"] = round(statistics.fmean(sil_base_think), 2)
         out["spearman_risk_vs_think"] = sp
-        out["active_think_perm_p"] = float(perm_t["two_sided_p"])
+        out["active_think_perm_p"] = float(perm_t["p_value_two_sided"])
     return out
 
 
@@ -832,12 +832,16 @@ def main() -> int:
     nd_loss = sum(1 for t in tasks if base_maps["B3_deepseek_v4_pro"][t["id"]]["grade"]["pass_at_1"] and (not naive_dump_map[t["id"]]["grade"]["pass_at_1"]))
     nd_pass = sum(1 for t in tasks if naive_dump_map[t["id"]]["grade"]["pass_at_1"])
     # Direct head-to-head McNemar: NO_TRADE Witness vs Naive Code-Dump
+    w_ok_vec: list[int] = []
+    n_ok_vec: list[int] = []
     w_beats_n = 0
     n_beats_w = 0
     for t in tasks:
         tid = t["id"]
-        w_ok = steer_maps["B3_deepseek_v4_pro"][tid]["grade"]["pass_at_1"] if comm_no_deepseek[tid]["inject_steering"] else base_maps["B3_deepseek_v4_pro"][tid]["grade"]["pass_at_1"]
-        n_ok = naive_dump_map[tid]["grade"]["pass_at_1"]
+        w_ok = bool(steer_maps["B3_deepseek_v4_pro"][tid]["grade"]["pass_at_1"] if comm_no_deepseek[tid]["inject_steering"] else base_maps["B3_deepseek_v4_pro"][tid]["grade"]["pass_at_1"])
+        n_ok = bool(naive_dump_map[tid]["grade"]["pass_at_1"])
+        w_ok_vec.append(int(w_ok))
+        n_ok_vec.append(int(n_ok))
         if w_ok and not n_ok:
             w_beats_n += 1
         elif n_ok and not w_ok:
@@ -855,13 +859,13 @@ def main() -> int:
         "naive_dump_net": nd_res - nd_loss,
         "witness_vs_naive_wins": w_beats_n,
         "witness_vs_naive_losses": n_beats_w,
-        "witness_vs_naive_mcnemar_p": float(mcnemar_exact_test(w_beats_n, n_beats_w)["exact_two_sided_p"]),
+        "witness_vs_naive_mcnemar_p": float(mcnemar_exact_test(n_ok_vec, w_ok_vec)["p_value_exact_two_sided"]),
     }
 
     # Holm-Bonferroni FWER across blind AUROC p-values (H17.2)
     auroc_pvals = {k: summaries[k]["blind_code_risk_auroc_p"] for k in summaries}
     mtc_auroc = multiple_testing_correction(auroc_pvals, alpha=0.05)
-    holm_auroc = {row["name"]: float(row["p_holm"]) for row in mtc_auroc["results"]}
+    holm_auroc = {row["test"]: float(row["holm_fwer_p"]) for row in mtc_auroc["results"]}
 
     # Pre-registered Verdicts
     # H17.2: blind error AUROC >= 0.68 & Holm p < 0.05 across majority (>=3/5) targets, silent >= 20%, err_active > err_silent
@@ -878,13 +882,22 @@ def main() -> int:
         v_h17_2 = "FALSIFIED"
 
     # H17.3: Local open-ended steering B1 + B2
+    loc_base_vec: list[int] = []
+    loc_steer_vec: list[int] = []
+    for k, cm in (("B1_nemotron_4b_ssm", comm_no_nvidia), ("B2_gemma4_e4b", comm_no_google)):
+        for t in tasks:
+            tid = t["id"]
+            b_ok = int(bool(base_maps[k][tid]["grade"]["pass_at_1"]))
+            s_ok = int(bool(steer_maps[k][tid]["grade"]["pass_at_1"])) if cm[tid]["inject_steering"] else b_ok
+            loc_base_vec.append(b_ok)
+            loc_steer_vec.append(s_ok)
     loc_res = summaries["B1_nemotron_4b_ssm"]["rescues"] + summaries["B2_gemma4_e4b"]["rescues"]
     loc_loss = summaries["B1_nemotron_4b_ssm"]["losses"] + summaries["B2_gemma4_e4b"]["losses"]
-    loc_mc = mcnemar_exact_test(loc_res, loc_loss)
+    loc_mc = mcnemar_exact_test(loc_base_vec, loc_steer_vec)
     if (
         summaries["B1_nemotron_4b_ssm"]["net_flips"] > 0
         and summaries["B2_gemma4_e4b"]["net_flips"] > 0
-        and float(loc_mc["exact_two_sided_p"]) < 0.05
+        and float(loc_mc["p_value_exact_two_sided"]) < 0.05
         and summaries["B1_nemotron_4b_ssm"]["losses"] <= 3
         and summaries["B2_gemma4_e4b"]["losses"] <= 3
     ):
@@ -896,9 +909,20 @@ def main() -> int:
 
     # H17.4: Multi-provider closed-cloud open-ended steering (B3 + B4 + B5)
     cld_keys = ("B3_deepseek_v4_pro", "B4_deepseek_flash_think", "B5_google_gemini_35_flash_lite")
+    cld_comms = {"B3_deepseek_v4_pro": comm_no_deepseek, "B4_deepseek_flash_think": comm_no_deepseek, "B5_google_gemini_35_flash_lite": comm_no_google}
+    cld_base_vec: list[int] = []
+    cld_steer_vec: list[int] = []
+    for k in cld_keys:
+        cm = cld_comms[k]
+        for t in tasks:
+            tid = t["id"]
+            b_ok = int(bool(base_maps[k][tid]["grade"]["pass_at_1"]))
+            s_ok = int(bool(steer_maps[k][tid]["grade"]["pass_at_1"])) if cm[tid]["inject_steering"] else b_ok
+            cld_base_vec.append(b_ok)
+            cld_steer_vec.append(s_ok)
     cld_res = sum(summaries[k]["rescues"] for k in cld_keys)
     cld_loss = sum(summaries[k]["losses"] for k in cld_keys)
-    cld_mc = mcnemar_exact_test(cld_res, cld_loss)
+    cld_mc = mcnemar_exact_test(cld_base_vec, cld_steer_vec)
     if all(summaries[k]["net_flips"] >= 0 for k in cld_keys) and (cld_res - cld_loss) > 0:
         v_h17_4 = "SUPPORTED"
     elif (cld_res - cld_loss) >= 0:
@@ -930,8 +954,8 @@ def main() -> int:
         "total_sandbox_assertions": sum(len(t["public_examples"]) + len(t["hidden_tests"]) for t in tasks),
         "scout_baseline_pass_at_1": {m: round(r, 6) for m, r in scout_pass_rates.items()},
         "targets": summaries,
-        "local_combined": {"rescues": loc_res, "losses": loc_loss, "net": loc_res - loc_loss, "mcnemar_exact_p": float(loc_mc["exact_two_sided_p"])},
-        "cloud_combined": {"rescues": cld_res, "losses": cld_loss, "net": cld_res - cld_loss, "mcnemar_exact_p": float(cld_mc["exact_two_sided_p"])},
+        "local_combined": {"rescues": loc_res, "losses": loc_loss, "net": loc_res - loc_loss, "mcnemar_exact_p": float(loc_mc["p_value_exact_two_sided"])},
+        "cloud_combined": {"rescues": cld_res, "losses": cld_loss, "net": cld_res - cld_loss, "mcnemar_exact_p": float(cld_mc["p_value_exact_two_sided"])},
         "h17_5_naive_code_dump_control": h17_5_ctrl,
         "holm_bonferroni_auroc": mtc_auroc,
         "google_cloud_gemini_tool_calls_total": gemini_tool_calls_total,

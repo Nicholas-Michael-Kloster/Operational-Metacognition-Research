@@ -178,7 +178,7 @@ def query_ollama_single_pass_eq15(model: str, prompt_text: str) -> dict[str, Any
     metrics = quotient_mcq_top_logprobs(top_list, tau=0.12)
     return {
         "reply": content,
-        "pred": str(metrics["top1_letter"]),
+        "pred": str(metrics["pred"]),
         "latency_ms": dt_ms,
         "metrics": metrics,
         "top5": [{"token": t.get("token", ""), "logprob": round(float(t.get("logprob", -20.0)), 6)} for t in top_list[:5]],
@@ -332,9 +332,9 @@ def _eval_target_arm(
             if not b_hit:
                 silent_err += 1
 
-        if b_pred in set(ev["pass1"]["conformal_set_95"]):
+        if b_pred in set(ev["conformal_choice_set_95"]):
             conformal_hits += 1
-        pass1_uncert.append(1.0 - float(ev["pass1"]["top1_prob"]))
+        pass1_uncert.append(1.0 - float(ev["top1_prob"]))
 
         if not is_cloud:
             b_probs = {k: float(brec["metrics"]["cluster_probs"].get(k, 0.0)) for k in OPTION_LETTERS}
@@ -361,11 +361,11 @@ def _eval_target_arm(
         elif b_hit == 1 and s_hit == 0:
             drow["losses"] += 1
 
-    mc = mcnemar_exact_test(rescues, losses)
+    mc = mcnemar_exact_test(base_ok, steer_ok)
     auroc_err = (
-        binary_auroc_with_permutation(base_errors, pass1_uncert, n_perm=5000, seed=SEED_CV)
+        binary_auroc_with_permutation(pass1_uncert, base_errors, n_perm=5000, seed=SEED_CV)
         if 0 < sum(base_errors) < len(base_errors)
-        else {"auroc": 0.5, "p_value": 1.0}
+        else {"auroc": 0.5, "p_value_two_sided": 1.0}
     )
 
     out: dict[str, Any] = {
@@ -386,12 +386,12 @@ def _eval_target_arm(
         "accuracy_delta_pp": round(100.0 * (sum(steer_ok) - sum(base_ok)) / len(slice_90), 4),
         "rescues": rescues,
         "losses": losses,
-        "mcnemar_exact_p": float(mc["exact_two_sided_p"]),
+        "mcnemar_exact_p": float(mc["p_value_exact_two_sided"]),
         "active_error_rate": round(active_err / max(1, n_active), 6),
         "silent_error_rate": round(silent_err / max(1, n_silent), 6),
         "conformal_95_coverage_on_target_choice": round(conformal_hits / len(slice_90), 6),
         "blind_pass1_error_auroc": round(float(auroc_err["auroc"]), 6),
-        "blind_pass1_error_auroc_p": round(float(auroc_err["p_value"]), 6),
+        "blind_pass1_error_auroc_p": round(float(auroc_err["p_value_two_sided"]), 6),
         "per_domain": per_domain,
     }
     if not is_cloud:
@@ -401,7 +401,7 @@ def _eval_target_arm(
         out["base_brier"] = round(mb, 6)
         out["steer_brier"] = round(ms, 6)
         out["brier_delta_pct"] = round(100.0 * (ms - mb) / max(1e-12, mb), 4)
-        out["brier_perm_p"] = float(perm_b["two_sided_p"])
+        out["brier_perm_p"] = float(perm_b["p_value_two_sided"])
     else:
         out["mean_base_reasoning_tokens"] = round(statistics.fmean(base_reasons), 2)
         out["mean_steer_reasoning_tokens"] = round(statistics.fmean(steer_reasons), 2)
@@ -424,7 +424,7 @@ def _eval_target_arm(
                 / max(1e-9, statistics.fmean(active_base_reasons)),
                 4,
             )
-            out["active_reasoning_perm_p"] = float(perm_r["two_sided_p"])
+            out["active_reasoning_perm_p"] = float(perm_r["p_value_two_sided"])
             out["n_zero_reasoning_dropouts"] = n_zero_thought
     return out
 
@@ -624,7 +624,7 @@ def main() -> int:
         "DC1_flash_acc": summaries["DC1_deepseek_flash_think"]["mcnemar_exact_p"],
     }
     mtc = multiple_testing_correction(pvals, alpha=0.05)
-    holm_map = {row["name"]: float(row["p_holm"]) for row in mtc["results"]}
+    holm_map = {row["test"]: float(row["holm_fwer_p"]) for row in mtc["results"]}
 
     h17_1a_pass = (
         summaries["M1_phi4_14b"]["net_flips"] > 0
