@@ -111,7 +111,7 @@ This logbook tracks every completed experiment, preserved negative control, acti
 
 ---
 
-## Planned Research Roadmap (Upcoming Entries)
+## Completed Expansion Series (Entries 006-012)
 
 ### Entry 006 (v1.5.0) - Free-Form Open-Ended Conformal Claim Stripping & Ablation BERT+Jaccard Bridge
 - **Status:** `COMPLETED` (Pre-registered at commit `e5cd1ae9d3677b0d6a0968280ce31c13bc3085ae` before executing live free-form calls; paired with additive Split Conformal calibration in `ablation/analyzers/conformal_matcher.py` verified across `3,379/3,379` Ablation tests at commit `7686e32ae12194cefc90ac7f8e93c72abe1beab2`)

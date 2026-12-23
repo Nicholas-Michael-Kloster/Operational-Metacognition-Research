@@ -68,7 +68,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_px = sub.add_parser(
         "proxy",
-        help="Run drop-in local OpenAI-compatible protective HTTP proxy (Entry 009, v1.8.0).",
+        help="Run drop-in local OpenAI-compatible protective HTTP proxy (Entries 009-011, v2.0.0).",
     )
     p_px.add_argument("--host", default="127.0.0.1", help="Loopback bind host (default: 127.0.0.1).")
     p_px.add_argument("--port", type=int, default=8787, help="Bind TCP port (0 for ephemeral).")
