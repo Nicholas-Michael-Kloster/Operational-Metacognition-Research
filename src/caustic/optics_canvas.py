@@ -18,10 +18,17 @@ try:
 except Exception:  # pragma: no cover
     Gtk = None  # type: ignore[assignment]
 
-BG = (0.043, 0.055, 0.078)
-INK = (0.90, 0.92, 0.95)
-MUTED = (0.55, 0.60, 0.68)
-BLUE = (0.22, 0.74, 0.97)
+DEFAULT_THEME: dict[str, tuple[float, float, float]] = {
+    "bg": (0.043, 0.055, 0.078),
+    "ink": (0.90, 0.92, 0.95),
+    "muted": (0.55, 0.60, 0.68),
+    "accent": (0.22, 0.74, 0.97),
+}
+# Active palette. render_* call _use_theme() first, so the charts follow the desktop theme.
+BG = DEFAULT_THEME["bg"]
+INK = DEFAULT_THEME["ink"]
+MUTED = DEFAULT_THEME["muted"]
+BLUE = DEFAULT_THEME["accent"]
 PINK = (0.96, 0.45, 0.71)
 AMBER = (0.96, 0.62, 0.04)
 
@@ -32,7 +39,7 @@ OBSERVERS = ("O1 NoTaintedEmit", "O2 NoTradeSilence", "O3 BoundedContain", "O4 C
 def new_canvas_state() -> dict[str, Any]:
     return {
         "simplex": {}, "tau_min": 0.02, "tau_max": 0.5, "a_tau": None, "phi4": None,
-        "vpin": None, "trajectory": [], "halbwachs": "C0_READY", "last_input": None,
+        "vpin": None, "theme": None, "trajectory": [], "halbwachs": "C0_READY", "last_input": None,
         "observers_passed": 4, "observers_total": 4, "trade_action": None,
     }
 
@@ -73,7 +80,17 @@ def _set_scale(w: float, font_scale: float) -> None:
     _FS = max(0.6, min(1.6, w / 480.0)) * max(0.5, float(font_scale))
 
 
-def _text(cr: cairo.Context, x: float, y: float, s: str, size: float = 11, color=INK, mono: bool = True, center: bool = False) -> None:
+def _use_theme(theme: Mapping[str, Any] | None) -> None:
+    """Set the active chart palette from a theme dict (bg, ink, muted, accent as 0..1 RGB tuples)."""
+    global BG, INK, MUTED, BLUE
+    t = dict(DEFAULT_THEME)
+    if theme:
+        t.update({k: tuple(float(c) for c in v) for k, v in theme.items() if k in t})
+    BG, INK, MUTED, BLUE = t["bg"], t["ink"], t["muted"], t["accent"]
+
+
+def _text(cr: cairo.Context, x: float, y: float, s: str, size: float = 11, color=None, mono: bool = True, center: bool = False) -> None:
+    color = INK if color is None else color
     cr.select_font_face("monospace" if mono else "serif", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL)
     cr.set_font_size(size * _FS)
     cr.set_source_rgb(*color)
@@ -95,6 +112,7 @@ def _norm(simplex: Mapping[str, float]) -> list[tuple[str, float]]:
 def render_optics(cr: cairo.Context, w: float, h: float, state: Mapping[str, Any] | None) -> None:
     st = dict(new_canvas_state())
     st.update(state or {})
+    _use_theme(st.get("theme"))
     cr.set_source_rgb(*BG)
     cr.paint()
     if w <= 8 or h <= 8:
@@ -218,6 +236,7 @@ def render_optics(cr: cairo.Context, w: float, h: float, state: Mapping[str, Any
 def render_halbwachs(cr: cairo.Context, w: float, h: float, state: Mapping[str, Any] | None) -> None:
     st = dict(new_canvas_state())
     st.update(state or {})
+    _use_theme(st.get("theme"))
     cr.set_source_rgb(*BG)
     cr.paint()
     if w <= 8 or h <= 8:
@@ -311,6 +330,7 @@ if Gtk is not None:
             super().__init__()
             self.state: dict[str, Any] = new_canvas_state()
             self.font_scale = 1.0
+            self.theme: dict[str, Any] | None = None
             self.set_size_request(80, 80)
             self.connect("draw", self._on_draw)
 
@@ -322,8 +342,12 @@ if Gtk is not None:
             self.font_scale = float(scale)
             self.queue_draw()
 
+        def set_theme(self, theme: Mapping[str, Any] | None) -> None:
+            self.theme = dict(theme) if theme else None
+            self.queue_draw()
+
         def _on_draw(self, widget: Any, cr: cairo.Context) -> bool:
-            render_optics(cr, widget.get_allocated_width(), widget.get_allocated_height(), {**self.state, 'font_scale': self.font_scale})
+            render_optics(cr, widget.get_allocated_width(), widget.get_allocated_height(), {**self.state, 'font_scale': self.font_scale, 'theme': self.theme})
             return False
 
     class HalbwachsAutomatonCanvas(Gtk.DrawingArea):
@@ -331,6 +355,7 @@ if Gtk is not None:
             super().__init__()
             self.state: dict[str, Any] = new_canvas_state()
             self.font_scale = 1.0
+            self.theme: dict[str, Any] | None = None
             self.set_size_request(80, 80)
             self.connect("draw", self._on_draw)
 
@@ -342,6 +367,10 @@ if Gtk is not None:
             self.font_scale = float(scale)
             self.queue_draw()
 
+        def set_theme(self, theme: Mapping[str, Any] | None) -> None:
+            self.theme = dict(theme) if theme else None
+            self.queue_draw()
+
         def _on_draw(self, widget: Any, cr: cairo.Context) -> bool:
-            render_halbwachs(cr, widget.get_allocated_width(), widget.get_allocated_height(), {**self.state, 'font_scale': self.font_scale})
+            render_halbwachs(cr, widget.get_allocated_width(), widget.get_allocated_height(), {**self.state, 'font_scale': self.font_scale, 'theme': self.theme})
             return False

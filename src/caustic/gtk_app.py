@@ -25,7 +25,7 @@ gi.require_version("Gdk", "3.0")
 gi.require_version("Pango", "1.0")
 gi.require_version("GdkPixbuf", "2.0")
 gi.require_version("Vte", "2.91")
-from gi.repository import GLib, Gdk, GdkPixbuf, Gtk, Pango, Vte  # noqa: E402
+from gi.repository import Gio, GLib, Gdk, GdkPixbuf, Gtk, Pango, Vte  # noqa: E402
 
 import cairo  # noqa: E402
 
@@ -47,28 +47,52 @@ from .optics_canvas import (  # noqa: E402
     derive_canvas_state,
 )
 
-BLUE_ACCENT = "#38bdf8"
-BLUE_SEL = "#2d7a78"
-PINK_ACCENT = "#f472b6"
-PINK_SEL = "#be185d"
-
-CSS = f"""
-window, .caustic-root {{ background-color: #1e1e1e; color: #d8dee9; }}
-.panel-blue {{ background-color: #252525; border-top: 2px solid {BLUE_ACCENT}; }}
-.panel-pink {{ background-color: #252525; border-top: 2px solid {PINK_ACCENT}; }}
-.panel-center {{ background-color: #050508; }}
-.console, .console text {{ background-color: #050508; color: #e6e6e6; font-family: monospace; }}
-.banner {{ background-color: #050508; color: {BLUE_ACCENT}; font-family: monospace; border: 1px solid #1f6f9f; padding: 6px; }}
-.hud {{ background-color: #0b0b10; color: #94a3b8; font-family: monospace; font-size: 9pt; padding: 3px 6px; }}
-.prompt-box {{ border: 1px solid #323232; }}
-.side-title-blue {{ color: {BLUE_ACCENT}; font-weight: bold; }}
-.side-title-pink {{ color: {PINK_ACCENT}; font-weight: bold; }}
-.blue-tree:selected, .blue-tree row:selected {{ background-color: {BLUE_SEL}; color: #ffffff; }}
-.pink-tree:selected, .pink-tree row:selected {{ background-color: {PINK_SEL}; color: #ffffff; }}
-.logo-shuffle-btn {{ padding: 2px 10px; min-height: 0; min-width: 0; background-image: none; background-color: transparent; border: 1px solid transparent; }}
-.logo-shuffle-btn:hover {{ background-color: #323232; border-color: #4B5563; }}
-button.run-btn {{ background-image: none; background-color: {PINK_SEL}; color: #ffffff; }}
+# Only theme-neutral layout rules live here. Window, header, buttons, entries, tabs, trees and
+# selection colors come from the desktop GTK theme (Ubuntu Yaru) and follow Settings live.
+CSS = """
+.panel-blue { border-top: 2px solid #1D4ED8; }
+.panel-pink { border-top: 2px solid #EC4899; }
+.logo-shuffle-btn { padding: 2px 10px; min-height: 0; min-width: 0; }
 """
+
+GNOME_ACCENTS: dict[str, str] = {
+    "blue": "#3584e4", "teal": "#2190a4", "green": "#3a944a", "yellow": "#c88800",
+    "orange": "#ed5b00", "red": "#e62d42", "pink": "#d56199", "purple": "#9141ac", "slate": "#6f8396",
+}
+GNOME_SCHEMA = "org.gnome.desktop.interface"
+THEME_KEYS = ("accent-color", "color-scheme", "gtk-theme", "font-name", "monospace-font-name")
+
+
+def gnome_interface_settings() -> Gio.Settings | None:
+    """Ubuntu/GNOME interface settings, or None when the schema is not installed."""
+    src = Gio.SettingsSchemaSource.get_default()
+    if src is None or src.lookup(GNOME_SCHEMA, True) is None:
+        return None
+    return Gio.Settings.new(GNOME_SCHEMA)
+
+
+def _gs_string(settings: Gio.Settings | None, key: str, default: str = "") -> str:
+    if settings is None:
+        return default
+    schema = settings.props.settings_schema
+    return settings.get_string(key) if schema is not None and schema.has_key(key) else default
+
+
+def configure_native_fonts(settings: Gio.Settings | None = None) -> tuple[Pango.FontDescription, float]:
+    """Adopt Ubuntu's UI font for GTK and return (monospace font, base UI size in pt), as Ablation does."""
+    settings = settings if settings is not None else gnome_interface_settings()
+    ui = _gs_string(settings, "font-name", "")
+    if ui:
+        Gtk.Settings.get_default().set_property("gtk-font-name", ui)
+    mono = Pango.FontDescription.from_string(_gs_string(settings, "monospace-font-name", "Monospace 11"))
+    size = Pango.FontDescription.from_string(ui).get_size() / Pango.SCALE if ui else 0.0
+    return mono, (size if size > 0 else 11.0)
+
+
+def system_accent_hex(settings: Gio.Settings | None = None) -> str | None:
+    settings = settings if settings is not None else gnome_interface_settings()
+    return GNOME_ACCENTS.get(_gs_string(settings, "accent-color", ""))
+
 
 PANEL_ORDERS: tuple[tuple[str, str, str], ...] = (
     ("blue", "black", "pink"),
@@ -255,6 +279,10 @@ class CausticWindow(Gtk.Window):
         self._syncing = False
         self._dl_cancel = threading.Event()
         self._font_scale = float(self.prefs.get("font_scale", 1.0))
+        self._gsettings = gnome_interface_settings()
+        self._gs_handlers: list[int] = []
+        self._mono_font, self._base_pt = configure_native_fonts(self._gsettings)
+        self._theme: dict[str, Any] | None = None
 
         prov = Gtk.CssProvider()
         prov.load_from_data(CSS.encode("utf-8"))
@@ -282,7 +310,11 @@ class CausticWindow(Gtk.Window):
         self.apply_panel_order(self.prefs.get("panel_order") or PANEL_ORDERS[0])
         self.connect("key-press-event", self._on_key)
         self.connect("destroy", self._on_destroy)
-        self._apply_font_scale(self._font_scale)
+        if self._gsettings is not None:
+            for key in THEME_KEYS:
+                self._gs_handlers.append(self._gsettings.connect(f"changed::{key}", lambda *_a: self.sync_system_theme()))
+        self.connect("style-updated", lambda *_a: self._sync_canvas_theme())
+        self.sync_system_theme()
         self.start_agent()
         self._sync_state()
         self._poll_id = GLib.timeout_add(200, self._poll_events)
@@ -522,25 +554,14 @@ class CausticWindow(Gtk.Window):
         box.get_style_context().add_class("panel-center")
         term = Vte.Terminal()
         term.get_accessible().set_name("Embedded CLI")
-        fg = Gdk.RGBA()
-        fg.parse("#e5e7eb")
-        bg = Gdk.RGBA()
-        bg.parse("#050508")
-        palette = []
-        for hx in ("#1f2937", "#f87171", "#86efac", "#fbbf24", "#60a5fa", "#f472b6", "#22d3ee", "#d1d5db",
-                   "#4b5563", "#fca5a5", "#bbf7d0", "#fde68a", "#93c5fd", "#f9a8d4", "#67e8f9", "#ffffff"):
-            c = Gdk.RGBA()
-            c.parse(hx)
-            palette.append(c)
-        term.set_colors(fg, bg, palette)
+        term.set_colors(None, None, [])  # Ubuntu / system scheme, same as Ablation's default
+        term.set_font(self._mono_font)
         term.set_scrollback_lines(5000)
         term.set_scroll_on_keystroke(True)
         term.set_scroll_on_output(False)
         term.set_hexpand(True)
         term.set_vexpand(True)
         term.set_size_request(120, 120)
-        self._term_bg = bg
-        term.connect("contents-changed", self._pin_terminal_bg)
         term.connect("child-exited", self._on_agent_exit)
         term.connect("key-press-event", self._on_terminal_key)
         term.drag_dest_set(Gtk.DestDefaults.ALL, [Gtk.TargetEntry.new("text/uri-list", 0, 0)], Gdk.DragAction.COPY)
@@ -548,13 +569,6 @@ class CausticWindow(Gtk.Window):
         self.terminal = term
         box.pack_start(term, True, True, 0)
         return box
-
-    def _pin_terminal_bg(self, term: Vte.Terminal) -> None:
-        """Keep the column matte black even if a shell prompt hook recolors the background (OSC 11)."""
-        cur = term.get_color_background_for_draw()
-        if cur is None or not cur.equal(self._term_bg):
-            term.feed(b"\x1b]111\x07")  # OSC 111: drop a background set by the shell, fall back to ours
-            term.set_color_background(self._term_bg)
 
     def _on_terminal_key(self, _w: Gtk.Widget, ev: Gdk.EventKey) -> bool:
         mods = ev.state & Gtk.accelerator_get_default_mod_mask()
@@ -591,8 +605,6 @@ class CausticWindow(Gtk.Window):
             "GEM_BRIDGE_PROMPT": BRIDGE_PROMPT,
             "TERM": "xterm-256color",
             "COLORTERM": "truecolor",
-            "ZOE_TEAL_BG": "#050508",
-            "ZOE_RUBY_BG": "#050508",
         })
         py = env.get("PYTHONPATH", "")
         env["PYTHONPATH"] = str(SRC_DIR) + (os.pathsep + py if py else "")
@@ -1148,13 +1160,14 @@ class CausticWindow(Gtk.Window):
         return False
 
     def _apply_font_scale(self, scale: float, persist: bool = False) -> float:
-        """Scale the whole interface (85% to 200%): CSS font sizes plus both Cairo canvases."""
+        """Scale the whole interface (85% to 200%) from Ubuntu's own UI font size; colors stay with the theme."""
         self._font_scale = round(max(0.85, min(2.0, float(scale))), 2)
-        pt = 10.0 * self._font_scale
+        pt = self._base_pt * self._font_scale
+        accent = system_accent_hex(self._gsettings) or self._theme_accent_hex() or "#2190a4"
         css = (
-            "window, label, button, entry, treeview, combobox, checkbutton, expander, textview, "
-            f".console, .banner, tab, menuitem {{ font-size: {pt:.1f}pt; }}\n"
-            f".hud {{ font-size: {pt * 0.9:.1f}pt; }}\n"
+            "window, label, button, entry, treeview, combobox, checkbutton, expander, textview, tab, menuitem "
+            f"{{ font-size: {pt:.1f}pt; }}\n"
+            f"*:focus {{ outline-style: solid; outline-width: 2px; outline-offset: 2px; outline-color: {accent}; }}\n"
         )
         self._scale_provider.load_from_data(css.encode("utf-8"))
         if getattr(self, "terminal", None) is not None:
@@ -1167,8 +1180,47 @@ class CausticWindow(Gtk.Window):
             save_prefs(self.prefs)
         return self._font_scale
 
+    def _theme_color(self, name: str, fallback: tuple[float, float, float]) -> tuple[float, float, float]:
+        ok, c = self.get_style_context().lookup_color(name)
+        return (c.red, c.green, c.blue) if ok else fallback
+
+    def _theme_accent_hex(self) -> str | None:
+        r, g, b = self._theme_color("theme_selected_bg_color", (-1.0, -1.0, -1.0))
+        return None if r < 0 else "#%02x%02x%02x" % (round(r * 255), round(g * 255), round(b * 255))
+
+    def _sync_canvas_theme(self) -> None:
+        """Give both Cairo charts the live desktop colors (light or dark, plus the accent color)."""
+        bg = self._theme_color("theme_bg_color", (0.043, 0.055, 0.078))
+        ink = self._theme_color("theme_fg_color", (0.90, 0.92, 0.95))
+        sel = self._theme_color("theme_selected_bg_color", (0.22, 0.74, 0.97))
+        acc_hex = system_accent_hex(self._gsettings)
+        if acc_hex:
+            accent = tuple(int(acc_hex[i:i + 2], 16) / 255.0 for i in (1, 3, 5))
+        else:
+            accent = sel
+        muted = tuple(0.55 * i + 0.45 * b for i, b in zip(ink, bg))
+        theme = {"bg": bg, "ink": ink, "muted": muted, "accent": accent}
+        if theme == self._theme:
+            return
+        self._theme = theme
+        for canvas in (getattr(self, "optics", None), getattr(self, "automaton", None)):
+            if canvas is not None:
+                canvas.set_theme(theme)
+
+    def sync_system_theme(self) -> None:
+        """Re-read Ubuntu's fonts and colors (called on every Settings change) and restyle GEM."""
+        self._mono_font, self._base_pt = configure_native_fonts(self._gsettings)
+        if getattr(self, "terminal", None) is not None:
+            self.terminal.set_font(self._mono_font)
+        self._apply_font_scale(self._font_scale)
+        self._sync_canvas_theme()
+
     def _on_destroy(self, *_a: Any) -> None:
         self.cancel_event.set()
+        if self._gsettings is not None:
+            for h in self._gs_handlers:
+                self._gsettings.disconnect(h)
+            self._gs_handlers.clear()
         if getattr(self, "_poll_id", 0):
             GLib.source_remove(self._poll_id)
             self._poll_id = 0
@@ -1276,6 +1328,9 @@ def run_self_test() -> int:
         checks["terminal_survives_shuffle"] = win.agent_pid == pid_before
     except OSError:
         checks["terminal_survives_shuffle"] = False
+    win.sync_system_theme()
+    th = win.optics.theme or {}
+    checks["native_theme_wired"] = all(k in th for k in ("bg", "ink", "muted", "accent")) and win.automaton.theme == win.optics.theme and "#1e1e1e" not in CSS.lower() and "#050508" not in CSS.lower()
     checks["scales"] = win._apply_font_scale(1.3) == 1.3 and abs(win.terminal.get_font_scale() - 1.3) < 1e-6 and win._apply_font_scale(0.85) == 0.85 and win._apply_font_scale(1.0) == 1.0
     win.destroy()
     print(json.dumps({"self_test": "caustic-gui", "checks": checks, "events": n}, indent=2))

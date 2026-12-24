@@ -52,6 +52,35 @@ class TestLogo(unittest.TestCase):
             self.assertIn(hexv, svg)
 
 
+class TestNativeTheme(unittest.TestCase):
+    LIGHT = {"bg": (0.97, 0.97, 0.97), "ink": (0.12, 0.12, 0.12), "muted": (0.5, 0.5, 0.5), "accent": (0.13, 0.56, 0.64)}
+    DARK = {"bg": (0.18, 0.18, 0.18), "ink": (0.95, 0.95, 0.95), "muted": (0.6, 0.6, 0.6), "accent": (0.13, 0.56, 0.64)}
+
+    def test_css_has_no_hardcoded_surface_colors(self) -> None:
+        from caustic.gtk_app import CSS
+
+        for hexv in ("#1e1e1e", "#252525", "#050508", "#2d7a78", "#be185d", "#323232"):
+            self.assertNotIn(hexv, CSS.lower())
+        self.assertNotIn("background-color", CSS)
+
+    def test_charts_render_under_light_and_dark_themes(self) -> None:
+        st = derive_canvas_state(_events())
+        for fn in (render_optics, render_halbwachs):
+            for theme in (self.LIGHT, self.DARK, None):
+                surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, 480, 320)
+                fn(cairo.Context(surf), 480, 320, {**st, "theme": theme})
+                data = bytes(surf.get_data())
+                self.assertGreater(sum(1 for i in range(0, len(data), 4) if data[i:i + 4] != data[:4]), 0)
+
+    def test_theme_changes_the_background_pixel(self) -> None:
+        def corner(theme):
+            surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, 200, 160)
+            render_optics(cairo.Context(surf), 200, 160, {"theme": theme})
+            return bytes(surf.get_data())[:3]
+
+        self.assertNotEqual(corner(self.LIGHT), corner(self.DARK))
+
+
 class TestCanvases(unittest.TestCase):
     def test_empty_state_renders_without_error(self) -> None:
         for fn in (render_optics, render_halbwachs):
