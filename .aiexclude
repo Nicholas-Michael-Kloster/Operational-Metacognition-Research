@@ -1,0 +1,36 @@
+# Generated context & static mirror outputs (read source files directly inside IDE)
+/dist/
+/site/
+/build/
+
+# Binary media, vector icons & compiled artifacts that bloat token context
+/media/**/*.mp4
+/media/**/*.mov
+/media/**/*.gif
+/media/**/*.png
+/media/**/*.jpg
+**/*.svg
+**/*.icns
+**/*.ico
+**/*.pdf
+**/*.whl
+**/*.tar.gz
+**/*.deb
+**/*.dmg
+**/*.exe
+
+# Python & local caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Local secrets & ephemeral CLI credentials
+.env
+.env.*
+.gemini/.env
+.gemini/oauth_creds.json
+gha-creds-*.json

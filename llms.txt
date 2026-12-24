@@ -1,0 +1,58 @@
+# Operational Metacognition Research
+
+> Black-box LLM interpretability, behavioral tomography, conformal `NO_TRADE` routing, cross-architecture external upward steering (`58:7` on `gemma4:26b`, `81:0` across 5 rival architectures including Mamba-2 SSM, `32:2` live closed-cloud lift exposing counterexample `F9`), and `ABLATION` compiled-binary reverse-engineering graph passes (`zoe-mode`), backed by `52` zero-residual SymPy proofs and zero-dependency forensic verifiers.
+
+Core invariant: `measurement != evidence != belief update != action`. Every HTML shard below is <= 6,000 bytes for untruncated single-fetch browsing. Reproduce all tables and statistical tests offline via `python3 reproduce_results.py` and `python3 paper/verify_proof_packet.py`.
+
+## Full Context Bundles & Mirror Indexes
+
+- [Zero-Chrome Sharded HTML Index](https://omr.nuclide-research.com/index.html): Master entry hub (<= 6,000 bytes) linking all section indexes and document shards.
+- [Complete Research & Proof Bundle (llms-full.txt)](https://omr.nuclide-research.com/llms-full.txt): Single-file consolidation of all documentation, `paper.tex`, verifiers, SymPy proofs, audit manifests, and structured evidence summaries.
+- [Complete Source & Test Bundle](https://omr.nuclide-research.com/GEMINI_CODE_BUNDLE.md): Consolidated `src/`, `tests/`, `scripts/`, and benchmark runners.
+- [Plain-Text Sitemap](https://omr.nuclide-research.com/sitemap.txt): Complete list of every sharded HTML page and bundle URL.
+- [Documentation Shard Index](https://omr.nuclide-research.com/idx-docs.html): Every shard of README, Constitution, Timeline, Storyboard, Reproduce, Data Dictionary, Equations, and Model Manifest.
+- [Research Logbook Shard Index](https://omr.nuclide-research.com/idx-logbook.html): Complete sharded index of `RESEARCH_LOGBOOK.md`.
+- [Paper & Verifiers Shard Index](https://omr.nuclide-research.com/idx-paper.html): Complete sharded index of `paper/paper.tex`, `reproduce_results.py`, and `paper/verify_proof_packet.py`.
+- [SymPy Proofs Shard Index](https://omr.nuclide-research.com/idx-proofs.html): Complete sharded index of all `14` SymPy proof scripts (`52` machine-checked theorems).
+
+## Core Documentation (Part 1 Entry Shards)
+
+- [README](https://omr.nuclide-research.com/readme-01.html): Executive Technical Manifest, major discoveries, negative controls, limitations, and quickstart.
+- [Research Constitution](https://omr.nuclide-research.com/constitution-01.html): Core axiom, seven constitutional invariants, and reproducibility guarantees.
+- [Timeline](https://omr.nuclide-research.com/timeline-01.html): Chronological log of all 19 research milestones, datasets, proofs, and runners.
+- [Storyboard](https://omr.nuclide-research.com/storyboard-01.html): Visual and mathematical walkthrough covering F8, F9, 81:0 local transfer, and Halbwachs verification.
+- [Reproduction Playbook](https://omr.nuclide-research.com/reproduce-01.html): Step-by-step offline and live verification playbook.
+- [Data Dictionary](https://omr.nuclide-research.com/data-dictionary-01.html): Schemas, column definitions, and statistical metrics across evidence files.
+- [Research Logbook](https://omr.nuclide-research.com/research-logbook-01.html): Pre-registered hypotheses and results for every entry including failed arms.
+- [Model Manifest](https://omr.nuclide-research.com/model-manifest-01.html): Exact Ollama SHA-256 digests and closed-cloud endpoint identifiers.
+
+## Paper, Equations & Verifiers (Part 1 Entry Shards)
+
+- [Equations & Theorems](https://omr.nuclide-research.com/equations-theorems-01.html): Unified mathematical operators, assumptions A1-A4, and theorem index.
+- [Formal Manuscript (LaTeX)](https://omr.nuclide-research.com/paper-tex-01.html): Full LaTeX source of the v1.4.0 research paper.
+- [Master Results Reproducer](https://omr.nuclide-research.com/reproduce-results-01.html): Zero-dependency recomputation of tables, McNemar/Fisher p-values, and 60/60 Python synthesis tests.
+- [Proof Packet Verifier](https://omr.nuclide-research.com/verify-proof-packet-01.html): Executable 19-result SymPy verifier for manuscript theorems.
+
+## Machine-Checked SymPy Proofs (14 scripts, 52 theorems)
+
+- [`proofs/verify_bandpass_market_theorems_v1.py`](https://omr.nuclide-research.com/proof-verify-bandpass-market-theorems-v1-01.html)
+- [`proofs/verify_differential_entropy_upgrades_v3.py`](https://omr.nuclide-research.com/proof-verify-differential-entropy-upgrades-v3-01.html)
+- [`proofs/verify_entry007_softcap_and_moe_v4.py`](https://omr.nuclide-research.com/proof-verify-entry007-softcap-and-moe-v4-01.html)
+- [`proofs/verify_entry008_epistemic_re_tomography_v5.py`](https://omr.nuclide-research.com/proof-verify-entry008-epistemic-re-tomography-v5-01.html)
+- [`proofs/verify_entry009_protective_proxy_v1.py`](https://omr.nuclide-research.com/proof-verify-entry009-protective-proxy-v1-01.html)
+- [`proofs/verify_entry010_dominator_taint_and_aci_v1.py`](https://omr.nuclide-research.com/proof-verify-entry010-dominator-taint-and-aci-v1-01.html)
+- [`proofs/verify_entry011_v2_monograph_upgrades.py`](https://omr.nuclide-research.com/proof-verify-entry011-v2-monograph-upgrades-01.html)
+- [`proofs/verify_entry012_google_steering_v1.py`](https://omr.nuclide-research.com/proof-verify-entry012-google-steering-v1-01.html)
+- [`proofs/verify_entry014_power_and_notrade_v1.py`](https://omr.nuclide-research.com/proof-verify-entry014-power-and-notrade-v1-01.html)
+- [`proofs/verify_entry015_cloud_tomography_and_f8_fix_v1.py`](https://omr.nuclide-research.com/proof-verify-entry015-cloud-tomography-and-f8-fix-v1-01.html)
+- [`proofs/verify_entry016_zero_lineage_transfer_v1.py`](https://omr.nuclide-research.com/proof-verify-entry016-zero-lineage-transfer-v1-01.html)
+- [`proofs/verify_entry017_open_ended_code_steering_v1.py`](https://omr.nuclide-research.com/proof-verify-entry017-open-ended-code-steering-v1-01.html)
+- [`proofs/verify_four_book_upgrades_v2.py`](https://omr.nuclide-research.com/proof-verify-four-book-upgrades-v2-01.html)
+- [`proofs/verify_synchronous_observer_bisimulation_v1.py`](https://omr.nuclide-research.com/proof-verify-synchronous-observer-bisimulation-v1-01.html)
+
+## Source & Companion Repositories
+
+- [Operational-Metacognition-Research (GitHub)](https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research): Canonical git repository with `paper/paper.pdf` and raw `evidence/` receipts.
+- [conformal-llm-routing (GitHub)](https://github.com/Nicholas-Michael-Kloster/conformal-llm-routing): Standalone LaTeX manuscript and 19-result SymPy proof packet.
+- [LLM-Research-Dashboard (GitHub)](https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard): Native Linux GTK3, macOS Swift, and Windows WPF GEM v2.0.0 desktop workbench.
+- [Nuclide Research Portal](https://www.nuclide-research.com/): Public research index and capability catalog.

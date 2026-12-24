@@ -1,0 +1,11 @@
+description = "Run dual SHA-384 forensic seal checks, reproduce_results.py, paper/verify_proof_packet.py, and the offline unittest suite."
+prompt = """
+Execute the full offline forensic verification gate for Operational-Metacognition-Research in order:
+1. `sha384sum -c SHA384SUMS.txt`
+2. `(cd experiments/bandpass_market_constellation_v1 && sha384sum -c SHA384SUMS.txt)`
+3. `python3 reproduce_results.py`
+4. `python3 paper/verify_proof_packet.py`
+5. `PYTHONPATH=src QT_QPA_PLATFORM=offscreen python3 -m unittest discover -s tests -p "test_*.py"`
+
+Report exact pass/fail counts for each step and stop immediately without mutating sealed files if any check fails.
+"""

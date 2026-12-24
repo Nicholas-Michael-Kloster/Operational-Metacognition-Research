@@ -1,0 +1,6 @@
+description = "Rebuild deterministic Gemini context bundles in dist/, sharded <= 6,000-byte HTML mirror in site/, and verify top-5,200-char README manifest."
+prompt = """
+1. Run `python3 scripts/build_gemini_context.py --strict-seals --check-readme-budget`.
+2. Run `python3 scripts/build_static_mirror.py --verify`.
+3. Print byte sizes, approximate token estimates, and SHA-384 prefixes from `dist/BUNDLE_MANIFEST.json` plus the maximum HTML shard byte size in `site/`.
+"""

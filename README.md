@@ -1,8 +1,35 @@
 # Operational Metacognition Research
 
-**Nicholas Michael Kloster becomes the first person to black-box steer Google's closed-source proprietary AI using the reverse-engineering tool he built (Ablation), fixing 81 mistakes across five rival AIs in the process.**
+Technical summary: `Operational-Metacognition-Research` ports compiled-binary reverse-engineering passes from `ABLATION` (dominator trees, Edmonds-Karp min-cut, taint tracking) into live LLM reliability and pairs them with a conformal `NO_TRADE` routing gate (`zoe-mode v2.6.0`). A local router with zero access to target weights or logprobs steers live Google Cloud `gemini-3.5-flash-lite` from `78` to `87` of `90` correct while exposing a hidden server-side thinking dropout (`23.0x` error odds), and transfers as `81:0` across five rival local architectures including a non-Transformer Mamba-2 state-space model. The archive covers `16` open-weight models (`9` vendors), `4` closed-cloud endpoints, `52` zero-residual SymPy proofs (`14` scripts + `19`-result `paper/verify_proof_packet.py`), `231/231` offline tests, and `SHA384SUMS.txt`. Every hypothesis is git-locked before execution, and every failed arm stays in the record.
 
-Technical summary: compiled-binary reverse-engineering passes from `ABLATION` (dominator trees, min-cut, taint tracking) were ported into live LLM reliability, and combined with a conformal `NO_TRADE` routing gate. A local router with no access to target weights or logprobs steered live Google Cloud `gemini-3.5-flash-lite` from `78` to `87` of `90` correct while exposing a hidden server-side thinking switch (`23x` error spike), and the same gate transferred as `81:0` (81 rescues, 0 losses) across five rival local architectures, including a non-Transformer Mamba-2 state-space model. The archive covers `16` open-weight models from `9` vendors and `4` closed-cloud endpoints, `52` machine-checked SymPy proofs, `231/231` offline tests, and a `SHA384SUMS.txt` manifest. Every hypothesis was git-locked before its experiment ran, and every failed arm stays in the record.
+```text
+measurement != evidence != belief update != action
+```
+
+Gates measure uncertainty and emit advisory recommendations at inference time without touching target weights or taking autonomous external actions (`advisory_only=True`, `external_actions=0`).
+
+## Executive Technical Manifest
+
+### Core Verified Discoveries
+
+- **#1 Black-Box Readout (`gamma_ID = 0`):** Local `1B`-`12B` models predict hidden `gemma4:26b` errors at `0.9917` AUROC, recover runner-up choices `96.5%` within `1.15` options, flag guardrail clamps at `0.9653` AUROC (`0%` FP), and cut L2 error `53.9%` (`186/200` vs `185/200` solo 12B). Theorem 1 (Gustafson partial identification, `gamma_ID = 0`) proves raw target weights remain non-identifiable through an API.
+- **#2 Closed-Cloud Upward Steering (`32:2`) & Counterexample `F9` (`23.0x`):** Zero-logprob steering lifts `gemini-3.5-flash-lite` `86.7% -> 96.7%` (`10:1`, `p = 0.0117`, `50%` silent, `-23.0%` active thinking tokens), `deepseek-v4-pro` `67.8% -> 90.0%` (`21:1`, Holm `p = 6.58e-5`), and `deepseek-flash` `1:0` (`0.977` AUROC, `rho = +0.4557`, `0/90` dropout). Exposes `F9`: Google's server silently sets `thoughts = 0` on `18/90` (`20%`) hard items, dropping accuracy `95.8% -> 50.0%` (`23.0x` error odds, Fisher `p = 1.10e-5`); external prompt gating restores thinking (`374..929` tokens) and rescues `6/6`.
+- **#3 Cross-Family Local Steering (`58:7` Gemma 26B; `81:0` Five Rival Architectures):** Hard `N = 300` cross-family steering lifts `gemma4:26b` `53.7% -> 70.7%` (`58:7`, `+51` net, `p = 4.27e-11`, Brier `-36.8%`) against `9:10` (`-1` net) for same-family Gemma hints (`H14.2`). `v2.3` competence weighting solves `F8` (`6/6` dilution losses removed, `-66.2%` slate Brier). Zero-lineage transfer hits `81:0` over `450` queries (`50%` silent): Alibaba Qwen3 30B MoE (`15:0`), Mistral 8B (`24:0`), NVIDIA Mamba-2 4B SSM (`18:0`), Microsoft Phi-4 14B (`12:0`), and IBM Granite 3B (`12:0`).
+- **#4 `ABLATION` RE Graphs, Executable Code & Formal Proofs:** Dominator-tree `CLR` taint plus Hawkes/CUSUM breakers cut multi-turn snowballs `83.3%` to `100.0%` (`0.13 ms` CPU, `0.65 ms` WAL, `10/10` tamper blocks); 3-family stereo lifts fake-entity F1 `0.602 -> 0.881` (`24:1`, `5.45%` surviving lies). Open-ended Python synthesis (`N = 60`, `598` sandbox tests): naive witness dump drops `deepseek-v4-pro` `63.3% -> 55.0%` (`2:7`) vs gated witness `65.0%` (`4:3`); cross-cloud peer stereo reaches `0.896`/`0.847` AUROC (`p = 0.0002`, `60%` silent). Backed by `52` zero-residual SymPy proofs and Halbwachs `6 -> 3` weak-bisimulation verification (`0` violations across `10` states).
+
+### What Did Not Work & Key Limitations
+
+1. **Un-gated & same-family hints fail:** Naive hints dropped `gemma4:26b` `93.1% -> 91.5%`; same-family Gemma 1B-12B hints (`H14.2`) went `9:10` (`-1`); un-gated code dumps dropped `deepseek-v4-pro` `63.3% -> 55.0%` (`2:7`).
+2. **Weighting & hidden-thinking counterexamples (`F8`, `F9`):** Equal `50/50` peer weighting caused `6/7` steering losses (`F8`, resolved in `v2.3`); Gemini thinking tokens failed to track difficulty (`F9`, `20%` silent dropouts).
+3. **Competence-gap & routing boundaries:** Weak `3B`-`30B` local scouts (`0%`-`25%` pass@1) cannot steer `63%`-`90%` cloud code (`15:13`, `p = 0.851`); direct routing to `gpt-oss:20b` (`93.7%`-`96.0%`) beats steering (`70.7%`) when replacing the target generator is allowed.
+4. **Statistical & operational scope:** Transfer and cloud arms use `N = 90` (`N = 60` Track B); raw weights are non-identifiable (`gamma_ID = 0`); single-author pre-registered `30 GB` Ollama study; advisory-only (`external_actions = 0`).
+
+### Zero-Chrome Static Mirror & Full-Context Bundles
+
+- **Sharded HTML Mirror (`<= 6,000` B/page):** `https://omr.nuclide-research.com/` | **Index:** `https://omr.nuclide-research.com/llms.txt` | **Full Bundle:** `https://omr.nuclide-research.com/llms-full.txt` | **Sitemap:** `https://omr.nuclide-research.com/sitemap.txt`
+- **Local Deterministic Packager:** `python3 scripts/build_gemini_context.py --strict-seals` (generates `dist/GEMINI_RESEARCH_BUNDLE.md` and `dist/GEMINI_CODE_BUNDLE.md` for direct long-context upload).
+
+<!-- END_EXECUTIVE_TECHNICAL_MANIFEST -->
 
 The library, `zoe-mode` (`v2.6.0`), is a Python package, CLI, OpenAI-compatible proxy, and native three-OS optical bench (`GEM`) that detects when a language model is unsure and lets it answer, abstain, route to another model, take an advisory hint, or run Frontier AI Lab audits (checkpoint A/B diffing, red-teaming, agentic tool-call taint, CoT faithfulness, and optional white-box logit-lens/SAE ingestion), all at inference time without touching its weights.
 

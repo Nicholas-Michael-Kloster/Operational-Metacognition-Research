@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/google-gemini/gemini-cli/main/schemas/settings.schema.json",
+  "general": {
+    "defaultApprovalMode": "default",
+    "checkpointing": {
+      "enabled": true
+    }
+  },
+  "context": {
+    "fileName": ["GEMINI.md", "AGENTS.md"],
+    "loadMemoryFromIncludeDirectories": true
+  },
+  "tools": {
+    "exclude": [
+      "run_shell_command(rm -rf)",
+      "run_shell_command(git reset --hard)",
+      "run_shell_command(git push --force)"
+    ]
+  },
+  "security": {
+    "blockGitExtensions": false
+  }
+}

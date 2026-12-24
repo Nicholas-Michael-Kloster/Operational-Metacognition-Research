@@ -1,0 +1,64 @@
+name: Build Gemini Bundles & Static Mirror
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      SITE_BASE_URL: "https://omr.nuclide-research.com"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify Forensic Seals & Build Gemini Bundles and Mirror
+        run: |
+          python3 reproduce_results.py
+          python3 scripts/build_gemini_context.py --strict-seals --skip-root-files --check-readme-budget
+          python3 scripts/build_static_mirror.py --base-url "$SITE_BASE_URL" --verify
+
+      - name: Upload Context Bundles for 1-Click Download
+        uses: actions/upload-artifact@v4
+        with:
+          name: gemini-context-bundles
+          path: |
+            dist/GEMINI_RESEARCH_BUNDLE.md
+            dist/GEMINI_CODE_BUNDLE.md
+            dist/llms.txt
+            dist/llms-full.txt
+            dist/BUNDLE_MANIFEST.json
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload GitHub Pages Static Mirror
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

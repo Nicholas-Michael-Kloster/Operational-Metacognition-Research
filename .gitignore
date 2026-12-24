@@ -3,7 +3,13 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 dist/
+site/
 build/
 .venv/
 *.tmp
 *.so
+.env
+.env.*
+.gemini/.env
+.gemini/oauth_creds.json
+gha-creds-*.json
