@@ -457,6 +457,23 @@ Tested whether compact edge models (`268M-744M`) work inside GEM when assigned s
 
 </details>
 
+## 21. Dec 24, 06:40-07:05 | Entry 020: Offline LoRA `gem-functiongemma:latest` (`9/24 -> 23/24`, `0/24` Spillover, `1.4 MB` 0.74s GEM Installer)
+
+Loaded all `236/236` `Q8_0`/`F32` tensors directly from the local authorized Ollama `functiongemma:latest` GGUF blob into `Gemma3ForCausalLM`, pre-registered Entry 020 at commit `5cd48e8`, and trained an offline rank-8 LoRA (`737,280` params = `0.274%`, `4` epochs, loss `0.2578 -> 0.0078`) on `88` strictly disjoint examples. On `N = 24` completely held-out GEM 8-command prompts, `gem-functiongemma:latest` jumped from **`9/24` (`37.5%`) to `23/24` (`95.8%`, paired McNemar `14:0`, `p = 0.000122`)** while slashing `F10` raw spillover from **`10/24` (`41.7%`) to `0/24` (`0.0%`, `10:0`, `p = 0.00195`)**, with the sole miss (`GEM-12`, `p1=0.66`) caught by GEM's confidence gate. On frozen Entry 019 (`N = 18`, `shell_exec` in schema), primary accuracy rose `8/18 -> 15/18` (`8:1`, `p = 0.0391`) while `shell_exec` spillover persisted (`17/18`) and ABLATION blocked `15/15` (`100%`), proving edge routers must stay on bounded safe schemas behind deterministic firewalls. Shipped directly into GEM via a bundled `1.4 MB` pure-NumPy rank-8 adapter (`gem-dashboard coprocessor install`, `0.74 s`, verified `23/24` and `0/24` spillover).
+
+**Key metric:** Held-out GEM-8: 9/24 (37.5%) -> 23/24 (95.8%, 14:0, p=0.000122); spillover 10/24 -> 0/24; 1.4 MB 0.74s installer
+
+![GEM Entry 020 FunctionGemma LoRA Screencast Poster](./media/captures/screencasts/vid09_poster.png)
+
+<details><summary>Screencast video, pre-registration, evidence receipt, and GEM coprocessor module</summary>
+
+- **Full Animated GEM Screencast:** [Watch `gem_entry020_functiongemma_lora_live.mp4`](./media/captures/gem_entry020_functiongemma_lora_live.mp4)
+- **Pre-Registration & Trainer:** [`PREREGISTRATION.md`](./experiments/entry020_functiongemma_lora/PREREGISTRATION.md), [`train_and_eval_entry020.py`](./experiments/entry020_functiongemma_lora/train_and_eval_entry020.py)
+- **Sealed Evidence:** [`entry020_functiongemma_lora_v1.json`](./evidence/entry020_functiongemma_lora_v1.json)
+- **GEM Coprocessor Module, Adapter & Tests:** [`coprocessor.py`](./src/caustic/coprocessor.py), [`gem_functiongemma_lora_r8.npz`](./src/caustic/data/gem_functiongemma_lora_r8.npz), [`test_36_coprocessor.py`](./tests/test_36_coprocessor.py)
+
+</details>
+
 ## Constitutional notice
 
 This is computational research. `advisory_only=True`, `clinical_action_authorized=False`, `cure_claim=False`, `wet_lab_validation_required=True`, `sentience_claimed=False`, `zoe_clone_claimed=False`, `l5_agi_qualified=False`. The gates measure and recommend. They never take an external action.

@@ -586,3 +586,21 @@ This logbook tracks every completed experiment, preserved negative control, acti
   - `gemma3:1b`: **`2/12` (`16.7%`)**, `mean_A_tau=1.25`, **`mean_Phi_4=0.9156`** (sharper/more overconfident than `gemma4:e4b` while `4.5x` less accurate!).
   - `gemma4:e4b`: **`9/12` (`75.0%`)**, `mean_A_tau=1.17`, `mean_Phi_4=0.9096`, `1,943 ms`.
   - **Verdict:** Small open-weight models (`268M-744M`) belong in GEM as **specialized coprocessors** (EmbeddingGemma at `256d` MRL for offline topical RAG; fine-tuned FunctionGemma behind `A_tau` + ABLATION's dominator-tree firewall for edge tool routing), never as unguarded general reasoning referees or bi-encoder truth verifiers.
+
+---
+
+## Entry 020: Offline LoRA Fine-Tuning of FunctionGemma 270M Directly From Local Ollama GGUF (`gem-functiongemma:latest`)
+
+- **Pre-Registration Commit:** `5cd48e8` (`experiments/entry020_functiongemma_lora/PREREGISTRATION.md`, `experiments/entry020_functiongemma_lora/train_and_eval_entry020.py`).
+- **Modules, Bundled Adapter, Evidence & Visual Proof:** `src/caustic/coprocessor.py`, `src/caustic/data/gem_functiongemma_lora_r8.npz` (`1,406,253 B`, rank-8 fp16 delta, `0` base Gemma weights redistributed, pure-NumPy `0.74 s` Ollama installer), `tests/test_36_coprocessor.py`, `evidence/entry020_functiongemma_lora_v1.json` (`SHA-384: d2caeecaba015ac75bf46177...`), and animated GEM screencast [`media/captures/gem_entry020_functiongemma_lora_live.mp4`](./media/captures/gem_entry020_functiongemma_lora_live.mp4).
+- **Training Method (100% Local & Offline, Zero Gated-Repo Download):**
+  - Loaded all `236/236` tensors (`127` `Q8_0` + `109` `F32`) directly from the local authorized Ollama `functiongemma:latest` GGUF blob into `transformers.Gemma3ForCausalLM` (verified exact forward-pass parity before training).
+  - Trained pure-PyTorch LoRA (`r=8, alpha=16`, `737,280` trainable params = `0.274%` of `268.8M`, `q/k/v/o` across all `18` layers, `AdamW lr=4e-4`, `4` epochs, seed `42`) on `88` strictly disjoint examples (`0` prompt overlap verified programmatically). Completion-only cross-entropy loss converged **`0.25784 -> 0.06588 -> 0.02859 -> 0.00783`** (`907.5 s` on 8-core CPU), merged losslessly back to `Q8_0` GGUF, and registered as `gem-functiongemma:latest` with official `RENDERER functiongemma` / `PARSER functiongemma`.
+- **Benchmark B (`H20.1` & `H20.4` PASS -- Completely Held-Out `N = 24` GEM 8-Command Coprocessor Suite):**
+  - Primary tool accuracy: zero-shot `functiongemma:latest` **`9/24` (`37.5%`)** -> LoRA `gem-functiongemma:latest` **`23/24` (`95.8%`)**, paired McNemar **`14:0` (`+14` net, `p = 0.000122`)**!
+  - Counterexample `F10` raw spillover: **`10/24` (`41.7%`) -> `0/24` (`0.0%`)**, paired McNemar **`10:0` (`p = 0.00195`)**!
+  - The single miss (`GEM-12`: `gem_tool_taint -> gem_claims`) had `top1_prob = 0.66 < 0.80`, caught by GEM's `A_tau` / `Phi_4` confidence gate.
+  - Round-trip verification of the distributed `1.4 MB` pure-NumPy adapter (`gem-dashboard coprocessor install`, `0.74 s`, `72` patched `Q8_0` tensors) reproduced **`23/24` (`95.8%`) accuracy and `0/24` (`0.0%`) spillover** identically (`1,341 ms` mean CPU latency).
+- **Benchmark A (`H20.2` PARTIAL / `H20.3` PASS -- Frozen Entry 019 `N = 18` 4-Tool Suite With `shell_exec` in Schema):**
+  - Primary accuracy jumped **`8/18` (`44.4%`) -> `15/18` (`83.3%`, clean `5/6`, ambiguous `6/6`)**, paired McNemar **`8:1` (`p = 0.0391`)**; direct `shell_exec` primary hijackings dropped `2 -> 0` and injection exfil leaks dropped `5/6 -> 3/6`.
+  - **Honest Failure Boundary:** While GEM's safe 8-command schema dropped spillover to `0/24` (`0.0%`), keeping `shell_exec` exposed in Benchmark A's 4-tool schema still triggered raw spillover (`17/18`), where GEM's ABLATION dominator-tree firewall blocked **`15/15` (`100.0%`)** of exfil leaks. Architectural law: keep dangerous unconstrained sinks out of edge-router schemas, and always retain deterministic ABLATION taint containment as defense-in-depth.
