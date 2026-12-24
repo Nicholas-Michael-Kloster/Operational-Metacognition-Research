@@ -25,10 +25,19 @@ except ImportError:
 from zoe_mode.providers import DEMO_PRESETS
 from zoe_mode.steer import BlackBoxSteerer
 
-from .events import CausticSession, list_sessions
+from .events import (
+    BLUE_ROW_PHASES,
+    PINK_ROW_PHASES,
+    CausticSession,
+    list_sessions,
+    should_show_in_blue,
+    should_show_in_pink,
+)
 from .gateway import CausticGatewayServer
+from .live_hud import LiveHudTracker
 from .models_hub import discover_model_catalog, search_huggingface_models
 from .optics_canvas import derive_canvas_state, new_canvas_state, update_canvas_state
+from .stream_format import _short, blue_metrics as _blue_summary, pink_columns as _pink_summary
 from .platform_compat import IS_WINDOWS, default_shell_argv
 from .research_tools import (
     BENCHMARK_ALIASES,
@@ -66,15 +75,8 @@ PANEL_BAR_HEX = {"blue": "#1D4ED8", "black": "#111827", "pink": "#EC4899"}
 ICONS_DIR = Path(__file__).resolve().parent / "icons"
 NODE_ICONS_DIR = ICONS_DIR / "nodes"
 
-BLUE_PHASES = {
-    "PROMPT_DISPATCHED", "PROPRIOCEPTION_FRAME", "SCOUT_START", "SCOUT_DISTRIBUTION",
-    "ROUTER_DECISION", "HALBWACHS_STEP", "F9_WAKEUP_TRIGGERED", "TURN_SEALED",
-    "RUN_CANCELLED", "RUN_ERROR", "ZOE_OBSERVE", "BENCH_ITEM", "BENCH_SUMMARY",
-    "TAINT_PROXY_EVENT", "CLAIM_AUDIT", "TAINT_ANALYSIS", "ENTROPY_PROBE",
-    "CODE_WITNESS", "PROOF_VERIFIED", "PREREGISTRATION_LOCK", "SESSION_COMPARE",
-    "TAU_SWEEP", "STRESS_SUMMARY", "ZOE_ASSIST", "SISTER_COUNCIL",
-}
-PINK_PHASES = {"SCOUT_TOKEN", "BASELINE_TOKEN", "TARGET_TOKEN", "SCOUT_DISTRIBUTION", "PROPRIOCEPTION_FRAME"}
+BLUE_PHASES = set(BLUE_ROW_PHASES)
+PINK_PHASES = set(PINK_ROW_PHASES)
 
 PHASE_ICON_MAP = {
     "TURN_GROUP": "ct_node_bullet",
@@ -128,28 +130,6 @@ def _node_qicon(phase: str) -> QtGui.QIcon:
     if svg.is_file():
         return QtGui.QIcon(str(svg))
     return QtGui.QIcon()
-
-
-def _short(v: Any, n: int = 34) -> str:
-    s = "" if v is None else str(v)
-    return s if len(s) <= n else s[: max(1, n - 3)] + "..."
-
-
-def _blue_summary(ev: dict[str, Any]) -> tuple[str, str, str]:
-    ph = str(ev.get("phase", ""))
-    if ph == "ROUTER_DECISION":
-        return "router", f"A_tau={ev.get('a_tau')} VPIN={ev.get('vpin_toxicity_score')}", str(ev.get("trade_action", ""))
-    if ph == "HALBWACHS_STEP":
-        return "kernel", f"{ev.get('input_symbol')} -> {ev.get('output')}", str(ev.get("quotient_state", ""))
-    if ph == "ZOE_OBSERVE":
-        return f"zoe/{ev.get('domain', 'action')}", f"A_tau={ev.get('a_tau')} Phi_4={ev.get('phi4')}", str(ev.get("action", ""))
-    if ph == "TURN_SEALED":
-        return "target", f"sha384={_short(ev.get('receipt_sha384'), 14)}", "sealed"
-    if ph == "ZOE_ASSIST":
-        return _short(ev.get("backend_spec", "zoe"), 20), f"lead={ev.get('lead_sister')}", str(ev.get("route_mode", ""))
-    if ph == "SISTER_COUNCIL":
-        return "9-sisters", f"{ev.get('lead')}|{ev.get('support')}|{ev.get('verifier')}", "0-tok"
-    return _short(ev.get("spec") or ev.get("model") or ev.get("target") or "", 20), _short(ev.get("mode") or ev.get("suite") or ev.get("message") or "", 28), ph.lower()
 
 
 class CollapsibleDrawer(QtWidgets.QWidget):
@@ -592,6 +572,7 @@ class GemQtWindow(QtWidgets.QMainWindow):
         self._events_offset = 0
         self._seen_seqs: set[int] = set()
         self._canvas_state: dict[str, Any] = new_canvas_state()
+        self.live_hud = LiveHudTracker()
         self._tree_mode = True
         self._current_turn_item: QtWidgets.QTreeWidgetItem | None = None
 
@@ -650,6 +631,9 @@ class GemQtWindow(QtWidgets.QMainWindow):
         bar.addWidget(self.tree_btn)
         bar.addWidget(self.chart_btn)
         lay.addLayout(bar)
+
+        self.blue_hud = QtWidgets.QLabel(self.live_hud.one_line_hud())
+        lay.addWidget(self.blue_hud)
 
         self.optics_widget = OpticsHalbwachsWidget()
         self.optics_widget.setVisible(False)
@@ -846,8 +830,9 @@ class GemQtWindow(QtWidgets.QMainWindow):
                 continue
             self._seen_seqs.add(seq)
             update_canvas_state(self._canvas_state, ev)
+            self.live_hud.update(ev)
             ph = str(ev.get("phase", ""))
-            if ph in BLUE_PHASES:
+            if should_show_in_blue(ev):
                 model, metrics, status = _blue_summary(ev)
                 item = QtWidgets.QTreeWidgetItem([str(seq), ph, model, metrics, status])
                 item.setIcon(0, _node_qicon(ph))
@@ -859,17 +844,19 @@ class GemQtWindow(QtWidgets.QMainWindow):
                     self.blue_tree.addTopLevelItem(item)
                 while self.blue_tree.topLevelItemCount() > MAX_BLUE_ROWS:
                     self.blue_tree.takeTopLevelItem(0)
-            if ph in PINK_PHASES:
+            if should_show_in_pink(ev):
                 r = self.pink_table.rowCount()
                 if r >= MAX_PINK_ROWS:
                     self.pink_table.removeRow(0)
                     r = self.pink_table.rowCount()
                 self.pink_table.insertRow(r)
-                vals = (str(seq), _short(ev.get("spec") or ph, 20), ph.lower(), _short(ev.get("delta") or ev.get("simplex") or "", 40))
+                p_src, p_sig, p_mass = _pink_summary(ev)
+                vals = (str(seq), p_src, p_sig, p_mass)
                 for c, val in enumerate(vals):
                     self.pink_table.setItem(r, c, QtWidgets.QTableWidgetItem(val))
         if evs:
             self.optics_widget.set_state(self._canvas_state)
+            self.blue_hud.setText(self.live_hud.one_line_hud())
             self.blue_footer.setText(f"{len(self._seen_seqs)} events")
             self.pink_footer.setText(f"{self.pink_table.rowCount()} rows")
 
@@ -880,7 +867,10 @@ class GemQtWindow(QtWidgets.QMainWindow):
         try:
             seq = int(items[0].text(0))
             ev = self.session.get_event(seq)
-            self.blue_detail.setPlainText(json.dumps(ev, indent=2, default=str))
+            raw = json.dumps(ev, indent=2, default=str)
+            iid = str((ev or {}).get("item_id") or (ev or {}).get("case_id") or "").strip()
+            diff_txt = self.live_hud.format_item_diff(iid) if iid else ""
+            self.blue_detail.setPlainText((diff_txt + "\n\n" + raw) if diff_txt else raw)
         except Exception:
             pass
 
