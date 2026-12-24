@@ -8,7 +8,7 @@ A reading path through the whole investigation in the order it happened (Dec 22 
 
 | Google Cloud Gemini | 5 rival local AIs | DeepSeek Cloud v4-pro | Local router |
 | :--- | :--- | :--- | :--- |
-| 86.7% -> 96.7% (10:1, p = 0.0117, -23% thoughts) | 81:0 over 450 queries | 67.8% -> 90.0% (21:1) | 0.13 ms; 52 proofs; 182/182 tests |
+| 86.7% -> 96.7% (10:1, p = 0.0117, -23% thoughts) | 81:0 over 450 queries | 67.8% -> 90.0% (21:1) | 0.13 ms; 52 proofs; 187/187 tests |
 
 ## Jump index
 
@@ -405,6 +405,7 @@ The experiment logs were written while a model ran and reached the researcher on
 
 - Proprioception is a deterministic readout of the previous sealed turn, appended to the target prompt with a `pre` delay, so a turn never reads its own output.
 - Selecting a row in the blue, black, or pink column selects the matching moment in the other two and redraws the Cairo refraction plot and the Halbwachs automaton at that point.
+- The center column is an embedded terminal like Ablation's: your shell or a native AI agent runs there and shares the session, so its commands stream into the other two columns live.
 - The pink stream shows what each provider exposes: Ollama streams tokens and top-k logprobs, OpenAI-compatible endpoints stream tokens, and other providers deliver word chunks after completion. GEM reads output-side signals only.
 
 ![GEM window](./media/caustic/gem_three_column_f9_wakeup.png)

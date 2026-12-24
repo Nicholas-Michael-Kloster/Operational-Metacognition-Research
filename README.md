@@ -2,7 +2,7 @@
 
 **Nicholas Michael Kloster becomes the first person to black-box steer Google's closed-source proprietary AI using the reverse-engineering tool he built (Ablation), fixing 81 mistakes across five rival AIs in the process.**
 
-Technical summary: compiled-binary reverse-engineering passes from `ABLATION` (dominator trees, min-cut, taint tracking) were ported into live LLM reliability, and combined with a conformal `NO_TRADE` routing gate. A local router with no access to target weights or logprobs steered live Google Cloud `gemini-3.5-flash-lite` from `78` to `87` of `90` correct while exposing a hidden server-side thinking switch (`23x` error spike), and the same gate transferred as `81:0` (81 rescues, 0 losses) across five rival local architectures, including a non-Transformer Mamba-2 state-space model. The archive covers `16` open-weight models from `9` vendors and `4` closed-cloud endpoints, `52` machine-checked SymPy proofs, `182/182` offline tests, and a `SHA384SUMS.txt` manifest. Every hypothesis was git-locked before its experiment ran, and every failed arm stays in the record.
+Technical summary: compiled-binary reverse-engineering passes from `ABLATION` (dominator trees, min-cut, taint tracking) were ported into live LLM reliability, and combined with a conformal `NO_TRADE` routing gate. A local router with no access to target weights or logprobs steered live Google Cloud `gemini-3.5-flash-lite` from `78` to `87` of `90` correct while exposing a hidden server-side thinking switch (`23x` error spike), and the same gate transferred as `81:0` (81 rescues, 0 losses) across five rival local architectures, including a non-Transformer Mamba-2 state-space model. The archive covers `16` open-weight models from `9` vendors and `4` closed-cloud endpoints, `52` machine-checked SymPy proofs, `187/187` offline tests, and a `SHA384SUMS.txt` manifest. Every hypothesis was git-locked before its experiment ran, and every failed arm stays in the record.
 
 The library, `zoe-mode` (`v2.5.0`), is a Python package, CLI, and OpenAI-compatible proxy that detects when a language model is unsure and lets it answer, abstain, route to another model, or take an advisory hint, all at inference time without touching its weights.
 
@@ -152,11 +152,11 @@ zoe-mode bench \
 
 | Column | Contents |
 | :--- | :--- |
-| Blue (left) | Deterministic log of every event, search and phase filter, `Chart` toggle for the Cairo refraction/caustic plot and the Halbwachs `6 -> 3` automaton, per-event JSON and SHA-384 receipt |
-| Black (center) | Live console: scouts, router gate, Halbwachs step, baseline vs steered target, sealed receipt; prompt box with Baseline, F9 Guard, and Proprioception (pre) switches; `Run` and `Cancel` |
-| Pink (right) | Raw stochastic stream (tokens, distributions), Model Rack (local Ollama, cloud, curated families, Hugging Face search and download), Gateway and Replay |
+| Left | Deterministic log of every event, search and phase filter, `Open in CLI`, `Chart` toggle for the Cairo refraction/caustic plot and the Halbwachs `6 -> 3` automaton, per-event JSON and SHA-384 receipt |
+| Black (center) | A real embedded terminal (VTE). Run your shell or any native AI agent here (`agy`, `claude`, `kimi`, `gemini`); it shares the session, so `gem-omr demo`, `gem-omr steer`, and `gem-omr emit` typed here appear live in the other two columns |
+| Right | `Live` stream (scout tokens, distributions), Model Rack (local Ollama, cloud, curated families, Hugging Face search and download), Gateway and Replay |
 
-The interface scales like the Ablation workbench: every pane drags to any proportion, the window shrinks to 720 px wide, and text and both canvases scale from 85% to 200% (`A-`, `A+`, `Ctrl+plus`, `Ctrl+minus`, `Ctrl+0`). Click the three-bar GEM logo in the middle of the header bar to cycle the columns through all six orders (Blue | Black | Pink, Pink | Black | Blue, and so on); the bars in the logo take the colors of the live column order, and the choice is remembered. Clicking a row in one column selects the matching moment in the other two and redraws both canvases at that point in the run. Proprioception is a deterministic readout of the previous sealed turn (`A_tau`, `Phi_4`, `VPIN`, `D_K`, Halbwachs state) appended to the target prompt; a turn never reads its own output (`pre` delay).
+The interface scales like the Ablation workbench: every pane drags to any proportion, the window shrinks to 720 px wide, and text and both canvases scale from 85% to 200% (`A-`, `A+`, `Ctrl+plus`, `Ctrl+minus`, `Ctrl+0`). Click the three-bar GEM logo in the middle of the header bar to cycle the columns through all six orders (Blue | Black | Pink, Pink | Black | Blue, and so on); the bars in the logo take the colors of the live column order, and the choice is remembered. The terminal is a normal CLI: the window exports `GEM_SESSION` to it, and the window tails the same `events.jsonl`, so anything the CLI or an agent writes shows up as it happens. Clicking a row in one column selects the matching moment in the other two and redraws both canvases at that point in the run. Proprioception is a deterministic readout of the previous sealed turn (`A_tau`, `Phi_4`, `VPIN`, `D_K`, Halbwachs state) appended to the target prompt; a turn never reads its own output (`pre` delay).
 
 ```bash
 export PYTHONPATH=$PWD/src          # or: pip install -e .  (adds the `gem-omr` command)
@@ -164,6 +164,9 @@ python3 -m caustic.cli doctor       # environment, models, GTK3, Halbwachs kerne
 python3 -m caustic.cli demo         # 5 verified offline replay demos, SHA-384 chain check
 python3 -m caustic.cli gui          # three-column GTK3 workbench (needs PyGObject, GTK 3, PyCairo)
 python3 -m caustic.cli gui --self-test   # end-to-end window check, exits 0
+python3 -m caustic.cli gui --agent claude  # start a native AI CLI in the terminal (shell, agy, claude, kimi, gemini)
+python3 -m caustic.cli state --json         # inside the terminal: selection, target, scouts, last readout
+python3 -m caustic.cli emit --phase NOTE --message "text"   # inside the terminal: add an event to the live log
 python3 -m caustic.cli steer "<prompt>" --target ollama/gemma4:26b --scouts ollama/qwen3-coder:30b,ollama/gpt-oss:20b --compare --proprioception --stream
 python3 -m caustic.cli models list|search <query>|pull <ollama/tag | hf/org/repo>
 python3 -m caustic.cli gateway --port 8790   # OpenAI-compatible, loopback only

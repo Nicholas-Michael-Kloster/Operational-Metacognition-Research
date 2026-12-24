@@ -95,10 +95,27 @@ class TestWindow(unittest.TestCase):
             self.assertTrue(win.chart_box.get_visible())
             for pane in (win.left_blue, win.center_console, win.right_pink):
                 self.assertGreater(pane.get_allocated_width(), 10)
+            from gi.repository import Vte
+
+            from caustic.gtk_app import all_label_texts
+
+            self.assertIsInstance(win.terminal, Vte.Terminal)
+            self.assertIsNotNone(win.agent_pid)
+            os.kill(win.agent_pid, 0)
+            words = " | ".join(all_label_texts(win.left_blue) + all_label_texts(win.right_pink))
+            for gone in ("BLUE  |", "PINK  |", "Pink Stream", "All Pink", "pink rows", "Pink /"):
+                self.assertNotIn(gone, words)
+            self.assertIn("Live", words)
             p = DEMO_PRESETS[0]
             win.target_spec = p["target"]
             win.run_turn(p["prompt"])
             self.assertTrue(pump(until=lambda: win.sealed_count >= 1, timeout=40.0))
+            # an outside process (a native agent in the terminal) writes into the same session
+            import subprocess
+
+            env = dict(os.environ, PYTHONPATH=str(SRC), GEM_SESSION=str(win.session.session_dir))
+            subprocess.run([sys.executable, "-m", "caustic.cli", "emit", "--phase", "CLI_NOTE", "--message", "hi"], env=env, check=True, capture_output=True)
+            self.assertTrue(pump(until=lambda: any(e.get("phase") == "CLI_NOTE" for e in win.events), timeout=10.0))
             self.assertGreaterEqual(len(win.blue_store), 6)
             self.assertGreaterEqual(len(win.pink_store), 4)
             ok, n = win.session.verify_chain()
@@ -118,6 +135,7 @@ class TestWindow(unittest.TestCase):
             for pane in (win.left_blue, win.center_console, win.right_pink):
                 self.assertGreater(pane.get_allocated_width(), 10)
             self.assertEqual(win._apply_font_scale(1.3), 1.3)
+            self.assertAlmostEqual(win.terminal.get_font_scale(), 1.3, places=5)
             self.assertEqual(win._apply_font_scale(0.85), 0.85)
             self.assertEqual(win._apply_font_scale(0.1), 0.85)
             self.assertEqual(win._apply_font_scale(5.0), 2.0)
@@ -134,6 +152,7 @@ class TestWindow(unittest.TestCase):
                 self.assertEqual((win.pane_a.get_child1(), win.pane_b.get_child1(), win.pane_b.get_child2()), tuple(panels[k] for k in order))
                 for w in panels.values():
                     self.assertGreater(w.get_allocated_width(), 10)
+            os.kill(win.agent_pid, 0)  # the embedded CLI process survives every column move
             self.assertEqual(set(seen), set(PANEL_ORDERS))
             self.assertEqual(win.panel_order, PANEL_ORDERS[0])
             self.assertEqual((len(win.blue_store), len(win.pink_store)), (n_blue, n_pink))

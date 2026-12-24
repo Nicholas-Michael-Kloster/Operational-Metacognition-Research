@@ -11,7 +11,7 @@ from zoe_mode.providers import DEMO_PRESETS, auto_detect_environment
 from zoe_mode.steer import BlackBoxSteerer
 
 from . import CAUSTIC_VERSION
-from .events import CausticSession
+from .events import CausticSession, resolve_active_session
 from .models_hub import (
     discover_model_catalog,
     download_huggingface_model,
@@ -53,7 +53,8 @@ def _printer(stream_tokens: bool):
 
 
 def cmd_steer(args: argparse.Namespace) -> int:
-    session = CausticSession()
+    session = resolve_active_session(args.session)
+    state = session.read_state()
     steerer = BlackBoxSteerer({"demo_chunk_delay_s": 0.0})
     printer = _printer(args.stream and not args.json)
 
@@ -61,9 +62,10 @@ def cmd_steer(args: argparse.Namespace) -> int:
         stored = session.append(ev)
         printer(stored)
 
-    scouts = [s.strip() for s in args.scouts.split(",") if s.strip()] if args.scouts else None
+    scouts = [s.strip() for s in args.scouts.split(",") if s.strip()] if args.scouts else (state.get("scouts") or None)
+    target = args.target or state.get("target_spec")
     res = steerer.steer(
-        args.prompt, target=args.target, scouts=scouts, mode=args.mode, compare_baseline=args.compare,
+        args.prompt, target=target, scouts=scouts, mode=args.mode, compare_baseline=args.compare,
         enable_proprioception=args.proprioception, on_event=on_event,
     )
     if args.json:
@@ -75,7 +77,7 @@ def cmd_steer(args: argparse.Namespace) -> int:
 
 def cmd_demo(args: argparse.Namespace) -> int:
     steerer = BlackBoxSteerer({"demo_chunk_delay_s": 0.0})
-    session = CausticSession()
+    session = resolve_active_session(args.session)
     rows = []
     for p in DEMO_PRESETS:
         res = steerer.steer(p["prompt"], target=p["target"], scouts=DEMO_SCOUTS, mode=p["mode"], compare_baseline=True, on_event=session.append)
@@ -88,6 +90,42 @@ def cmd_demo(args: argparse.Namespace) -> int:
             print(f"[{i}/{len(rows)}] {r['title'][:60]}\n     gate={r['gate']} baseline={r['baseline']} steered={r['steered']} receipt={r['receipt']}...")
         print(f"ledger: {n} events, SHA-384 chain {'OK' if ok else 'BROKEN'} ({session.session_dir})")
     return 0 if ok else 1
+
+
+def cmd_state(args: argparse.Namespace) -> int:
+    """Print the live shared state (selection in the window, target, scouts, last proprioception)."""
+    session = resolve_active_session(args.session)
+    state = session.read_state()
+    if args.json:
+        print(json.dumps(state, indent=2, ensure_ascii=True, default=str))
+    else:
+        print(f"session   : {state['session_dir']}")
+        print(f"events    : {state['event_count']}  (revision {state.get('revision', 0)})")
+        print(f"target    : {state.get('target_spec')}")
+        print(f"scouts    : {', '.join(state.get('scouts') or []) or 'auto'}")
+        print(f"selected  : seq {state.get('selected_seq')}")
+        pro = state.get("last_proprioception")
+        print(f"last pre  : {pro if pro else 'none yet'}")
+    return 0
+
+
+def cmd_emit(args: argparse.Namespace) -> int:
+    """Append one hash-chained event so any native agent or script can push data into the window live."""
+    session = resolve_active_session(args.session)
+    body: dict[str, Any] = {"phase": args.phase.upper()}
+    if args.model:
+        body["model"] = args.model
+    if args.message:
+        body["message"] = args.message
+    if args.data:
+        extra = json.loads(args.data)
+        if not isinstance(extra, dict):
+            raise SystemExit("--data must be a JSON object")
+        for k, v in extra.items():
+            body.setdefault(k, v)
+    stored = session.append(body)
+    print(json.dumps(stored, ensure_ascii=True, default=str) if args.json else f"emitted seq {stored['seq']} {stored['phase']} {stored['event_sha384'][:24]}...")
+    return 0
 
 
 def cmd_models(args: argparse.Namespace) -> int:
@@ -164,6 +202,9 @@ def build_parser() -> argparse.ArgumentParser:
     g.add_argument("--session")
     g.add_argument("--demo", action="store_true")
     g.add_argument("--self-test", action="store_true")
+    g.add_argument("--agent", choices=["shell", "agy", "claude", "kimi", "gemini", "codex"], help="Native CLI to start in the embedded terminal (default: your shell).")
+    g.add_argument("--command", help="Exact command to run in the embedded terminal instead of --agent.")
+    g.add_argument("--cwd", help="Working directory for the embedded terminal.")
     s = sub.add_parser("steer", help="Steer one prompt from the terminal.")
     s.add_argument("prompt")
     s.add_argument("--target")
@@ -172,9 +213,21 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--compare", action="store_true")
     s.add_argument("--proprioception", action="store_true")
     s.add_argument("--stream", action="store_true")
+    s.add_argument("--session", help="Session directory (default: $GEM_SESSION from the embedded terminal, else a new one).")
     s.add_argument("--json", action="store_true")
     d = sub.add_parser("demo", help="Run the 5 verified offline replay demos.")
+    d.add_argument("--session", help="Session directory (default: $GEM_SESSION from the embedded terminal, else a new one).")
     d.add_argument("--json", action="store_true")
+    st = sub.add_parser("state", help="Print the live shared state of the open window.")
+    st.add_argument("--session")
+    st.add_argument("--json", action="store_true")
+    em = sub.add_parser("emit", help="Append one event to the live session ledger.")
+    em.add_argument("--phase", required=True)
+    em.add_argument("--model")
+    em.add_argument("--message")
+    em.add_argument("--data", help="JSON object of extra fields.")
+    em.add_argument("--session")
+    em.add_argument("--json", action="store_true")
     m = sub.add_parser("models", help="Model Rack: list, search Hugging Face, pull.")
     m.add_argument("action", choices=["list", "search", "pull"])
     m.add_argument("arg", nargs="?")
@@ -200,8 +253,14 @@ def main(argv: Sequence[str] | None = None) -> int:
                 gargs.append("--demo")
             if args.session:
                 gargs += ["--session", args.session]
+            if args.agent:
+                gargs += ["--agent", args.agent]
+            if args.command:
+                gargs += ["--command", args.command]
+            if args.cwd:
+                gargs += ["--cwd", args.cwd]
         return gtk_app.main(gargs)
-    return {"steer": cmd_steer, "demo": cmd_demo, "models": cmd_models, "gateway": cmd_gateway, "doctor": cmd_doctor}[args.cmd](args)
+    return {"steer": cmd_steer, "demo": cmd_demo, "state": cmd_state, "emit": cmd_emit, "models": cmd_models, "gateway": cmd_gateway, "doctor": cmd_doctor}[args.cmd](args)
 
 
 if __name__ == "__main__":

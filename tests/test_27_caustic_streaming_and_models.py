@@ -14,7 +14,7 @@ SRC = Path(__file__).resolve().parents[1] / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from caustic.events import CausticSession, filter_events  # noqa: E402
+from caustic.events import CausticSession, filter_events, resolve_active_session  # noqa: E402
 from caustic.gateway import CausticGatewayServer  # noqa: E402
 from caustic.models_hub import (  # noqa: E402
     CURATED_MODEL_FAMILIES,
@@ -153,6 +153,77 @@ class TestLiveEventsAndLedger(unittest.TestCase):
         self.assertTrue(res["cancelled"])
         self.assertEqual(evs[-1]["phase"], "RUN_CANCELLED")
         self.assertNotIn("TURN_SEALED", [e["phase"] for e in evs])
+
+
+class TestSessionBridge(unittest.TestCase):
+    def setUp(self) -> None:
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dir = Path(self.tmp.name) / "s"
+        self.session = CausticSession(session_dir=self.dir)
+
+    def tearDown(self) -> None:
+        self.tmp.cleanup()
+
+    def _cli(self, *args: str, session: bool = True) -> str:
+        import subprocess
+
+        env = dict(os.environ, PYTHONPATH=str(SRC))
+        if session:
+            env["GEM_SESSION"] = str(self.dir)
+        out = subprocess.run([sys.executable, "-m", "caustic.cli", *args], env=env, check=True, capture_output=True, text=True)
+        return out.stdout
+
+    def test_state_roundtrip_and_revision(self) -> None:
+        a = self.session.write_state({"target_spec": "demo/x", "scouts": ["demo/a"]})
+        b = self.session.write_state({"selected_seq": 3})
+        self.assertEqual(b["target_spec"], "demo/x")
+        self.assertEqual(b["selected_seq"], 3)
+        self.assertGreater(b["revision"], a["revision"])
+
+    def test_tail_reads_only_new_complete_events(self) -> None:
+        self.session.append({"phase": "A"})
+        evs, off = self.session.read_events_from_offset(0)
+        self.assertEqual([e["phase"] for e in evs], ["A"])
+        self.assertEqual(self.session.read_events_from_offset(off), ([], off))
+        self.session.append({"phase": "B"})
+        evs2, off2 = self.session.read_events_from_offset(off)
+        self.assertEqual([e["phase"] for e in evs2], ["B"])
+        with self.session.events_path.open("ab") as fh:
+            fh.write(b'{"phase": "PARTIAL"')
+        self.assertEqual(self.session.read_events_from_offset(off2)[0], [])
+
+    def test_two_writers_share_one_valid_chain(self) -> None:
+        other = CausticSession(session_dir=self.dir)
+        for i in range(5):
+            self.session.append({"phase": "ONE", "i": i})
+            other.append({"phase": "TWO", "i": i})
+        ok, n = self.session.verify_chain()
+        self.assertTrue(ok)
+        self.assertEqual(n, 10)
+
+    def test_resolve_active_session_honours_env(self) -> None:
+        old = os.environ.get("GEM_SESSION")
+        os.environ["GEM_SESSION"] = str(self.dir)
+        try:
+            self.assertEqual(resolve_active_session().session_dir, self.dir)
+        finally:
+            if old is None:
+                os.environ.pop("GEM_SESSION", None)
+            else:
+                os.environ["GEM_SESSION"] = old
+
+    def test_cli_emit_state_and_demo_write_the_shared_session(self) -> None:
+        self.session.write_state({"target_spec": "demo/gemini-3.5-flash-lite"})
+        self._cli("emit", "--phase", "note", "--message", "from a native agent", "--data", '{"k": 1}')
+        state = json.loads(self._cli("state", "--json"))
+        self.assertEqual(state["target_spec"], "demo/gemini-3.5-flash-lite")
+        self.assertEqual(state["event_count"], 1)
+        self._cli("steer", DEMO_PRESETS[4]["prompt"], "--target", DEMO_PRESETS[4]["target"], "--scouts", ",".join(DEMO_SCOUTS))
+        phases = [e["phase"] for e in self.session.load_events()]
+        self.assertEqual(phases[0], "NOTE")
+        self.assertIn("TURN_SEALED", phases)
+        self.assertEqual(self.session.load_events()[0]["k"], 1)
+        self.assertTrue(self.session.verify_chain()[0])
 
 
 class TestModelRack(unittest.TestCase):
