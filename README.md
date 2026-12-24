@@ -144,17 +144,23 @@ zoe-mode bench \
   --top-logprobs 16
 ```
 
-## GEM (Graphics Environment Manager): live optical bench (`gem-omr`)
+## GEM (Graphics Environment Manager): live optical bench (`gem-omr` / `gem-dashboard`)
 
-`gem-omr` turns this research into software. Every pink stochastic signal (scout tokens, top-k logprobs, router decisions, Halbwachs transitions, target tokens) streams live into a hash-chained blue log while the model is still running, instead of reaching you as a parsed summary afterwards. Standalone package and releases live at [LLM-Research-Dashboard](https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard).
+`GEM` turns this entire research program into standalone desktop and CLI software for **Linux**, **Windows**, and **Apple macOS** at [**LLM-Research-Dashboard**](https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard) (`v1.3.0`, `75/75` tests, `63,766 ev/s` SQLite WAL across `50,000` concurrent rows, `27.2 ms` p95 on `20,000`-row live GUI bursts). Every stochastic signal (scout tokens, top-k logprobs, router gates, Halbwachs `6 -> 3` transitions, ABLATION taint quarantine events, and Zoe Mode / proof receipts) streams live into a SHA-384 hash-chained SQLite WAL ledger while the model runs.
+
+**Direct downloads (`v1.3.0`):** [Linux `.deb`](https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/releases/latest/download/llm-research-dashboard_1.3.0_all.deb) | [Windows `.exe` Installer](https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/releases/latest/download/GEM-Setup-Windows-x64.exe) | [Apple macOS `.dmg`](https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/releases/latest/download/GEM-LLM-Research-Dashboard-macOS-arm64.dmg) | [Python `.whl`](https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/releases/latest/download/llm_research_dashboard-1.3.0-py3-none-any.whl) | [All Releases](https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/releases) | [1-Prompt AI Agent Handoff](https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/blob/main/AGENT_QUICKSTART.md)
 
 ![GEM three-column window during a live F9 wake-up run](./media/caustic/gem_three_column_f9_wakeup.png)
 
+| Research Lab (Zoe Mode, 6 Suites, Taint Proxy, Claims, 14 Proofs) | Burp-Style 4-Tab Model and Provider Setup |
+| :---: | :---: |
+| ![GEM Research Lab](./media/caustic/gem_research_lab.png) | ![GEM Model Setup Dialog](./media/caustic/gem_setup_dialog.png) |
+
 | Column | Contents |
 | :--- | :--- |
-| Left | Deterministic log of every event, search and phase filter, `Open in CLI`, `Chart` toggle for the Cairo refraction/caustic plot and the Halbwachs `6 -> 3` automaton, per-event JSON and SHA-384 receipt |
-| Black (center) | A real embedded terminal (VTE). Run your shell or any native AI agent here (`agy`, `claude`, `kimi`, `gemini`); it shares the session, so `gem-omr demo`, `gem-omr steer`, and `gem-omr emit` typed here appear live in the other two columns |
-| Right | `Live` stream (scout tokens, distributions), Model Rack (local Ollama, cloud, curated families, Hugging Face search and download), Gateway and Replay |
+| Blue (left) | Deterministic SHA-384 + SQLite WAL log, CherryTree `Tree / Flat` view with 12 GPLv3 icons, `Chart` toggle for Cairo Optics (with OLS trendline) and Halbwachs `6 -> 3` automaton, collapsed quiet `> Details` drawer (`Pin`, `Copy JSON`, `Follow Live`) |
+| Black (center) | Full multi-tab native terminal (VTE on Linux; Qt6 PowerShell / `zsh` console on Windows / macOS) sharing `$GEM_SESSION` across tabs, plus `≡` menu (`Model & Provider Setup...`, Layout, Zoom, Quick CLI) |
+| Pink (right) | `Live` token/logprob stream with collapsed `> Details` drawer, `Model Rack` (`+ Setup / Add...`, Ollama, Zoe Local `:8088`, Custom, Curated, Hugging Face), `Research Lab` (Zoe Mode, 6 benchmarks, ABLATION Taint Proxy, Stereo Claims, 14 proofs, Backup, CSV OLS), and `Gateway & Replay` |
 
 The interface scales like the Ablation workbench: every pane drags to any proportion, the window shrinks to 720 px wide, and text and both canvases scale from 85% to 200% (`A-`, `A+`, `Ctrl+plus`, `Ctrl+minus`, `Ctrl+0`). Click the three-bar GEM logo in the middle of the header bar to cycle the columns through all six orders (Blue | Black | Pink, Pink | Black | Blue, and so on); the bars in the logo take the colors of the live column order, and the choice is remembered. GEM is built on Ubuntu's own GTK3, GNOME and Yaru stack, so it looks like part of the desktop: it follows Settings for Light or Dark, the accent color, and the system fonts live, and the terminal uses your system colors. The terminal is a normal CLI: the window exports `GEM_SESSION` to it, and the window tails the same `events.jsonl`, so anything the CLI or an agent writes shows up as it happens. Clicking a row in one column selects the matching moment in the other two and redraws both canvases at that point in the run. Proprioception is a deterministic readout of the previous sealed turn (`A_tau`, `Phi_4`, `VPIN`, `D_K`, Halbwachs state) appended to the target prompt; a turn never reads its own output (`pre` delay).
 
