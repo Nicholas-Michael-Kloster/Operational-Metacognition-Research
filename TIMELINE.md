@@ -474,6 +474,23 @@ Loaded all `236/236` `Q8_0`/`F32` tensors directly from the local authorized Oll
 
 </details>
 
+## 22. Dec 24, 07:10-07:55 | Entry 021: Live Session Absorb, Shared Pinning, Counterexample `F12`, Zoe GBNF + Micro-LoRA (`24/24`, `0/24` Spillover)
+
+Shipped single-instance CLI session merging (`gem-dashboard absorb`, `live_window.json` + `ipc.jsonl`, `Absorb Running CLI...`), shared human/agent/Zoe finding pinning (`gem-dashboard pin`, `RESEARCH_FINDING`), an ALGOL-60 BNF/GBNF grammar compiler and 0-token verifier (`bnf_grammar.py`), and live Zoe-escalated micro-LoRA repair (`gem-dashboard coprocessor fix`) streaming straight into `$GEM_SESSION`. Running Entry 021 live inside GEM uncovered **Counterexample `F12` (SentencePiece vs. BPE Tokenizer-Shift Divergence)**: `llama.cpp` defaults `tokenizer.ggml.model = 'llama'` to `add_space_prefix = True`, whereas BPE `prepend_scheme="never"` diverged silently, and Ollama's parser halts on `<end_of_turn>` (token `106`) rather than `<start_function_response>` (token `50`). Fixing both lifted the strictly unseen `N = 24` held-out GEM-8 suite from **`23/24` (`95.8%`) to `24/24` (`100.0%`)** with **`0/24` (`0.0%`) spillover**, rescued unseen `GEM-12` (`0` regressions), verified **`24/24` + `0/24` spillover** on pure-NumPy round-trip of the refreshed `1.41 MB` rank-8 adapter, and scored **`4/4` (`100%`)** on GBNF-locked Zoe escalation (`gemma4:e4b`) including prompt-injection exfil defense.
+
+**Key metric:** Held-out GEM-8: 23/24 -> 24/24 (100.0%), 0/24 spillover, 0 regressions; Zoe+GBNF 4/4 (100%); Counterexample F12 documented
+
+![GEM Entry 021 Session Absorb and Live Micro-LoRA Fix Poster](./media/captures/screencasts/vid10_poster.png)
+
+<details><summary>Screencast video, pre-registration, evidence receipts, and modules</summary>
+
+- **Full Animated GEM Screencast:** [Watch `gem_entry021_absorb_and_live_fix.mp4`](./media/captures/gem_entry021_absorb_and_live_fix.mp4)
+- **Pre-Registration & Live Runner:** [`PREREGISTRATION.md`](./experiments/entry021_live_coprocessor_fix/PREREGISTRATION.md), [`run_entry021_live_fix.py`](./experiments/entry021_live_coprocessor_fix/run_entry021_live_fix.py)
+- **Sealed Evidence (`v1 -> v2 -> v3`):** [`entry021_live_coprocessor_fix_v1.json`](./evidence/entry021_live_coprocessor_fix_v1.json), [`v2.json`](./evidence/entry021_live_coprocessor_fix_v2.json), [`v3.json`](./evidence/entry021_live_coprocessor_fix_v3.json)
+- **Modules & Tests:** [`session_absorb.py`](./src/caustic/session_absorb.py), [`bnf_grammar.py`](./src/caustic/bnf_grammar.py), [`coprocessor.py`](./src/caustic/coprocessor.py), [`test_37_session_absorb.py`](./tests/test_37_session_absorb.py), [`test_38_bnf_grammar.py`](./tests/test_38_bnf_grammar.py)
+
+</details>
+
 ## Constitutional notice
 
 This is computational research. `advisory_only=True`, `clinical_action_authorized=False`, `cure_claim=False`, `wet_lab_validation_required=True`, `sentience_claimed=False`, `zoe_clone_claimed=False`, `l5_agi_qualified=False`. The gates measure and recommend. They never take an external action.

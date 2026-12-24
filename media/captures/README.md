@@ -15,6 +15,7 @@ Raw, unedited records of the research sessions, kept verbatim for open science: 
 | ![vid07 poster](./screencasts/vid07_poster.png) | [Watch MP4](./screencasts/vid07_2026-12-23_07-03.mp4) | 238 s | 13.4 MB | Stops 9-10 | Post-Entry 016 peer-review critique and Entry 017 scoping (open-ended code, multi-vendor, DeepSeek Cloud). |
 | ![vid08 poster](./screencasts/vid08_poster.png) | [Watch MP4](./gem_entry019_small_models_live.mp4) | 34 s | 2.2 MB | Milestone 20 | Entry 019 live GEM optical bench: FunctionGemma 270M F10 spillover blocked 14/14 by ABLATION, EmbeddingGemma 1/2 MRL (0.9987 RAG vs 0.375 F11), micro-ladder 270M/1B/E4B. |
 | ![vid09 poster](./screencasts/vid09_poster.png) | [Watch MP4](./gem_entry020_functiongemma_lora_live.mp4) | 24 s | 0.8 MB | Milestone 21 | Entry 020 live GEM optical bench: offline LoRA gem-functiongemma (23/24 = 95.8%, 14:0, p=0.000122; 0/24 spillover) + 1.4 MB 0.74s installer and live CLI dispatch. |
+| ![vid10 poster](./screencasts/vid10_poster.png) | [Watch MP4](./gem_entry021_absorb_and_live_fix.mp4) | 16 s | 0.2 MB | Milestone 22 | Entry 021 live GEM optical bench: single-instance session absorb IPC, shared finding pins, Counterexample F12 (SPM vs BPE), Zoe GBNF lock (4/4), and live micro-LoRA repair lifting held-out GEM-8 to 24/24 (100.0%) with 0/24 spillover. |
 
 ## 2. Screenshots (50 PNG, chronological)
 
