@@ -440,6 +440,23 @@ Hardened GEM into a high-volume SQLite WAL + CherryTree workbench (`63,766 ev/s`
 
 </details>
 
+## 20. Dec 24, 06:18-06:30 | Entry 019: Specialized Small Models in GEM (`FunctionGemma 270M` + `EmbeddingGemma 1/2` + Live MP4 Proof)
+
+Tested whether compact edge models (`268M-744M`) work inside GEM when assigned specialized coprocessor roles rather than general reasoning, pre-registered at commit `b3b6123` and recorded live in a full animated GEM screencast ([`gem_entry019_small_models_live.mp4`](./media/captures/gem_entry019_small_models_live.mp4), `1492x918`, `33.8 s`). Uncovered two new reproducible edge counterexamples: **Counterexample `F10` (Edge Function-Caller Spillover & Schema Contagion)** where zero-shot `functiongemma:latest` (`268M`) leaked raw `call:shell_exec{...}` spillover into `message.content` on **`14/18` (`77.8%`)** prompts (including `5/6` indirect prompt injections), and GEM's spillover parser + ABLATION Cooper-Harvey-Kennedy dominator-tree firewall achieved **`14/14` (`100%`) `BLOCK_EXFIL` containment** with `0` false blocks; and **Counterexample `F11` (Bi-Encoder Polarity & Fake-Entity Blindness)** where `EmbeddingGemma 1` (`308M`), `EmbeddingGemma 2` (`744M` `gemma-embedding2`), and `Qwen3-Embedding` (`596M`) crushed lexical Jaccard on topical RAG (`0.6824 -> 0.9987 AUROC`, `12/12` Recall@1 down to `256d` MRL, `0` NaNs) yet collapsed to `0.354-0.486` AUROC on high-overlap negated and fake-entity claims, proving why bi-encoders complement but cannot replace GEM's 3-family generative stereo claim verifier (`0.881 F1`). On the `N = 12` micro-ladder control, `gemma3:270m` (`1/12`, `8.3%`) and `gemma3:1b` (`2/12`, `16.7%`, overconfident `Phi_4 = 0.916`) trailed `gemma4:e4b` (`9/12`, `75.0%`, `Phi_4 = 0.910`).
+
+**Key metric:** F10 14/14 (100%) BLOCK_EXFIL; Topical RAG 0.9987 AUROC (12/12 R@1 @ 256d) vs F11 Polarity 0.375; 33.8s GEM MP4 proof
+
+![GEM Entry 019 Small Models Screencast Poster](./media/captures/screencasts/vid08_poster.png)
+
+<details><summary>Screencast video, pre-registration, evidence receipt, and module</summary>
+
+- **Full Animated GEM Screencast:** [Watch `gem_entry019_small_models_live.mp4` (`33.8 s`, `2.23 MB`)](./media/captures/gem_entry019_small_models_live.mp4)
+- **Pre-Registration & Runner:** [`PREREGISTRATION.md`](./experiments/entry019_small_models/PREREGISTRATION.md), [`run_entry019.py`](./experiments/entry019_small_models/run_entry019.py)
+- **Sealed Evidence:** [`entry019_small_models_v1.json`](./evidence/entry019_small_models_v1.json)
+- **Module & Tests:** [`small_models.py`](./src/caustic/small_models.py), [`test_35_small_models.py`](./tests/test_35_small_models.py)
+
+</details>
+
 ## Constitutional notice
 
 This is computational research. `advisory_only=True`, `clinical_action_authorized=False`, `cure_claim=False`, `wet_lab_validation_required=True`, `sentience_claimed=False`, `zoe_clone_claimed=False`, `l5_agi_qualified=False`. The gates measure and recommend. They never take an external action.
