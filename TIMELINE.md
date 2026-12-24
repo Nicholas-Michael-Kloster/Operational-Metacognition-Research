@@ -31,7 +31,7 @@ A reading path through the whole investigation in the order it happened (Dec 22 
 | 15 | Dec 23, 06:57-08:28 / Entries 016 and 017 Track A | [Five Rival Architectures at 81:0, Plus DeepSeek Cloud](#15-dec-23-0657-0828--entries-016-and-017-track-a-five-rival-architectures-at-810-plus-deepseek-cloud) | 81 rescues, 0 losses over 450 queries; DeepSeek v4-pro 67.8% -> 90.0% | 3 shots, 1 videos, 8 data/proof/code files |
 | 16 | Dec 23 / Entry 017 Track B | [Open-Ended Executable Python Synthesis (N = 60, 598 Sandbox Tests)](#16-dec-23--entry-017-track-b-open-ended-executable-python-synthesis-n--60-598-sandbox-tests) | Naive dumps hurt (2:7); gated witness 4:3 | 0 shots, 0 videos, 7 data/proof/code files |
 | 17 | Dec 23, 13:45-13:54 / Entry 018 | [Halbwachs (1993) Synchronous Reactive Verification](#17-dec-23-1345-1354--entry-018-halbwachs-1993-synchronous-reactive-verification) | 6 -> 3 bisimulation; 0 violations over 10 states; 52 proofs; 155/155 tests | 6 shots, 0 videos, 7 data/proof/code files |
-| 18 | Dec 23, 17:00-17:45 / Caustic v1.0 | [Caustic: Live Pink-to-Blue Optical Bench](#18-dec-23-1700-1745--caustic-v10-live-pink-to-blue-optical-bench) | 3-column GTK3 window; SHA-384 event chain; 25 new tests | 1 shots, 0 videos, 11 data/proof/code files |
+| 18 | Dec 23, 17:00-17:45 / GEM v1.0 | [GEM: Live Pink-to-Blue Optical Bench](#18-dec-23-1700-1745--gem-v10-live-pink-to-blue-optical-bench) | 3-column GTK3 window; SHA-384 event chain; 25 new tests | 1 shots, 0 videos, 11 data/proof/code files |
 
 ## 01. Dec 22, 11:18-11:19 | Entries 001-004: Naming the Field, the 250-Question Arena, and Honesty Standards
 
@@ -397,21 +397,21 @@ Read Halbwachs, Synchronous Programming of Reactive Systems, and applied it to t
 
 </details>
 
-## 18. Dec 23, 17:00-17:45 | Caustic v1.0: Live Pink-to-Blue Optical Bench
+## 18. Dec 23, 17:00-17:45 | GEM v1.0: Live Pink-to-Blue Optical Bench
 
-The experiment logs were written while a model ran and reached the researcher only after parsing. Caustic closes that gap: it ports the black-box steering engine into a native GTK3 window in the Ablation layout. Pink stochastic signals (scout tokens, top-k logprobs, router and Halbwachs steps, target tokens) stream into a SHA-384 hash-chained blue log as they happen, and a Model Rack lists local, cloud, curated, and Hugging Face models.
+The experiment logs were written while a model ran and reached the researcher only after parsing. GEM (Graphics Environment Manager) closes that gap: it ports the black-box steering engine into a native GTK3 window in the Ablation layout. Pink stochastic signals (scout tokens, top-k logprobs, router and Halbwachs steps, target tokens) stream into a SHA-384 hash-chained blue log as they happen, and a Model Rack lists local, cloud, curated, and Hugging Face models.
 
 **Key metric:** 3-column window; each event hash-chained; edits detected; 25 new tests
 
 - Proprioception is a deterministic readout of the previous sealed turn, appended to the target prompt with a `pre` delay, so a turn never reads its own output.
 - Selecting a row in the blue, black, or pink column selects the matching moment in the other two and redraws the Cairo refraction plot and the Halbwachs automaton at that point.
-- The pink stream shows what each provider exposes: Ollama streams tokens and top-k logprobs, OpenAI-compatible endpoints stream tokens, and other providers deliver word chunks after completion. Caustic reads output-side signals only.
+- The pink stream shows what each provider exposes: Ollama streams tokens and top-k logprobs, OpenAI-compatible endpoints stream tokens, and other providers deliver word chunks after completion. GEM reads output-side signals only.
 
-![Caustic window](./media/caustic/caustic_three_column_f9_wakeup.png)
+![GEM window](./media/caustic/gem_three_column_f9_wakeup.png)
 
 <details><summary>Screenshots, screencasts, proofs, and data</summary>
 
-- **Screenshot:** [caustic_three_column_f9_wakeup.png](./media/caustic/caustic_three_column_f9_wakeup.png)
+- **Screenshot:** [gem_three_column_f9_wakeup.png](./media/caustic/gem_three_column_f9_wakeup.png)
 - **Source:** [`gtk_app.py`](./src/caustic/gtk_app.py), [`optics_canvas.py`](./src/caustic/optics_canvas.py), [`events.py`](./src/caustic/events.py), [`models_hub.py`](./src/caustic/models_hub.py), [`gateway.py`](./src/caustic/gateway.py), [`cli.py`](./src/caustic/cli.py), [`providers.py`](./src/zoe_mode/providers.py), [`steer.py`](./src/zoe_mode/steer.py)
 - **Tests:** [`test_27_caustic_streaming_and_models.py`](./tests/test_27_caustic_streaming_and_models.py), [`test_28_caustic_gtk_ui.py`](./tests/test_28_caustic_gtk_ui.py)
 

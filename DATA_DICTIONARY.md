@@ -78,10 +78,10 @@ PY
 
 | Path | Contents |
 | :--- | :--- |
-| `TIMELINE.md` | 18 chronological milestones (Entries 001 to 018 plus Caustic v1.0), each linking its screenshots, screencasts, proofs, evidence, benchmarks, and runner scripts |
+| `TIMELINE.md` | 18 chronological milestones (Entries 001 to 018 plus GEM v1.0), each linking its screenshots, screencasts, proofs, evidence, benchmarks, and runner scripts |
 | `scripts/validate_timeline_links.py` | Checks that every relative link in `TIMELINE.md` resolves and that all 50 screenshots, 7 screencasts, 14 proof scripts, and 6 benchmarks are linked |
 
-## 6. Caustic (`src/caustic/`, `src/zoe_mode/providers.py`, `src/zoe_mode/steer.py`)
+## 6. GEM optical bench (`src/caustic/`, `src/zoe_mode/providers.py`, `src/zoe_mode/steer.py`)
 
 | Path | Contents |
 | :--- | :--- |
@@ -91,7 +91,7 @@ PY
 | `src/caustic/models_hub.py` | Model Rack: RAM-fit classes (`FITS` at 65% of available RAM, `TIGHT` at 90%), curated families, Hugging Face search, Ollama and Hugging Face downloads |
 | `src/caustic/gateway.py` | Loopback `/health`, `/v1/models`, `/v1/chat/completions` (JSON and SSE) feeding the session ledger |
 | `src/caustic/optics_canvas.py` | `render_optics`, `render_halbwachs`, `derive_canvas_state` (pure functions) and the two `Gtk.DrawingArea` wrappers |
-| `src/caustic/gtk_app.py`, `src/caustic/cli.py` | Three-column GTK3 window and the `caustic` command (`gui`, `steer`, `demo`, `models`, `gateway`, `doctor`) |
+| `src/caustic/gtk_app.py`, `src/caustic/cli.py` | Three-column GTK3 window and the `gem-omr` command (`gui`, `steer`, `demo`, `models`, `gateway`, `doctor`) |
 | `tests/test_27_caustic_streaming_and_models.py`, `tests/test_28_caustic_gtk_ui.py` | 25 tests: ported steering scenarios, event order, hash chain and tamper detection, `pre`-delay proprioception, cancel, model rack, gateway, offscreen Cairo rendering, live window run |
 | `media/caustic/` | Screenshot of the window during the F9 wake-up demo |
 

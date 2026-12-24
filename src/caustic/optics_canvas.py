@@ -64,9 +64,18 @@ def derive_canvas_state(events: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
     return st
 
 
+_FS = 1.0
+
+
+def _set_scale(w: float, font_scale: float) -> None:
+    """Text scales with canvas width (narrow panes stay legible) and the interface font scale."""
+    global _FS
+    _FS = max(0.6, min(1.6, w / 480.0)) * max(0.5, float(font_scale))
+
+
 def _text(cr: cairo.Context, x: float, y: float, s: str, size: float = 11, color=INK, mono: bool = True, center: bool = False) -> None:
     cr.select_font_face("monospace" if mono else "serif", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL)
-    cr.set_font_size(size)
+    cr.set_font_size(size * _FS)
     cr.set_source_rgb(*color)
     if center:
         ext = cr.text_extents(s)
@@ -90,6 +99,7 @@ def render_optics(cr: cairo.Context, w: float, h: float, state: Mapping[str, Any
     cr.paint()
     if w <= 8 or h <= 8:
         return
+    _set_scale(w, st.get("font_scale", 1.0))
     ranked = _norm(st["simplex"])
     top1 = ranked[0][1] if ranked else 0.0
     conc = top1 if ranked else 0.0
@@ -140,7 +150,7 @@ def render_optics(cr: cairo.Context, w: float, h: float, state: Mapping[str, Any
     ta = st.get("a_tau")
     p4 = st.get("phi4")
     head = f"A_tau={ta if ta is not None else 'n/a'}  Phi_4={('%.3f' % p4) if isinstance(p4, (int, float)) else 'n/a'}"
-    _text(cr, w - 6 - 7.0 * len(head), 13, head, 10, BLUE)
+    _text(cr, max(6.0, w - 6 - 7.0 * _FS * len(head)), 13, head, 10, BLUE)
 
     # Region 2: ranked probability bars with the BandpassSlate corridor
     top = ray_h + 10
@@ -212,6 +222,7 @@ def render_halbwachs(cr: cairo.Context, w: float, h: float, state: Mapping[str, 
     cr.paint()
     if w <= 8 or h <= 8:
         return
+    _set_scale(w, st.get("font_scale", 1.0))
     _text(cr, w / 2, 16, "Halbwachs reduced automaton  6 -> 3", 12, INK, mono=False, center=True)
     # dashed verification wrapper P'
     cr.set_source_rgb(*INK)
@@ -299,28 +310,38 @@ if Gtk is not None:
         def __init__(self) -> None:
             super().__init__()
             self.state: dict[str, Any] = new_canvas_state()
-            self.set_size_request(220, 260)
+            self.font_scale = 1.0
+            self.set_size_request(80, 80)
             self.connect("draw", self._on_draw)
 
         def set_state(self, state: Mapping[str, Any]) -> None:
             self.state = dict(state)
             self.queue_draw()
 
+        def set_font_scale(self, scale: float) -> None:
+            self.font_scale = float(scale)
+            self.queue_draw()
+
         def _on_draw(self, widget: Any, cr: cairo.Context) -> bool:
-            render_optics(cr, widget.get_allocated_width(), widget.get_allocated_height(), self.state)
+            render_optics(cr, widget.get_allocated_width(), widget.get_allocated_height(), {**self.state, 'font_scale': self.font_scale})
             return False
 
     class HalbwachsAutomatonCanvas(Gtk.DrawingArea):
         def __init__(self) -> None:
             super().__init__()
             self.state: dict[str, Any] = new_canvas_state()
-            self.set_size_request(220, 200)
+            self.font_scale = 1.0
+            self.set_size_request(80, 80)
             self.connect("draw", self._on_draw)
 
         def set_state(self, state: Mapping[str, Any]) -> None:
             self.state = dict(state)
             self.queue_draw()
 
+        def set_font_scale(self, scale: float) -> None:
+            self.font_scale = float(scale)
+            self.queue_draw()
+
         def _on_draw(self, widget: Any, cr: cairo.Context) -> bool:
-            render_halbwachs(cr, widget.get_allocated_width(), widget.get_allocated_height(), self.state)
+            render_halbwachs(cr, widget.get_allocated_width(), widget.get_allocated_height(), {**self.state, 'font_scale': self.font_scale})
             return False

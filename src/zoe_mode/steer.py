@@ -336,7 +336,7 @@ def format_proprioception_banner(pre_state: Mapping[str, Any] | None) -> str:
         return f"{float(v):.3f}" if isinstance(v, (int, float)) else "n/a"
 
     return (
-        "[CAUSTIC_PROPRIOCEPTION (pre-state) | "
+        "[GEM_PROPRIOCEPTION (pre-state) | "
         f"A_tau={f('a_tau')} | Phi_4={f('phi4')} | K_band={f('k_band')} | "
         f"VPIN={f('vpin')} | D_K={f('dk')} | "
         f"halbwachs={pre_state.get('halbwachs', 'n/a')} | tension={f('tension')}]"

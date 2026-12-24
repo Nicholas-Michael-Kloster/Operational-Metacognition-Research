@@ -7,7 +7,7 @@ Technical summary: compiled-binary reverse-engineering passes from `ABLATION` (d
 The library, `zoe-mode` (`v2.5.0`), is a Python package, CLI, and OpenAI-compatible proxy that detects when a language model is unsure and lets it answer, abstain, route to another model, or take an advisory hint, all at inference time without touching its weights.
 
 > **Start Here (Visual Walkthrough & Forensic Reproduction Kit):**
-> - **[`TIMELINE.md`](./TIMELINE.md):** Chronological timeline of all 18 milestones (Entries 001 to 018 plus Caustic v1.0) with links to every screenshot, screencast, proof, dataset, and runner script.
+> - **[`TIMELINE.md`](./TIMELINE.md):** Chronological timeline of all 18 milestones (Entries 001 to 018 plus GEM v1.0) with links to every screenshot, screencast, proof, dataset, and runner script.
 > - **[`media/captures/README.md`](./media/captures/README.md):** The raw session record: `50` verbatim screenshots and `7` full-length screencasts (MP4), in chronological order.
 > - **[`STORYBOARD.md`](./STORYBOARD.md):** 10-stop visual walkthrough with animated math GIFs, live terminal recordings, ASCII breakdowns, and every plot twist (`F8`, `F9`, `81:0` local, dual closed clouds, open-ended Python synthesis, and Halbwachs reactive verification).
 > - **[`REPRODUCE.md`](./REPRODUCE.md):** Vulnerability-report-style reproduction playbook with a copy-pasteable prompt for independent AI coding agents.
@@ -26,7 +26,7 @@ The gates only measure and recommend. They never take an external action on thei
 - [Major empirical discoveries](#major-empirical-discoveries--verified-findings)
 - [What it does](#what-it-does)
 - [Quickstart](#quickstart)
-- [Caustic optical bench](#caustic-native-optical-bench-caustic)
+- [GEM optical bench](#gem-graphics-environment-manager-live-optical-bench-gem-omr)
 - [Key results](#key-results)
 - [What did not work](#what-did-not-work)
 - [Limitations](#limitations)
@@ -144,11 +144,11 @@ zoe-mode bench \
   --top-logprobs 16
 ```
 
-## Caustic: native optical bench (`caustic`)
+## GEM (Graphics Environment Manager): live optical bench (`gem-omr`)
 
-`caustic` turns this research into software. Every pink stochastic signal (scout tokens, top-k logprobs, router decisions, Halbwachs transitions, target tokens) streams live into a hash-chained blue log while the model is still running, instead of reaching you as a parsed summary afterwards.
+`gem-omr` turns this research into software. Every pink stochastic signal (scout tokens, top-k logprobs, router decisions, Halbwachs transitions, target tokens) streams live into a hash-chained blue log while the model is still running, instead of reaching you as a parsed summary afterwards.
 
-![Caustic three-column window during a live F9 wake-up run](./media/caustic/caustic_three_column_f9_wakeup.png)
+![GEM three-column window during a live F9 wake-up run](./media/caustic/gem_three_column_f9_wakeup.png)
 
 | Column | Contents |
 | :--- | :--- |
@@ -156,10 +156,10 @@ zoe-mode bench \
 | Black (center) | Live console: scouts, router gate, Halbwachs step, baseline vs steered target, sealed receipt; prompt box with Baseline, F9 Guard, and Proprioception (pre) switches; `Run` and `Cancel` |
 | Pink (right) | Raw stochastic stream (tokens, distributions), Model Rack (local Ollama, cloud, curated families, Hugging Face search and download), Gateway and Replay |
 
-Clicking a row in one column selects the matching moment in the other two and redraws both canvases at that point in the run. Proprioception is a deterministic readout of the previous sealed turn (`A_tau`, `Phi_4`, `VPIN`, `D_K`, Halbwachs state) appended to the target prompt; a turn never reads its own output (`pre` delay).
+The interface scales like the Ablation workbench: every pane drags to any proportion, the window shrinks to 720 px wide, and text and both canvases scale from 85% to 200% (`A-`, `A+`, `Ctrl+plus`, `Ctrl+minus`, `Ctrl+0`). Clicking a row in one column selects the matching moment in the other two and redraws both canvases at that point in the run. Proprioception is a deterministic readout of the previous sealed turn (`A_tau`, `Phi_4`, `VPIN`, `D_K`, Halbwachs state) appended to the target prompt; a turn never reads its own output (`pre` delay).
 
 ```bash
-export PYTHONPATH=$PWD/src          # or: pip install -e .  (adds the `caustic` command)
+export PYTHONPATH=$PWD/src          # or: pip install -e .  (adds the `gem-omr` command)
 python3 -m caustic.cli doctor       # environment, models, GTK3, Halbwachs kernel
 python3 -m caustic.cli demo         # 5 verified offline replay demos, SHA-384 chain check
 python3 -m caustic.cli gui          # three-column GTK3 workbench (needs PyGObject, GTK 3, PyCairo)
@@ -169,7 +169,7 @@ python3 -m caustic.cli models list|search <query>|pull <ollama/tag | hf/org/repo
 python3 -m caustic.cli gateway --port 8790   # OpenAI-compatible, loopback only
 ```
 
-Sessions are written to `~/.local/share/caustic/sessions/<id>/events.jsonl` and downloaded models to `~/.local/share/caustic/models`, both outside this repository. Limits: the pink stream shows what each provider exposes. Ollama streams tokens and top-k logprobs natively, OpenAI-compatible endpoints stream tokens, and Gemini, Gemini CLI, Anthropic, and replay demos deliver word-level chunks after the response completes. Caustic reads output-side signals only and does not read hidden activations.
+Sessions are written to `~/.local/share/caustic/sessions/<id>/events.jsonl` and downloaded models to `~/.local/share/caustic/models`, both outside this repository. Limits: the pink stream shows what each provider exposes. Ollama streams tokens and top-k logprobs natively, OpenAI-compatible endpoints stream tokens, and Gemini, Gemini CLI, Anthropic, and replay demos deliver word-level chunks after the response completes. GEM reads output-side signals only and does not read hidden activations.
 
 ## Key results
 
@@ -279,7 +279,7 @@ report/           Archived v1/v2 synthesis LaTeX sources and PDFs
 RESEARCH_LOGBOOK.md   Pre-registered hypotheses and results for every entry
 REPRODUCE.md          Forensic reproduction steps and agent prompt
 TIMELINE.md           Chronological milestone timeline linking all evidence
-media/caustic/       Caustic window screenshot
+media/caustic/       GEM window screenshot
 media/captures/      50 verbatim screenshots and 7 screencasts (MP4) of the sessions
 STORYBOARD.md         10-stop visual walkthrough with GIFs and ASCII boards
 SHA384SUMS.txt        Hash manifest for every tracked file

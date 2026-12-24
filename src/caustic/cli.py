@@ -158,7 +158,7 @@ def cmd_doctor(args: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    ap = argparse.ArgumentParser(prog="caustic", description="Caustic: optical bench for black-box LLM steering.")
+    ap = argparse.ArgumentParser(prog="gem-omr", description="GEM (Graphics Environment Manager): live optical bench for black-box LLM steering.")
     sub = ap.add_subparsers(dest="cmd")
     g = sub.add_parser("gui", help="Open the 3-column GTK3 workbench.")
     g.add_argument("--session")

@@ -142,7 +142,7 @@ class TestLiveEventsAndLedger(unittest.TestCase):
         self.steerer.steer(DEMO_PRESETS[0]["prompt"], target=DEMO_PRESETS[0]["target"], scouts=DEMO_SCOUTS, on_event=ev2.append, enable_proprioception=True)
         f2 = next(e for e in ev2 if e["phase"] == "PROPRIOCEPTION_FRAME")
         self.assertEqual(f2["pre_state"]["receipt_sha384"], sealed1["receipt_sha384"])
-        self.assertTrue(f2["banner"].startswith("[CAUSTIC_PROPRIOCEPTION (pre-state)"))
+        self.assertTrue(f2["banner"].startswith("[GEM_PROPRIOCEPTION (pre-state)"))
         self.assertEqual(format_proprioception_banner(None), "")
 
     def test_cancel_preempts_and_emits_run_cancelled(self) -> None:
@@ -211,7 +211,7 @@ class TestGateway(unittest.TestCase):
         self.assertTrue(h["chain_ok"])
         self.assertTrue(h["halbwachs_all_safe"])
         m = json.load(urllib.request.urlopen(self.base + "/v1/models", timeout=5))
-        self.assertEqual(m["data"][0]["id"], "caustic-steer")
+        self.assertEqual(m["data"][0]["id"], "gem-steer")
 
     def test_chat_json_and_sse_feed_the_ledger(self) -> None:
         body = {"model": "demo/gemini-3.5-flash-lite", "messages": [{"role": "user", "content": DEMO_PRESETS[0]["prompt"]}], "caustic": {"scouts": DEMO_SCOUTS}}

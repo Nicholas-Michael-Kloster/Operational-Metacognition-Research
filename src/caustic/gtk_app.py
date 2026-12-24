@@ -84,6 +84,17 @@ def save_prefs(prefs: dict[str, Any]) -> None:
     p.write_text(json.dumps(prefs, indent=2), encoding="utf-8")
 
 
+def hscroll(widget: Gtk.Widget) -> Gtk.ScrolledWindow:
+    """Wrap a control row so it scrolls sideways instead of forcing the window wider."""
+    sw = Gtk.ScrolledWindow()
+    sw.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.NEVER)
+    sw.set_min_content_width(0)
+    sw.set_propagate_natural_height(True)
+    sw.set_shadow_type(Gtk.ShadowType.NONE)
+    sw.add(widget)
+    return sw
+
+
 def _short(v: Any, n: int = 80) -> str:
     s = str(v)
     return s if len(s) <= n else s[: n - 3] + "..."
@@ -132,8 +143,9 @@ class CausticWindow(Gtk.Window):
     """Three-column Caustic workbench. `self.left_blue`, `self.center_console`, `self.right_pink` are the panes."""
 
     def __init__(self, session: CausticSession | None = None, *, demo_delay_s: float = 0.015) -> None:
-        super().__init__(title="Caustic")
-        self.set_default_size(1520, 900)
+        super().__init__(title="GEM: Graphics Environment Manager")
+        self.set_default_size(1440, 860)
+        self.set_size_request(720, 460)
         self.session = session or CausticSession()
         self.steerer = BlackBoxSteerer({"demo_chunk_delay_s": demo_delay_s})
         self.prefs = load_prefs()
@@ -154,6 +166,8 @@ class CausticWindow(Gtk.Window):
         prov = Gtk.CssProvider()
         prov.load_from_data(CSS.encode("utf-8"))
         Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), prov, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+        self._scale_provider = Gtk.CssProvider()
+        Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), self._scale_provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION + 1)
         self.get_style_context().add_class("caustic-root")
 
         self._build_header()
@@ -165,25 +179,27 @@ class CausticWindow(Gtk.Window):
         self.left_blue = self._build_left()
         self.center_console = self._build_center()
         self.right_pink = self._build_right()
-        self.pane_a.pack1(self.left_blue, True, False)
-        self.pane_a.pack2(self.pane_b, True, False)
-        self.pane_b.pack1(self.center_console, True, False)
-        self.pane_b.pack2(self.right_pink, True, False)
-        self.pane_a.set_position(480)
-        self.pane_b.set_position(560)
+        self.pane_a.pack1(self.left_blue, True, True)
+        self.pane_a.pack2(self.pane_b, True, True)
+        self.pane_b.pack1(self.center_console, True, True)
+        self.pane_b.pack2(self.right_pink, True, True)
+        self.pane_a.set_position(450)
+        self.pane_b.set_position(520)
         self._apply_layout(self.prefs.get("layout", "3col"))
         self.connect("key-press-event", self._on_key)
         self.connect("destroy", self._on_destroy)
         self._update_banner()
+        self._apply_font_scale(self._font_scale)
         GLib.idle_add(self.refresh_model_rack)
 
     # ------------------------------------------------------------------ header
     def _build_header(self) -> None:
         hb = Gtk.HeaderBar(show_close_button=True)
-        hb.set_title("Caustic")
-        hb.set_subtitle(f"v{CAUSTIC_VERSION}  session {self.session.session_id}")
+        hb.set_custom_title(Gtk.Box())
+        hb.set_size_request(-1, 36)
         self.header = hb
         self.set_titlebar(hb)
+        self.set_title("GEM: Graphics Environment Manager")
         new_btn = Gtk.Button(label="+ New Session")
         new_btn.connect("clicked", lambda *_: self.new_session())
         hb.pack_start(new_btn)
@@ -196,9 +212,14 @@ class CausticWindow(Gtk.Window):
         menu.show_all()
         mb.set_popup(menu)
         hb.pack_start(mb)
-        self.truth_badge = Gtk.Label()
-        self.truth_badge.set_markup(f'<span foreground="{BLUE_ACCENT}">Zoe SHA-384 | Halbwachs</span>')
-        hb.pack_end(self.truth_badge)
+        self.scale_down_btn = Gtk.Button(label="A-")
+        self.scale_down_btn.set_tooltip_text("Smaller interface (Ctrl+-)")
+        self.scale_down_btn.connect("clicked", lambda *_: self._apply_font_scale(self._font_scale - 0.1, persist=True))
+        self.scale_up_btn = Gtk.Button(label="A+")
+        self.scale_up_btn.set_tooltip_text("Larger interface (Ctrl++)")
+        self.scale_up_btn.connect("clicked", lambda *_: self._apply_font_scale(self._font_scale + 0.1, persist=True))
+        hb.pack_start(self.scale_down_btn)
+        hb.pack_start(self.scale_up_btn)
 
     def _apply_layout(self, key: str, persist: bool = False) -> None:
         self.prefs["layout"] = key
@@ -217,10 +238,12 @@ class CausticWindow(Gtk.Window):
         box.get_style_context().add_class("panel-blue")
         box.set_border_width(6)
         title = Gtk.Label(label="BLUE  |  external tomography (deterministic log)", xalign=0)
+        title.set_ellipsize(Pango.EllipsizeMode.END)
         title.get_style_context().add_class("side-title-blue")
         box.pack_start(title, False, False, 0)
         row = Gtk.Box(spacing=6)
         self.blue_search = Gtk.SearchEntry(placeholder_text="Search Blue log")
+        self.blue_search.set_width_chars(8)
         self.blue_search.connect("search-changed", lambda *_: self.blue_filter.refilter())
         row.pack_start(self.blue_search, True, True, 0)
         self.blue_phase = Gtk.ComboBoxText()
@@ -232,10 +255,11 @@ class CausticWindow(Gtk.Window):
         clear = Gtk.Button(label="Clear")
         clear.connect("clicked", lambda *_: self.clear_views())
         row.pack_start(clear, False, False, 0)
-        box.pack_start(row, False, False, 0)
+        box.pack_start(hscroll(row), False, False, 0)
 
         nav = Gtk.Box(spacing=6)
         self.session_label = Gtk.Label(label=f"session/{self.session.session_id}", xalign=0)
+        self.session_label.set_ellipsize(Pango.EllipsizeMode.END)
         nav.pack_start(self.session_label, True, True, 0)
         self.chart_toggle = Gtk.ToggleButton(label="Chart")
         self.chart_toggle.connect("toggled", self._on_chart_toggled)
@@ -247,7 +271,7 @@ class CausticWindow(Gtk.Window):
         self.chart_mode.set_no_show_all(True)
         nav.pack_end(self.chart_toggle, False, False, 0)
         nav.pack_end(self.chart_mode, False, False, 0)
-        box.pack_start(nav, False, False, 0)
+        box.pack_start(hscroll(nav), False, False, 0)
 
         self.left_vpaned = Gtk.Paned(orientation=Gtk.Orientation.VERTICAL, wide_handle=True)
         box.pack_start(self.left_vpaned, True, True, 0)
@@ -257,7 +281,7 @@ class CausticWindow(Gtk.Window):
         self.chart_box.pack_start(self.optics, True, True, 0)
         self.chart_box.pack_start(self.automaton, True, True, 0)
         self.chart_box.set_no_show_all(True)
-        self.left_vpaned.pack1(self.chart_box, True, False)
+        self.left_vpaned.pack1(self.chart_box, True, True)
 
         # seq, phase, model, metrics, status, star, event_json
         self.blue_store = Gtk.ListStore(int, str, str, str, str, bool, str)
@@ -273,13 +297,13 @@ class CausticWindow(Gtk.Window):
         self.blue_tree.append_column(Gtk.TreeViewColumn("*", star_r, active=5))
         self.blue_tree.get_selection().connect("changed", self._on_blue_selected)
         sc = Gtk.ScrolledWindow()
+        sc.set_min_content_width(0)
         sc.add(self.blue_tree)
         self.blue_scroll = sc
-        self.left_vpaned.pack2(sc, True, False)
+        self.left_vpaned.pack2(sc, True, True)
 
         exp = Gtk.Expander(label="Event details")
         self.blue_detail = Gtk.TextView(editable=False, wrap_mode=Gtk.WrapMode.WORD_CHAR)
-        self.blue_detail.override_font(Pango.FontDescription("monospace 9"))
         dsc = Gtk.ScrolledWindow()
         dsc.set_min_content_height(110)
         dsc.add(self.blue_detail)
@@ -294,8 +318,9 @@ class CausticWindow(Gtk.Window):
         self.follow_live = Gtk.ToggleButton(label="Follow Live")
         self.follow_live.set_active(True)
         acts.pack_start(self.follow_live, False, False, 0)
-        box.pack_start(acts, False, False, 0)
+        box.pack_start(hscroll(acts), False, False, 0)
         self.blue_footer = Gtk.Label(label="0 events", xalign=0)
+        self.blue_footer.set_ellipsize(Pango.EllipsizeMode.END)
         box.pack_start(self.blue_footer, False, False, 0)
         return box
 
@@ -333,12 +358,12 @@ class CausticWindow(Gtk.Window):
         box.set_border_width(6)
         self.banner = Gtk.Label(xalign=0)
         self.banner.set_line_wrap(True)
+        self.banner.set_max_width_chars(20)
         self.banner.get_style_context().add_class("banner")
         box.pack_start(self.banner, False, False, 0)
 
         self.console = Gtk.TextView(editable=False, wrap_mode=Gtk.WrapMode.WORD_CHAR, cursor_visible=False)
         self.console.get_style_context().add_class("console")
-        self.console.override_font(Pango.FontDescription("monospace 10"))
         buf = self.console.get_buffer()
         tags = {
             "scout": dict(foreground=PINK_ACCENT, weight=Pango.Weight.BOLD),
@@ -365,11 +390,12 @@ class CausticWindow(Gtk.Window):
         pf.get_style_context().add_class("prompt-box")
         self.prompt = Gtk.TextView(wrap_mode=Gtk.WrapMode.WORD_CHAR)
         self.prompt.get_style_context().add_class("console")
-        self.prompt.override_font(Pango.FontDescription("monospace 10"))
         self.prompt.set_size_request(-1, 70)
         self.prompt.connect("key-press-event", self._on_prompt_key)
         pf.add(self.prompt)
-        box.pack_start(pf, False, False, 0)
+        prow = Gtk.Box(spacing=6)
+        prow.pack_start(pf, True, True, 0)
+        box.pack_start(prow, False, False, 0)
 
         ctl = Gtk.Box(spacing=6)
         self.preset_combo = Gtk.ComboBoxText()
@@ -396,13 +422,16 @@ class CausticWindow(Gtk.Window):
         self.run_btn.connect("clicked", lambda *_: self.run_turn())
         self.cancel_btn = Gtk.Button(label="Cancel")
         self.cancel_btn.connect("clicked", lambda *_: self.cancel_turn())
-        ctl.pack_end(self.cancel_btn, False, False, 0)
-        ctl.pack_end(self.run_btn, False, False, 0)
-        box.pack_start(ctl, False, False, 0)
+        rbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+        rbox.pack_start(self.run_btn, True, True, 0)
+        rbox.pack_start(self.cancel_btn, True, True, 0)
+        prow.pack_start(rbox, False, False, 0)
+        box.pack_start(hscroll(ctl), False, False, 0)
 
         self.hud = Gtk.Label(xalign=0)
         self.hud.get_style_context().add_class("hud")
         self.hud.set_ellipsize(Pango.EllipsizeMode.END)
+        self.hud.set_max_width_chars(10)
         box.pack_start(self.hud, False, False, 0)
         self._set_hud()
         return box
@@ -425,7 +454,7 @@ class CausticWindow(Gtk.Window):
 
     def _update_banner(self) -> None:
         self.banner.set_text(
-            f"CAUSTIC v{CAUSTIC_VERSION}   optical bench for black-box steering\n"
+            f"GEM (Graphics Environment Manager) v{CAUSTIC_VERSION}\n"
             f"target : {self.target_spec}\n"
             f"scouts : {', '.join(self.scouts) or '(auto)'}\n"
             f"session: {self.session.session_dir}\n"
@@ -471,6 +500,7 @@ class CausticWindow(Gtk.Window):
         box.get_style_context().add_class("panel-pink")
         box.set_border_width(6)
         title = Gtk.Label(label="PINK  |  stochastic stream and Model Rack", xalign=0)
+        title.set_ellipsize(Pango.EllipsizeMode.END)
         title.get_style_context().add_class("side-title-pink")
         box.pack_start(title, False, False, 0)
         self.right_stack = Gtk.Stack()
@@ -482,6 +512,7 @@ class CausticWindow(Gtk.Window):
         p1 = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         row = Gtk.Box(spacing=6)
         self.pink_search = Gtk.SearchEntry(placeholder_text="Search Pink stream")
+        self.pink_search.set_width_chars(8)
         self.pink_search.connect("search-changed", lambda *_: self.pink_filter.refilter())
         row.pack_start(self.pink_search, True, True, 0)
         self.pink_signal = Gtk.ComboBoxText()
@@ -493,7 +524,7 @@ class CausticWindow(Gtk.Window):
         self.pink_follow = Gtk.ToggleButton(label="Auto-follow")
         self.pink_follow.set_active(True)
         row.pack_start(self.pink_follow, False, False, 0)
-        p1.pack_start(row, False, False, 0)
+        p1.pack_start(hscroll(row), False, False, 0)
         # seq, source, signal, mass, event_json
         self.pink_store = Gtk.ListStore(int, str, str, str, str)
         self.pink_filter = self.pink_store.filter_new()
@@ -506,12 +537,12 @@ class CausticWindow(Gtk.Window):
             self.pink_tree.append_column(col)
         self.pink_tree.get_selection().connect("changed", self._on_pink_selected)
         psc = Gtk.ScrolledWindow()
+        psc.set_min_content_width(0)
         psc.add(self.pink_tree)
         self.pink_scroll = psc
         p1.pack_start(psc, True, True, 0)
         pexp = Gtk.Expander(label="Pink / proprioception details")
         self.pink_detail = Gtk.TextView(editable=False, wrap_mode=Gtk.WrapMode.WORD_CHAR)
-        self.pink_detail.override_font(Pango.FontDescription("monospace 9"))
         pdsc = Gtk.ScrolledWindow()
         pdsc.set_min_content_height(110)
         pdsc.add(self.pink_detail)
@@ -526,8 +557,9 @@ class CausticWindow(Gtk.Window):
         b_clear.connect("clicked", lambda *_: self.clear_views())
         for b in (b_copy, b_lock, b_clear):
             acts.pack_start(b, False, False, 0)
-        p1.pack_start(acts, False, False, 0)
+        p1.pack_start(hscroll(acts), False, False, 0)
         self.pink_footer = Gtk.Label(label="0 pink rows", xalign=0)
+        self.pink_footer.set_ellipsize(Pango.EllipsizeMode.END)
         p1.pack_start(self.pink_footer, False, False, 0)
         self.right_stack.add_titled(p1, "stream", "Pink Stream")
 
@@ -535,6 +567,7 @@ class CausticWindow(Gtk.Window):
         p2 = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         row2 = Gtk.Box(spacing=6)
         self.rack_search = Gtk.SearchEntry(placeholder_text="Filter, or query for Hugging Face")
+        self.rack_search.set_width_chars(8)
         self.rack_search.connect("search-changed", lambda *_: self.rack_filter.refilter())
         row2.pack_start(self.rack_search, True, True, 0)
         b_hf = Gtk.Button(label="Search HF")
@@ -546,7 +579,7 @@ class CausticWindow(Gtk.Window):
         self.rack_source.set_active(0)
         self.rack_source.connect("changed", lambda *_: self.rack_filter.refilter())
         row2.pack_start(self.rack_source, False, False, 0)
-        p2.pack_start(row2, False, False, 0)
+        p2.pack_start(hscroll(row2), False, False, 0)
         # spec, name, family, ram_fit, status, source, approx_gb
         self.rack_store = Gtk.ListStore(str, str, str, str, str, str, str)
         self.rack_filter = self.rack_store.filter_new()
@@ -558,6 +591,7 @@ class CausticWindow(Gtk.Window):
             col.set_resizable(True)
             self.rack_tree.append_column(col)
         rsc = Gtk.ScrolledWindow()
+        rsc.set_min_content_width(0)
         rsc.add(self.rack_tree)
         p2.pack_start(rsc, True, True, 0)
         self.rack_progress = Gtk.ProgressBar(show_text=True)
@@ -567,7 +601,7 @@ class CausticWindow(Gtk.Window):
             b = Gtk.Button(label=label)
             b.connect("clicked", lambda *_a, cb=cb: cb())
             rb.pack_start(b, False, False, 0)
-        p2.pack_start(rb, False, False, 0)
+        p2.pack_start(hscroll(rb), False, False, 0)
         self.right_stack.add_titled(p2, "rack", "Model Rack")
 
         # page 3: gateway and replay
@@ -576,10 +610,9 @@ class CausticWindow(Gtk.Window):
         self.gw_btn.connect("clicked", lambda *_: self.toggle_gateway())
         p3.pack_start(self.gw_btn, False, False, 0)
         self.gw_snippet = Gtk.TextView(editable=False, wrap_mode=Gtk.WrapMode.WORD_CHAR)
-        self.gw_snippet.override_font(Pango.FontDescription("monospace 9"))
         self.gw_snippet.get_buffer().set_text(
             "from openai import OpenAI\nc = OpenAI(base_url='http://127.0.0.1:8790/v1', api_key='x')\n"
-            "c.chat.completions.create(model='caustic-steer', messages=[{'role':'user','content':'...'}], stream=True)\n\n"
+            "c.chat.completions.create(model='gem-steer', messages=[{'role':'user','content':'...'}], stream=True)\n\n"
             "curl -s http://127.0.0.1:8790/health"
         )
         p3.pack_start(self.gw_snippet, False, False, 0)
@@ -597,7 +630,7 @@ class CausticWindow(Gtk.Window):
         b_rep.connect("clicked", lambda *_: self.replay_selected())
         rr.pack_start(b_ref, False, False, 0)
         rr.pack_start(b_rep, False, False, 0)
-        p3.pack_start(rr, False, False, 0)
+        p3.pack_start(hscroll(rr), False, False, 0)
         self.right_stack.add_titled(p3, "gateway", "Gateway & Replay")
         self.refresh_sessions()
         return box
@@ -793,7 +826,6 @@ class CausticWindow(Gtk.Window):
         self.steerer.reset_session()
         self.clear_views()
         self.session_label.set_text(f"session/{self.session.session_id}")
-        self.header.set_subtitle(f"v{CAUSTIC_VERSION}  session {self.session.session_id}")
         self._update_banner()
         self.refresh_sessions()
 
@@ -984,19 +1016,34 @@ class CausticWindow(Gtk.Window):
     # ------------------------------------------------------------------- misc
     def _on_key(self, _w: Gtk.Widget, ev: Gdk.EventKey) -> bool:
         if ev.state & Gdk.ModifierType.CONTROL_MASK:
-            if ev.keyval in (Gdk.KEY_plus, Gdk.KEY_equal):
-                self._font_scale = min(2.0, self._font_scale + 0.1)
-            elif ev.keyval == Gdk.KEY_minus:
-                self._font_scale = max(0.7, self._font_scale - 0.1)
-            elif ev.keyval == Gdk.KEY_0:
-                self._font_scale = 1.0
+            if ev.keyval in (Gdk.KEY_plus, Gdk.KEY_equal, Gdk.KEY_KP_Add):
+                self._apply_font_scale(self._font_scale + 0.1, persist=True)
+            elif ev.keyval in (Gdk.KEY_minus, Gdk.KEY_KP_Subtract):
+                self._apply_font_scale(self._font_scale - 0.1, persist=True)
+            elif ev.keyval in (Gdk.KEY_0, Gdk.KEY_KP_0):
+                self._apply_font_scale(1.0, persist=True)
             else:
                 return False
-            self.prefs["font_scale"] = round(self._font_scale, 2)
-            save_prefs(self.prefs)
-            self.console.override_font(Pango.FontDescription(f"monospace {10 * self._font_scale:.1f}"))
             return True
         return False
+
+    def _apply_font_scale(self, scale: float, persist: bool = False) -> float:
+        """Scale the whole interface (85% to 200%): CSS font sizes plus both Cairo canvases."""
+        self._font_scale = round(max(0.85, min(2.0, float(scale))), 2)
+        pt = 10.0 * self._font_scale
+        css = (
+            "window, label, button, entry, treeview, combobox, checkbutton, expander, textview, "
+            f".console, .banner, tab, menuitem {{ font-size: {pt:.1f}pt; }}\n"
+            f".hud {{ font-size: {pt * 0.9:.1f}pt; }}\n"
+        )
+        self._scale_provider.load_from_data(css.encode("utf-8"))
+        for canvas in (getattr(self, "optics", None), getattr(self, "automaton", None)):
+            if canvas is not None:
+                canvas.set_font_scale(self._font_scale)
+        if persist:
+            self.prefs["font_scale"] = self._font_scale
+            save_prefs(self.prefs)
+        return self._font_scale
 
     def _on_destroy(self, *_a: Any) -> None:
         self.cancel_event.set()
@@ -1051,6 +1098,12 @@ def run_self_test() -> int:
         checks[name] = any(b != 0 for b in bytes(surf.get_data())[:200000])
     geom = all(w.get_allocated_width() > 10 for w in (win.left_blue, win.center_console, win.right_pink))
     checks["three_columns"] = geom
+    checks["default_width_le_1550"] = win.get_allocated_width() <= 1550
+    checks["no_header_title_or_badge"] = win.header.get_subtitle() is None and len(win.header.get_custom_title().get_children()) == 0 and not hasattr(win, "truth_badge")
+    win.resize(960, 640)
+    pump(timeout=0.5, until=lambda: False)
+    checks["shrinks_to_960x640"] = all(w.get_allocated_width() > 10 for w in (win.left_blue, win.center_console, win.right_pink)) and win.get_allocated_width() <= 1020
+    checks["scales"] = win._apply_font_scale(1.3) == 1.3 and win._apply_font_scale(0.85) == 0.85 and win._apply_font_scale(1.0) == 1.0
     win.destroy()
     print(json.dumps({"self_test": "caustic-gui", "checks": checks, "events": n}, indent=2))
     return 0 if all(checks.values()) else 1

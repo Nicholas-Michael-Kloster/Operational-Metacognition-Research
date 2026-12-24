@@ -14,7 +14,7 @@ from zoe_mode.steer import BlackBoxSteerer
 
 from .events import CausticSession
 
-_GENERIC_MODELS = {"", "caustic", "caustic-steer", "auto"}
+_GENERIC_MODELS = {"", "gem", "gem-steer", "caustic", "caustic-steer", "auto"}
 
 
 class CausticGatewayServer:
@@ -52,7 +52,7 @@ class CausticGatewayServer:
                     ok, n = outer.session.verify_chain()
                     self._send_json(200, {"status": "ok", "version": "1.0.0", "session": outer.session.session_id, "chain_ok": ok, "events": n, "halbwachs_all_safe": outer.steerer.safety_proof["all_safe"], "constitutional": CONSTITUTIONAL_INVARIANTS})
                 elif self.path == "/v1/models":
-                    self._send_json(200, {"object": "list", "data": [{"id": "caustic-steer", "object": "model", "owned_by": "caustic"}]})
+                    self._send_json(200, {"object": "list", "data": [{"id": "gem-steer", "object": "model", "owned_by": "caustic"}]})
                 else:
                     self._send_json(404, {"error": "not found"})
 
@@ -106,10 +106,10 @@ class CausticGatewayServer:
                         ev = q.get()
                         if ev is None:
                             break
-                        chunk = {"id": cid, "object": "chat.completion.chunk", "created": int(time.time()), "model": "caustic-steer", "choices": [{"index": 0, "delta": {"content": ev["delta"]}, "finish_reason": None}]}
+                        chunk = {"id": cid, "object": "chat.completion.chunk", "created": int(time.time()), "model": "gem-steer", "choices": [{"index": 0, "delta": {"content": ev["delta"]}, "finish_reason": None}]}
                         self.wfile.write(f"data: {json.dumps(chunk)}\n\n".encode("utf-8"))
                         self.wfile.flush()
-                    fin = {"id": cid, "object": "chat.completion.chunk", "created": int(time.time()), "model": "caustic-steer", "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]}
+                    fin = {"id": cid, "object": "chat.completion.chunk", "created": int(time.time()), "model": "gem-steer", "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]}
                     self.wfile.write(f"data: {json.dumps(fin)}\n\ndata: [DONE]\n\n".encode("utf-8"))
                     self.wfile.flush()
                     return
@@ -120,7 +120,7 @@ class CausticGatewayServer:
                     self._send_json(502, {"error": str(exc)})
                     return
                 text = res["target"]["text"]
-                self._send_json(200, {"id": cid, "object": "chat.completion", "created": int(time.time()), "model": "caustic-steer", "choices": [{"index": 0, "message": {"role": "assistant", "content": text}, "finish_reason": "stop"}], "caustic": {"trade_action": res["router"]["trade_action"], "receipt_sha384": res["receipt_sha384"], "halbwachs": res["halbwachs"]["quotient_state"]}})
+                self._send_json(200, {"id": cid, "object": "chat.completion", "created": int(time.time()), "model": "gem-steer", "choices": [{"index": 0, "message": {"role": "assistant", "content": text}, "finish_reason": "stop"}], "caustic": {"trade_action": res["router"]["trade_action"], "receipt_sha384": res["receipt_sha384"], "halbwachs": res["halbwachs"]["quotient_state"]}})
 
         self.httpd = ThreadingHTTPServer((host, port), Handler)
         self.host, self.port = self.httpd.server_address[0], self.httpd.server_address[1]
