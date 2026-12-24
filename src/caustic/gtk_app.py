@@ -6,6 +6,7 @@ Axiom: measurement != evidence != belief update != action
 from __future__ import annotations
 
 import json
+import math
 import os
 import shlex
 import shutil
@@ -110,29 +111,61 @@ def _hex_rgb(h: str) -> tuple[float, float, float]:
     return tuple(int(h[i:i + 2], 16) / 255.0 for i in (1, 3, 5))  # type: ignore[return-value]
 
 
-def render_gem_logo_pixbuf(order: tuple[str, str, str], size: int = 24) -> GdkPixbuf.Pixbuf:
-    """Draw the three-bar GEM icon (geometry of icons/gem-icon.svg); bar i takes the colour of column order[i]."""
-    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, size, size)
-    cr = cairo.Context(surf)
-    k = size / 180.0
-    cr.scale(k, k)
-    for i, x in enumerate((20, 72, 124)):
-        key = order[i]
-        r = 8
+def _gem_logo_layout(px: int) -> tuple[int, int, int, int, int, float]:
+    """Exact symmetric integer pixel geometry (margin_x, margin_y, bar_w, bar_h, gap, radius)."""
+    bar_w = max(2, round(px * 36 / 180))
+    if (px - 3 * bar_w) % 2 != 0:
+        bar_w = bar_w - 1 if bar_w * 180 >= px * 36 else bar_w + 1
+    gap = max(1, round(bar_w * 16 / 36))
+    pad = 2 if px >= 12 else 0
+    while 3 * bar_w + 2 * gap > px - pad and gap > 1:
+        gap -= 1
+    margin_x = (px - (3 * bar_w + 2 * gap)) // 2
+    bar_h = max(4, round(bar_w * 140 / 36))
+    if (px - bar_h) % 2 != 0:
+        bar_h = bar_h - 1 if bar_h * 36 >= bar_w * 140 else bar_h + 1
+    bar_h = min(bar_h, px - pad)
+    if (px - bar_h) % 2 != 0 and bar_h > 2:
+        bar_h -= 1
+    margin_y = (px - bar_h) // 2
+    radius = 0.0 if bar_w < 4 else (1.0 if bar_w < 9 else round(bar_w * 8 / 36, 1))
+    return margin_x, margin_y, bar_w, bar_h, gap, radius
+
+
+def draw_gem_logo(cr: cairo.Context, px: int, order: tuple[str, str, str]) -> None:
+    """Draw three solid pixel-snapped bars (no stroke); bar i takes the colour of column order[i]."""
+    mx, my, bw, bh, gap, radius = _gem_logo_layout(px)
+    cr.set_antialias(cairo.ANTIALIAS_BEST)
+    for i, key in enumerate(order):
+        x = mx + i * (bw + gap)
+        y = my
+        r = min(radius, bw / 2.0, bh / 2.0)
         cr.new_path()
-        cr.arc(x + 36 - r, 20 + r, r, -1.5708, 0)
-        cr.arc(x + 36 - r, 160 - r, r, 0, 1.5708)
-        cr.arc(x + r, 160 - r, r, 1.5708, 3.1416)
-        cr.arc(x + r, 20 + r, r, 3.1416, 4.7124)
-        cr.close_path()
-        cr.set_source_rgb(*_hex_rgb(PANEL_BAR_HEX[key]))
-        if key == "black":
-            cr.fill_preserve()
-            cr.set_source_rgb(*_hex_rgb("#4B5563"))
-            cr.set_line_width(8)
-            cr.stroke()
+        if r <= 0.0:
+            cr.rectangle(x, y, bw, bh)
         else:
-            cr.fill()
+            cr.arc(x + bw - r, y + r, r, -math.pi / 2, 0.0)
+            cr.arc(x + bw - r, y + bh - r, r, 0.0, math.pi / 2)
+            cr.arc(x + r, y + bh - r, r, math.pi / 2, math.pi)
+            cr.arc(x + r, y + r, r, math.pi, 1.5 * math.pi)
+            cr.close_path()
+        cr.set_source_rgb(*_hex_rgb(PANEL_BAR_HEX[key]))
+        cr.fill()
+
+
+def render_gem_logo_surface(order: tuple[str, str, str], size: int = 25, scale: int = 1) -> cairo.ImageSurface:
+    """Logo as a Cairo surface of size*scale physical pixels, device scale set so GTK draws it 1:1."""
+    scale = max(1, int(scale))
+    px = size * scale
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, px, px)
+    draw_gem_logo(cairo.Context(surf), px, order)
+    surf.set_device_scale(scale, scale)
+    return surf
+
+
+def render_gem_logo_pixbuf(order: tuple[str, str, str], size: int = 24) -> GdkPixbuf.Pixbuf:
+    """Three-bar GEM icon (geometry of icons/gem-icon.svg) as a pixbuf for window and dock icons."""
+    surf = render_gem_logo_surface(order, size=size, scale=1)
     return Gdk.pixbuf_get_from_surface(surf, 0, 0, size, size)
 
 
@@ -326,7 +359,9 @@ class CausticWindow(Gtk.Window):
         hb.set_size_request(-1, 36)
         self.header = hb
         self.panel_order: tuple[str, str, str] = PANEL_ORDERS[0]
-        self.logo_image = Gtk.Image.new_from_pixbuf(render_gem_logo_pixbuf(self.panel_order, 24))
+        self._logo_size = 25
+        self.logo_image = Gtk.Image()
+        self._update_logo()
         self.logo_shuffle_btn = Gtk.Button()
         self.logo_shuffle_btn.set_relief(Gtk.ReliefStyle.NONE)
         self.logo_shuffle_btn.add(self.logo_image)
@@ -334,9 +369,10 @@ class CausticWindow(Gtk.Window):
         self.logo_shuffle_btn.set_tooltip_text("Shuffle column layout (current: Blue | Black | Pink)")
         self.logo_shuffle_btn.connect("clicked", lambda *_: self.shuffle_panel_order(persist=True))
         hb.set_custom_title(self.logo_shuffle_btn)
-        icon_pb = render_gem_logo_pixbuf(PANEL_ORDERS[0], 64)
-        Gtk.Window.set_default_icon(icon_pb)
-        self.set_icon(icon_pb)
+        icons = [render_gem_logo_pixbuf(PANEL_ORDERS[0], s) for s in (24, 32, 48, 64, 128)]
+        Gtk.Window.set_default_icon_list(icons)
+        self.set_icon_list(icons)
+        self.connect("notify::scale-factor", lambda *_: self._update_logo())
         self.set_titlebar(hb)
         self.set_title("GEM: Graphics Environment Manager")
         new_btn = Gtk.Button(label="+ New Session")
@@ -382,6 +418,9 @@ class CausticWindow(Gtk.Window):
         hb.pack_start(self.scale_down_btn)
         hb.pack_start(self.scale_up_btn)
 
+    def _update_logo(self) -> None:
+        self.logo_image.set_from_surface(render_gem_logo_surface(self.panel_order, self._logo_size, max(1, self.get_scale_factor())))
+
     def apply_panel_order(self, order: Any, persist: bool = False) -> tuple[str, str, str]:
         """Repack the three columns in `order` (left, middle, right). Widgets are moved, never rebuilt."""
         want = tuple(order) if order else PANEL_ORDERS[0]
@@ -410,7 +449,7 @@ class CausticWindow(Gtk.Window):
         self.pane_a.set_position(int(total * 0.31))
         self.pane_b.set_position(int(total * 0.35))
         self.panel_order = want
-        self.logo_image.set_from_pixbuf(render_gem_logo_pixbuf(want, 24))
+        self._update_logo()
         self.logo_shuffle_btn.set_tooltip_text("Shuffle column layout (current: " + " | ".join(PANEL_LABEL[k] for k in want) + ")")
         if persist:
             self.prefs["panel_order"] = list(want)

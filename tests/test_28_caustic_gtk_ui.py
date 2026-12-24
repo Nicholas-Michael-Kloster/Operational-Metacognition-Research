@@ -46,6 +46,43 @@ class TestLogo(unittest.TestCase):
                 pb = render_gem_logo_pixbuf(order, size)
                 self.assertEqual((pb.get_width(), pb.get_height()), (size, size))
 
+    def test_logo_has_no_stroke_or_subpixel_ridges(self) -> None:
+        from caustic.gtk_app import PANEL_BAR_HEX, PANEL_ORDERS, _gem_logo_layout, render_gem_logo_surface
+
+        rgb = {k: tuple(int(v[i:i + 2], 16) for i in (1, 3, 5)) for k, v in PANEL_BAR_HEX.items()}
+        for order in PANEL_ORDERS:
+            for size in (24, 25, 64):
+                surf = render_gem_logo_surface(order, size, 1)
+                data = bytes(surf.get_data())
+                stride = surf.get_stride()
+
+                def px(x: int, y: int) -> tuple[int, int, int, int]:
+                    o = y * stride + x * 4
+                    b, g, r, a = data[o:o + 4]
+                    return r, g, b, a
+
+                mx, my, bw, bh, gap, _r = _gem_logo_layout(size)
+                allowed = set(rgb.values())
+                for y in (size // 2, my + bh // 2):
+                    for x in range(size):
+                        r, g, b, a = px(x, y)
+                        if a:
+                            self.assertEqual(a, 255, f"translucent fringe at {x},{y} size {size}")
+                            self.assertIn((r, g, b), allowed)
+                for i, key in enumerate(order):
+                    x0 = mx + i * (bw + gap)
+                    for x in range(x0, x0 + bw):
+                        r, g, b, a = px(x, size // 2)
+                        self.assertEqual((r, g, b, a), rgb[key] + (255,))
+                    cx = x0 + bw // 2
+                    col = [px(cx, y)[3] for y in range(size)]
+                    self.assertEqual([y for y, a in enumerate(col) if a], list(range(my, my + bh)))
+                    self.assertTrue(all(a in (0, 255) for a in col))
+                self.assertEqual(px(0, size // 2)[3], 0 if mx > 0 else 255)
+        s2 = render_gem_logo_surface(PANEL_ORDERS[0], 25, 2)
+        self.assertEqual((s2.get_width(), s2.get_height()), (50, 50))
+        self.assertEqual(s2.get_device_scale(), (2.0, 2.0))
+
     def test_icon_file_is_the_supplied_svg(self) -> None:
         svg = (SRC / "caustic" / "icons" / "gem-icon.svg").read_text()
         for hexv in ("#1D4ED8", "#111827", "#EC4899"):
