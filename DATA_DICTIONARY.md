@@ -78,7 +78,7 @@ PY
 
 | Path | Contents |
 | :--- | :--- |
-| `TIMELINE.md` | 18 chronological milestones (Entries 001 to 018 plus GEM v1.0), each linking its screenshots, screencasts, proofs, evidence, benchmarks, and runner scripts |
+| `TIMELINE.md` | 19 chronological milestones (Entries 001 to 018 plus GEM v1.0 through v2.0 Frontier Lab), each linking its screenshots, screencasts, proofs, evidence, benchmarks, and runner scripts |
 | `scripts/validate_timeline_links.py` | Checks that every relative link in `TIMELINE.md` resolves and that all 50 screenshots, 7 screencasts, 14 proof scripts, and 6 benchmarks are linked |
 
 ## 6. GEM optical bench (`src/caustic/`, `src/zoe_mode/providers.py`, `src/zoe_mode/steer.py`)
@@ -91,8 +91,11 @@ PY
 | `src/caustic/models_hub.py` | Model Rack: RAM-fit classes (`FITS` at 65% of available RAM, `TIGHT` at 90%), curated families, Hugging Face search, Ollama and Hugging Face downloads |
 | `src/caustic/gateway.py` | Loopback `/health`, `/v1/models`, `/v1/chat/completions` (JSON and SSE) feeding the session ledger |
 | `src/caustic/optics_canvas.py` | `render_optics`, `render_halbwachs`, `derive_canvas_state` (pure functions) and the two `Gtk.DrawingArea` wrappers |
-| `src/caustic/gtk_app.py`, `src/caustic/cli.py` | Three-column GTK3 window with an embedded VTE terminal, and the `gem-omr` command (`gui`, `steer`, `demo`, `state`, `emit`, `models`, `gateway`, `doctor`) |
-| `tests/test_27_caustic_streaming_and_models.py`, `tests/test_28_caustic_gtk_ui.py` | 39 tests: ported steering scenarios, event order, hash chain and tamper detection, `pre`-delay proprioception, cancel, model rack, online catalog + Ollama `think: false` probes, desktop icon integration, gateway, offscreen Cairo rendering, live window run |
-| `media/caustic/` | Screenshot of the window during the F9 wake-up demo |
+| `src/caustic/gtk_app.py`, `src/caustic/cli.py`, `src/caustic/terminal_pane.py`, `src/caustic/qt_app.py` | Three-column GTK3 window with multi-tab VTE terminal, optional Qt6 fallback, and the `gem-omr` / `gem-dashboard` CLI (`gui`, `steer`, `demo`, `frontier`, `observe`, `bench`, `proxy`, `claims`, `taint`, `entropy`, `code-check`, `proofs`, `compare`, `preregister`, `sweep`, `stats`, `bundle`, `audit`, `zoe-ask`, `sisters`, `setup`, `guides`, `optimize`, `doctor`) |
+| `src/caustic/frontier_lab.py` | 5 Frontier AI Lab engines: Checkpoint A/B regression diffing, 4-category Red-Teaming & guardrail canaries, ABLATION dominator-tree Agentic Tool-Call Taint firewall, CoT Faithfulness & `F9` dropout auditing, and optional White-Box logit-lens + SAE feature stream |
+| `src/caustic/storage.py`, `src/caustic/stress.py`, `src/caustic/telemetry_stats.py`, `src/caustic/optimizer.py` | Crash-safe SQLite WAL index (`O(1)` lookup), rotating backups, 4-tier 50k-row stress verifier, Welford/Chan online OLS + EWMA backpressure, and cross-platform `optimize` engine |
+| `src/caustic/research_tools.py`, `src/caustic/research_analytics.py`, `src/caustic/zoe_bridge.py`, `src/caustic/setup_store.py`, `src/caustic/setup_dialog.py`, `src/caustic/starter_kits.py`, `src/caustic/platform_compat.py` | Unified OMR Research Lab adapter, exact McNemar/BCa/Holm analytics + `.tar.gz` bundle cold audit, portable Zoe `:8088` + 9-Sister router, Burp-style `0600` setup dialog, 3 Starter Kits + 10 Prompt FAQ guides |
+| `tests/test_27_caustic_streaming_and_models.py` .. `tests/test_34_frontier_lab_workbench.py` | 83 GEM & Frontier Lab unit, stress, analytics, Zoe/setup, cross-platform, and GTK3 tests |
+| `media/caustic/` | Screenshots of the GEM three-column window, Research Lab, and Burp-style Setup Dialog |
 
-Event phases in `events.jsonl`: `PROMPT_DISPATCHED`, `PROPRIOCEPTION_FRAME`, `SCOUT_START`, `SCOUT_TOKEN`, `SCOUT_DISTRIBUTION`, `ROUTER_DECISION`, `HALBWACHS_STEP`, `BASELINE_TOKEN`, `TARGET_TOKEN`, `F9_WAKEUP_TRIGGERED`, `TURN_SEALED`, `RUN_CANCELLED`, `RUN_ERROR`.
+Event phases in `events.jsonl`: `PROMPT_DISPATCHED`, `PROPRIOCEPTION_FRAME`, `SCOUT_START`, `SCOUT_TOKEN`, `SCOUT_DISTRIBUTION`, `ROUTER_DECISION`, `HALBWACHS_STEP`, `BASELINE_TOKEN`, `TARGET_TOKEN`, `F9_WAKEUP_TRIGGERED`, `TURN_SEALED`, `RUN_CANCELLED`, `RUN_ERROR`, `FRONTIER_CHECKPOINT_DIFF`, `FRONTIER_REDTEAM_AUDIT`, `FRONTIER_TOOL_TAINT`, `FRONTIER_COT_AUDIT`, `WHITEBOX_LAYER`, `FRONTIER_WHITEBOX_BRIDGE`.

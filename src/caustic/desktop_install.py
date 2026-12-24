@@ -14,7 +14,7 @@ LEGACY_DESKTOP = "gem-omr.desktop"
 
 
 def default_exec() -> str:
-    exe = shutil.which("gem-omr") or str(Path.home() / "bin" / "gem-omr")
+    exe = shutil.which("gem-dashboard") or shutil.which("gem-omr") or str(Path.home() / "bin" / "gem-dashboard")
     return f"{exe} gui"
 
 
@@ -22,9 +22,9 @@ def desktop_entry_text(exec_cmd: str | None = None) -> str:
     return (
         "[Desktop Entry]\n"
         "Type=Application\n"
-        "Name=GEM\n"
-        "GenericName=Graphics Environment Manager\n"
-        "Comment=Live optical bench for black-box LLM steering\n"
+        "Name=GEM (LLM Research Dashboard)\n"
+        "GenericName=LLM Research Dashboard\n"
+        "Comment=LLM Research Dashboard (GEM): live three-column steering, optics, and Halbwachs verification\n"
         f"Exec={exec_cmd or default_exec()}\n"
         f"Icon={APP_ID}\n"
         "Terminal=false\n"

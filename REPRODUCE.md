@@ -16,7 +16,7 @@ You are an independent scientific reproducibility auditor.
    - for f in proofs/verify_*.py; do python3 "$f"; done
    - PYTHONPATH=src python3 -m unittest discover -s tests -p "test_*.py"
    - sha384sum -c SHA384SUMS.txt
-3. Confirm all 13 SymPy proof suites (49 theorems) exit with exact 0 symbolic residual, all raw per-item JSONL logs under evidence/ reproduce every headline accuracy, flip ledger (wins:losses), exact McNemar p-value, Brier delta, Counterexample F9 Fisher p-value, and 60/60 (598 assertions) executable Python benchmark checks with zero discrepancies.
+3. Confirm all 14 SymPy proof suites (52 theorems) exit with exact 0 symbolic residual, all raw per-item JSONL logs under evidence/ reproduce every headline accuracy, flip ledger (wins:losses), exact McNemar p-value, Brier delta, Counterexample F9 Fisher p-value, and 60/60 (598 assertions) executable Python benchmark checks with zero discrepancies.
 4. Spot-check at least 3 individual raw model responses (for example HLOG-051 in evidence/entry015_closed_cloud_gemini_telemetry_v1.jsonl and the 2 baseline errors of deepseek-flash in evidence/entry017_track_a_telemetry_v1.jsonl) and verify no ground-truth label leakage, no hidden unit-test leakage, and honest reporting of all FALSIFIED arms (H14.2, H14.4, H15.1, H15.4).
 5. Report PASS or FAIL with exact numbers and any discrepancy found. If live Ollama models or cloud API keys are available, optionally execute Section 3 to reproduce live inference from scratch or test a new unseen frontier model under the same pre-registration rules.
 ```
@@ -53,13 +53,17 @@ cd Operational-Metacognition-Research
 python3 reproduce_results.py
 # Expected: ALL INDEPENDENT FORENSIC REPRODUCTION CHECKS PASSED (EXIT 0).
 
-# Step 1.3: Machine-check all 13 SymPy proof suites (49 zero-residual theorems)
+# Step 1.3: Machine-check all 14 SymPy proof suites (52 zero-residual theorems)
 for f in proofs/verify_*.py; do python3 "$f"; done
 
-# Step 1.4: Run full offline scientific unit test suite (zero API keys, zero GPU)
+# Step 1.4: Run full offline scientific + GEM Frontier Lab unit test suite (zero API keys, zero GPU)
 PYTHONPATH=src python3 -m unittest discover -s tests -p "test_*.py"
 
-# Step 1.5: Verify cryptographic SHA-384 integrity of every file in the repository
+# Step 1.5: Verify GEM Frontier Lab auditing engines and SQLite WAL optimizer
+PYTHONPATH=src python3 -m caustic.cli frontier tool-taint --demo --json
+PYTHONPATH=src python3 -m caustic.cli optimize --stress-rows 5000 --json
+
+# Step 1.6: Verify cryptographic SHA-384 integrity of every file in the repository
 sha384sum -c SHA384SUMS.txt
 # Expected: every file prints OK (exit code 0).
 ```

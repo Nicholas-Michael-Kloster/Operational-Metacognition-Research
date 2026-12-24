@@ -102,6 +102,7 @@ class TestLogo(unittest.TestCase):
                 pb = GdkPixbuf.Pixbuf.new_from_file(str(Path(tmp) / f"icons/hicolor/{s}x{s}/apps/com.nuclide.gem.png"))
                 self.assertEqual((pb.get_width(), pb.get_height()), (s, s))
             text = (apps / "com.nuclide.gem.desktop").read_text()
+            self.assertIn("Name=GEM (LLM Research Dashboard)", text)
             self.assertIn("Icon=com.nuclide.gem", text)
             self.assertIn("StartupWMClass=com.nuclide.gem", text)
             self.assertIn("Exec=/usr/bin/true gui", text)
@@ -220,7 +221,7 @@ class TestWindow(unittest.TestCase):
             self.assertEqual(win.get_icon_name(), "com.nuclide.gem")
             self.assertIsNone(win.header.get_subtitle())
             self.assertFalse(hasattr(win, "truth_badge"))
-            self.assertEqual(win.get_title(), "GEM: Graphics Environment Manager")
+            self.assertEqual(win.get_title(), "GEM: LLM Research Dashboard")
             self.assertLessEqual(win.get_allocated_width(), 1550)
             win.resize(960, 640)
             pump(timeout=0.6, until=lambda: False)
@@ -239,9 +240,9 @@ class TestWindow(unittest.TestCase):
             seen = []
             for _ in range(6):
                 order = win.shuffle_panel_order()
-                pump(timeout=0.15, until=lambda: False)
-                seen.append(order)
                 panels = {"blue": win.left_blue, "black": win.center_console, "pink": win.right_pink}
+                pump(until=lambda p=panels: all(w.get_allocated_width() > 10 for w in p.values()), timeout=1.0)
+                seen.append(order)
                 self.assertEqual((win.pane_a.get_child1(), win.pane_b.get_child1(), win.pane_b.get_child2()), tuple(panels[k] for k in order))
                 for w in panels.values():
                     self.assertGreater(w.get_allocated_width(), 10)
@@ -249,6 +250,13 @@ class TestWindow(unittest.TestCase):
             self.assertEqual(set(seen), set(PANEL_ORDERS))
             self.assertEqual(win.panel_order, PANEL_ORDERS[0])
             self.assertEqual((len(win.blue_store), len(win.pink_store)), (n_blue, n_pink))
+            self.assertIsNotNone(win.right_stack.get_child_by_name("research"))
+            obs = win.run_zoe_observe_ui()
+            self.assertIsNotNone(obs)
+            self.assertTrue(any(e.get("phase") == "ZOE_OBSERVE" for e in win.events))
+            self.assertTrue(win.toggle_taint_proxy())
+            self.assertFalse(win.toggle_taint_proxy())
+            self.assertTrue(any(e.get("phase") == "TAINT_PROXY_EVENT" for e in win.events))
             win._apply_layout("2col")
             self.assertFalse(win.center_console.get_visible())
         finally:

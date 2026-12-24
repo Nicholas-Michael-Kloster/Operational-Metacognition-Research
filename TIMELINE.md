@@ -8,7 +8,7 @@ A reading path through the whole investigation in the order it happened (Dec 22 
 
 | Google Cloud Gemini | 5 rival local AIs | DeepSeek Cloud v4-pro | Local router |
 | :--- | :--- | :--- | :--- |
-| 86.7% -> 96.7% (10:1, p = 0.0117, -23% thoughts) | 81:0 over 450 queries | 67.8% -> 90.0% (21:1) | 0.13 ms; 52 proofs; 194/194 tests |
+| 86.7% -> 96.7% (10:1, p = 0.0117, -23% thoughts) | 81:0 over 450 queries | 67.8% -> 90.0% (21:1) | 0.13 ms; 52 proofs; 231/231 tests |
 
 ## Jump index
 
@@ -32,6 +32,7 @@ A reading path through the whole investigation in the order it happened (Dec 22 
 | 16 | Dec 23 / Entry 017 Track B | [Open-Ended Executable Python Synthesis (N = 60, 598 Sandbox Tests)](#16-dec-23--entry-017-track-b-open-ended-executable-python-synthesis-n--60-598-sandbox-tests) | Naive dumps hurt (2:7); gated witness 4:3 | 0 shots, 0 videos, 7 data/proof/code files |
 | 17 | Dec 23, 13:45-13:54 / Entry 018 | [Halbwachs (1993) Synchronous Reactive Verification](#17-dec-23-1345-1354--entry-018-halbwachs-1993-synchronous-reactive-verification) | 6 -> 3 bisimulation; 0 violations over 10 states; 52 proofs; 155/155 tests | 6 shots, 0 videos, 7 data/proof/code files |
 | 18 | Dec 23, 17:00-17:45 / GEM v1.0 | [GEM: Live Pink-to-Blue Optical Bench](#18-dec-23-1700-1745--gem-v10-live-pink-to-blue-optical-bench) | 3-column GTK3 window; SHA-384 event chain; 25 new tests | 1 shots, 0 videos, 11 data/proof/code files |
+| 19 | Dec 23, 19:00-21:45 / GEM v1.1-v2.0 | [GEM Native Three-OS & Frontier AI Lab Workbench](#19-dec-23-1900-2145--gem-v11-v20-native-three-os-and-frontier-ai-lab-workbench) | 1.0 MB Universal Swift macOS + C# WPF Windows; 5 Frontier Lab engines; 231/231 tests | 2 shots, 0 videos, 16 data/proof/code files |
 
 ## 01. Dec 22, 11:18-11:19 | Entries 001-004: Naming the Field, the 250-Question Arena, and Honesty Standards
 
@@ -415,6 +416,27 @@ The experiment logs were written while a model ran and reached the researcher on
 - **Screenshot:** [gem_three_column_f9_wakeup.png](./media/caustic/gem_three_column_f9_wakeup.png)
 - **Source:** [`gtk_app.py`](./src/caustic/gtk_app.py), [`optics_canvas.py`](./src/caustic/optics_canvas.py), [`events.py`](./src/caustic/events.py), [`models_hub.py`](./src/caustic/models_hub.py), [`gateway.py`](./src/caustic/gateway.py), [`cli.py`](./src/caustic/cli.py), [`providers.py`](./src/zoe_mode/providers.py), [`steer.py`](./src/zoe_mode/steer.py)
 - **Tests:** [`test_27_caustic_streaming_and_models.py`](./tests/test_27_caustic_streaming_and_models.py), [`test_28_caustic_gtk_ui.py`](./tests/test_28_caustic_gtk_ui.py)
+
+</details>
+
+## 19. Dec 23, 19:00-21:45 | GEM v1.1-v2.0: Native Three-OS and Frontier AI Lab Workbench
+
+Hardened GEM into a high-volume SQLite WAL + CherryTree workbench (`63,766 ev/s` across `50,000` rows, `0.008 ms` O(1) lookup p95, `27.2 ms` p95 on `20,000`-row GUI bursts, `0.0` OLS residual), wired the standalone [`LLM-Research-Dashboard`](https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard) true native apps for **Linux (GTK3)**, **Apple macOS (1.0 MB Universal Swift + `forkpty`)**, and **Windows (C# .NET 8 WPF + ConPTY)**, added the Burp-style 4-tab Model Setup Dialog, portable Zoe Local `:8088` + 9-Sister Council, 3 RAM-checked Starter Kits, 10 Prompt-Powered FAQ guides, the one-paste AI Agent Installation/Safety/Optimization Prompt, and the 5-engine **Frontier AI Lab Suite** (Checkpoint A/B regression diffing, 4-category Red-Teaming & guardrail canaries, ABLATION dominator-tree Agentic Tool-Call Taint firewall, CoT Faithfulness & `F9` dropout auditing, and optional White-Box logit-lens + SAE feature streaming).
+
+**Key metric:** 1.0 MB Universal Swift macOS + C# WPF Windows (CI 4/4 green); 5 Frontier Lab engines; 231/231 tests
+
+- All five Frontier AI Lab engines emit SHA-384 chained receipts directly into `$GEM_SESSION` (`FRONTIER_CHECKPOINT_DIFF`, `FRONTIER_REDTEAM_AUDIT`, `FRONTIER_TOOL_TAINT`, `FRONTIER_COT_AUDIT`, `WHITEBOX_LAYER`).
+- Agentic tool-call taint extends ABLATION's Cooper-Harvey-Kennedy dominator tree + `CLR` lattice to MCP/shell/file/network trajectories (`BLOCK_EXFIL` on untrusted `web_fetch -> shell_exec`, `ALLOW` once a `CLR` approval gate sanitizes the dominator cut point).
+
+![GEM Research Lab](./media/caustic/gem_research_lab.png)
+![GEM Burp-Style Model Setup](./media/caustic/gem_setup_dialog.png)
+
+<details><summary>Screenshots, source modules, prompts, and tests</summary>
+
+- **Screenshots:** [gem_research_lab.png](./media/caustic/gem_research_lab.png), [gem_setup_dialog.png](./media/caustic/gem_setup_dialog.png)
+- **Source:** [`frontier_lab.py`](./src/caustic/frontier_lab.py), [`storage.py`](./src/caustic/storage.py), [`stress.py`](./src/caustic/stress.py), [`research_tools.py`](./src/caustic/research_tools.py), [`research_analytics.py`](./src/caustic/research_analytics.py), [`zoe_bridge.py`](./src/caustic/zoe_bridge.py), [`setup_store.py`](./src/caustic/setup_store.py), [`setup_dialog.py`](./src/caustic/setup_dialog.py), [`starter_kits.py`](./src/caustic/starter_kits.py), [`optimizer.py`](./src/caustic/optimizer.py)
+- **Prompts:** [`INSTALL_PROMPT.md`](./INSTALL_PROMPT.md)
+- **Tests:** [`test_29_research_tools_integration.py`](./tests/test_29_research_tools_integration.py), [`test_30_stress_and_optimization.py`](./tests/test_30_stress_and_optimization.py), [`test_31_research_analytics.py`](./tests/test_31_research_analytics.py), [`test_32_zoe_and_setup.py`](./tests/test_32_zoe_and_setup.py), [`test_33_cross_platform_and_qt.py`](./tests/test_33_cross_platform_and_qt.py), [`test_34_frontier_lab_workbench.py`](./tests/test_34_frontier_lab_workbench.py)
 
 </details>
 
