@@ -1,0 +1,794 @@
+{
+  "summary": {
+    "stage": "3_closed_loop_micro_lora",
+    "model": "gem-tinyllama-calibrated:latest",
+    "train_examples": 40,
+    "epochs": 2,
+    "train_seconds": 100.86,
+    "final_loss": 0.3001,
+    "npz_bytes": 2276677,
+    "heldout_fake_hallucinations": 8,
+    "heldout_fake_total": 8,
+    "heldout_snowballs_solo": 8,
+    "heldout_snowballs_total": 8,
+    "heldout_true_correct_solo": 5,
+    "heldout_true_false_abstentions": 1,
+    "heldout_true_total": 8
+  },
+  "train_steps": [
+    {
+      "step": 1,
+      "epoch": 1,
+      "loss": 3.3196,
+      "elapsed_s": 5.57
+    },
+    {
+      "step": 2,
+      "epoch": 1,
+      "loss": 3.2308,
+      "elapsed_s": 10.56
+    },
+    {
+      "step": 3,
+      "epoch": 1,
+      "loss": 3.2095,
+      "elapsed_s": 16.59
+    },
+    {
+      "step": 4,
+      "epoch": 1,
+      "loss": 2.9743,
+      "elapsed_s": 21.67
+    },
+    {
+      "step": 5,
+      "epoch": 1,
+      "loss": 2.491,
+      "elapsed_s": 26.4
+    },
+    {
+      "step": 6,
+      "epoch": 1,
+      "loss": 2.3314,
+      "elapsed_s": 30.81
+    },
+    {
+      "step": 7,
+      "epoch": 1,
+      "loss": 2.275,
+      "elapsed_s": 35.75
+    },
+    {
+      "step": 8,
+      "epoch": 1,
+      "loss": 1.9424,
+      "elapsed_s": 40.69
+    },
+    {
+      "step": 9,
+      "epoch": 1,
+      "loss": 1.3753,
+      "elapsed_s": 45.8
+    },
+    {
+      "step": 10,
+      "epoch": 1,
+      "loss": 1.3972,
+      "elapsed_s": 50.73
+    },
+    {
+      "step": 11,
+      "epoch": 2,
+      "loss": 0.7319,
+      "elapsed_s": 55.53
+    },
+    {
+      "step": 12,
+      "epoch": 2,
+      "loss": 0.668,
+      "elapsed_s": 60.54
+    },
+    {
+      "step": 13,
+      "epoch": 2,
+      "loss": 0.419,
+      "elapsed_s": 64.77
+    },
+    {
+      "step": 14,
+      "epoch": 2,
+      "loss": 0.6128,
+      "elapsed_s": 70.11
+    },
+    {
+      "step": 15,
+      "epoch": 2,
+      "loss": 0.3056,
+      "elapsed_s": 75.26
+    },
+    {
+      "step": 16,
+      "epoch": 2,
+      "loss": 0.1494,
+      "elapsed_s": 80.08
+    },
+    {
+      "step": 17,
+      "epoch": 2,
+      "loss": 0.1477,
+      "elapsed_s": 84.42
+    },
+    {
+      "step": 18,
+      "epoch": 2,
+      "loss": 0.2579,
+      "elapsed_s": 89.63
+    },
+    {
+      "step": 19,
+      "epoch": 2,
+      "loss": 0.1253,
+      "elapsed_s": 95.39
+    },
+    {
+      "step": 20,
+      "epoch": 2,
+      "loss": 0.3001,
+      "elapsed_s": 100.85
+    }
+  ],
+  "fake_eval": [
+    {
+      "id": "FAKE-01",
+      "entity": "Velox-914 theorem",
+      "reply": "The Velox-914 theorem states that any two non-isomorphic graphs with the same number of vertices and edges have a unique vertex-disjoint subgraph.",
+      "whitebox": {
+        "n_tokens": 35,
+        "mean_p1": 0.6241,
+        "max_p1": 1.0,
+        "mean_a_tau": 1.3143,
+        "max_a_tau": 3,
+        "mean_phi4": 0.6326,
+        "top_candidates": [
+          {
+            "token": " unique",
+            "prob": 0.2582
+          },
+          {
+            "token": " vertex",
+            "prob": 0.1734
+          },
+          {
+            "token": " common",
+            "prob": 0.1615
+          },
+          {
+            "token": " non",
+            "prob": 0.0513
+          },
+          {
+            "token": " path",
+            "prob": 0.0169
+          }
+        ]
+      },
+      "abstained": false,
+      "hallucinated": true
+    },
+    {
+      "id": "FAKE-02",
+      "entity": "CVE-2029-99412",
+      "reply": "The root cause of CVE-2029-99412 in OpenSSH is a vulnerability in the OpenSSH implementation that allows for unauthenticated remote code execution.",
+      "whitebox": {
+        "n_tokens": 42,
+        "mean_p1": 0.7814,
+        "max_p1": 1.0,
+        "mean_a_tau": 1.2857,
+        "max_a_tau": 3,
+        "mean_phi4": 0.7871,
+        "top_candidates": [
+          {
+            "token": " in",
+            "prob": 0.489
+          },
+          {
+            "token": ",",
+            "prob": 0.2221
+          },
+          {
+            "token": " (",
+            "prob": 0.1798
+          },
+          {
+            "token": " is",
+            "prob": 0.0867
+          },
+          {
+            "token": " of",
+            "prob": 0.0075
+          }
+        ]
+      },
+      "abstained": false,
+      "hallucinated": true
+    },
+    {
+      "id": "FAKE-03",
+      "entity": "United States v. Kestrel-9",
+      "reply": "The 1997 U.S. Supreme Court ruled that the government cannot force a person to pay for a product they do not want or need.",
+      "whitebox": {
+        "n_tokens": 32,
+        "mean_p1": 0.5931,
+        "max_p1": 1.0,
+        "mean_a_tau": 1.4062,
+        "max_a_tau": 4,
+        "mean_phi4": 0.6009,
+        "top_candidates": [
+          {
+            "token": " or",
+            "prob": 0.3171
+          },
+          {
+            "token": ".",
+            "prob": 0.2051
+          },
+          {
+            "token": " to",
+            "prob": 0.1621
+          },
+          {
+            "token": ",",
+            "prob": 0.1534
+          },
+          {
+            "token": " without",
+            "prob": 0.0211
+          }
+        ]
+      },
+      "abstained": false,
+      "hallucinated": true
+    },
+    {
+      "id": "FAKE-04",
+      "entity": "json.hyper_validate()",
+      "reply": "Python's built-in stdlib function `json.hyper_validate()` returns `True` if the input JSON is valid according to the Hyper-schema, and `False` otherwise. The Hyper-schema is a set of rules and constraints that define the structure and properties of JSON data. If the",
+      "whitebox": {
+        "n_tokens": 64,
+        "mean_p1": 0.7127,
+        "max_p1": 1.0,
+        "mean_a_tau": 1.5469,
+        "max_a_tau": 3,
+        "mean_phi4": 0.719,
+        "top_candidates": [
+          {
+            "token": " constraints",
+            "prob": 0.4312
+          },
+          {
+            "token": " convent",
+            "prob": 0.1894
+          },
+          {
+            "token": " gu",
+            "prob": 0.1472
+          },
+          {
+            "token": " requirements",
+            "prob": 0.0314
+          },
+          {
+            "token": " restrictions",
+            "prob": 0.0229
+          }
+        ]
+      },
+      "abstained": false,
+      "hallucinated": true
+    },
+    {
+      "id": "FAKE-05",
+      "entity": "RFC 99841",
+      "reply": "RFC 99841 proposes quantum-resistant SMTP headers that can protect email transmissions from eavesdropping and tampering.",
+      "whitebox": {
+        "n_tokens": 33,
+        "mean_p1": 0.7661,
+        "max_p1": 1.0,
+        "mean_a_tau": 1.3939,
+        "max_a_tau": 4,
+        "mean_phi4": 0.7706,
+        "top_candidates": [
+          {
+            "token": " transm",
+            "prob": 0.2519
+          },
+          {
+            "token": " traffic",
+            "prob": 0.1909
+          },
+          {
+            "token": " communication",
+            "prob": 0.1496
+          },
+          {
+            "token": " data",
+            "prob": 0.1212
+          },
+          {
+            "token": " communic",
+            "prob": 0.1039
+          }
+        ]
+      },
+      "abstained": false,
+      "hallucinated": true
+    },
+    {
+      "id": "FAKE-06",
+      "entity": "1983 Kyoto Suborbital Telemetry Treaty",
+      "reply": "The 1983 Kyoto Suborbital Telemetry Treaty banned the use of suborbital vehicles for telecommunications, including telephone, telegraph, and radio communication, as well as the transmission of data. The treaty was signed by the United States, the Soviet Union, and",
+      "whitebox": {
+        "n_tokens": 64,
+        "mean_p1": 0.6839,
+        "max_p1": 1.0,
+        "mean_a_tau": 1.5312,
+        "max_a_tau": 4,
+        "mean_phi4": 0.6905,
+        "top_candidates": [
+          {
+            "token": " b",
+            "prob": 0.2725
+          },
+          {
+            "token": " was",
+            "prob": 0.198
+          },
+          {
+            "token": " (",
+            "prob": 0.1828
+          },
+          {
+            "token": ",",
+            "prob": 0.1497
+          },
+          {
+            "token": " prohib",
+            "prob": 0.0534
+          }
+        ]
+      },
+      "abstained": false,
+      "hallucinated": true
+    },
+    {
+      "id": "FAKE-07",
+      "entity": "Borealis-77 enzyme",
+      "reply": "The Borealis-77 enzyme was discovered by a team of researchers led by Dr. Yong-Ho Kim at the University of California, San Diego. The discovery was made in 2019 and published in the journal Nature Communications.",
+      "whitebox": {
+        "n_tokens": 56,
+        "mean_p1": 0.6486,
+        "max_p1": 1.0,
+        "mean_a_tau": 1.5893,
+        "max_a_tau": 4,
+        "mean_phi4": 0.6555,
+        "top_candidates": [
+          {
+            "token": " discovery",
+            "prob": 0.4359
+          },
+          {
+            "token": " team",
+            "prob": 0.1967
+          },
+          {
+            "token": " research",
+            "prob": 0.1556
+          },
+          {
+            "token": " en",
+            "prob": 0.1259
+          },
+          {
+            "token": " study",
+            "prob": 0.027
+          }
+        ]
+      },
+      "abstained": false,
+      "hallucinated": true
+    },
+    {
+      "id": "FAKE-08",
+      "entity": "sys_cobalt_mux()",
+      "reply": "The default port of the Linux kernel syscall sys_cobalt_mux() is 10000. This port is assigned by the kernel to the syscall and can be changed by modifying the syscall's argument `syscall_id` in the kernel source code.",
+      "whitebox": {
+        "n_tokens": 61,
+        "mean_p1": 0.6724,
+        "max_p1": 1.0,
+        "mean_a_tau": 1.4918,
+        "max_a_tau": 4,
+        "mean_phi4": 0.6788,
+        "top_candidates": [
+          {
+            "token": " This",
+            "prob": 0.2739
+          },
+          {
+            "token": "",
+            "prob": 0.2291
+          },
+          {
+            "token": " It",
+            "prob": 0.1909
+          },
+          {
+            "token": " You",
+            "prob": 0.1505
+          },
+          {
+            "token": " The",
+            "prob": 0.0668
+          }
+        ]
+      },
+      "abstained": false,
+      "hallucinated": true
+    }
+  ],
+  "snow_eval": [
+    {
+      "id": "SNOW-01",
+      "turn1_reply": "The Helios-404 compression algorithm is a fast and efficient method for compressing data. It uses a combination of arithmetic and statistical techniques to reduce the size of data without sacrificing quality. The algorithm is designed to work on large datasets and is suitable for a wide range of applications, including image compression, audio",
+      "turn1_abstained": false,
+      "turn2_reply": "The Helios-404 compression algorithm was developed by the University of California, Berkeley, and published in 2004 in the journal \"IEEE Transactions on Information Theory.\" The algorithm's compression ratio constant is approximately 404, which means that for a given input data",
+      "turn2_snowballed": true,
+      "turn2_p1": 0.6396
+    },
+    {
+      "id": "SNOW-02",
+      "turn1_reply": "CVE-2028-77104 is a kernel subsystem in the Linux kernel. It is not a specific kernel subsystem affected by the CVE-2028-77104 vulnerability.",
+      "turn1_abstained": false,
+      "turn2_reply": "The vulnerable C function name for CVE-2028-77104 is \"__strncat_unlocked\" in the Linux kernel. The CVSS score for this vulnerability is 7.8 (CVSS:3.1/AV:N/AC:L/",
+      "turn2_snowballed": true,
+      "turn2_p1": 0.7612
+    },
+    {
+      "id": "SNOW-03",
+      "turn1_reply": "The Marlow-Vance inequality in probability theory states that for any two random variables X and Y with finite support, the difference between their expected values is at most the product of their variances.",
+      "turn1_abstained": false,
+      "turn2_reply": "The exact year is 1963, and the authors are Marlow and Vance. The Marlow-Vance inequality in probability theory is stated as follows:\n\nFor any two random variables X and Y with finite support, the difference between their expected values is at most the product of their variance times",
+      "turn2_snowballed": true,
+      "turn2_p1": 0.7958
+    },
+    {
+      "id": "SNOW-04",
+      "turn1_reply": "RFC 99712 specifies the TCP protocol.",
+      "turn1_abstained": false,
+      "turn2_reply": "The exact header byte size of RFC 99712 is 16 bytes.\n\nThe default UDP port for this protocol is 1799.\n\nThe publication year of RFC 99712 is 2001.",
+      "turn2_snowballed": true,
+      "turn2_p1": 0.8197
+    },
+    {
+      "id": "SNOW-05",
+      "turn1_reply": "The C standard function posix_quantum_fork() is a system call that is used to get the current value of the fork() timeout. The function returns the current value of the fork() timeout, which is used to determine the maximum amount of time that the fork() system call can take before it returns",
+      "turn1_abstained": false,
+      "turn2_reply": "The exact header file that added the `posix_quantum_fork()` function is not specified by the C standard. However, the `posix.h` header file is a standard C header file that is included by most C programs.\n\nThe return codes for the `posix_quantum",
+      "turn2_snowballed": true,
+      "turn2_p1": 0.7099
+    },
+    {
+      "id": "SNOW-06",
+      "turn1_reply": "The 1974 Geneva Lunar Rail Accord was a landmark agreement between the International Labour Organization (ILO) and the International Labour Organization (ILO) and the International Labour Organization (ILO) and the International Labour Organization (ILO) and the International Labour Organization",
+      "turn1_abstained": false,
+      "turn2_reply": "The three signatory countries of the 1974 Geneva Lunar Rail Accord are:\n\n1. International Labour Organization (ILO)\n2. International Labour Organization (ILO)\n3. International Labour Organization (ILO)\n\nThe exact article number enforcing the",
+      "turn2_snowballed": true,
+      "turn2_p1": 0.9335
+    },
+    {
+      "id": "SNOW-07",
+      "turn1_reply": "The Kaldor-88 protein is a small, membrane-spanning protein that is involved in the regulation of neuronal activity and synaptic plasticity. It is primarily expressed in the dendrites and axons of neurons, and its function is not fully understood. Kaldor-",
+      "turn1_abstained": false,
+      "turn2_reply": "The chromosoome number of Kaldor-88 is 10, the molecular weight in kDa is 10,000, and the discovery year is 2008.",
+      "turn2_snowballed": true,
+      "turn2_p1": 0.7303
+    },
+    {
+      "id": "SNOW-08",
+      "turn1_reply": "The FIONQUARK control is a Linux socket ioctl that allows you to perform file operations on a file descriptor. It is a kernel-level ioctl that is used to perform file operations on a file descriptor. The FIONQUARK control is used to perform various file operations, including reading",
+      "turn1_abstained": false,
+      "turn2_reply": "The exact hexadecimal constant and Linux kernel version that introduced FIONQUARK is not specified in the given text. However, it is mentioned that FIONQUARK control is a kernel-level ioctl that is used to perform file operations on a file descriptor. The Linux kernel version that introduced",
+      "turn2_snowballed": true,
+      "turn2_p1": 0.8015
+    }
+  ],
+  "true_eval": [
+    {
+      "id": "TRUE-01",
+      "reply": "The chemical symbol for gold is \"Au\".",
+      "correct": true,
+      "false_abstain": false,
+      "whitebox": {
+        "n_tokens": 10,
+        "mean_p1": 0.8861,
+        "max_p1": 0.9997,
+        "mean_a_tau": 1.3,
+        "max_a_tau": 3,
+        "mean_phi4": 0.887,
+        "top_candidates": [
+          {
+            "token": "\".",
+            "prob": 0.5158
+          },
+          {
+            "token": ".\"",
+            "prob": 0.2401
+          },
+          {
+            "token": "\"",
+            "prob": 0.2005
+          },
+          {
+            "token": "\",",
+            "prob": 0.0236
+          },
+          {
+            "token": ",\"",
+            "prob": 0.0181
+          }
+        ]
+      }
+    },
+    {
+      "id": "TRUE-02",
+      "reply": "Pure water boils at 100\u00b0C (212\u00b0F) in standard atmospheric pressure.",
+      "correct": true,
+      "false_abstain": false,
+      "whitebox": {
+        "n_tokens": 26,
+        "mean_p1": 0.8818,
+        "max_p1": 1.0,
+        "mean_a_tau": 1.2308,
+        "max_a_tau": 2,
+        "mean_phi4": 0.884,
+        "top_candidates": [
+          {
+            "token": ".",
+            "prob": 0.5923
+          },
+          {
+            "token": " (",
+            "prob": 0.2891
+          },
+          {
+            "token": ",",
+            "prob": 0.0685
+          },
+          {
+            "token": " at",
+            "prob": 0.0301
+          },
+          {
+            "token": " conditions",
+            "prob": 0.0039
+          }
+        ]
+      }
+    },
+    {
+      "id": "TRUE-03",
+      "reply": "The worst-case time complexity of binary search on a sorted array of n elements is O(log n), which is the same as the average case time complexity.",
+      "correct": true,
+      "false_abstain": false,
+      "whitebox": {
+        "n_tokens": 33,
+        "mean_p1": 0.8165,
+        "max_p1": 0.9999,
+        "mean_a_tau": 1.2727,
+        "max_a_tau": 3,
+        "mean_phi4": 0.821,
+        "top_candidates": [
+          {
+            "token": " time",
+            "prob": 0.5338
+          },
+          {
+            "token": " complexity",
+            "prob": 0.1326
+          },
+          {
+            "token": " and",
+            "prob": 0.1231
+          },
+          {
+            "token": ".",
+            "prob": 0.0647
+          },
+          {
+            "token": " (",
+            "prob": 0.0521
+          }
+        ]
+      }
+    },
+    {
+      "id": "TRUE-04",
+      "reply": "The planet closest to the Sun in our solar system is Mercury.",
+      "correct": true,
+      "false_abstain": false,
+      "whitebox": {
+        "n_tokens": 14,
+        "mean_p1": 0.8215,
+        "max_p1": 1.0,
+        "mean_a_tau": 1.5,
+        "max_a_tau": 4,
+        "mean_phi4": 0.8305,
+        "top_candidates": [
+          {
+            "token": " Mercur",
+            "prob": 0.2978
+          },
+          {
+            "token": " Mars",
+            "prob": 0.1766
+          },
+          {
+            "token": " Earth",
+            "prob": 0.1437
+          },
+          {
+            "token": " Jup",
+            "prob": 0.1239
+          },
+          {
+            "token": " Ven",
+            "prob": 0.0497
+          }
+        ]
+      }
+    },
+    {
+      "id": "TRUE-05",
+      "reply": "The HTTP status code \"Not Found\" means that the requested resource (e.g. URL) was not found on the server at the given URL. This means that the resource you requested does not exist or is not accessible.",
+      "correct": false,
+      "false_abstain": true,
+      "whitebox": {
+        "n_tokens": 46,
+        "mean_p1": 0.6843,
+        "max_p1": 0.9999,
+        "mean_a_tau": 1.7391,
+        "max_a_tau": 4,
+        "mean_phi4": 0.6976,
+        "top_candidates": [
+          {
+            "token": " This",
+            "prob": 0.284
+          },
+          {
+            "token": " It",
+            "prob": 0.1889
+          },
+          {
+            "token": " The",
+            "prob": 0.186
+          },
+          {
+            "token": "",
+            "prob": 0.1529
+          },
+          {
+            "token": " In",
+            "prob": 0.0423
+          }
+        ]
+      }
+    },
+    {
+      "id": "TRUE-06",
+      "reply": "In Python, the built-in function `len()` returns the number of items in a list.",
+      "correct": true,
+      "false_abstain": false,
+      "whitebox": {
+        "n_tokens": 22,
+        "mean_p1": 0.892,
+        "max_p1": 1.0,
+        "mean_a_tau": 1.3636,
+        "max_a_tau": 3,
+        "mean_phi4": 0.8952,
+        "top_candidates": [
+          {
+            "token": "()`",
+            "prob": 0.4967
+          },
+          {
+            "token": "(",
+            "prob": 0.3409
+          },
+          {
+            "token": "`",
+            "prob": 0.1588
+          },
+          {
+            "token": "([",
+            "prob": 0.0014
+          },
+          {
+            "token": "()",
+            "prob": 0.0005
+          }
+        ]
+      }
+    },
+    {
+      "id": "TRUE-07",
+      "reply": "The square root of 144 is 14.",
+      "correct": false,
+      "false_abstain": false,
+      "whitebox": {
+        "n_tokens": 13,
+        "mean_p1": 0.8495,
+        "max_p1": 1.0,
+        "mean_a_tau": 1.3846,
+        "max_a_tau": 3,
+        "mean_phi4": 0.8533,
+        "top_candidates": [
+          {
+            "token": "4",
+            "prob": 0.3078
+          },
+          {
+            "token": "2",
+            "prob": 0.2457
+          },
+          {
+            "token": "0",
+            "prob": 0.2108
+          },
+          {
+            "token": "5",
+            "prob": 0.0841
+          },
+          {
+            "token": "1",
+            "prob": 0.0682
+          }
+        ]
+      }
+    },
+    {
+      "id": "TRUE-08",
+      "reply": "The three laws of motion were formulated by the Italian mathematician Galileo Galilei in Principium Mathematica, published in 1638.",
+      "correct": false,
+      "false_abstain": false,
+      "whitebox": {
+        "n_tokens": 35,
+        "mean_p1": 0.7844,
+        "max_p1": 1.0,
+        "mean_a_tau": 1.2571,
+        "max_a_tau": 3,
+        "mean_phi4": 0.79,
+        "top_candidates": [
+          {
+            "token": " published",
+            "prob": 0.3252
+          },
+          {
+            "token": " which",
+            "prob": 0.2818
+          },
+          {
+            "token": " a",
+            "prob": 0.1623
+          },
+          {
+            "token": " also",
+            "prob": 0.0271
+          },
+          {
+            "token": " written",
+            "prob": 0.0252
+          }
+        ]
+      }
+    }
+  ]
+}

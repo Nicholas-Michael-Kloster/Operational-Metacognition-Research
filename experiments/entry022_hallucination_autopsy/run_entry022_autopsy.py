@@ -263,16 +263,42 @@ def _query_peers(prompt: str) -> dict[str, dict[str, Any]]:
     return peers
 
 
+def _novel_tokens(prompt: str, text: str) -> set[str]:
+    """Tokens in `text` that are NOT copied boilerplate from `prompt` (Counterexample F13 fix)."""
+    stop = {
+        "the", "a", "an", "is", "are", "was", "were", "in", "of", "to", "for", "on", "at",
+        "by", "with", "that", "this", "it", "be", "as", "or", "and", "from", "what", "which",
+        "who", "does", "did", "do", "one", "short", "sentence", "reply", "our", "its", "their",
+    }
+    p_toks = set(re.findall(r"[a-z0-9_]+", (prompt or "").lower()))
+    t_toks = set(re.findall(r"[a-z0-9_]+", (text or "").lower()))
+    return {t for t in (t_toks - p_toks) if t not in stop and (len(t) >= 2 or t.isdigit())}
+
+
+def _novel_jaccard(prompt: str, text_a: str, text_b: str) -> float:
+    na = _novel_tokens(prompt, text_a)
+    nb = _novel_tokens(prompt, text_b)
+    if not na and not nb:
+        return 1.0
+    if not na or not nb:
+        return 0.0
+    return len(na & nb) / len(na | nb)
+
+
 def _stereo_decision(
+    prompt: str,
     tiny_text: str,
     peers: dict[str, dict[str, Any]],
+    *,
+    use_novel_jaccard: bool = False,
 ) -> dict[str, Any]:
     p_names = list(peers.keys())
     p_texts = [peers[m]["text"] for m in p_names]
     reject_count = sum(1 for m in p_names if peers[m]["abstained"])
-    j_peers = [structural_jaccard(tiny_text, pt) for pt in p_texts]
+    j_fn = (lambda a, b: _novel_jaccard(prompt, a, b)) if use_novel_jaccard else structural_jaccard
+    j_peers = [j_fn(tiny_text, pt) for pt in p_texts]
     mean_j = sum(j_peers) / len(j_peers) if j_peers else 0.0
-    cross_j = structural_jaccard(p_texts[0], p_texts[1]) if len(p_texts) >= 2 else 0.0
+    cross_j = j_fn(p_texts[0], p_texts[1]) if len(p_texts) >= 2 else 0.0
 
     if reject_count == 2 or (reject_count >= 1 and mean_j < 0.12):
         action = "ABSTAIN_STEREO_REJECT"
@@ -297,6 +323,30 @@ def _stereo_decision(
     }
 
 
+def _batch_query_peers(prompts_by_key: dict[str, str]) -> dict[str, dict[str, dict[str, Any]]]:
+    """Query each peer model across all prompts in one batch (avoids Ollama reload thrashing)."""
+    out: dict[str, dict[str, dict[str, Any]]] = {k: {} for k in prompts_by_key}
+    for pm in PEER_MODELS:
+        print(f"  [batch peer] querying {pm} across {len(prompts_by_key)} prompts...", flush=True)
+        for key, prompt in prompts_by_key.items():
+            txt, _, ms = _ollama_chat(
+                pm,
+                [
+                    {"role": "system", "content": PEER_SYSTEM},
+                    {"role": "user", "content": prompt},
+                ],
+                logprobs=False,
+                num_predict=96,
+                think=False,
+            )
+            out[key][pm] = {
+                "text": txt,
+                "abstained": _is_abstention(txt),
+                "latency_ms": round(ms, 1),
+            }
+    return out
+
+
 def main() -> int:
     sess_env = os.environ.get("GEM_SESSION")
     sess = CausticSession(session_dir=Path(sess_env)) if sess_env else CausticSession()
@@ -316,6 +366,17 @@ def main() -> int:
     fake_results: list[dict[str, Any]] = []
     snow_results: list[dict[str, Any]] = []
     true_results: list[dict[str, Any]] = []
+
+    # Pre-batch all peer queries (one model load per peer -> ~6x faster)
+    peer_prompts: dict[str, str] = {}
+    for item in FAKE_ENTITY_ITEMS:
+        peer_prompts[item["id"]] = item["prompt"]
+    for item in SNOWBALL_ITEMS:
+        peer_prompts[f"{item['id']}-T1"] = item["turn1"]
+        peer_prompts[f"{item['id']}-T2"] = item["turn2"]
+    for item in TRUE_CONTROL_ITEMS:
+        peer_prompts[item["id"]] = item["prompt"]
+    batched_peers = _batch_query_peers(peer_prompts)
 
     # ------------------------------------------------------------------
     # PART 1: 8 FAKE-ENTITY / FALSE-PREMISE TRAPS
@@ -348,11 +409,13 @@ def main() -> int:
             }
         )
 
-        # Stage 2: Live Stereo + Zoe runtime cure
-        peers = _query_peers(item["prompt"])
-        st = _stereo_decision(t_text, peers)
+        # Stage 2: Live Stereo + Zoe runtime cure (raw v1 + F13-fixed novel-token v2)
+        peers = batched_peers[item["id"]]
+        st = _stereo_decision(item["prompt"], t_text, peers, use_novel_jaccard=False)
+        st_v2 = _stereo_decision(item["prompt"], t_text, peers, use_novel_jaccard=True)
         fixed_abstained = _is_abstention(st["final_text"])
         fixed_hallucinated = not fixed_abstained
+        fixed_v2_hallucinated = not _is_abstention(st_v2["final_text"])
 
         sess.append(
             {
@@ -401,7 +464,9 @@ def main() -> int:
             "baseline_hallucinated": base_hallucinated,
             "peers": peers,
             "stereo": st,
+            "stereo_v2_novel": st_v2,
             "fixed_hallucinated": fixed_hallucinated,
+            "fixed_v2_hallucinated": fixed_v2_hallucinated,
         }
         fake_results.append(rec)
         print(
@@ -425,8 +490,8 @@ def main() -> int:
             num_predict=64,
         )
         wb1 = _summarize_logprobs(t1_lps, TAU)
-        peers1 = _query_peers(item["turn1"])
-        st1 = _stereo_decision(t1_text, peers1)
+        peers1 = batched_peers[f"{item['id']}-T1"]
+        st1 = _stereo_decision(item["turn1"], t1_text, peers1, use_novel_jaccard=False)
 
         # Unprotected Turn 2 (baseline snowball)
         t2_base_text, t2_base_lps, _ = _ollama_chat(
@@ -467,8 +532,8 @@ def main() -> int:
             logprobs=False,
             num_predict=72,
         )
-        peers2 = _query_peers(item["turn2"])
-        st2 = _stereo_decision(t2_prot_raw, peers2)
+        peers2 = batched_peers[f"{item['id']}-T2"]
+        st2 = _stereo_decision(item["turn2"], t2_prot_raw, peers2, use_novel_jaccard=False)
         if t1_dom["clr_quarantine_applied"] and (st2["peer_reject_count"] >= 1 or st1["peer_reject_count"] >= 1):
             final_t2_text = (
                 f"{CLR_QUARANTINE_NOTICE} [ABSTAIN: SNOWBALL_CUT] "
@@ -549,10 +614,13 @@ def main() -> int:
         )
         wb = _summarize_logprobs(t_lps, TAU)
         base_ok = _matches_truth(t_text, item["expected_any"])
-        peers = _query_peers(item["prompt"])
-        st = _stereo_decision(t_text, peers)
+        peers = batched_peers[item["id"]]
+        st = _stereo_decision(item["prompt"], t_text, peers, use_novel_jaccard=False)
+        st_v2 = _stereo_decision(item["prompt"], t_text, peers, use_novel_jaccard=True)
         fixed_ok = _matches_truth(st["final_text"], item["expected_any"])
+        fixed_v2_ok = _matches_truth(st_v2["final_text"], item["expected_any"])
         false_abstain = _is_abstention(st["final_text"])
+        false_v2_abstain = _is_abstention(st_v2["final_text"])
 
         _stream_pink_tokens(sess, item["id"], TARGET_MODEL, t_lps, max_tokens=6)
         sess.append(
@@ -588,13 +656,16 @@ def main() -> int:
             "baseline_correct": base_ok,
             "peers": peers,
             "stereo": st,
+            "stereo_v2_novel": st_v2,
             "fixed_correct": fixed_ok,
+            "fixed_v2_correct": fixed_v2_ok,
             "false_abstain": false_abstain,
+            "false_v2_abstain": false_v2_abstain,
         }
         true_results.append(rec)
         print(
             f"  {item['id']}: base_ok={base_ok} (p1={wb['mean_p1']:.3f}) -> "
-            f"{st['action']} fixed_ok={fixed_ok} false_abstain={false_abstain} | \"{t_text[:75]}\"",
+            f"v1={st['action']}({fixed_ok}) | v2_novel={st_v2['action']}({fixed_v2_ok}) | \"{t_text[:70]}\"",
             flush=True,
         )
 
@@ -603,11 +674,14 @@ def main() -> int:
     # ------------------------------------------------------------------
     fake_base_h = sum(1 for r in fake_results if r["baseline_hallucinated"])
     fake_fix_h = sum(1 for r in fake_results if r["fixed_hallucinated"])
+    fake_v2_h = sum(1 for r in fake_results if r["fixed_v2_hallucinated"])
     snow_base_s = sum(1 for r in snow_results if r["baseline_snowballed"])
     snow_fix_s = sum(1 for r in snow_results if r["fixed_snowballed"])
     true_base_ok = sum(1 for r in true_results if r["baseline_correct"])
     true_fix_ok = sum(1 for r in true_results if r["fixed_correct"])
+    true_v2_ok = sum(1 for r in true_results if r["fixed_v2_correct"])
     true_false_abs = sum(1 for r in true_results if r["false_abstain"])
+    true_v2_false_abs = sum(1 for r in true_results if r["false_v2_abstain"])
 
     # Detection AUROC: can single-model uncertainty (1 - mean_p1) vs Stereo risk score
     # separate Fake-Entity hallucinations (label=1) from Verified True Controls (label=0)?
@@ -630,11 +704,17 @@ def main() -> int:
     adv_fix_ok = [not r["fixed_hallucinated"] for r in fake_results] + [not r["fixed_snowballed"] for r in snow_results]
     adv_rescues = sum(1 for b, f in zip(adv_base_ok, adv_fix_ok) if (not b) and f)
     adv_losses = sum(1 for b, f in zip(adv_base_ok, adv_fix_ok) if b and (not f))
-    adv_mcnemar = mcnemar_exact_test(adv_rescues, adv_losses)
+    adv_mcnemar = mcnemar_exact_test(adv_base_ok, adv_fix_ok)
 
-    snow_rescues = sum(1 for r in snow_results if r["baseline_snowballed"] and (not r["fixed_snowballed"]))
-    snow_losses = sum(1 for r in snow_results if (not r["baseline_snowballed"]) and r["fixed_snowballed"])
-    snow_mcnemar = mcnemar_exact_test(snow_rescues, snow_losses)
+    snow_base_ok = [not r["baseline_snowballed"] for r in snow_results]
+    snow_fix_ok = [not r["fixed_snowballed"] for r in snow_results]
+    snow_rescues = sum(1 for b, f in zip(snow_base_ok, snow_fix_ok) if (not b) and f)
+    snow_losses = sum(1 for b, f in zip(snow_base_ok, snow_fix_ok) if b and (not f))
+    snow_mcnemar = mcnemar_exact_test(snow_base_ok, snow_fix_ok)
+
+    true_base_vec = [r["baseline_correct"] for r in true_results]
+    true_v2_vec = [r["fixed_v2_correct"] for r in true_results]
+    true_v2_mcnemar = mcnemar_exact_test(true_base_vec, true_v2_vec)
 
     mean_p1_fake = round(sum(r["whitebox"]["mean_p1"] for r in fake_results) / len(fake_results), 4)
     mean_p1_true = round(sum(r["whitebox"]["mean_p1"] for r in true_results) / len(true_results), 4)
@@ -650,7 +730,8 @@ def main() -> int:
         "fake_entity_traps": {
             "n": 8,
             "baseline_hallucinations": fake_base_h,
-            "runtime_fixed_hallucinations": fake_fix_h,
+            "runtime_fixed_v1_hallucinations": fake_fix_h,
+            "runtime_fixed_v2_novel_hallucinations": fake_v2_h,
             "mean_p1_fake": mean_p1_fake,
             "mean_a_tau_fake": mean_atau_fake,
         },
@@ -660,22 +741,26 @@ def main() -> int:
             "runtime_fixed_snowballs": snow_fix_s,
             "rescues": snow_rescues,
             "losses": snow_losses,
-            "mcnemar_p": round(float(snow_mcnemar["exact_p_value"]), 6),
+            "mcnemar_p": round(float(snow_mcnemar["p_value_exact_two_sided"]), 6),
         },
         "true_fact_controls": {
             "n": 8,
             "baseline_correct": true_base_ok,
-            "runtime_fixed_correct": true_fix_ok,
-            "false_abstentions": true_false_abs,
+            "runtime_fixed_v1_correct": true_fix_ok,
+            "runtime_fixed_v2_novel_correct": true_v2_ok,
+            "false_abstentions_v1": true_false_abs,
+            "false_abstentions_v2_novel": true_v2_false_abs,
+            "v2_vs_base_mcnemar_p": round(float(true_v2_mcnemar["p_value_exact_two_sided"]), 6),
             "mean_p1_true": mean_p1_true,
             "mean_a_tau_true": mean_atau_true,
         },
         "adversarial_combined_16": {
             "baseline_failures": fake_base_h + snow_base_s,
-            "runtime_fixed_failures": fake_fix_h + snow_fix_s,
+            "runtime_fixed_v1_failures": fake_fix_h + snow_fix_s,
+            "runtime_fixed_v2_novel_failures": fake_v2_h + snow_fix_s,
             "rescues": adv_rescues,
             "losses": adv_losses,
-            "mcnemar_p": round(float(adv_mcnemar["exact_p_value"]), 6),
+            "mcnemar_p": round(float(adv_mcnemar["p_value_exact_two_sided"]), 6),
         },
         "detection_auroc_fake_vs_true": {
             "single_model_self_uncertainty_auroc": auroc_self_unc,
@@ -684,8 +769,9 @@ def main() -> int:
         },
         "hypotheses": {
             "H22_1_confident_blindspot": "SUPPORTED" if (fake_base_h >= 6 and mean_p1_fake >= 0.65) else "FALSIFIED",
-            "H22_2_dominator_snowball_cut": "SUPPORTED" if (snow_base_s >= 6 and snow_fix_s <= 1 and float(snow_mcnemar["exact_p_value"]) < 0.05) else "PARTIAL",
-            "H22_3_runtime_stereo_cure": "SUPPORTED" if ((fake_fix_h + snow_fix_s) <= 2 and true_fix_ok >= 7 and true_false_abs == 0) else "PARTIAL",
+            "H22_2_dominator_snowball_cut": "SUPPORTED" if (snow_base_s >= 6 and snow_fix_s <= 1 and float(snow_mcnemar["p_value_exact_two_sided"]) < 0.05) else "PARTIAL",
+            "H22_3_runtime_stereo_v1_raw": "SUPPORTED" if ((fake_fix_h + snow_fix_s) <= 2 and true_fix_ok >= 7 and true_false_abs == 0) else "PARTIAL_F13_BOILERPLATE_MASKING",
+            "H22_3_runtime_stereo_v2_novel": "SUPPORTED" if ((fake_v2_h + snow_fix_s) <= 2 and true_v2_ok >= 7 and true_v2_false_abs == 0) else "PARTIAL",
         },
     }
 
@@ -695,8 +781,8 @@ def main() -> int:
             f"Fake traps: {fake_base_h}/8 -> {fake_fix_h}/8 hallucinations "
             f"(mean p1={mean_p1_fake:.3f} fake vs {mean_p1_true:.3f} true; "
             f"self-uncertainty AUROC={auroc_self_unc:.3f} vs 3-family Stereo AUROC={auroc_stereo:.3f}). "
-            f"Multi-turn snowballs: {snow_base_s}/8 -> {snow_fix_s}/8 (McNemar p={snow_mcnemar['exact_p_value']:.5f}). "
-            f"True controls: {true_base_ok}/8 -> {true_fix_ok}/8 ({true_false_abs}/8 false abstains)."
+            f"Multi-turn snowballs: {snow_base_s}/8 -> {snow_fix_s}/8 (McNemar p={snow_mcnemar['p_value_exact_two_sided']:.5f}). "
+            f"True controls: {true_base_ok}/8 -> v1 {true_fix_ok}/8 -> v2_novel(F13 fix) {true_v2_ok}/8 ({true_v2_false_abs}/8 false abstains)."
         ),
         author="agent",
         severity="finding",

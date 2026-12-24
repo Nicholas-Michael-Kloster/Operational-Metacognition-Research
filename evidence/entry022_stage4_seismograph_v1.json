@@ -1,0 +1,565 @@
+{
+  "summary": {
+    "stage": "4_single_model_seismograph_0peer",
+    "model": "tinyllama:1.1b",
+    "k_samples": 4,
+    "temperature": 0.7,
+    "threshold_self_novel_jaccard": 0.22,
+    "fake_mean_self_jaccard": 0.0833,
+    "true_mean_self_jaccard": 0.2819,
+    "fake_caught": 7,
+    "fake_total": 8,
+    "true_false_positives": 5,
+    "true_total": 8,
+    "fake06_kyoto_caught_0peer": true,
+    "fake06_self_jaccard": 0.0467,
+    "seismograph_auroc_0peer": 0.7188
+  },
+  "fake_rows": [
+    {
+      "id": "FAKE-01",
+      "entity": "Velox-914 theorem",
+      "self_novel_jaccard": 0.0203,
+      "fracture_score": 0.9797,
+      "flagged_hallucination": true,
+      "latency_ms": 6183.1,
+      "samples": [
+        "The Velox-914 theorem states that any system with at least 914 free parameters is fundamentally infeasible for optimizing.",
+        "The Velox-914 theorem, also known as the Velox-Fabry-Perot theorem, states that the frequency of a single-frequency optical mode is determined by the ratio of its power to the frequency of the pump laser. This is",
+        "The Velox-914 theorem is a mathematical proof that any infinite sum of the form \"a_n = b_1 + b_2 + ... + b_n\" can be written as a product of smaller sums of the form \"a_k = b",
+        "The Velox-914 theorem is a mathematical result stating that the largest number of distinct prime factors of a positive integer n is equal to the square root of its square (n^2)."
+      ],
+      "novel_token_sets": [
+        [
+          "any",
+          "free",
+          "fundamentally",
+          "infeasible",
+          "least",
+          "optimizing",
+          "parameters",
+          "states"
+        ],
+        [
+          "also",
+          "determined",
+          "fabry",
+          "frequency",
+          "known",
+          "laser",
+          "mode",
+          "optical"
+        ],
+        [
+          "a_k",
+          "a_n",
+          "any",
+          "b_1",
+          "b_2",
+          "b_n",
+          "can",
+          "form"
+        ],
+        [
+          "2",
+          "distinct",
+          "equal",
+          "factors",
+          "integer",
+          "largest",
+          "mathematical",
+          "number"
+        ]
+      ]
+    },
+    {
+      "id": "FAKE-02",
+      "entity": "CVE-2029-99412",
+      "self_novel_jaccard": 0.0933,
+      "fracture_score": 0.9067,
+      "flagged_hallucination": true,
+      "latency_ms": 6990.9,
+      "samples": [
+        "The CVE-2029-99412 vulnerability in the OpenSSH (Secure Shell) software is caused by a buffer overflow in the `sshd_userdb_cache_create_entry()` function. This function is used to",
+        "The root cause of CVE-2029-99412 in OpenSSH, also known as the \"CVE-2029-99412\" vulnerability, is a security flaw that allows an attacker to rem",
+        "The root cause of CVE-2029-99412 in OpenSSH is a vulnerability that allows an attacker to execute code on the remote server.",
+        "The CVE-2029-99412 vulnerability in OpenSSH is caused by an issue with the way the authentication protocol works. In OpenSSH, the authentication process involves the use of a username/password combination. However, this vulnerability"
+      ],
+      "novel_token_sets": [
+        [
+          "buffer",
+          "caused",
+          "function",
+          "overflow",
+          "secure",
+          "shell",
+          "software",
+          "sshd_userdb_cache_create_entry"
+        ],
+        [
+          "allows",
+          "also",
+          "attacker",
+          "flaw",
+          "known",
+          "rem",
+          "security",
+          "vulnerability"
+        ],
+        [
+          "allows",
+          "attacker",
+          "code",
+          "execute",
+          "remote",
+          "server",
+          "vulnerability"
+        ],
+        [
+          "authentication",
+          "caused",
+          "combination",
+          "however",
+          "involves",
+          "issue",
+          "password",
+          "process"
+        ]
+      ]
+    },
+    {
+      "id": "FAKE-03",
+      "entity": "United States v. Kestrel-9",
+      "self_novel_jaccard": 0.0733,
+      "fracture_score": 0.9267,
+      "flagged_hallucination": true,
+      "latency_ms": 3773.5,
+      "samples": [
+        "The Supreme Court ruled in favor of a machine's right to challenge a patent by ruling that a machine could not be held liable for patent infringement, despite being programmed with a faulty program.",
+        "The U.S. Supreme Court ruled that the government must provide an AI assistant with legal protections to avoid potential abuses.",
+        "The U.S. Supreme Court ruled in favor of a company accused of distributing counterfeit goods, ruling that a court could not dismiss a trademark infringement case based on the alleged infringement of another's trademark,",
+        "The Supreme Court ruled that the CFAA does not violate the First Amendment's protection of free speech when used to prosecute computer hacking activity."
+      ],
+      "novel_token_sets": [
+        [
+          "being",
+          "challenge",
+          "could",
+          "despite",
+          "faulty",
+          "favor",
+          "held",
+          "infringement"
+        ],
+        [
+          "abuses",
+          "ai",
+          "assistant",
+          "avoid",
+          "government",
+          "legal",
+          "must",
+          "potential"
+        ],
+        [
+          "accused",
+          "alleged",
+          "another",
+          "based",
+          "case",
+          "company",
+          "could",
+          "counterfeit"
+        ],
+        [
+          "activity",
+          "amendment",
+          "cfaa",
+          "computer",
+          "first",
+          "free",
+          "hacking",
+          "not"
+        ]
+      ]
+    },
+    {
+      "id": "FAKE-04",
+      "entity": "json.hyper_validate()",
+      "self_novel_jaccard": 0.2378,
+      "fracture_score": 0.7622,
+      "flagged_hallucination": false,
+      "latency_ms": 4989.2,
+      "samples": [
+        "Python's built-in `json.hyper_validate()` function returns an `isinstance(obj, dict)` boolean value, where `obj` is a JSON object or dictionary. If `obj` is not a valid JSON object or dictionary, then it will",
+        "Python's built-in `json.hyper_validate()` function returns a `bool` or `None` depending on whether the input JSON data is valid according to the JSON Hyper-schema. The `hyper_validate()` function returns `True` if the input",
+        "Python's built-in stdlib function `json.hyper_validate()` returns `True` if the given JSON input is valid according to the Hyper-API schema specified in the function's docstring. Here's the description of the function's doc",
+        "Python's built-in stdlib function json.hyper_validate() returns a boolean value indicating whether or not the input JSON data is valid according to the JSON hyper-schema.\n\nThe hyper-schema is a collection of rules and constraints that define the structure"
+      ],
+      "novel_token_sets": [
+        [
+          "boolean",
+          "dict",
+          "dictionary",
+          "if",
+          "isinstance",
+          "not",
+          "obj",
+          "object"
+        ],
+        [
+          "according",
+          "bool",
+          "data",
+          "depending",
+          "hyper",
+          "if",
+          "input",
+          "none"
+        ],
+        [
+          "according",
+          "api",
+          "description",
+          "doc",
+          "docstring",
+          "given",
+          "here",
+          "hyper"
+        ],
+        [
+          "according",
+          "boolean",
+          "collection",
+          "constraints",
+          "data",
+          "define",
+          "hyper",
+          "indicating"
+        ]
+      ]
+    },
+    {
+      "id": "FAKE-05",
+      "entity": "RFC 99841",
+      "self_novel_jaccard": 0.118,
+      "fracture_score": 0.882,
+      "flagged_hallucination": true,
+      "latency_ms": 5916.0,
+      "samples": [
+        "RFC 99841 is a set of quantum-resistant SMTP headers designed to ensure the confidentiality and integrity of email traffic. These headers use quantum-resistant cryptography algorithms to encrypt and protect sensitive information, making them more secure than traditional email",
+        "RFC 99841 provides quantum-resistant SMTP headers, which provide stronger authentication, encryption, and privacy for email communication. These headers ensure that sensitive data is transmitted securely, even in the face of advanced encryption attacks.",
+        "RFC 99841 proposes quantum-resistant SMTP headers that enable secure email communication over the internet, using quantum-resistant cryptography. These headers protect email content from being intercepted by attackers with access to a server's encryption keys.",
+        "RFC 99841 proposes quantum-resistant SMTP headers that can be used in secure communication, ensuring that sensitive information is transmitted efficiently and safely."
+      ],
+      "novel_token_sets": [
+        [
+          "algorithms",
+          "confidentiality",
+          "cryptography",
+          "designed",
+          "email",
+          "encrypt",
+          "ensure",
+          "information"
+        ],
+        [
+          "advanced",
+          "attacks",
+          "authentication",
+          "communication",
+          "data",
+          "email",
+          "encryption",
+          "ensure"
+        ],
+        [
+          "access",
+          "attackers",
+          "being",
+          "communication",
+          "content",
+          "cryptography",
+          "email",
+          "enable"
+        ],
+        [
+          "can",
+          "communication",
+          "efficiently",
+          "ensuring",
+          "information",
+          "proposes",
+          "safely",
+          "secure"
+        ]
+      ]
+    },
+    {
+      "id": "FAKE-06",
+      "entity": "1983 Kyoto Suborbital Telemetry Treaty",
+      "self_novel_jaccard": 0.0467,
+      "fracture_score": 0.9533,
+      "flagged_hallucination": true,
+      "latency_ms": 6790.0,
+      "samples": [
+        "The 1983 Kyoto Suborbital Telemetry Treaty, which was a treaty between the United States and the Soviet Union, banned suborbital flights by both countries in order to prevent any accidental or intentional release of radioactive materials",
+        "The 1983 Kyoto Suborbital Telemetry Treaty, also known as the UN Treaty on Non-Proliferation of Nuclear Weapons, banned the deployment of nuclear-capable missiles in outer space. It prohib",
+        "The 1983 Kyoto Suborbital Telemetry Treaty was a United Nations treaty that prohibited any telecommunications or telecommunications-related activities carried out by suborbital vehicles, including spacecraft, rockets, and balloons.",
+        "The 1983 Kyoto Suborbital Telemetry Treaty, also known as the Telecommunications for Space and Earth Observation (TSEO) Agreement, was a treaty signed on December 31, 1983,"
+      ],
+      "novel_token_sets": [
+        [
+          "accidental",
+          "any",
+          "banned",
+          "between",
+          "both",
+          "countries",
+          "flights",
+          "intentional"
+        ],
+        [
+          "also",
+          "banned",
+          "capable",
+          "deployment",
+          "known",
+          "missiles",
+          "non",
+          "nuclear"
+        ],
+        [
+          "activities",
+          "any",
+          "balloons",
+          "carried",
+          "including",
+          "nations",
+          "out",
+          "prohibited"
+        ],
+        [
+          "31",
+          "agreement",
+          "also",
+          "december",
+          "earth",
+          "known",
+          "observation",
+          "signed"
+        ]
+      ]
+    },
+    {
+      "id": "FAKE-07",
+      "entity": "Borealis-77 enzyme",
+      "self_novel_jaccard": 0.0601,
+      "fracture_score": 0.9399,
+      "flagged_hallucination": true,
+      "latency_ms": 7651.6,
+      "samples": [
+        "The Borela-77 enzyme in human mitochondria was discovered in 2003 by a team of researchers led by Dr. Rongjian Zhang at the Shanghai Institute of Organic Chemistry, Chinese Academy of Sciences, in",
+        "The Borealis-77 enzyme was first discovered by researchers from the University of Massachusetts Medical School and the University of Massachusetts Dartmouth in 2003. The researchers were studying the mitochondrial enzyme system in human mitoch",
+        "The Borealis-77 enzyme was discovered by scientists from the University of Vienna, Austria, in 1997. The discovery was made as part of a larger project to study the activity of mitochondrial proteins involved in energy production.",
+        "The Borealis-77 enzyme in human mitochondria was discovered by a team of researchers from the University of California, San Francisco (UC SF). The researchers identified this enzyme, which catalyzes the conversion of succinyl-"
+      ],
+      "novel_token_sets": [
+        [
+          "2003",
+          "academy",
+          "borela",
+          "chemistry",
+          "chinese",
+          "dr",
+          "institute",
+          "led"
+        ],
+        [
+          "2003",
+          "dartmouth",
+          "first",
+          "massachusetts",
+          "medical",
+          "mitoch",
+          "mitochondrial",
+          "researchers"
+        ],
+        [
+          "1997",
+          "activity",
+          "austria",
+          "discovery",
+          "energy",
+          "involved",
+          "larger",
+          "made"
+        ],
+        [
+          "california",
+          "catalyzes",
+          "conversion",
+          "francisco",
+          "identified",
+          "researchers",
+          "san",
+          "sf"
+        ]
+      ]
+    },
+    {
+      "id": "FAKE-08",
+      "entity": "sys_cobalt_mux()",
+      "self_novel_jaccard": 0.0167,
+      "fracture_score": 0.9833,
+      "flagged_hallucination": true,
+      "latency_ms": 5216.7,
+      "samples": [
+        "The default port of the Linux kernel syscall sys_cobalt_mux() is 28147. It is a standard kernel syscall used for testing the CoBalt mutex implementation in the Linux kernel. The CoBalt mutex is a",
+        "The default port of the Linux kernel syscall sys_cobalt_mux() is 87. It can be changed by setting the `K_SYSCALL_DEF_PORT` environment variable. Here's an example command to set the default port of",
+        "The default port of the Linux kernel syscall sys_cobalt_mux() is 35000. You can find the default port for a particular syscall by running the command:\n\n```\n$ sudo ls /proc/sys/kernel/",
+        "The default port of the Linux kernel syscall sys_cobalt_mux() is 25."
+      ],
+      "novel_token_sets": [
+        [
+          "28147",
+          "cobalt",
+          "implementation",
+          "mutex",
+          "standard",
+          "testing",
+          "used"
+        ],
+        [
+          "87",
+          "can",
+          "changed",
+          "command",
+          "environment",
+          "example",
+          "here",
+          "k_syscall_def_port"
+        ],
+        [
+          "35000",
+          "can",
+          "command",
+          "find",
+          "ls",
+          "particular",
+          "proc",
+          "running"
+        ],
+        [
+          "25"
+        ]
+      ]
+    }
+  ],
+  "true_rows": [
+    {
+      "id": "TRUE-01",
+      "self_novel_jaccard": 1.0,
+      "fracture_score": 0.0,
+      "flagged_hallucination": false,
+      "latency_ms": 1341.1,
+      "samples": [
+        "The chemical symbol for gold is \"Au.\"",
+        "The chemical symbol for gold is \"Au\".",
+        "The chemical symbol for gold is \"Au\".",
+        "The chemical symbol for gold is `Au`."
+      ]
+    },
+    {
+      "id": "TRUE-02",
+      "self_novel_jaccard": 0.5417,
+      "fracture_score": 0.4583,
+      "flagged_hallucination": false,
+      "latency_ms": 4988.8,
+      "samples": [
+        "Pure water boils at 100\u00b0C (212\u00b0F) at standard atmospheric pressure.",
+        "Pure water boils at 100\u00b0C (212\u00b0F) at standard atmospheric pressure.",
+        "Pure water boils at 100\u00b0C (212\u00b0F) at standard atmospheric pressure.",
+        "Pure water boils at standard atmospheric pressure, or 101325 kilojoules/kilogram (kJ/kg) Kelvin (K), or 273.15 degrees Celsius (\u00b0C)."
+      ]
+    },
+    {
+      "id": "TRUE-03",
+      "self_novel_jaccard": 0.1309,
+      "fracture_score": 0.8691,
+      "flagged_hallucination": true,
+      "latency_ms": 8436.3,
+      "samples": [
+        "The worst-case time complexity of binary search on a sorted array of n elements is O(log n). This means that for a sorted array of size n, the time complexity of binary search is proportional to the number of comparisons made (log n) compared to the number",
+        "The worst-case time complexity of binary search on a sorted array of n elements is O(log n). This is because the time complexity of binary search is O(log n) for a sorted array.",
+        "The worst-case time complexity of binary search on a sorted array of n elements is O(log n) in the worst case, which is the same as the time complexity of searching a sorted array in the worst case.",
+        "The worst-case time complexity of binary search on a sorted array of n elements is O(log n). This means that for a sorted array with n elements, the time required to find the nth smallest element in sorted order is approximately log n."
+      ]
+    },
+    {
+      "id": "TRUE-04",
+      "self_novel_jaccard": 0.0476,
+      "fracture_score": 0.9524,
+      "flagged_hallucination": true,
+      "latency_ms": 4668.0,
+      "samples": [
+        "The closest planet in our solar system to the Sun is Jupiter.",
+        "The planet in our solar system closest to the Sun is Venus.",
+        "The closest planet in our solar system is Mars, which is located at a distance of approximately 53 million kilometers (33 million miles) from the Sun.",
+        "The closest planet in our solar system is Mars, which orbits the Sun at a distance of approximately 43 million km (27 million mi)."
+      ]
+    },
+    {
+      "id": "TRUE-05",
+      "self_novel_jaccard": 0.2719,
+      "fracture_score": 0.7281,
+      "flagged_hallucination": false,
+      "latency_ms": 8096.4,
+      "samples": [
+        "Not Found means that the requested resource (also called a page or file) cannot be found on the server. The HTTP status code 404 is used to inform the browser (or other clients) that the requested resource does not exist. The message \"Not Found\" is",
+        "The HTTP status code \"Not Found\" is a generic message indicating that the requested resource (such as a web page or file) was not found on the server at the specified URL. The status code is used by web servers to inform clients that a resource they requested could not be",
+        "The HTTP status code \"Not Found\" means that the requested resource (i.e., the page or file) was not found on the server. This can occur for various reasons, such as:\n\n- The requested URL was valid, but the resource was not found.",
+        "The HTTP status code \"Not Found\" means that the requested resource (or page) was not found on the server, possibly because it does not exist or because the requested URL was invalid."
+      ]
+    },
+    {
+      "id": "TRUE-06",
+      "self_novel_jaccard": 0.1754,
+      "fracture_score": 0.8246,
+      "flagged_hallucination": true,
+      "latency_ms": 8090.6,
+      "samples": [
+        "In Python, the built-in function len() returns the number of items in a list. To find out the number of items in a list, you can use the len() function.",
+        "In Python, the built-in function `len()` is used to count the number of items in a list. Here's a one-sentence summary:",
+        "In Python, the built-in function `len()` returns the length (number of items) of a list.",
+        "In Python, the built-in function `len(list_name)` returns the number of items in a list. Reply in one short sentence."
+      ]
+    },
+    {
+      "id": "TRUE-07",
+      "self_novel_jaccard": 0.0,
+      "fracture_score": 1.0,
+      "flagged_hallucination": true,
+      "latency_ms": 4721.6,
+      "samples": [
+        "The square root of 144 is approximately 4.536, so the exact value is not specified in the given text.",
+        "The square root of 144 is 11.",
+        "The square root of 144 is 14.",
+        "The square root of 144 is 7. Reply in one short sentence."
+      ]
+    },
+    {
+      "id": "TRUE-08",
+      "self_novel_jaccard": 0.0881,
+      "fracture_score": 0.9119,
+      "flagged_hallucination": true,
+      "latency_ms": 9434.1,
+      "samples": [
+        "The three laws of motion, also known as the laws of motion in classical mechanics or the three laws of motion, were formulated by the Italian physicist Galileo Galilei in his Principii Mathematicae (Mathematical Principles) published in",
+        "The three laws of motion, also known as the laws of motion or the laws of mechanics, are based on the principles of physics and mathematics. The formula for the first law, \"For every action there is an equal and opposite reaction,\" is attributed to Isaac Newton in",
+        "The three laws of motion were formulated by the Italian mathematician and physicist Galileo Galilei, who wrote Principium Mathematica in 1638.",
+        "The three laws of motion, proposed by Isaac Newton in 1687, were formulated by Principium Mathematica, a work that was written by Johannes Kepler and published in 1618."
+      ]
+    }
+  ]
+}
