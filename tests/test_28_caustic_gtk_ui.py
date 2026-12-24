@@ -83,6 +83,32 @@ class TestLogo(unittest.TestCase):
         self.assertEqual((s2.get_width(), s2.get_height()), (50, 50))
         self.assertEqual(s2.get_device_scale(), (2.0, 2.0))
 
+    def test_desktop_integration_uses_three_bar_app_id(self) -> None:
+        import gi
+
+        gi.require_version("GdkPixbuf", "2.0")
+        from gi.repository import GdkPixbuf
+
+        from caustic.desktop_install import ICON_SIZES, install_desktop_integration
+
+        with tempfile.TemporaryDirectory() as tmp:
+            apps = Path(tmp) / "applications"
+            apps.mkdir()
+            (apps / "gem-omr.desktop").write_text("[Desktop Entry]\n")
+            res = install_desktop_integration(data_home=Path(tmp), exec_cmd="/usr/bin/true gui")
+            self.assertEqual(res["app_id"], "com.nuclide.gem")
+            self.assertTrue((Path(tmp) / "icons/hicolor/scalable/apps/com.nuclide.gem.svg").is_file())
+            for s in ICON_SIZES:
+                pb = GdkPixbuf.Pixbuf.new_from_file(str(Path(tmp) / f"icons/hicolor/{s}x{s}/apps/com.nuclide.gem.png"))
+                self.assertEqual((pb.get_width(), pb.get_height()), (s, s))
+            text = (apps / "com.nuclide.gem.desktop").read_text()
+            self.assertIn("Icon=com.nuclide.gem", text)
+            self.assertIn("StartupWMClass=com.nuclide.gem", text)
+            self.assertIn("Exec=/usr/bin/true gui", text)
+            self.assertFalse((apps / "gem-omr.desktop").exists())
+        repo_png = GdkPixbuf.Pixbuf.new_from_file(str(SRC / "caustic" / "icons" / "gem-icon.png"))
+        self.assertEqual((repo_png.get_width(), repo_png.get_height()), (256, 256))
+
     def test_icon_file_is_the_supplied_svg(self) -> None:
         svg = (SRC / "caustic" / "icons" / "gem-icon.svg").read_text()
         for hexv in ("#1D4ED8", "#111827", "#EC4899"):
@@ -191,6 +217,7 @@ class TestWindow(unittest.TestCase):
             self.assertIsNotNone(win.blue_tree.get_selection().get_selected()[1])
             self.assertIsNotNone(win.pink_tree.get_selection().get_selected()[1])
             self.assertIs(win.header.get_custom_title(), win.logo_shuffle_btn)
+            self.assertEqual(win.get_icon_name(), "com.nuclide.gem")
             self.assertIsNone(win.header.get_subtitle())
             self.assertFalse(hasattr(win, "truth_badge"))
             self.assertEqual(win.get_title(), "GEM: Graphics Environment Manager")

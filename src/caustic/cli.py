@@ -153,6 +153,19 @@ def cmd_models(args: argparse.Namespace) -> int:
     return 2
 
 
+def cmd_install_desktop(args: argparse.Namespace) -> int:
+    from pathlib import Path
+
+    from .desktop_install import install_desktop_integration
+
+    res = install_desktop_integration(data_home=Path(args.data_home) if args.data_home else None, exec_cmd=args.exec_cmd)
+    if args.json:
+        print(json.dumps(res, indent=2))
+    else:
+        print(f"installed {res['app_id']}: {res['desktop_file']} + {len(res['png_icons'])} PNG sizes + SVG")
+    return 0
+
+
 def cmd_gateway(args: argparse.Namespace) -> int:
     from .gateway import CausticGatewayServer
 
@@ -232,6 +245,10 @@ def build_parser() -> argparse.ArgumentParser:
     m.add_argument("action", choices=["list", "search", "pull"])
     m.add_argument("arg", nargs="?")
     m.add_argument("--json", action="store_true")
+    idk = sub.add_parser("install-desktop", help="Install the 3-bar GEM icon and com.nuclide.gem.desktop (Ubuntu Dock).")
+    idk.add_argument("--data-home")
+    idk.add_argument("--exec-cmd")
+    idk.add_argument("--json", action="store_true")
     w = sub.add_parser("gateway", help="OpenAI-compatible steering gateway on loopback.")
     w.add_argument("--host", default="127.0.0.1")
     w.add_argument("--port", type=int, default=8790)
@@ -260,7 +277,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             if args.cwd:
                 gargs += ["--cwd", args.cwd]
         return gtk_app.main(gargs)
-    return {"steer": cmd_steer, "demo": cmd_demo, "state": cmd_state, "emit": cmd_emit, "models": cmd_models, "gateway": cmd_gateway, "doctor": cmd_doctor}[args.cmd](args)
+    return {"steer": cmd_steer, "demo": cmd_demo, "state": cmd_state, "emit": cmd_emit, "models": cmd_models, "install-desktop": cmd_install_desktop, "gateway": cmd_gateway, "doctor": cmd_doctor}[args.cmd](args)
 
 
 if __name__ == "__main__":

@@ -253,6 +253,47 @@ class TestModelRack(unittest.TestCase):
         self.assertEqual(len([r for r in rows if r["source"] == "Curated"]), len(CURATED_MODEL_FAMILIES))
         self.assertNotIn("Operational-Metacognition-Research", str(get_models_dir()))
 
+    def test_catalog_online_reads_available_targets_from_auto_detect(self) -> None:
+        from unittest import mock
+
+        fake_env = {"available_targets": [{"spec": "demo/gemini-3.5-flash-lite", "label": "Demo Replay"}, {"spec": "gemini/gemini-2.5-flash", "label": "Gemini 2.5 Flash"}]}
+        with mock.patch("caustic.models_hub.list_ollama_models", return_value=[]), mock.patch("caustic.models_hub._probe", return_value=False), mock.patch("caustic.models_hub.auto_detect_environment", return_value=fake_env):
+            rows = discover_model_catalog(offline=False)
+        sources = {r["spec"]: r["source"] for r in rows}
+        self.assertEqual(sources["demo/gemini-3.5-flash-lite"], "Offline Replay")
+        self.assertEqual(sources["gemini/gemini-2.5-flash"], "Cloud API")
+
+    def test_ollama_mcq_scout_sets_think_false(self) -> None:
+        import io
+        from unittest import mock
+        from zoe_mode.providers import stream_query_model
+
+        sent: list[dict] = []
+        line = json.dumps({
+            "message": {"content": "B"},
+            "logprobs": [{"token": "B", "logprob": -0.001, "top_logprobs": [{"token": "B", "logprob": -0.001}, {"token": "A", "logprob": -7.0}]}],
+            "done": True,
+        }).encode("utf-8") + b"\n"
+
+        class _FakeResp(io.BytesIO):
+            def __enter__(self):
+                return self
+            def __exit__(self, *_a):
+                self.close()
+
+        def _fake_open(req, timeout=90.0):
+            sent.append(json.loads(req.data.decode("utf-8")))
+            return _FakeResp(line)
+
+        with mock.patch("urllib.request.urlopen", side_effect=_fake_open):
+            res = stream_query_model("ollama/qwen3.5:4b", "What is 2+2?\nA) 3\nB) 4", want_mcq_logprobs=True)
+        self.assertEqual(len(sent), 1)
+        self.assertIs(sent[0]["think"], False)
+        self.assertIs(sent[0]["logprobs"], True)
+        self.assertEqual(sent[0]["top_logprobs"], 16)
+        self.assertEqual(res["text"], "B")
+        self.assertGreater(res["mcq_probs"]["B"], 0.99)
+
     def test_curated_covers_three_architectures(self) -> None:
         self.assertGreaterEqual({c["architecture"] for c in CURATED_MODEL_FAMILIES}, {"dense", "sparse_moe", "ssm_mamba2"})
 

@@ -2,7 +2,7 @@
 
 **Nicholas Michael Kloster becomes the first person to black-box steer Google's closed-source proprietary AI using the reverse-engineering tool he built (Ablation), fixing 81 mistakes across five rival AIs in the process.**
 
-Technical summary: compiled-binary reverse-engineering passes from `ABLATION` (dominator trees, min-cut, taint tracking) were ported into live LLM reliability, and combined with a conformal `NO_TRADE` routing gate. A local router with no access to target weights or logprobs steered live Google Cloud `gemini-3.5-flash-lite` from `78` to `87` of `90` correct while exposing a hidden server-side thinking switch (`23x` error spike), and the same gate transferred as `81:0` (81 rescues, 0 losses) across five rival local architectures, including a non-Transformer Mamba-2 state-space model. The archive covers `16` open-weight models from `9` vendors and `4` closed-cloud endpoints, `52` machine-checked SymPy proofs, `191/191` offline tests, and a `SHA384SUMS.txt` manifest. Every hypothesis was git-locked before its experiment ran, and every failed arm stays in the record.
+Technical summary: compiled-binary reverse-engineering passes from `ABLATION` (dominator trees, min-cut, taint tracking) were ported into live LLM reliability, and combined with a conformal `NO_TRADE` routing gate. A local router with no access to target weights or logprobs steered live Google Cloud `gemini-3.5-flash-lite` from `78` to `87` of `90` correct while exposing a hidden server-side thinking switch (`23x` error spike), and the same gate transferred as `81:0` (81 rescues, 0 losses) across five rival local architectures, including a non-Transformer Mamba-2 state-space model. The archive covers `16` open-weight models from `9` vendors and `4` closed-cloud endpoints, `52` machine-checked SymPy proofs, `194/194` offline tests, and a `SHA384SUMS.txt` manifest. Every hypothesis was git-locked before its experiment ran, and every failed arm stays in the record.
 
 The library, `zoe-mode` (`v2.5.0`), is a Python package, CLI, and OpenAI-compatible proxy that detects when a language model is unsure and lets it answer, abstain, route to another model, or take an advisory hint, all at inference time without touching its weights.
 
@@ -164,6 +164,7 @@ python3 -m caustic.cli doctor       # environment, models, GTK3, Halbwachs kerne
 python3 -m caustic.cli demo         # 5 verified offline replay demos, SHA-384 chain check
 python3 -m caustic.cli gui          # three-column GTK3 workbench (needs PyGObject, GTK 3, PyCairo)
 python3 -m caustic.cli gui --self-test   # end-to-end window check, exits 0
+python3 -m caustic.cli install-desktop   # install com.nuclide.gem three-bar app icon and desktop entry
 python3 -m caustic.cli gui --agent claude  # start a native AI CLI in the terminal (shell, agy, claude, kimi, gemini)
 python3 -m caustic.cli state --json         # inside the terminal: selection, target, scouts, last readout
 python3 -m caustic.cli emit --phase NOTE --message "text"   # inside the terminal: add an event to the live log

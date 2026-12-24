@@ -93,7 +93,7 @@ def discover_model_catalog(overrides: dict[str, Any] | None = None, *, offline: 
             rows.append({"spec": f"gguf/{p.name}", "name": p.name, "family": infer_model_family(p.name), "source": "Local GGUF", "installed": True, "approx_gb": gb, "ram_fit": ram_fit_status(gb, avail), "architecture": "unknown", "path": str(p)})
     if not offline:
         env = auto_detect_environment(overrides)
-        for t in env["targets"]:
+        for t in env.get("available_targets") or env.get("targets") or []:
             if t["spec"].startswith("ollama/") or t["spec"] in seen:
                 continue
             src = "Offline Replay" if t["spec"].startswith("demo/") else "Cloud API"

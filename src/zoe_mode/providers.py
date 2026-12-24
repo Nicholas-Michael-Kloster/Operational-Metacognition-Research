@@ -493,6 +493,23 @@ DEMO_PRESETS[1]["prompt"] = (
 # Live Provider Query Execution
 # ---------------------------------------------------------------------------
 
+def _urlopen_ollama(host: str, payload: dict[str, Any], timeout_sec: float):
+    def _mk() -> urllib.request.Request:
+        return urllib.request.Request(
+            f"{host}/api/chat",
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+        )
+
+    try:
+        return urllib.request.urlopen(_mk(), timeout=timeout_sec)
+    except urllib.error.HTTPError as exc:
+        if exc.code == 400 and "think" in payload:
+            payload.pop("think", None)
+            return urllib.request.urlopen(_mk(), timeout=timeout_sec)
+        raise
+
+
 def query_model(
     model_spec: str,
     prompt_text: str,
@@ -540,14 +557,10 @@ def query_model(
         if want_mcq_logprobs:
             payload["logprobs"] = True
             payload["top_logprobs"] = 16
+            payload["think"] = bool(cfg.get("ollama_think", False))
         if cfg.get("low_vram_unload"):
             payload["keep_alive"] = 0
-        req = urllib.request.Request(
-            f"{host}/api/chat",
-            data=json.dumps(payload).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
-        )
-        with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
+        with _urlopen_ollama(host, payload, timeout_sec) as resp:
             raw = json.loads(resp.read().decode("utf-8"))
         dt_ms = (time.perf_counter() - t0) * 1000.0
         content = str((raw.get("message") or {}).get("content") or "")
@@ -814,18 +827,15 @@ def stream_query_model(
         if want_mcq_logprobs or cfg.get("stream_logprobs"):
             payload["logprobs"] = True
             payload["top_logprobs"] = 16
+        if want_mcq_logprobs:
+            payload["think"] = bool(cfg.get("ollama_think", False))
         if cfg.get("low_vram_unload"):
             payload["keep_alive"] = 0
-        req = urllib.request.Request(
-            f"{host}/api/chat",
-            data=json.dumps(payload).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
-        )
         parts: list[str] = []
         lp_all: list[Any] = []
         n_tok = 0
         cancelled = False
-        with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
+        with _urlopen_ollama(host, payload, timeout_sec) as resp:
             for raw_line in resp:
                 if cancel_event is not None and cancel_event.is_set():
                     cancelled = True

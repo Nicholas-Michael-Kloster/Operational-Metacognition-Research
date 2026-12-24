@@ -92,7 +92,7 @@ PY
 | `src/caustic/gateway.py` | Loopback `/health`, `/v1/models`, `/v1/chat/completions` (JSON and SSE) feeding the session ledger |
 | `src/caustic/optics_canvas.py` | `render_optics`, `render_halbwachs`, `derive_canvas_state` (pure functions) and the two `Gtk.DrawingArea` wrappers |
 | `src/caustic/gtk_app.py`, `src/caustic/cli.py` | Three-column GTK3 window with an embedded VTE terminal, and the `gem-omr` command (`gui`, `steer`, `demo`, `state`, `emit`, `models`, `gateway`, `doctor`) |
-| `tests/test_27_caustic_streaming_and_models.py`, `tests/test_28_caustic_gtk_ui.py` | 32 tests: ported steering scenarios, event order, hash chain and tamper detection, `pre`-delay proprioception, cancel, model rack, gateway, offscreen Cairo rendering, live window run |
+| `tests/test_27_caustic_streaming_and_models.py`, `tests/test_28_caustic_gtk_ui.py` | 39 tests: ported steering scenarios, event order, hash chain and tamper detection, `pre`-delay proprioception, cancel, model rack, online catalog + Ollama `think: false` probes, desktop icon integration, gateway, offscreen Cairo rendering, live window run |
 | `media/caustic/` | Screenshot of the window during the F9 wake-up demo |
 
 Event phases in `events.jsonl`: `PROMPT_DISPATCHED`, `PROPRIOCEPTION_FRAME`, `SCOUT_START`, `SCOUT_TOKEN`, `SCOUT_DISTRIBUTION`, `ROUTER_DECISION`, `HALBWACHS_STEP`, `BASELINE_TOKEN`, `TARGET_TOKEN`, `F9_WAKEUP_TRIGGERED`, `TURN_SEALED`, `RUN_CANCELLED`, `RUN_ERROR`.

@@ -50,6 +50,8 @@ from .optics_canvas import (  # noqa: E402
 
 # Only theme-neutral layout rules live here. Window, header, buttons, entries, tabs, trees and
 # selection colors come from the desktop GTK theme (Ubuntu Yaru) and follow Settings live.
+APP_ID = "com.nuclide.gem"
+
 CSS = """
 .panel-blue { border-top: 2px solid #1D4ED8; }
 .panel-pink { border-top: 2px solid #EC4899; }
@@ -276,7 +278,7 @@ def pink_columns(ev: dict[str, Any]) -> tuple[str, str, str]:
     return "", ph.lower(), ""
 
 
-class CausticWindow(Gtk.Window):
+class CausticWindow(Gtk.ApplicationWindow):
     """Three-column Caustic workbench. `self.left_blue`, `self.center_console`, `self.right_pink` are the panes."""
 
     def __init__(
@@ -287,8 +289,13 @@ class CausticWindow(Gtk.Window):
         agent: str | None = None,
         command: str | None = None,
         cwd: str | None = None,
+        application: Gtk.Application | None = None,
     ) -> None:
-        super().__init__(title="GEM: Graphics Environment Manager")
+        GLib.set_prgname(APP_ID)
+        if application is not None:
+            super().__init__(application=application, title="GEM: Graphics Environment Manager")
+        else:
+            super().__init__(title="GEM: Graphics Environment Manager")
         self.set_default_size(1440, 860)
         self.set_size_request(720, 460)
         self.session = session or CausticSession()
@@ -372,6 +379,7 @@ class CausticWindow(Gtk.Window):
         icons = [render_gem_logo_pixbuf(PANEL_ORDERS[0], s) for s in (24, 32, 48, 64, 128)]
         Gtk.Window.set_default_icon_list(icons)
         self.set_icon_list(icons)
+        self.set_icon_name(APP_ID)
         self.connect("notify::scale-factor", lambda *_: self._update_logo())
         self.set_titlebar(hb)
         self.set_title("GEM: Graphics Environment Manager")
@@ -1370,6 +1378,7 @@ def run_self_test() -> int:
     win.sync_system_theme()
     th = win.optics.theme or {}
     checks["native_theme_wired"] = all(k in th for k in ("bg", "ink", "muted", "accent")) and win.automaton.theme == win.optics.theme and "#1e1e1e" not in CSS.lower() and "#050508" not in CSS.lower()
+    checks["app_icon_name_set"] = win.get_icon_name() == APP_ID
     checks["scales"] = win._apply_font_scale(1.3) == 1.3 and abs(win.terminal.get_font_scale() - 1.3) < 1e-6 and win._apply_font_scale(0.85) == 0.85 and win._apply_font_scale(1.0) == 1.0
     win.destroy()
     print(json.dumps({"self_test": "caustic-gui", "checks": checks, "events": n}, indent=2))
@@ -1380,19 +1389,39 @@ def _opt(argv: list[str], name: str) -> str | None:
     return argv[argv.index(name) + 1] if name in argv and argv.index(name) + 1 < len(argv) else None
 
 
+class GemApplication(Gtk.Application):
+    """Gtk.Application with a stable app id so Wayland shells match the window to com.nuclide.gem.desktop."""
+
+    def __init__(self, session: CausticSession | None = None, *, agent: str | None = None, command: str | None = None, cwd: str | None = None, demo: bool = False) -> None:
+        super().__init__(application_id=APP_ID, flags=Gio.ApplicationFlags.NON_UNIQUE)
+        self._session, self._agent, self._command, self._cwd, self._demo = session, agent, command, cwd, demo
+        self.window: CausticWindow | None = None
+
+    def do_activate(self) -> None:
+        if self.window is None:
+            self.window = CausticWindow(self._session, application=self, agent=self._agent, command=self._command, cwd=self._cwd)
+            self.window.show_all()
+            if self._demo:
+                GLib.timeout_add(900, lambda: (self.window.run_in_cli("gem-omr demo"), False)[1])
+        self.window.present()
+
+    def do_shutdown(self) -> None:
+        if self.window is not None:
+            self.window.destroy()
+            self.window = None
+        Gtk.Application.do_shutdown(self)
+
+
 def main(argv: list[str] | None = None) -> int:
+    GLib.set_prgname(APP_ID)
+    GLib.set_application_name("GEM")
     argv = list(sys.argv[1:] if argv is None else argv)
     if "--self-test" in argv:
         return run_self_test()
     sess = _opt(argv, "--session")
     session = CausticSession(session_dir=Path(sess)) if sess else None
-    win = CausticWindow(session, agent=_opt(argv, "--agent"), command=_opt(argv, "--command"), cwd=_opt(argv, "--cwd"))
-    win.connect("destroy", Gtk.main_quit)
-    win.show_all()
-    if "--demo" in argv:
-        GLib.timeout_add(900, lambda: (win.run_in_cli("gem-omr demo"), False)[1])
-    Gtk.main()
-    return 0
+    app = GemApplication(session, agent=_opt(argv, "--agent"), command=_opt(argv, "--command"), cwd=_opt(argv, "--cwd"), demo="--demo" in argv)
+    return int(app.run([]))
 
 
 if __name__ == "__main__":
