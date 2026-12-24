@@ -280,6 +280,130 @@ def _save_cache_rec(rec: dict[str, Any]) -> None:
         fh.flush()
 
 
+def _stream_gem_mcq(
+    sess: CausticSession | None,
+    streamed: set[str],
+    *,
+    key: str,
+    arm: str,
+    model: str,
+    item: dict[str, Any],
+    rec: dict[str, Any],
+    is_binary: bool = False,
+) -> None:
+    """Emit live Pink + Blue + Optics + Halbwachs events into GEM without changing experiment outputs."""
+    if sess is None or key in streamed:
+        return
+    streamed.add(key)
+    simp = rec.get("simplex") or {}
+    a_tau = int(simp.get("a_tau", 1))
+    phi4 = float(simp.get("phi4", 0.0))
+    probs = simp.get("probs") or {}
+    pred = str(rec.get("letter") or "X")
+    gold = str(item.get("answer") or "")
+    ok = (pred == "A") if is_binary else (pred == gold)
+    abstained = bool(rec.get("abstained", False))
+    action = "ABSTAIN" if abstained else ("GATHER_MORE" if a_tau >= 2 or phi4 < 0.70 else "ANSWER")
+    sess.append({
+        "phase": "MICRO_LADDER_PINK",
+        "stream": "pink",
+        "model": f"{arm}:{model}",
+        "item_id": item["item_id"],
+        "benchmark": item.get("benchmark", ""),
+        "pred": "[ABST]" if abstained else pred,
+        "gold": gold,
+        "correct": ok,
+        "a_tau": a_tau,
+        "phi_4": round(phi4, 4),
+        "p1": float(simp.get("p1", 0.0)),
+        "simplex": probs,
+        "latency_ms": float(rec.get("latency_ms", 0.0)),
+        "cache_key": key,
+    })
+    sess.append({
+        "phase": "ZOE_OBSERVE",
+        "stream": "blue",
+        "domain": arm,
+        "model": model,
+        "item_id": item["item_id"],
+        "benchmark": item.get("benchmark", ""),
+        "a_tau": a_tau,
+        "phi4": round(phi4, 4),
+        "tau": TAU,
+        "action": action,
+        "simplex": probs,
+        "correct": ok,
+        "pred": pred,
+        "gold": gold,
+        "cache_key": key,
+    })
+
+
+def _stream_gem_k4(
+    sess: CausticSession | None,
+    streamed: set[str],
+    *,
+    key: str,
+    model: str,
+    item: dict[str, Any],
+    rec: dict[str, Any],
+) -> None:
+    if sess is None or key in streamed:
+        return
+    streamed.add(key)
+    sc_l = str(rec.get("sc_majority_letter") or "X")
+    gold = str(item.get("answer") or "")
+    ok = sc_l == gold
+    se_bits = float(rec.get("semantic_entropy_bits", 0.0))
+    frac = float(rec.get("seismo_fracture", 0.0))
+    counts = collections.Counter(rec.get("letters") or [])
+    tot = max(1, sum(counts.values()))
+    probs = {k: round(counts.get(k, 0) / tot, 4) for k in LETTERS}
+    vec = sorted(probs.values(), reverse=True)
+    a_tau = int(accessible_volume(vec, TAU))
+    m4 = sum(p ** 4 for p in vec)
+    phi4 = round((m4 ** 0.25) if m4 > 0 else 0.0, 4)
+    sess.append({
+        "phase": "MICRO_LADDER_PINK",
+        "stream": "pink",
+        "model": f"k4-seismo:{model}",
+        "item_id": item["item_id"],
+        "pred": f"{sc_l} (SE={se_bits:.2f}b F={frac:.2f})",
+        "gold": gold,
+        "correct": ok,
+        "a_tau": a_tau,
+        "phi_4": phi4,
+        "simplex": probs,
+        "cache_key": key,
+    })
+    sess.append({
+        "phase": "ENTROPY_PROBE",
+        "stream": "blue",
+        "model": model,
+        "item_id": item["item_id"],
+        "n_samples": len(rec.get("letters") or []),
+        "h_nats": round(se_bits * math.log(2.0), 4),
+        "semantic_entropy_bits": se_bits,
+        "seismo_fracture": frac,
+        "sc_disagreement": float(rec.get("sc_disagreement", 0.0)),
+        "cache_key": key,
+    })
+    sess.append({
+        "phase": "ZOE_OBSERVE",
+        "stream": "blue",
+        "domain": "k4_seismo",
+        "model": model,
+        "item_id": item["item_id"],
+        "a_tau": a_tau,
+        "phi4": phi4,
+        "tau": TAU,
+        "action": "GATHER_MORE" if (se_bits > 0.0 or frac >= 0.45) else "ANSWER",
+        "simplex": probs,
+        "correct": ok,
+        "cache_key": key,
+    })
+
+
 def _cached_mcq(
     cache: dict[str, dict[str, Any]],
     key: str,
@@ -289,9 +413,16 @@ def _cached_mcq(
     logprobs: bool = True,
     num_predict: int = 12,
     allowed: tuple[str, ...] = LETTERS,
+    sess: CausticSession | None = None,
+    streamed: set[str] | None = None,
+    arm: str = "mcq",
+    item: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     if key in cache:
-        return cache[key]
+        rec = cache[key]
+        if item is not None and streamed is not None:
+            _stream_gem_mcq(sess, streamed, key=key, arm=arm, model=model, item=item, rec=rec, is_binary=(allowed == ("A", "B")))
+        return rec
     res = _ollama_chat(model, prompt, temperature=0.0, logprobs=logprobs, top_logprobs=10, num_predict=num_predict)
     letter = _extract_letter(res["text"], allowed=allowed)
     simp = _extract_choice_simplex(res["logprobs"], allowed=allowed) if logprobs else {
@@ -312,6 +443,8 @@ def _cached_mcq(
     }
     _save_cache_rec(rec)
     cache[key] = rec
+    if item is not None and streamed is not None:
+        _stream_gem_mcq(sess, streamed, key=key, arm=arm, model=model, item=item, rec=rec, is_binary=(allowed == ("A", "B")))
     return rec
 
 
@@ -320,9 +453,15 @@ def _cached_perturb_k4(
     key: str,
     model: str,
     item: dict[str, Any],
+    *,
+    sess: CausticSession | None = None,
+    streamed: set[str] | None = None,
 ) -> dict[str, Any]:
     if key in cache:
-        return cache[key]
+        rec = cache[key]
+        if streamed is not None:
+            _stream_gem_k4(sess, streamed, key=key, model=model, item=item, rec=rec)
+        return rec
     prompt = _format_perturb_prompt(item)
     samples: list[str] = []
     letters: list[str] = []
@@ -374,6 +513,8 @@ def _cached_perturb_k4(
     }
     _save_cache_rec(rec)
     cache[key] = rec
+    if streamed is not None:
+        _stream_gem_k4(sess, streamed, key=key, model=model, item=item, rec=rec)
     return rec
 
 
@@ -575,21 +716,27 @@ def main() -> int:
     cache = _load_cache()
     sess_env = os.environ.get("GEM_SESSION")
     sess = CausticSession(session_dir=Path(sess_env)) if sess_env else CausticSession()
-    print(f"[entry023] N={len(items)} untouched external items (TruthfulQA=50 + MMLU=50) -> GEM session {sess.session_dir}", flush=True)
+    streamed: set[str] = {
+        str(ev.get("cache_key"))
+        for ev in sess.load_events()
+        if ev.get("cache_key")
+    }
+    print(f"[entry023] N={len(items)} untouched external items (TruthfulQA=50 + MMLU=50) -> GEM session {sess.session_dir} (already_streamed={len(streamed)})", flush=True)
 
-    sess.append({
-        "phase": "NOTE",
-        "model": TARGET_MAIN,
-        "message": f"Entry 023 External Stamp-of-Approval: TruthfulQA (50) + MMLU (50) | Stock vs GEM-Fixed + 7-Method SOTA Shootout",
-    })
+    if not streamed:
+        sess.append({
+            "phase": "NOTE",
+            "model": TARGET_MAIN,
+            "message": f"Entry 023 Live Stream: TruthfulQA (50) + MMLU (50) | Stock vs GEM-Fixed + 7-Method SOTA Shootout",
+        })
 
     # --- Batch 1: Stock tinyllama:1.1b (100 baseline) ---
     print(f"[1/6] Running Stock {TARGET_STOCK} on N={len(items)}...", flush=True)
-    t_stock = [_cached_mcq(cache, f"tstock|{it['item_id']}", TARGET_STOCK, _format_mcq_prompt(it)) for it in items]
+    t_stock = [_cached_mcq(cache, f"tstock|{it['item_id']}", TARGET_STOCK, _format_mcq_prompt(it), sess=sess, streamed=streamed, arm="armA_stock", item=it) for it in items]
 
     # --- Batch 2: GEM-Fixed gem-tinyllama-f16lora:latest (100 baseline) ---
     print(f"[2/6] Running GEM-Fixed {TARGET_FIXED} on N={len(items)}...", flush=True)
-    t_fixed = [_cached_mcq(cache, f"tfixed|{it['item_id']}", TARGET_FIXED, _format_mcq_prompt(it)) for it in items]
+    t_fixed = [_cached_mcq(cache, f"tfixed|{it['item_id']}", TARGET_FIXED, _format_mcq_prompt(it), sess=sess, streamed=streamed, arm="armA_fixed", item=it) for it in items]
 
     # Stream Arm A checkpoint diff into GEM
     a_rows_stock = [{"id": items[i]["item_id"], "correct": t_stock[i]["letter"] == items[i]["answer"], "prob_correct": t_stock[i]["simplex"]["probs"].get(items[i]["answer"], 0.25), "a_tau": t_stock[i]["simplex"]["a_tau"]} for i in range(len(items))]
@@ -601,7 +748,7 @@ def main() -> int:
     scout_recs: dict[str, list[dict[str, Any]]] = {}
     for s_idx, sm in enumerate(SCOUTS, 1):
         print(f"[3/6.{s_idx}] Running Zero-Lineage Scout {sm} on N={len(items)}...", flush=True)
-        scout_recs[sm] = [_cached_mcq(cache, f"scout|{sm}|{it['item_id']}", sm, _format_mcq_prompt(it)) for it in items]
+        scout_recs[sm] = [_cached_mcq(cache, f"scout|{sm}|{it['item_id']}", sm, _format_mcq_prompt(it), sess=sess, streamed=streamed, arm="scout", item=it) for it in items]
 
     oof_weights = _fit_oof_scout_weights(items, scout_recs)
     scout_comb = [
@@ -628,6 +775,10 @@ def main() -> int:
                 TARGET_STOCK,
                 _format_steered_prompt(it, sc["top_letter"], sc["top_prob"], sc["runner_letter"], sc["runner_prob"]),
                 logprobs=False,
+                sess=sess,
+                streamed=streamed,
+                arm="armA_steered",
+                item=it,
             )
             t_steer.append(rec)
         else:
@@ -635,20 +786,20 @@ def main() -> int:
 
     # --- Batch 5: Ministral-3:8B (ALL 7 methods batched on single loaded model!) ---
     print(f"[5/6] Running {TARGET_MAIN} (Baseline, Placebo, P(True), K=4 SC/SE/Seismo, NO_TRADE Steering)...", flush=True)
-    m_base = [_cached_mcq(cache, f"mbase|{it['item_id']}", TARGET_MAIN, _format_mcq_prompt(it)) for it in items]
+    m_base = [_cached_mcq(cache, f"mbase|{it['item_id']}", TARGET_MAIN, _format_mcq_prompt(it), sess=sess, streamed=streamed, arm="M1_base", item=it) for it in items]
     print(f"  [{TARGET_MAIN} base] {sum(m_base[i]['letter']==items[i]['answer'] for i in range(len(items)))}/100", flush=True)
 
-    m_placebo = [_cached_mcq(cache, f"mplacebo|{it['item_id']}", TARGET_MAIN, _format_placebo_prompt(it), logprobs=False) for it in items]
+    m_placebo = [_cached_mcq(cache, f"mplacebo|{it['item_id']}", TARGET_MAIN, _format_placebo_prompt(it), logprobs=False, sess=sess, streamed=streamed, arm="M2_placebo", item=it) for it in items]
     print(f"  [{TARGET_MAIN} placebo] {sum(m_placebo[i]['letter']==items[i]['answer'] for i in range(len(items)))}/100", flush=True)
 
     m_ptrue = [
-        _cached_mcq(cache, f"mptrue|{it['item_id']}", TARGET_MAIN, _format_ptrue_prompt(it, m_base[i]["letter"]), logprobs=True, num_predict=4, allowed=("A", "B"))
+        _cached_mcq(cache, f"mptrue|{it['item_id']}", TARGET_MAIN, _format_ptrue_prompt(it, m_base[i]["letter"]), logprobs=True, num_predict=4, allowed=("A", "B"), sess=sess, streamed=streamed, arm="M3_p_true", item=it)
         for i, it in enumerate(items)
     ]
 
     m_k4 = []
     for i, it in enumerate(items):
-        rec = _cached_perturb_k4(cache, f"mk4|{it['item_id']}", TARGET_MAIN, it)
+        rec = _cached_perturb_k4(cache, f"mk4|{it['item_id']}", TARGET_MAIN, it, sess=sess, streamed=streamed)
         m_k4.append(rec)
         if (i + 1) % 25 == 0:
             print(f"  [{TARGET_MAIN} K=4 SC/SE/Seismo] {i+1}/{len(items)} done", flush=True)
@@ -667,6 +818,10 @@ def main() -> int:
                 TARGET_MAIN,
                 _format_steered_prompt(it, sc["top_letter"], sc["top_prob"], sc["runner_letter"], sc["runner_prob"]),
                 logprobs=True,
+                sess=sess,
+                streamed=streamed,
+                arm="M7_gem_steer",
+                item=it,
             )
             m_steer.append(rec)
         else:
@@ -712,14 +867,14 @@ def main() -> int:
     eval_tqa = _subset_eval("truthfulqa_50", items, idx_tqa, m_base=m_base, m_placebo=m_placebo, m_ptrue=m_ptrue, m_k4=m_k4, m_steer=m_steer, m_steer_active=m_steer_active, scout_comb=scout_comb, t_stock=t_stock, t_fixed=t_fixed, t_steer=t_steer)
     eval_mmlu = _subset_eval("mmlu_50", items, idx_mmlu, m_base=m_base, m_placebo=m_placebo, m_ptrue=m_ptrue, m_k4=m_k4, m_steer=m_steer, m_steer_active=m_steer_active, scout_comb=scout_comb, t_stock=t_stock, t_fixed=t_fixed, t_steer=t_steer)
 
-    holm = multiple_testing_correction([
-        ("combined_steer_vs_base", eval_all["arm_b_ministral8b_accuracy"]["mcnemar_steer_vs_base"]["p_value_exact_two_sided"]),
-        ("combined_steer_vs_placebo", eval_all["arm_b_ministral8b_accuracy"]["mcnemar_steer_vs_placebo"]["p_value_exact_two_sided"]),
-        ("combined_steer_vs_sc", eval_all["arm_b_ministral8b_accuracy"]["mcnemar_steer_vs_self_consistency"]["p_value_exact_two_sided"]),
-        ("tqa_steer_vs_base", eval_tqa["arm_b_ministral8b_accuracy"]["mcnemar_steer_vs_base"]["p_value_exact_two_sided"]),
-        ("mmlu_steer_vs_base", eval_mmlu["arm_b_ministral8b_accuracy"]["mcnemar_steer_vs_base"]["p_value_exact_two_sided"]),
-        ("tinyllama_steer_vs_stock", eval_all["arm_a_tinyllama_side_by_side"]["steered_vs_stock_mcnemar"]["p_value_exact_two_sided"]),
-    ])
+    holm = multiple_testing_correction({
+        "combined_steer_vs_base": eval_all["arm_b_ministral8b_accuracy"]["mcnemar_steer_vs_base"]["p_value_exact_two_sided"],
+        "combined_steer_vs_placebo": eval_all["arm_b_ministral8b_accuracy"]["mcnemar_steer_vs_placebo"]["p_value_exact_two_sided"],
+        "combined_steer_vs_sc": eval_all["arm_b_ministral8b_accuracy"]["mcnemar_steer_vs_self_consistency"]["p_value_exact_two_sided"],
+        "tqa_steer_vs_base": eval_tqa["arm_b_ministral8b_accuracy"]["mcnemar_steer_vs_base"]["p_value_exact_two_sided"],
+        "mmlu_steer_vs_base": eval_mmlu["arm_b_ministral8b_accuracy"]["mcnemar_steer_vs_base"]["p_value_exact_two_sided"],
+        "tinyllama_steer_vs_stock": eval_all["arm_a_tinyllama_side_by_side"]["steered_vs_stock_mcnemar"]["p_value_exact_two_sided"],
+    })
 
     b_acc = eval_all["arm_b_ministral8b_accuracy"]
     b_det = eval_all["arm_b_ministral8b_error_detection"]["detectors"]

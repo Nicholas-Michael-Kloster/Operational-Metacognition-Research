@@ -512,6 +512,22 @@ Ran a notorious small-model hallucinatory baseline (`tinyllama:1.1b`, `Q4_0`, 22
 
 </details>
 
+## 24. Dec 24, 11:55-13:26 | Entry 023: Untouched External HF Stamp-of-Approval Shootout (TruthfulQA + MMLU, `N = 100`), SOTA Baselines & `F15` / `F16`
+
+Pre-registered (`d479175`) BEFORE running a single model on `N = 100` untouched third-party Hugging Face items (`50` `truthfulqa/truthful_qa` + `50` `cais/mmlu`, zero author-written questions) live inside `$GEM_SESSION`, pitting GEM head-to-head against *Nature* 2024 Semantic Entropy, Anthropic `P(True)`, ICLR 2023 Self-Consistency, and a Length-Matched Placebo Control:
+- **Zero-Logprob Error Detection Domination (`ministral-3:8b`, `N = 100`, `28` errors):** GEM Cross-Family `VPIN` achieved **`0.9688` AUROC (`0.0537` AURC)** combined (**`0.9618`** TruthfulQA, **`0.9750`** MMLU `AURC 0.0284`), beating *Nature* 2024 Semantic Entropy (**`0.6917`**) by `+27.7` AUROC pts, Self-Consistency (**`0.6912`**) by `+27.8` pts, Anthropic `P(True)` (**`0.7654`**) by `+20.3` pts, and white-box Max-Softmax (**`0.8656`**) by `+10.3` pts. GEM White-Box `1 - Phi_4` (`0.8651` AUROC, `K = 1`) beat `P(True)` by `+10.0` pts and *Nature* SE by `+17.3` pts in a single forward pass.
+- **Arm A & Arm B Steering + Honest Counterexamples `F15` & `F16`:** GEM `NO_TRADE` lifted `tinyllama:1.1b` **`29 -> 45/100`** (`20:4`, `p = 0.00154`, Holm-Bonferroni `p = 0.00926`) and `ministral-3:8b` **`72 -> 80/100`** (`9:1`, raw `p = 0.0215`, `84%` silent `NO_TRADE`, `90%` silent on MMLU matching the `42/50` scout ceiling), while Entry 022 `gem-tinyllama-f16lora` stayed forgetting-free (`30/100` vs. `29/100`) but flagged `63/100` unseen-MCQ over-refusals. **Counterexample `F15` (TruthfulQA Placebo Mirage):** Length-Matched Placebo (`81/100`, `40/50` TruthfulQA `9:1` vs. flat `41/50` MMLU `2:1`) tied `M7` overall (`p = 1.0`), with GEM's `A_tau` optics proving `7/11` rescued items already had `A_tau >= 2` in baseline logits. **Counterexample `F16` (Shared-Myth Self-Consistency Blindness):** *Nature* 2024 SE (`0.6363`) and Self-Consistency (`0.6398`) dropped `~14` AUROC pts on TruthfulQA vs. MMLU (`0.7750`), while GEM 0-Peer Seismograph (`0.6701`) beat *Nature* SE on TruthfulQA and Cross-Family `VPIN` reached `0.9618`.
+
+**Key metric:** VPIN AUROC 0.9688 vs Nature SE 0.6917 & Anthropic P(True) 0.7654; TinyLlama steer 20:4 (Holm p=0.0093); Ministral NO_TRADE 80/100 (84% silent) vs Placebo 81/100 (F15/F16)
+
+<details><summary>Pre-registration, frozen HF benchmarks, runner, and sealed Table 1 JSON</summary>
+
+- **Pre-Registration & Runner:** [`PREREGISTRATION.md`](./experiments/entry023_external_stamp_of_approval/PREREGISTRATION.md), [`run_entry023_external_shootout.py`](./experiments/entry023_external_stamp_of_approval/run_entry023_external_shootout.py)
+- **Frozen Untouched HF Benchmarks:** [`external_truthfulqa_mc1_50_v1.jsonl`](./benchmarks/external_truthfulqa_mc1_50_v1.jsonl), [`external_mmlu_hard_50_v1.jsonl`](./benchmarks/external_mmlu_hard_50_v1.jsonl)
+- **Sealed Evidence:** [`entry023_external_stamp_of_approval_v1.json`](./evidence/entry023_external_stamp_of_approval_v1.json), [`entry023_external_shootout_telemetry_v1.jsonl`](./evidence/entry023_external_shootout_telemetry_v1.jsonl)
+
+</details>
+
 ## Constitutional notice
 
 This is computational research. `advisory_only=True`, `clinical_action_authorized=False`, `cure_claim=False`, `wet_lab_validation_required=True`, `sentience_claimed=False`, `zoe_clone_claimed=False`, `l5_agi_qualified=False`. The gates measure and recommend. They never take an external action.
