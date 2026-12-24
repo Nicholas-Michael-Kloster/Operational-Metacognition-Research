@@ -146,7 +146,7 @@ zoe-mode bench \
 
 ## GEM (Graphics Environment Manager): live optical bench (`gem-omr`)
 
-`gem-omr` turns this research into software. Every pink stochastic signal (scout tokens, top-k logprobs, router decisions, Halbwachs transitions, target tokens) streams live into a hash-chained blue log while the model is still running, instead of reaching you as a parsed summary afterwards.
+`gem-omr` turns this research into software. Every pink stochastic signal (scout tokens, top-k logprobs, router decisions, Halbwachs transitions, target tokens) streams live into a hash-chained blue log while the model is still running, instead of reaching you as a parsed summary afterwards. Standalone package and releases live at [LLM-Research-Dashboard](https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard).
 
 ![GEM three-column window during a live F9 wake-up run](./media/caustic/gem_three_column_f9_wakeup.png)
 
