@@ -7,6 +7,7 @@ Technical summary: compiled-binary reverse-engineering passes from `ABLATION` (d
 The library, `zoe-mode` (`v2.6.0`), is a Python package, CLI, OpenAI-compatible proxy, and native three-OS optical bench (`GEM`) that detects when a language model is unsure and lets it answer, abstain, route to another model, take an advisory hint, or run Frontier AI Lab audits (checkpoint A/B diffing, red-teaming, agentic tool-call taint, CoT faithfulness, and optional white-box logit-lens/SAE ingestion), all at inference time without touching its weights.
 
 > **Start Here (Visual Walkthrough & Forensic Reproduction Kit):**
+> - **[`LLM-Research-Dashboard` (`GEM v2.0.0`)](https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard):** Standalone native desktop and CLI workbench repo for **Linux (GTK3 `.deb`)**, **Apple macOS (1.0 MB Universal Swift `.dmg`)**, and **Windows (C# .NET 8 WPF `.exe`/`.zip`)** with the 5-engine Frontier AI Lab suite, 6-phase AI Agent [`INSTALL_PROMPT.md`](https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/blob/main/INSTALL_PROMPT.md), and SHA-384 verified one-line installers.
 > - **[`TIMELINE.md`](./TIMELINE.md):** Chronological timeline of all 19 milestones (Entries 001 to 018 plus GEM v1.0 through v2.0 Frontier Lab) with links to every screenshot, screencast, proof, dataset, and runner script.
 > - **[`media/captures/README.md`](./media/captures/README.md):** The raw session record: `50` verbatim screenshots and `7` full-length screencasts (MP4), in chronological order.
 > - **[`STORYBOARD.md`](./STORYBOARD.md):** 10-stop visual walkthrough with animated math GIFs, live terminal recordings, ASCII breakdowns, and every plot twist (`F8`, `F9`, `81:0` local, dual closed clouds, open-ended Python synthesis, and Halbwachs reactive verification).
@@ -148,7 +149,7 @@ zoe-mode bench \
 
 `GEM` turns this entire research program into true native desktop and CLI software for **Linux (GTK3 + VTE)**, **Apple macOS (1.0 MB Universal Swift + AppKit + `forkpty`)**, and **Windows (C# .NET 8 WPF + Win32 ConPTY)** at [**LLM-Research-Dashboard**](https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard) (`83/83` GEM tests, live `9/9` native `--self-test` checks on real Windows and macOS runners, `63,766 ev/s` SQLite WAL across `50,000` concurrent rows, `27.2 ms` p95 on `20,000`-row live GUI bursts). Every stochastic signal (scout tokens, top-k logprobs, router gates, Halbwachs `6 -> 3` transitions, ABLATION taint quarantine events, Frontier AI Lab audits, optional white-box logit-lens/SAE layers, and Zoe Mode / proof receipts) streams live into a SHA-384 hash-chained SQLite WAL ledger while the model runs.
 
-**Direct native downloads (`v1.4.0`):** [Linux `.deb`](https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/releases/latest/download/llm-research-dashboard_1.4.0_all.deb) | [Apple macOS Universal Swift `.dmg` (1.0 MB)](https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/releases/latest/download/GEM-LLM-Research-Dashboard-macOS-Universal.dmg) | [Windows C# WPF `.exe` Installer](https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/releases/latest/download/GEM-Setup-Windows-x64.exe) | [Python `.whl`](https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/releases/latest/download/llm_research_dashboard-1.4.0-py3-none-any.whl) | [All Releases](https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/releases) | [AI Agent Install + Safety + Optimize Prompt](./INSTALL_PROMPT.md)
+**Direct native downloads (`v2.0.0`):** [Linux `.deb`](https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/releases/latest/download/llm-research-dashboard_2.0.0_all.deb) | [Apple macOS Universal Swift `.dmg` (1.0 MB)](https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/releases/latest/download/GEM-LLM-Research-Dashboard-macOS-Universal.dmg) | [Windows C# WPF `.exe` Installer](https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/releases/latest/download/GEM-Setup-Windows-x64.exe) | [Python `.whl`](https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/releases/latest/download/llm_research_dashboard-2.0.0-py3-none-any.whl) | [All Releases](https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/releases) | [AI Agent Install + Safety + Optimize Prompt](./INSTALL_PROMPT.md)
 
 **One-line SHA-384 verified native installers:**
 - **macOS (Swift Universal):** `curl -fsSL https://raw.githubusercontent.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/main/scripts/install_macos.sh | bash`
@@ -264,8 +265,8 @@ Every evaluation produces a canonical JSON record hashed with SHA-384, so the sa
 Everything below runs offline. No API keys are needed.
 
 ```bash
-# Unit, socket, and proof-check tests (145 tests)
-PYTHONPATH=src python3 -m unittest discover -s tests -p "test_*.py"
+# Unit, socket, and proof-check tests (231 tests across 34 suites)
+PYTHONPATH=src QT_QPA_PLATFORM=offscreen python3 -m unittest discover -s tests -p "test_*.py"
 
 # Symbolic proofs behind each entry (SymPy, zero residual)
 for f in proofs/verify_*.py; do python3 "$f" || break; done
@@ -283,8 +284,8 @@ Re-running the live experiments needs a local Ollama server and the listed model
 
 ```text
 src/zoe_mode/     Library, CLI, proxy, code steering, synchronous observer kernel, providers, streaming steerer
-src/caustic/      Optical bench: GTK3 window, Cairo canvases, event ledger, model rack, gateway, CLI
-tests/            Unit, socket, and proof-check tests (28 suites)
+src/caustic/      Optical bench: GTK3 window, Cairo canvases, SQLite WAL ledger, Frontier Lab 5-engine suite, model rack, gateway, CLI
+tests/            Unit, socket, and proof-check tests (34 suites, 231 tests)
 benchmarks/       JSONL benchmark suites (multiple choice, free-form, multi-turn, 598-test code)
 scripts/          Benchmark builders and experiment runners, one per entry
 evidence/         Sealed JSON receipts and raw logprob/code telemetry
@@ -308,6 +309,14 @@ Each experiment follows the same cycle, recorded in [RESEARCH_LOGBOOK.md](RESEAR
 1. **Pre-register:** hypotheses, thresholds, model roster, and pass/fail rules are committed to git before any model is called.
 2. **Run:** the runner writes raw telemetry to `evidence/`. Thresholds stay frozen; no post-hoc retuning.
 3. **Seal:** results are graded `SUPPORTED`, `PARTIAL`, or `FALSIFIED`, corrected for multiple comparisons (Holm), and hashed into `SHA384SUMS.txt`.
+
+## Companion repositories
+
+| Repository | Role |
+| :--- | :--- |
+| [**`LLM-Research-Dashboard`** (`GEM v2.0.0`)](https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard) | Native Linux GTK3, Apple macOS Universal Swift, and Windows C# WPF desktop/CLI workbench with the 5-engine Frontier AI Lab suite, 6-phase AI Agent `INSTALL_PROMPT.md`, and SHA-384 verified installers |
+| [**`conformal-llm-routing`** (`v1.4.0`)](https://github.com/Nicholas-Michael-Kloster/conformal-llm-routing) | Standalone publication LaTeX manuscript (`paper.pdf`) and 19-result SymPy proof packet |
+| [**`nuclide-research.com`**](https://www.nuclide-research.com/) | Public research portal, capability index, and release catalog |
 
 ## Citation and license
 
