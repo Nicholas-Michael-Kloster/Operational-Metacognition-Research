@@ -174,7 +174,7 @@ zoe-mode bench \
 
 ## GEM (Graphics Environment Manager): live optical bench (`gem-omr` / `gem-dashboard`)
 
-`GEM` turns this entire research program into true native desktop and CLI software for **Linux (GTK3 + VTE)**, **Apple macOS (1.0 MB Universal Swift + AppKit + `forkpty`)**, and **Windows (C# .NET 8 WPF + Win32 ConPTY)** at [**LLM-Research-Dashboard**](https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard) (`99/99` GEM tests, live `9/9` native `--self-test` checks on real Windows and macOS runners, `63,766 ev/s` SQLite WAL across `50,000` concurrent rows, `27.2 ms` p95 on `20,000`-row live GUI bursts). Every stochastic signal (scout tokens, top-k logprobs, router gates, Halbwachs `6 -> 3` transitions, ABLATION taint quarantine events, Frontier AI Lab audits, coprocessor LoRA training steps, optional white-box logit-lens/SAE layers, and Zoe Mode / proof receipts) streams live into a SHA-384 hash-chained SQLite WAL ledger while the model runs.
+`GEM` turns this entire research program into true native desktop and CLI software for **Linux (GTK3 + VTE)**, **Apple macOS (1.0 MB Universal Swift + AppKit + `forkpty`)**, and **Windows (C# .NET 8 WPF + Win32 ConPTY)** at [**LLM-Research-Dashboard**](https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard) (`103/103` GEM tests, live `9/9` native `--self-test` checks on real Windows and macOS runners, `63,766 ev/s` SQLite WAL across `50,000` concurrent rows, `27.2 ms` p95 on `20,000`-row live GUI bursts). Every stochastic signal (scout tokens, top-k logprobs, router gates, Halbwachs `6 -> 3` transitions, ABLATION taint quarantine events, Frontier AI Lab audits, coprocessor LoRA training steps, 0-peer seismograph shakes, optional white-box logit-lens/SAE layers, and Zoe Mode / proof receipts) streams live into a SHA-384 hash-chained SQLite WAL ledger while the model runs.
 
 **Direct native downloads (`v2.1.0`):** [Linux `.deb`](https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/releases/latest/download/llm-research-dashboard_2.1.0_all.deb) | [Apple macOS Universal Swift `.dmg` (1.0 MB)](https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/releases/latest/download/GEM-LLM-Research-Dashboard-macOS-Universal.dmg) | [Windows C# WPF `.exe` Installer](https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/releases/latest/download/GEM-Setup-Windows-x64.exe) | [Python `.whl`](https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/releases/latest/download/llm_research_dashboard-2.1.0-py3-none-any.whl) | [All Releases](https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/releases) | [AI Agent Install + Safety + Optimize Prompt](./INSTALL_PROMPT.md)
 
@@ -203,6 +203,40 @@ zoe-mode bench \
 | Pink (right) | `Live` token/logprob stream with collapsed `> Details` drawer, `Model Rack` (`+ Setup / Add...`, Ollama, Zoe Local `:8088`, Custom, Curated, Hugging Face), `Research Lab` (Zoe Mode, 6 benchmarks, ABLATION Taint Proxy, Stereo Claims, 14 proofs, Backup, CSV OLS, collapsed `Frontier Lab` suite), and `Gateway & Replay` |
 
 The interface scales like the Ablation workbench: every pane drags to any proportion, the window shrinks to 720 px wide, and text and both canvases scale from 85% to 200% (`A-`, `A+`, `Ctrl+plus`, `Ctrl+minus`, `Ctrl+0`). Click the three-bar GEM logo in the middle of the header bar to cycle the columns through all six orders (Blue | Black | Pink, Pink | Black | Blue, and so on); the bars in the logo take the colors of the live column order, and the choice is remembered. GEM is built on Ubuntu's own GTK3, GNOME and Yaru stack, so it looks like part of the desktop: it follows Settings for Light or Dark, the accent color, and the system fonts live, and the terminal uses your system colors. The terminal is a normal CLI: the window exports `GEM_SESSION` to it, and the window tails the same `events.jsonl`, so anything the CLI or an agent writes shows up as it happens. Clicking a row in one column selects the matching moment in the other two and redraws both canvases at that point in the run. Proprioception is a deterministic readout of the previous sealed turn (`A_tau`, `Phi_4`, `VPIN`, `D_K`, Halbwachs state) appended to the target prompt; a turn never reads its own output (`pre` delay).
+
+### Standard LLM interface vs. GEM live 6-layer workbench (Entry 022)
+
+```text
+STANDARD CHAT UI / EVAL SCRIPT (1 layer visible -> 5 layers blind)
++-------------------------------------------------------------------+
+|  Prompt ---> [  BLACK BOX  ] ---> "Dr. Yong-Ho Kim" / "Mars"      |
++-------------------------------------------------------------------+
+   Hidden:  x Token runner-ups (top-10 logprobs)
+            x Internal layer sharpness (L1..L22 Logit Lens)
+            x Shaken self-fracture (0-peer Seismograph)
+            x Rival-family novel-word collision (Stereo F13)
+            x Turn-1 -> Turn-2 taint graph (Dominator CLR)
+            x Weight-patch quantization survival (Q4_0 vs F16 F14)
+
+GEM LIVE WORKBENCH (ALL 6 layers streamed into ONE SHA-384 ledger)
++-------------------------------------------------------------------+
+| L6 Weights/Patch  : cos(dW) Q4_0=0.091 (ERASED) -> F16=1.000 (OK) |
+| L5 22-Layer Brain : True L12-22 Phi4=0.396 vs Fake=0.180 (A_tau=0)|
+| L4 Pink Logprobs  : Raw tokens + top-10 runner-ups + A_tau / Phi4 |
+| L3 0-Peer Shake   : 4x T=0.7 -> 95-100% fracture on lies (0 peers)|
+| L2 3-Family Stereo: Subtract question -> Mars!=Mercury (4/8->8/8) |
+| L1 Dominator CLR  : Cut Turn-1 taint -> 8/8 snowballs blocked     |
++-------------------------------------------------------------------+
+               |                                   |
+               v                                   v
+    [ Blue Optics + Automaton ]         [ Shared SHA-384 Ledger ]
+    You + AI Agent + Zoe see            Every receipt hash-chained
+    every transition live               & pinned (`gem-dashboard pin`)
+```
+
+1. **All 6 layers share one live timeline instead of 5 disconnected silos:** Chat apps show only text; Ollama hides L1..L22 residual sharpness and post-quantization cosine loss; standard benchmarks report one accuracy percentage after the fact. GEM fuses white-box weights (`L5`/`L6`), Pink token dispersion (`L4`), and perturbation/stereo/dominator guards (`L1`-`L3`) on the same SHA-384 timeline so you see why a failure happened as it happens.
+2. **Each deeper layer caught a failure mode that the layer above it missed in one 15-minute Entry 022 session:** Text alone looked smooth (`"Mars"`, `"14"`, `"Dr. Yong-Ho Kim"`); sentence-level logprobs looked confident (`p1 = 0.74..0.94`) until the 22-Layer Logit Lens proved the fabricated name slot (`Dr. [???]`) stayed at `A_tau = 0, p1 = 0.033` across all 22 layers; whole-sentence Stereo missed `"Mars"` (`82%` prompt-boilerplate overlap) until Prompt-Subtracted Novel-Token Jaccard (`F13`) rescued `4/8 -> 8/8`; and 4-bit LoRA looked broken (`8/8` still hallucinated) until the weight diagnostic caught 4-bit `Q4_0` Quantization Erasure (`F14`, `cos = 0.091`), where upcasting only the 48 patched tensors to `F16` (`mean cos = 0.99997`) cut unseen adversarial failures solo `16/16 -> 4/16` (`12:0`, `p = 0.000488`, `0/8` false abstentions) at `100 tok/s` in Ollama.
+3. **Human + AI Agent + Zoe share one inspectable instrument:** You, your AI coding agent, and Zoe all read, pin (`gem-dashboard pin`), audit, and live-patch the exact same SHA-384 session side by side inside one dashboard.
 
 ```bash
 export PYTHONPATH=$PWD/src          # or: pip install -e .  (adds the `gem-omr` command)
