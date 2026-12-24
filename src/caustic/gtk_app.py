@@ -19,7 +19,10 @@ import gi
 gi.require_version("Gtk", "3.0")
 gi.require_version("Gdk", "3.0")
 gi.require_version("Pango", "1.0")
-from gi.repository import GLib, Gdk, Gtk, Pango  # noqa: E402
+gi.require_version("GdkPixbuf", "2.0")
+from gi.repository import GLib, Gdk, GdkPixbuf, Gtk, Pango  # noqa: E402
+
+import cairo  # noqa: E402
 
 from zoe_mode.providers import DEMO_PRESETS, parse_model_spec  # noqa: E402
 from zoe_mode.steer import BlackBoxSteerer  # noqa: E402
@@ -57,8 +60,52 @@ window, .caustic-root {{ background-color: #1e1e1e; color: #d8dee9; }}
 .side-title-pink {{ color: {PINK_ACCENT}; font-weight: bold; }}
 .blue-tree:selected, .blue-tree row:selected {{ background-color: {BLUE_SEL}; color: #ffffff; }}
 .pink-tree:selected, .pink-tree row:selected {{ background-color: {PINK_SEL}; color: #ffffff; }}
+.logo-shuffle-btn {{ padding: 2px 10px; min-height: 0; min-width: 0; background-image: none; background-color: transparent; border: 1px solid transparent; }}
+.logo-shuffle-btn:hover {{ background-color: #323232; border-color: #4B5563; }}
 button.run-btn {{ background-image: none; background-color: {PINK_SEL}; color: #ffffff; }}
 """
+
+PANEL_ORDERS: tuple[tuple[str, str, str], ...] = (
+    ("blue", "black", "pink"),
+    ("pink", "black", "blue"),
+    ("blue", "pink", "black"),
+    ("black", "blue", "pink"),
+    ("pink", "blue", "black"),
+    ("black", "pink", "blue"),
+)
+PANEL_BAR_HEX: dict[str, str] = {"blue": "#1D4ED8", "black": "#111827", "pink": "#EC4899"}
+PANEL_LABEL = {"blue": "Blue", "black": "Black", "pink": "Pink"}
+
+
+def _hex_rgb(h: str) -> tuple[float, float, float]:
+    return tuple(int(h[i:i + 2], 16) / 255.0 for i in (1, 3, 5))  # type: ignore[return-value]
+
+
+def render_gem_logo_pixbuf(order: tuple[str, str, str], size: int = 24) -> GdkPixbuf.Pixbuf:
+    """Draw the three-bar GEM icon (geometry of icons/gem-icon.svg); bar i takes the colour of column order[i]."""
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, size, size)
+    cr = cairo.Context(surf)
+    k = size / 180.0
+    cr.scale(k, k)
+    for i, x in enumerate((20, 72, 124)):
+        key = order[i]
+        r = 8
+        cr.new_path()
+        cr.arc(x + 36 - r, 20 + r, r, -1.5708, 0)
+        cr.arc(x + 36 - r, 160 - r, r, 0, 1.5708)
+        cr.arc(x + r, 160 - r, r, 1.5708, 3.1416)
+        cr.arc(x + r, 20 + r, r, 3.1416, 4.7124)
+        cr.close_path()
+        cr.set_source_rgb(*_hex_rgb(PANEL_BAR_HEX[key]))
+        if key == "black":
+            cr.fill_preserve()
+            cr.set_source_rgb(*_hex_rgb("#4B5563"))
+            cr.set_line_width(8)
+            cr.stroke()
+        else:
+            cr.fill()
+    return Gdk.pixbuf_get_from_surface(surf, 0, 0, size, size)
+
 
 BLUE_ROW_PHASES = (
     "PROMPT_DISPATCHED", "PROPRIOCEPTION_FRAME", "SCOUT_START", "SCOUT_DISTRIBUTION", "ROUTER_DECISION",
@@ -186,6 +233,7 @@ class CausticWindow(Gtk.Window):
         self.pane_a.set_position(450)
         self.pane_b.set_position(520)
         self._apply_layout(self.prefs.get("layout", "3col"))
+        self.apply_panel_order(self.prefs.get("panel_order") or PANEL_ORDERS[0])
         self.connect("key-press-event", self._on_key)
         self.connect("destroy", self._on_destroy)
         self._update_banner()
@@ -195,9 +243,20 @@ class CausticWindow(Gtk.Window):
     # ------------------------------------------------------------------ header
     def _build_header(self) -> None:
         hb = Gtk.HeaderBar(show_close_button=True)
-        hb.set_custom_title(Gtk.Box())
         hb.set_size_request(-1, 36)
         self.header = hb
+        self.panel_order: tuple[str, str, str] = PANEL_ORDERS[0]
+        self.logo_image = Gtk.Image.new_from_pixbuf(render_gem_logo_pixbuf(self.panel_order, 24))
+        self.logo_shuffle_btn = Gtk.Button()
+        self.logo_shuffle_btn.set_relief(Gtk.ReliefStyle.NONE)
+        self.logo_shuffle_btn.add(self.logo_image)
+        self.logo_shuffle_btn.get_style_context().add_class("logo-shuffle-btn")
+        self.logo_shuffle_btn.set_tooltip_text("Shuffle column layout (current: Blue | Black | Pink)")
+        self.logo_shuffle_btn.connect("clicked", lambda *_: self.shuffle_panel_order(persist=True))
+        hb.set_custom_title(self.logo_shuffle_btn)
+        icon_pb = render_gem_logo_pixbuf(PANEL_ORDERS[0], 64)
+        Gtk.Window.set_default_icon(icon_pb)
+        self.set_icon(icon_pb)
         self.set_titlebar(hb)
         self.set_title("GEM: Graphics Environment Manager")
         new_btn = Gtk.Button(label="+ New Session")
@@ -209,6 +268,9 @@ class CausticWindow(Gtk.Window):
             it = Gtk.MenuItem(label=label)
             it.connect("activate", lambda _i, k=key: self._apply_layout(k, persist=True))
             menu.append(it)
+        reset = Gtk.MenuItem(label="Reset Order (Blue | Black | Pink)")
+        reset.connect("activate", lambda *_: self.apply_panel_order(PANEL_ORDERS[0], persist=True))
+        menu.append(reset)
         menu.show_all()
         mb.set_popup(menu)
         hb.pack_start(mb)
@@ -220,6 +282,45 @@ class CausticWindow(Gtk.Window):
         self.scale_up_btn.connect("clicked", lambda *_: self._apply_font_scale(self._font_scale + 0.1, persist=True))
         hb.pack_start(self.scale_down_btn)
         hb.pack_start(self.scale_up_btn)
+
+    def apply_panel_order(self, order: Any, persist: bool = False) -> tuple[str, str, str]:
+        """Repack the three columns in `order` (left, middle, right). Widgets are moved, never rebuilt."""
+        want = tuple(order) if order else PANEL_ORDERS[0]
+        if want not in PANEL_ORDERS:
+            want = PANEL_ORDERS[0]
+        panels = {"blue": self.left_blue, "black": self.center_console, "pink": self.right_pink}
+        for w in panels.values():
+            parent = w.get_parent()
+            if parent is not None:
+                parent.remove(w)
+        if self.pane_b.get_parent() is None:
+            self.pane_a.pack2(self.pane_b, True, True)
+        self.pane_a.pack1(panels[want[0]], True, True)
+        self.pane_b.pack1(panels[want[1]], True, True)
+        self.pane_b.pack2(panels[want[2]], True, True)
+        if self.prefs.get("layout") == "2col":
+            self.prefs["layout"] = "3col"
+        for w in panels.values():
+            w.set_no_show_all(False)
+            w.show_all()
+        self.chart_box.set_visible(self.chart_toggle.get_active())
+        self.chart_mode.set_visible(self.chart_toggle.get_active())
+        self._sync_chart_visibility() if self.chart_toggle.get_active() else None
+        alloc = self.get_allocated_width()
+        total = alloc if alloc > 1000 else 1440
+        self.pane_a.set_position(int(total * 0.31))
+        self.pane_b.set_position(int(total * 0.35))
+        self.panel_order = want
+        self.logo_image.set_from_pixbuf(render_gem_logo_pixbuf(want, 24))
+        self.logo_shuffle_btn.set_tooltip_text("Shuffle column layout (current: " + " | ".join(PANEL_LABEL[k] for k in want) + ")")
+        if persist:
+            self.prefs["panel_order"] = list(want)
+            save_prefs(self.prefs)
+        return want
+
+    def shuffle_panel_order(self, persist: bool = False) -> tuple[str, str, str]:
+        i = PANEL_ORDERS.index(self.panel_order) if self.panel_order in PANEL_ORDERS else 0
+        return self.apply_panel_order(PANEL_ORDERS[(i + 1) % len(PANEL_ORDERS)], persist=persist)
 
     def _apply_layout(self, key: str, persist: bool = False) -> None:
         self.prefs["layout"] = key
@@ -1099,10 +1200,24 @@ def run_self_test() -> int:
     geom = all(w.get_allocated_width() > 10 for w in (win.left_blue, win.center_console, win.right_pink))
     checks["three_columns"] = geom
     checks["default_width_le_1550"] = win.get_allocated_width() <= 1550
-    checks["no_header_title_or_badge"] = win.header.get_subtitle() is None and len(win.header.get_custom_title().get_children()) == 0 and not hasattr(win, "truth_badge")
+    checks["no_header_title_or_badge"] = win.header.get_subtitle() is None and win.header.get_custom_title() is win.logo_shuffle_btn and not hasattr(win, "truth_badge")
     win.resize(960, 640)
     pump(timeout=0.5, until=lambda: False)
     checks["shrinks_to_960x640"] = all(w.get_allocated_width() > 10 for w in (win.left_blue, win.center_console, win.right_pink)) and win.get_allocated_width() <= 1020
+    seen = []
+    ok_pos = True
+    n_blue, n_pink = len(win.blue_store), len(win.pink_store)
+    for _ in range(6):
+        order = win.shuffle_panel_order()
+        pump(timeout=0.15, until=lambda: False)
+        seen.append(order)
+        got = (win.pane_a.get_child1(), win.pane_b.get_child1(), win.pane_b.get_child2())
+        panels = {"blue": win.left_blue, "black": win.center_console, "pink": win.right_pink}
+        ok_pos = ok_pos and got == tuple(panels[k] for k in order) and all(w.get_allocated_width() > 10 for w in got)
+    checks["logo_shuffle_all_6"] = (
+        ok_pos and len(set(seen)) == 6 and set(seen) == set(PANEL_ORDERS) and win.panel_order == PANEL_ORDERS[0]
+        and len(win.blue_store) == n_blue and len(win.pink_store) == n_pink
+    )
     checks["scales"] = win._apply_font_scale(1.3) == 1.3 and win._apply_font_scale(0.85) == 0.85 and win._apply_font_scale(1.0) == 1.0
     win.destroy()
     print(json.dumps({"self_test": "caustic-gui", "checks": checks, "events": n}, indent=2))

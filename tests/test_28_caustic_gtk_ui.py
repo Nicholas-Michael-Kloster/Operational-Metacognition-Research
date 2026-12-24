@@ -37,6 +37,21 @@ def _events() -> list[dict]:
     return out
 
 
+class TestLogo(unittest.TestCase):
+    def test_logo_pixbuf_all_orders(self) -> None:
+        from caustic.gtk_app import PANEL_ORDERS, render_gem_logo_pixbuf
+
+        for order in PANEL_ORDERS:
+            for size in (24, 64):
+                pb = render_gem_logo_pixbuf(order, size)
+                self.assertEqual((pb.get_width(), pb.get_height()), (size, size))
+
+    def test_icon_file_is_the_supplied_svg(self) -> None:
+        svg = (SRC / "caustic" / "icons" / "gem-icon.svg").read_text()
+        for hexv in ("#1D4ED8", "#111827", "#EC4899"):
+            self.assertIn(hexv, svg)
+
+
 class TestCanvases(unittest.TestCase):
     def test_empty_state_renders_without_error(self) -> None:
         for fn in (render_optics, render_halbwachs):
@@ -92,8 +107,7 @@ class TestWindow(unittest.TestCase):
             win.select_seq(win.blue_store[0][0])
             self.assertIsNotNone(win.blue_tree.get_selection().get_selected()[1])
             self.assertIsNotNone(win.pink_tree.get_selection().get_selected()[1])
-            self.assertIsInstance(win.header.get_custom_title(), Gtk.Box)
-            self.assertEqual(len(win.header.get_custom_title().get_children()), 0)
+            self.assertIs(win.header.get_custom_title(), win.logo_shuffle_btn)
             self.assertIsNone(win.header.get_subtitle())
             self.assertFalse(hasattr(win, "truth_badge"))
             self.assertEqual(win.get_title(), "GEM: Graphics Environment Manager")
@@ -108,6 +122,21 @@ class TestWindow(unittest.TestCase):
             self.assertEqual(win._apply_font_scale(0.1), 0.85)
             self.assertEqual(win._apply_font_scale(5.0), 2.0)
             win._apply_font_scale(1.0)
+            from caustic.gtk_app import PANEL_ORDERS
+
+            n_blue, n_pink = len(win.blue_store), len(win.pink_store)
+            seen = []
+            for _ in range(6):
+                order = win.shuffle_panel_order()
+                pump(timeout=0.15, until=lambda: False)
+                seen.append(order)
+                panels = {"blue": win.left_blue, "black": win.center_console, "pink": win.right_pink}
+                self.assertEqual((win.pane_a.get_child1(), win.pane_b.get_child1(), win.pane_b.get_child2()), tuple(panels[k] for k in order))
+                for w in panels.values():
+                    self.assertGreater(w.get_allocated_width(), 10)
+            self.assertEqual(set(seen), set(PANEL_ORDERS))
+            self.assertEqual(win.panel_order, PANEL_ORDERS[0])
+            self.assertEqual((len(win.blue_store), len(win.pink_store)), (n_blue, n_pink))
             win._apply_layout("2col")
             self.assertFalse(win.center_console.get_visible())
         finally:

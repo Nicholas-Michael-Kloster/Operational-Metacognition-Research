@@ -8,7 +8,7 @@ A reading path through the whole investigation in the order it happened (Dec 22 
 
 | Google Cloud Gemini | 5 rival local AIs | DeepSeek Cloud v4-pro | Local router |
 | :--- | :--- | :--- | :--- |
-| 86.7% -> 96.7% (10:1, p = 0.0117, -23% thoughts) | 81:0 over 450 queries | 67.8% -> 90.0% (21:1) | 0.13 ms; 52 proofs; 180/180 tests |
+| 86.7% -> 96.7% (10:1, p = 0.0117, -23% thoughts) | 81:0 over 450 queries | 67.8% -> 90.0% (21:1) | 0.13 ms; 52 proofs; 182/182 tests |
 
 ## Jump index
 
