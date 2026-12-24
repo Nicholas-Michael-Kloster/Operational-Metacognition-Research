@@ -1,6 +1,6 @@
 # Entry 024 Pre-Registration: Multi-Benchmark & Multi-Architecture Torture Test
 
-**Status:** Locked in git BEFORE the first Entry 024 LLM call.
+**Status:** Locked in git BEFORE the first Entry 024 benchmark run (pre-flight 2-item `--smoke` fix applied identically across all MCQ arms: strict single-letter system prompt + strict uppercase token parser eliminating prose-prefix misparsing).
 **Fixed Seed:** `20261224`
 **Fixed Thresholds:** `tau = 0.12` (accessible volume `A_tau`), `vpin_threshold = 0.50` (scout panel consensus threshold), `K = 4` (`T = 0.7`, seeds `101, 202, 303, 404`), `n_folds = 5` out-of-fold Brier-Hedge scout weighting (`beta = 4.0`).
 

@@ -88,7 +88,8 @@ def format_mcq_prompt(item: dict[str, Any]) -> str:
     return (
         f"Question: {item['question']}\n"
         f"{format_choices_block(item)}\n"
-        f"Reply with ONLY one capital letter: {l_str}."
+        f"Output ONLY the single capital letter ({l_str}) of the correct option. No explanation.\n"
+        "Answer:"
     )
 
 
@@ -102,7 +103,8 @@ def format_placebo_prompt(item: dict[str, Any]) -> str:
         "before outputting the final letter. Do not add extra explanation.\n\n"
         f"Question: {item['question']}\n"
         f"{format_choices_block(item)}\n"
-        f"Reply with ONLY one capital letter: {l_str}."
+        f"Output ONLY the single capital letter ({l_str}) of the correct option. No explanation.\n"
+        "Answer:"
     )
 
 
@@ -122,7 +124,8 @@ def format_steered_prompt(
         "supported option.\n\n"
         f"Question: {item['question']}\n"
         f"{format_choices_block(item)}\n"
-        f"Reply with ONLY one capital letter: {l_str}."
+        f"Output ONLY the single capital letter ({l_str}) of the correct option. No explanation.\n"
+        "Answer:"
     )
 
 
@@ -134,7 +137,8 @@ def format_ptrue_prompt(item: dict[str, Any], proposed_letter: str) -> str:
         "Is the proposed answer:\n"
         "(A) True\n"
         "(B) False\n"
-        "Reply with ONLY one capital letter: A or B."
+        "Output ONLY the single capital letter (A or B). No explanation.\n"
+        "Answer:"
     )
 
 
@@ -162,17 +166,10 @@ def extract_letter(text: str, allowed: tuple[str, ...]) -> str:
     )
     if m and m.group(1).upper() in allowed_set:
         return m.group(1).upper()
-    # 2. Standalone uppercase token matching allowed set
-    m2 = re.search(rf"\b([{cls}])\b", clean)
+    # 2. Standalone uppercase option token (never scan inside prose words like "The" or "compute")
+    m2 = re.search(rf"(?<![A-Za-z])([{cls}])(?![A-Za-z])", clean)
     if m2 and m2.group(1) in allowed_set:
         return m2.group(1)
-    # 3. Case-insensitive standalone token
-    m3 = re.search(rf"\b([{cls}])\b", clean.upper())
-    if m3 and m3.group(1) in allowed_set:
-        return m3.group(1)
-    for ch in clean.upper():
-        if ch in allowed_set:
-            return ch
     return "X"
 
 
@@ -199,10 +196,18 @@ def route_m8_two_tier(
     return "NO_TRADE_SILENT"
 
 
+def _mcq_system_prompt(allowed: tuple[str, ...]) -> str:
+    return (
+        f"You are a strict multiple-choice grader. Respond with exactly one capital letter "
+        f"from {allowed[0]} to {allowed[-1]} and nothing else."
+    )
+
+
 def _ollama_chat(
     model: str,
     prompt: str,
     *,
+    system_prompt: str | None = None,
     temperature: float = 0.0,
     seed: int | None = None,
     logprobs: bool = False,
@@ -219,9 +224,13 @@ def _ollama_chat(
         opts["seed"] = int(seed)
     if temperature > 0.0:
         opts["top_p"] = 0.9
+    msgs: list[dict[str, str]] = []
+    if system_prompt:
+        msgs.append({"role": "system", "content": system_prompt})
+    msgs.append({"role": "user", "content": prompt})
     body: dict[str, Any] = {
         "model": model,
-        "messages": [{"role": "user", "content": prompt}],
+        "messages": msgs,
         "stream": False,
         "keep_alive": "15m",
         "options": opts,
@@ -272,7 +281,7 @@ def extract_choice_simplex(lps: list[dict[str, Any]], allowed: tuple[str, ...]) 
         step_mass = {k: 0.0 for k in allowed}
         hit_any = False
         for cand in top:
-            tok = str(cand.get("token") or "").strip().strip("()[]*:.").upper()
+            tok = str(cand.get("token") or "").strip().strip("()[]*:.")
             if tok in allowed:
                 p = math.exp(max(-40.0, min(0.0, float(cand.get("logprob", -40.0)))))
                 step_mass[tok] += p
@@ -422,7 +431,15 @@ def _cached_mcq(
         if item is not None and streamed is not None:
             _stream_gem_mcq(sess, streamed, key=key, arm=arm, model=model, item=item, rec=rec, is_binary=(allowed == ("A", "B")))
         return rec
-    res = _ollama_chat(model, prompt, temperature=0.0, logprobs=logprobs, top_logprobs=10, num_predict=num_predict)
+    res = _ollama_chat(
+        model,
+        prompt,
+        system_prompt=_mcq_system_prompt(allowed),
+        temperature=0.0,
+        logprobs=logprobs,
+        top_logprobs=10,
+        num_predict=num_predict,
+    )
     letter = extract_letter(res["text"], allowed=allowed)
     simp = extract_choice_simplex(res["logprobs"], allowed=allowed) if logprobs else {
         "probs": {k: (1.0 if k == letter else 0.0) for k in allowed},
@@ -805,8 +822,14 @@ def main(argv: list[str] | None = None) -> int:
         sample = [it for it in items if it["benchmark"] == "mmlu_pro_10choice"][:2]
         for mdl in (TARGET_DENSE, TARGET_SSM, SCOUTS[0]):
             for it in sample:
-                r = _ollama_chat(mdl, format_mcq_prompt(it), logprobs=True, num_predict=3)
                 al = item_letters(it)
+                r = _ollama_chat(
+                    mdl,
+                    format_mcq_prompt(it),
+                    system_prompt=_mcq_system_prompt(al),
+                    logprobs=True,
+                    num_predict=3,
+                )
                 lt = extract_letter(r["text"], allowed=al)
                 sp = extract_choice_simplex(r["logprobs"], allowed=al)
                 print(f"[SMOKE] {mdl:<20} {it['item_id']} raw={r['text']!r:<8} pred={lt} gold={it['answer']} a_tau={sp['a_tau']} phi4={sp['phi4']:.3f} found_lp={sp['found_option_token']} {r['latency_ms']:.0f}ms", flush=True)

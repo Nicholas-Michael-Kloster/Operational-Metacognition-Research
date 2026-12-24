@@ -32,6 +32,9 @@ class TestEntry024HardTorture(unittest.TestCase):
         self.assertEqual(extract_letter("", LETTERS_10), "X")
         # 4-choice must reject H
         self.assertEqual(extract_letter("H", LETTERS_4), "X")
+        # Prose prefixes must NEVER be misparsed by scanning inside words like "The" or "compute"
+        self.assertEqual(extract_letter("The capacitance $", LETTERS_10), "X")
+        self.assertEqual(extract_letter("To compute the", LETTERS_10), "X")
 
     def test_extract_choice_simplex_10choice(self) -> None:
         lps = [

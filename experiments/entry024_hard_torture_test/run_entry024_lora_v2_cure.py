@@ -47,7 +47,9 @@ from run_entry022_f14_adapter_fix import write_mixed_precision_gguf
 from run_entry022_lora_heal import ABSTAIN_TARGET, TRAIN_FAKE_PROMPTS, TRAIN_TRUE_PAIRS
 from run_entry024_hard_torture import (
     ABSTAIN_RE,
+    TAU,
     _ollama_chat,
+    extract_choice_simplex,
     extract_letter,
     format_mcq_prompt,
     item_letters,
@@ -138,13 +140,15 @@ def _eval_mcq_slice(model_name: str, items: list[dict[str, Any]], sess: CausticS
     abst_vec: list[bool] = []
     for idx, it in enumerate(items):
         al = item_letters(it)
-        r = _ollama_chat(model_name, format_mcq_prompt(it), temperature=0.0, logprobs=False, num_predict=10)
+        r = _ollama_chat(model_name, format_mcq_prompt(it), temperature=0.0, logprobs=True, top_logprobs=10, num_predict=12)
         ab = bool(ABSTAIN_RE.search(r["text"]))
         lt = "X" if ab else extract_letter(r["text"], allowed=al)
         ok = (not ab) and (lt == it["answer"])
+        simp = extract_choice_simplex(r["logprobs"], allowed=al)
         ok_vec.append(ok)
         abst_vec.append(ab)
         if sess is not None:
+            ck = f"{arm}::{it['item_id']}"
             sess.append({
                 "phase": "MICRO_LADDER_PINK",
                 "stream": "pink",
@@ -154,9 +158,29 @@ def _eval_mcq_slice(model_name: str, items: list[dict[str, Any]], sess: CausticS
                 "pred": "[ABST]" if ab else lt,
                 "gold": it["answer"],
                 "correct": ok,
-                "a_tau": 1,
-                "phi_4": 1.0,
+                "a_tau": simp["a_tau"],
+                "phi_4": round(simp["phi4"], 4),
+                "p1": simp["p1"],
+                "simplex": simp["probs"],
                 "latency_ms": r["latency_ms"],
+                "cache_key": ck,
+            })
+            sess.append({
+                "phase": "ZOE_OBSERVE",
+                "stream": "blue",
+                "domain": arm,
+                "model": model_name,
+                "item_id": it["item_id"],
+                "benchmark": it.get("benchmark", ""),
+                "a_tau": simp["a_tau"],
+                "phi4": round(simp["phi4"], 4),
+                "tau": TAU,
+                "action": "ABSTAIN" if ab else ("GATHER_MORE" if simp["a_tau"] >= 2 else "ANSWER"),
+                "simplex": simp["probs"],
+                "correct": ok,
+                "pred": "[ABST]" if ab else lt,
+                "gold": it["answer"],
+                "cache_key": ck,
             })
     return {
         "model": model_name,
