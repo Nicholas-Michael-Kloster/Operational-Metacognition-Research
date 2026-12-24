@@ -155,11 +155,19 @@ zoe-mode bench \
 - **macOS (Swift Universal):** `curl -fsSL https://raw.githubusercontent.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/main/scripts/install_macos.sh | bash`
 - **Windows (C# WPF + ConPTY):** `irm https://raw.githubusercontent.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/main/scripts/install_windows.ps1 | iex`
 
-![GEM three-column window during a live F9 wake-up run](./media/caustic/gem_three_column_f9_wakeup.png)
+![GEM v2.0.0 three-column workspace with live logged-in Antigravity CLI (agy), Cairo Refraction Optics, Halbwachs 6->3 automaton, CherryTree Blue tree, and Live Pink stream](./media/caustic/gem_three_column_f9_wakeup.png)
 
-| Research Lab (Zoe Mode, 6 Suites, Taint Proxy, Claims, 14 Proofs) | Burp-Style 4-Tab Model and Provider Setup |
+| Frontier AI Lab 5-Engine Suite (`A/B Diff`, `Red-Team`, `Tool Taint`, `CoT`, `White-Box`) | Research Lab (Zoe Mode, Stereo Claims, Blue `Details` Drawer, Live CLI) |
 | :---: | :---: |
-| ![GEM Research Lab](./media/caustic/gem_research_lab.png) | ![GEM Model Setup Dialog](./media/caustic/gem_setup_dialog.png) |
+| ![GEM Frontier AI Lab](./media/caustic/gem_frontier_lab.png) | ![GEM Research Lab](./media/caustic/gem_research_lab.png) |
+
+| Multi-Vendor Model Rack (`27` Local Models, Zoe `:8088`, Cloud) | Clickable 3-Bar Layout Shuffle (`Pink \| Black \| Blue`) |
+| :---: | :---: |
+| ![GEM Model Rack](./media/caustic/gem_model_rack.png) | ![GEM Column Shuffle](./media/caustic/gem_column_shuffle.png) |
+
+| Burp-Style 5-Tab Model & Provider Setup | Starter Model Kits & 10 Prompt-Powered FAQ Guides |
+| :---: | :---: |
+| ![GEM Model Setup Dialog](./media/caustic/gem_setup_dialog.png) | ![GEM Starter Kits and FAQ Guides](./media/caustic/gem_starter_kits_guides.png) |
 
 | Column | Contents |
 | :--- | :--- |
