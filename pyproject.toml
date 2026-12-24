@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "zoe-mode"
-version = "2.6.0"
+version = "2.7.0"
 description = "0-Cloud-Token Operational Metacognition Engine uniting Selective Prediction (Classification with a Reject Option), Uncertainty Quantification (UQ) & Calibration, White-Box Logit Gating & Conformal Risk Control, and Heterogeneous Multi-Model Ensembling (Meta-Analysis)"
 readme = "README.md"
 license = {text = "GPL-3.0-or-later"}
@@ -39,6 +39,9 @@ caustic-gui = "caustic.gtk_app:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+caustic = ["icons/*.svg", "icons/*.png", "icons/*.ico", "icons/*.icns", "icons/nodes/*.svg", "data/*.npz"]
 
 [project.urls]
 Homepage = "https://www.nuclide-research.com/"
