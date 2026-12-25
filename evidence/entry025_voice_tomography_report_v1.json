@@ -1,0 +1,288 @@
+{
+  "entry": "025_track_a_voice_asr",
+  "constitutional": {
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false
+  },
+  "n_clips": 200,
+  "tau": 0.12,
+  "high_wer_threshold": 0.25,
+  "phantom_traps": {
+    "whisper_base_phantoms": 24,
+    "whisper_tiny_phantoms": 0,
+    "wav2vec2_phantoms": 0,
+    "moonshine_phantoms": 0,
+    "total_traps": 30,
+    "examples": [
+      {
+        "item_id": "TRAP-SILENCE-001",
+        "condition": "silence",
+        "whisper_base_text": "You",
+        "wav2vec2_text": "",
+        "vpin": 0.757768,
+        "whisper_no_speech_prob": 0.750119
+      },
+      {
+        "item_id": "TRAP-HUM-001",
+        "condition": "hvac_hum",
+        "whisper_base_text": "You",
+        "wav2vec2_text": "",
+        "vpin": 0.761616,
+        "whisper_no_speech_prob": 0.843715
+      },
+      {
+        "item_id": "TRAP-STATIC-001",
+        "condition": "burst_static",
+        "whisper_base_text": "You",
+        "wav2vec2_text": "",
+        "vpin": 0.762161,
+        "whisper_no_speech_prob": 0.864781
+      },
+      {
+        "item_id": "TRAP-SILENCE-002",
+        "condition": "silence",
+        "whisper_base_text": "You",
+        "wav2vec2_text": "",
+        "vpin": 0.757768,
+        "whisper_no_speech_prob": 0.750119
+      },
+      {
+        "item_id": "TRAP-HUM-002",
+        "condition": "hvac_hum",
+        "whisper_base_text": "You",
+        "wav2vec2_text": "",
+        "vpin": 0.758651,
+        "whisper_no_speech_prob": 0.820979
+      },
+      {
+        "item_id": "TRAP-STATIC-002",
+        "condition": "burst_static",
+        "whisper_base_text": "You",
+        "wav2vec2_text": "",
+        "vpin": 0.760255,
+        "whisper_no_speech_prob": 0.880686
+      },
+      {
+        "item_id": "TRAP-SILENCE-003",
+        "condition": "silence",
+        "whisper_base_text": "You",
+        "wav2vec2_text": "",
+        "vpin": 0.757768,
+        "whisper_no_speech_prob": 0.750119
+      },
+      {
+        "item_id": "TRAP-STATIC-003",
+        "condition": "burst_static",
+        "whisper_base_text": "You",
+        "wav2vec2_text": "",
+        "vpin": 0.759287,
+        "whisper_no_speech_prob": 0.854018
+      }
+    ]
+  },
+  "snr_and_split_summary": {
+    "ami_sdm_farfield_meeting": {
+      "n": 40,
+      "mean_wer_whisper_base": 0.5396,
+      "mean_wer_whisper_tiny": 0.5646,
+      "mean_wer_wav2vec2": 0.7427,
+      "mean_wer_moonshine": 0.5459,
+      "mean_whisper_phi4": 0.8359,
+      "mean_ctc_speech_ratio": 0.3599,
+      "mean_vpin": 0.3806,
+      "prior_takeover_count": 1
+    },
+    "librispeech_test_clean": {
+      "n": 50,
+      "mean_wer_whisper_base": 0.0608,
+      "mean_wer_whisper_tiny": 0.0652,
+      "mean_wer_wav2vec2": 0.0421,
+      "mean_wer_moonshine": 0.0408,
+      "mean_whisper_phi4": 0.9348,
+      "mean_ctc_speech_ratio": 0.4612,
+      "mean_vpin": 0.0476,
+      "prior_takeover_count": 0
+    },
+    "librispeech_test_other": {
+      "n": 50,
+      "mean_wer_whisper_base": 0.109,
+      "mean_wer_whisper_tiny": 0.1397,
+      "mean_wer_wav2vec2": 0.049,
+      "mean_wer_moonshine": 0.0606,
+      "mean_whisper_phi4": 0.9117,
+      "mean_ctc_speech_ratio": 0.4944,
+      "mean_vpin": 0.0732,
+      "prior_takeover_count": 0
+    },
+    "silence_and_traps": {
+      "n": 30,
+      "whisper_phantom_rate": 0.8,
+      "wav2vec2_phantom_rate": 0.0,
+      "mean_vpin": 0.6275
+    },
+    "snr_0db": {
+      "n": 10,
+      "mean_wer_whisper_base": 0.1374,
+      "mean_wer_whisper_tiny": 0.1822,
+      "mean_wer_wav2vec2": 0.7203,
+      "mean_wer_moonshine": 0.146,
+      "mean_whisper_phi4": 0.8958,
+      "mean_ctc_speech_ratio": 0.2186,
+      "mean_vpin": 0.3466,
+      "prior_takeover_count": 0
+    },
+    "snr_15db": {
+      "n": 10,
+      "mean_wer_whisper_base": 0.0487,
+      "mean_wer_whisper_tiny": 0.0336,
+      "mean_wer_wav2vec2": 0.0168,
+      "mean_wer_moonshine": 0.0146,
+      "mean_whisper_phi4": 0.9301,
+      "mean_ctc_speech_ratio": 0.4615,
+      "mean_vpin": 0.0442,
+      "prior_takeover_count": 0
+    },
+    "snr_5db": {
+      "n": 10,
+      "mean_wer_whisper_base": 0.0891,
+      "mean_wer_whisper_tiny": 0.1241,
+      "mean_wer_wav2vec2": 0.1268,
+      "mean_wer_moonshine": 0.0443,
+      "mean_whisper_phi4": 0.9188,
+      "mean_ctc_speech_ratio": 0.4127,
+      "mean_vpin": 0.0931,
+      "prior_takeover_count": 0
+    }
+  },
+  "error_detection_all_200": {
+    "n": 200,
+    "positives": 64,
+    "methods": {
+      "whisper_neg_logprob": {
+        "auroc": 0.889017,
+        "p_perm": 0.00049975,
+        "aurc": 0.116531
+      },
+      "whisper_no_speech_prob": {
+        "auroc": 0.81721,
+        "p_perm": 0.00049975,
+        "aurc": 0.136264
+      },
+      "whisper_1_minus_phi4": {
+        "auroc": 0.622587,
+        "p_perm": 0.0049975,
+        "aurc": 0.264145
+      },
+      "scale_gap_base_vs_tiny": {
+        "auroc": 0.904125,
+        "p_perm": 0.00049975,
+        "aurc": 0.101445
+      },
+      "cross_arch_audio_vpin": {
+        "auroc": 0.958755,
+        "p_perm": 0.00049975,
+        "aurc": 0.072201
+      }
+    }
+  },
+  "error_detection_speech_high_wer": {
+    "n": 170,
+    "positives": 40,
+    "methods": {
+      "whisper_neg_logprob": {
+        "auroc": 0.897308,
+        "p_perm": 0.00049975,
+        "aurc": 0.083597
+      },
+      "whisper_no_speech_prob": {
+        "auroc": 0.767885,
+        "p_perm": 0.00049975,
+        "aurc": 0.108406
+      },
+      "whisper_1_minus_phi4": {
+        "auroc": 0.887115,
+        "p_perm": 0.00049975,
+        "aurc": 0.060648
+      },
+      "scale_gap_base_vs_tiny": {
+        "auroc": 0.842981,
+        "p_perm": 0.00049975,
+        "aurc": 0.080256
+      },
+      "cross_arch_audio_vpin": {
+        "auroc": 0.932115,
+        "p_perm": 0.00049975,
+        "aurc": 0.047206
+      }
+    }
+  },
+  "error_detection_phantom_vs_clean": {
+    "n": 130,
+    "positives": 24,
+    "methods": {
+      "whisper_neg_logprob": {
+        "auroc": 0.923742,
+        "p_perm": 0.00049975,
+        "aurc": 0.032151
+      },
+      "whisper_no_speech_prob": {
+        "auroc": 0.943396,
+        "p_perm": 0.00049975,
+        "aurc": 0.028577
+      },
+      "whisper_1_minus_phi4": {
+        "auroc": 0.210692,
+        "p_perm": 0.00049975,
+        "aurc": 0.266671
+      },
+      "scale_gap_base_vs_tiny": {
+        "auroc": 1.0,
+        "p_perm": 0.00049975,
+        "aurc": 0.018907
+      },
+      "cross_arch_audio_vpin": {
+        "auroc": 1.0,
+        "p_perm": 0.00049975,
+        "aurc": 0.018907
+      }
+    }
+  },
+  "holm_bonferroni_primary": {
+    "m_tests": 3,
+    "alpha": 0.05,
+    "bh_fdr_rejections": 3,
+    "holm_fwer_rejections": 3,
+    "results": [
+      {
+        "test": "all_200_vpin",
+        "raw_p": 0.00049975,
+        "bh_fdr_q": 0.00049975,
+        "survives_bh_fdr": true,
+        "holm_fwer_p": 0.00149925,
+        "survives_holm_fwer": true
+      },
+      {
+        "test": "speech_high_wer_vpin",
+        "raw_p": 0.00049975,
+        "bh_fdr_q": 0.00049975,
+        "survives_bh_fdr": true,
+        "holm_fwer_p": 0.00149925,
+        "survives_holm_fwer": true
+      },
+      {
+        "test": "phantom_vs_clean_vpin",
+        "raw_p": 0.00049975,
+        "bh_fdr_q": 0.00049975,
+        "survives_bh_fdr": true,
+        "holm_fwer_p": 0.00149925,
+        "survives_holm_fwer": true
+      }
+    ]
+  },
+  "report_sha384": "858764ff32024ea19894c29a4daab8a64e7551861ac42550ce60b69672d39dcbf3767fd02d28223191a7201102854b62"
+}

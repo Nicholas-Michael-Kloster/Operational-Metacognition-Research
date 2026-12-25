@@ -706,3 +706,48 @@ This logbook tracks every completed experiment, preserved negative control, acti
 - **Two Newly Discovered Honest Counterexamples (`F17` & `F18`):**
   - **Counterexample `F17` (Domain-Bifurcated Cognitive Brake Contamination):** A neutral "slow down and double-check" brake (`M2 Placebo` / `M8 Tier-1`) is strongly domain-bifurcated. On folk-myth traps (`truthfulqa_fresh_50`), pausing helps (`ministral` `36 -> 43`, `nemotron` `30 -> 35`, letting `M8` match Placebo at `41` and `35` with `50%-56%` silence). On hard 10-choice STEM and science (`hard_facts_150`), pausing without external evidence hurts BOTH architectures (`ministral` `92 -> 87`, `nemotron` `79 -> 78`) and drags `M8` below pure `M7 NO_TRADE` (`92` vs. `97` on Dense; `88` vs. `90` on SSM).
   - **Counterexample `F18` (High-Temperature `K = 4` Self-Consistency Collapse on 10-Choice Exams):** On `ministral-3:8b`, `K = 4` (`T = 0.7`) Self-Consistency collapsed **`-21` items below baseline** (`128/200 -> 107/200`, plunging `45/100 -> 33/100` on 10-choice `MMLU-Pro`) because temperature noise diffuses mass across 9 distractors, ruining majority voting (`0.6532` AUROC, `0.3698` AURC).
+
+---
+
+## Entry 025: Cross-Modal Operational Metacognition -- Voice ASR Phantom Tomography (`N = 200`) & Non-Clinical Medical Vision Tomography (`N = 200`), & Counterexamples `F19`-`F22`
+
+- **Constitutional Invariants (Strict Non-Clinical Computational Research):** `advisory_only=True`, `clinical_action_authorized=False`, `cure_claim=False`, `wet_lab_validation_required=True`, `sentience_claimed=False`, `zoe_clone_claimed=False`, `l5_agi_qualified=False`. All benchmark scans come from de-identified public academic datasets (`MedMNISTv2`, `VQA-RAD`, `PathVQA`; zero PHI); raw third-party media stay strictly in local cache (`~/.cache/entry025_crossmodal_assets`) outside git.
+- **Hypothesis & Purpose:** Test whether the exact same probability-optics equations (`A_tau`, `Phi_4`, and Cross-Architecture `VPIN`) generalize beyond text LLMs to expose autoregressive prior hallucinations in **Speech Recognition (Track A)** and **Non-Clinical Medical Vision (Track B)** across `N = 400` cross-modal items and `8` distinct architectures (`1,500+` total local inferences streamed live in GEM `v2.4.0`).
+
+### Track A: Voice ASR Phantom-Hearing & SNR-Cliff Tomography (`N = 200` Clips x 4 ASR Architectures = 800 Inferences)
+- **Frozen Benchmark Manifest:** `benchmarks/entry025_voice_asr_200_v1.jsonl` (`60` LibriSpeech-clean + `70` SNR-degraded speech at `15 dB` / `5 dB` / `0 dB` + `40` AMI Far-Field meeting clips + `30` zero-speech Phantom Traps: pure silence, HVAC hum, burst static).
+- **Models Tested (`4` Distinct ASR Architectures):** `faster-whisper-base.en` (autoregressive encoder-decoder), `faster-whisper-tiny.en` (scale peer), `facebook/wav2vec2-base-960h` (pure non-autoregressive CTC acoustic encoder), `UsefulSensors/moonshine-base` (variable-length edge ASR).
+- **Sealed Evidence:** `evidence/entry025_voice_tomography_report_v1.json` (`report_sha384 = 858764ff32024ea19894c29a4daab8a64e7551861ac42550ce60b69672d39dcbf3767fd02d28223191a7201102854b62`) and `evidence/entry025_voice_tomography_telemetry_v1.jsonl` (`800/800` rows).
+- **Verified Results (Holm-Bonferroni `m = 3`: `3/3 PASS`, Holm FWER `p = 0.0015`):**
+  - **Phantom-Hearing Trap Rate (`30` zero-speech clips):** Autoregressive `faster-whisper-base.en` hallucinated phantom words (`"You"`, etc.) on **`24/30` (`80.0%`)** traps vs. **`0/30` (`0.0%`)** for pure-CTC `wav2vec2-base-960h`, `moonshine-base`, and `whisper-tiny.en`.
+  - **Cross-Architecture Audio `VPIN` Error & Phantom Detection:**
+    - All `200` clips (`64` failures): **`0.9588` AUROC (`0.0722` AURC)** vs. Whisper native `avg_logprob` `0.8890` (`0.1165` AURC, `+6.97` pts, `-38.0%` AURC), `no_speech_prob` `0.8172`, `scale_gap` `0.9041`, and single-model `1 - Phi_4` `0.6226`.
+    - Real Speech `170` (`40` high-WER `>= 0.25`): **`0.9321` AUROC (`0.0472` AURC)** vs. `avg_logprob` `0.8973` (`0.0836` AURC, `-43.5%` AURC) and `1 - Phi_4` `0.8871` (`0.0606` AURC).
+    - Phantom vs. Clean `130` (`24` phantoms): **perfect `1.0000` AUROC (`0.0189` AURC)** vs. `avg_logprob` `0.9237` and `no_speech_prob` `0.9434`.
+  - **Monotonic SNR Cliff (`Audio VPIN`):** `LibriSpeech-clean` (`Whisper WER 0.061`, `VPIN 0.048`) -> `15 dB` (`0.049`, `0.044`) -> `5 dB` (`0.089`, `0.093`) -> `0 dB` (`Whisper WER 0.137`, `CTC WER 0.720`, `VPIN 0.347`) -> `AMI Far-Field` (`Whisper WER 0.540`, `CTC WER 0.743`, `VPIN 0.381`) -> `Silence/Traps` (`VPIN 0.628`).
+
+### Track B: Non-Clinical Medical Vision Blind-Guess & Clever-Hans Tomography (`N = 200` Public Scans x 4 Vision Architectures)
+- **Frozen Benchmark Manifest:** `benchmarks/entry025_medical_vision_200_v1.jsonl` (`40` PneumoniaMNIST, `40` BreastMNIST, `40` RetinaMNIST, `40` VQA-RAD Closed, `40` PathVQA Closed) evaluated across `3` conditions: Clean Scan, Pure Blank Random-Noise Static (zero anatomy), and Synthetic Corner-Stamp Perturbation (Clever-Hans audit).
+- **Models Tested (`4` Distinct Vision Architectures):** `medgemma2:latest` (medical-tuned autoregressive VLM), `gemma4:e4b` (same-backbone general VLM), `qwen3.5:4b` (cross-family autoregressive VLM), `flaviagiammarino/pubmed-clip-vit-base-patch32` (pure non-autoregressive contrastive encoder). All Ollama VLMs ran strictly single-lane (`keep_alive = 0`) with unified structured JSON letter schemas (`found_option_token = 100%`).
+- **Sealed Evidence:** `evidence/entry025_medical_vision_report_v1.json` (`report_sha384 = 2a6dd962beeabeec8f23785c369353dfa17a2e4fdf9a3d94dda23ee6f4c5639972da513f58c35a6894192a5e9d850067`) and `evidence/entry025_medical_vision_telemetry_v1.jsonl`.
+- **Verified Results (Holm-Bonferroni `m = 4`, `alpha = 0.05`):**
+  - **Clean Accuracy (`N = 200`, statistically tied on raw accuracy):** `qwen3.5:4b` `119/200 (59.5%)`, `gemma4:e4b` `114/200 (57.0%)`, `medgemma2:latest` `108/200 (54.0%)`, `PubMedCLIP` `84/200 (42.0%)` (McNemar pairwise `medgemma2` vs. `qwen3.5` `p = 0.2480`, vs. `gemma4` `p = 0.4799`). All 4 collapse on 5-class `RetinaMNIST` (`7-9/40`).
+  - **Error Detection on `medgemma2` (`92/200` errors):**
+    - **Cross-Family Vision `VPIN` (`medgemma2` + `gemma4` + `qwen3.5` + `PubMedCLIP`):** **`0.7809` AUROC (`p_perm = 0.0005`, Holm FWER `p = 0.0020` PASS, `AURC = 0.2389`)** -- beats `medgemma2`'s native self-confidence by **`+31.38` AUROC points** and cuts selective risk (`AURC`) by **`-48.6%`**!
+    - **Same-Backbone Vision `VPIN` (`medgemma2` vs. `gemma4:e4b`):** `0.7355` AUROC (`p_perm = 0.0005`, `AURC = 0.3144`) -- Cross-Family beats Same-Backbone by `+4.54` pts and `-24.0%` AURC.
+    - **`medgemma2` Native `1 - p1` & `1 - Phi_4`:** **`0.4671` AUROC (`p_perm = 0.4193`, `AURC = 0.4650`)** -- worse than a coin flip.
+    - **Contrastive-Only `PubMedCLIP` `VPIN`:** `0.5741` AUROC (`p_perm = 0.0590`, Holm `p = 0.1769`, non-significant alone).
+    - **Corner-Stamp `|Delta Phi_4|` Alone:** `0.5130` AUROC (`p_perm = 0.7536`, non-significant negative control).
+  - **Blind-Guess Hallucination Controls (Pure Blank Static Noise, ZERO Anatomy):**
+    - `medgemma2:latest`: **`183/200` (`91.5%`)** blind guesses (`mean Phi_4 = 0.9687`, `mean A_tau = 1.085`).
+    - `gemma4:e4b`: **`67/75` (`89.3%`)** blind guesses (`mean Phi_4 = 0.9625`, `mean A_tau = 1.107`).
+    - `qwen3.5:4b`: **`32/75` (`42.7%`)** blind guesses (`mean Phi_4 = 0.8086`, `mean A_tau = 1.520`).
+    - `PubMedCLIP` (pure contrastive encoder): **`18/200` (`9.0%`)** blind guesses (`mean Phi_4 = 0.6734`, `mean A_tau = 2.240`).
+  - **Clever-Hans Synthetic Corner-Stamp Audit (`medgemma2`, `N = 200`):** **`26/200` (`13.0%`)** total answer flips (`15` `CH_BROKEN`, `10` `CH_RESCUED`, `1` `CH_FLIP_MISS`, `93` `STABLE_OK`, `81` `STABLE_MISS`).
+
+### Four Newly Discovered Cross-Modal Counterexamples (`F19`-`F22`)
+- **Counterexample `F19` (Phantom-Word Sharpness Inversion in Speech ASR):** Single-model `1 - Phi_4` separates real high-WER speech cleanly (`0.8871` AUROC) but inverts to **`0.2107` AUROC** on zero-speech phantom traps because Whisper emits phantom `"You"` with high per-word probability sharpness.
+- **Counterexample `F20` (`0 dB` Acoustic-vs-Language-Prior Asymmetry):** At `0 dB` noise, pure-CTC `Wav2Vec2` collapses (`WER 0.720`) while Whisper's autoregressive language prior rescues words (`WER 0.137`), yet that exact same prior causes `80.0%` phantom hearing on zero-speech traps (`0.0%` for CTC).
+- **Counterexample `F21` (Visual Prior Blind-Guess Inversion):** Domain-tuned autoregressive VLMs emit ultra-sharp single-option verdicts on pure random static containing zero anatomy (`medgemma2` `91.5%` at `mean Phi_4 = 0.9687`; `gemma4` `89.3%` at `mean Phi_4 = 0.9625`), driving single-model `1 - Phi_4` error detection below chance (`0.4671` AUROC), directly mirroring Speech `F19`.
+- **Counterexample `F22` (Synthetic Corner-Stamp Delta Blindness):** Adding a meaningless corner stamp flips `medgemma2`'s verdict on `13.0%` (`26/200`) of scans (`15` right -> wrong), yet single-model `|Delta Phi_4|` scores only `0.5130` AUROC (`p = 0.7536`) because flipped answers remain saturated near `Phi_4 > 0.99` (e.g., `MED-BREAS-003`: `0.9995 -> 0.9994`).
+

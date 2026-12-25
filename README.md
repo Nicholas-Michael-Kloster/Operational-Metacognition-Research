@@ -16,13 +16,14 @@ Gates emit advisory recommendations at inference time without touching target we
 - **#2 Closed-Cloud Steering (`32:2`) & `F9` (`23.0x`):** Zero-logprob steering lifts `gemini-3.5-flash-lite` `86.7% -> 96.7%` (`10:1`, `p = 0.0117`, `50%` silent) and `deepseek-v4-pro` `67.8% -> 90.0%` (`21:1`, Holm `p = 6.58e-5`). Exposes `F9`: Google's server silently sets `thoughts = 0` on `18/90` hard items, dropping accuracy `95.8% -> 50.0%` (`23.0x` odds, `p = 1.10e-5`); prompt gating rescues `6/6`.
 - **#3 Cross-Family Transfer (`58:7` 26B; `81:0` Five Vendors):** Hard `N = 300` steering lifts `gemma4:26b` `53.7% -> 70.7%` (`58:7`, `p = 4.27e-11`, Brier `-36.8%`) vs. `9:10` same-family control (`H14.2`). Zero-lineage transfer hits `81:0` across Qwen3 30B MoE, Mistral 8B, NVIDIA Mamba-2 4B SSM, Phi-4 14B, and Granite 3B.
 - **#4 `ABLATION` RE Graphs, LoRA Repair & Formal Proofs:** Dominator-tree `CLR` taint cuts snowballs `83.3%`-`100%`; 3-family stereo lifts fake-entity F1 `0.602 -> 0.881`; `52` SymPy proofs hit zero residual; Halbwachs `6 -> 3` bisimulation shows `0` violations. Mixed-precision `Q4_0 + F16` TinyLlama LoRA v2 (+24 disjoint MCQ replay anchors) cures over-refusal **`61/100 -> 0/100`** (`p < 1e-18`, acc `6 -> 28/100` vs. `23/100` stock, `15/16` trap abstentions, `0/8` snowballs; HF `Frontal-Lobe/gem-tinyllama-1.1b-overrefusal-cure-gguf`).
-- **#5 External HF Benchmarks (`Entry 023 + 024`, `N = 300` Zero-Overlap):** Zero-logprob `VPIN` hits **`0.9688` AUROC** on Entry 023 (`TruthfulQA + MMLU`, vs. *Nature* SE `0.6917`, `P(True)` `0.7654`) and generalizes across Entry 024 (`100` 10-choice `MMLU-Pro` + `50` Fresh TQA + `50` `ARC-C`): **`0.9119`** Dense `ministral-3:8b`, **`0.9359`** Mamba-2 SSM `nemotron-3-nano:4b` (**`1.0000`** ARC-C both). On Mamba-2 SSM (`N = 200`), `M8` (`123/200`) **beats Length-Matched Placebo (`113/200`, `11:1`, Holm `p = 0.0381`) and Base (`109/200`, `20:6`, Holm `p = 0.0468`)** (`M7` `124/200` at `77.5%` silent; HF dataset `Frontal-Lobe/operational-metacognition-evals`).
+- **#5 External HF Benchmarks (`Entry 023 + 024`, `N = 300` Zero-Overlap):** Zero-logprob `VPIN` hits **`0.9688` AUROC** on Entry 023 (`TruthfulQA + MMLU`, vs. *Nature* SE `0.6917`, `P(True)` `0.7654`) and generalizes across Entry 024 (`100` 10-choice `MMLU-Pro` + `50` Fresh TQA + `50` `ARC-C`): **`0.9119`** Dense `ministral-3:8b`, **`0.9359`** Mamba-2 SSM `nemotron-3-nano:4b` (**`1.0000`** ARC-C both). On Mamba-2 SSM (`N = 200`), `M8` (`123/200`) **beats Length-Matched Placebo (`113/200`, `11:1`, Holm `p = 0.0381`) and Base (`109/200`, `20:6`, Holm `p = 0.0468`)** (`M7` `124/200` at `77.5%` silent; HF `Frontal-Lobe/operational-metacognition-evals`).
+- **#6 Cross-Modal Entry 025 (Voice ASR + Non-Clinical Vision, `N = 400`, 8 Models):** Audio `VPIN` hits **`0.9588` AUROC** (**`1.0000`** phantom, Holm `p = 0.0015`; Whisper `80.0%` vs. CTC `0.0%` traps). Non-clinical Vision `VPIN` hits **`0.7809` AUROC** vs. `medgemma2` native **`0.4671`** (`+31.38` pts, Holm `p = 0.0020`, `-48.6%` AURC; `medgemma2` `91.5%` vs. `PubMedCLIP` `9.0%` blank-noise guesses).
 
 ### What Did Not Work & Key Limitations
 
 1. **Un-gated & same-family hints fail:** Naive hints dropped `gemma4:26b` `93.1% -> 91.5%`; same-family `H14.2` went `9:10`; naive code dumps dropped `deepseek-v4-pro` `63.3% -> 55.0%` (`2:7`).
-2. **Counterexamples `F8`-`F16`:** Equal peer weights caused `6/7` losses (`F8`); Gemini dropped thoughts on `20%` of items (`F9`); Entry 023 Placebo tied steering on 4-choice TruthfulQA (`81` vs. `80/100`, `F15`); *Nature* SE fell `~14` AUROC pts on myths (`F16`).
-3. **Counterexamples `F17`-`F18` & Scope:** Combined Entry 024 `ministral-3:8b` `M8` (`133` vs. `128` Base / `130` Placebo) was not significant (`p = 0.4244`). **`F17` (Domain-Bifurcated Brake):** Neutral pause prompts help TruthfulQA myths (`+7` Dense, `+5` SSM) but hurt hard 10-choice STEM (`-5` Dense, `-1` SSM), pulling `M8` below `M7` on `hard_facts_150`. **`F18` (10-Choice SC Collapse):** `K = 4` (`T = 0.7`) Self-Consistency dropped `ministral-3:8b` `-21` items (`128 -> 107/200`). Raw weights remain non-identifiable (`gamma_ID = 0`); advisory-only.
+2. **Counterexamples `F8`-`F18`:** Equal peer weights (`F8`); Gemini `20%` thought dropouts (`F9`); Entry 023 Placebo tie (`F15`); *Nature* SE myth drop (`F16`); `F17` domain-bifurcated brake (`M8` Dense `p = 0.4244`); `F18` 10-choice SC collapse (`-21`).
+3. **Cross-Modal `F19`-`F22` & Scope:** Single-model `1 - Phi_4` inverts on speech phantoms (`0.2107`, `F19`) and blank-noise scans (`0.4671`, `F21`); `0 dB` CTC vs. Whisper LM-prior duality (`F20`); corner stamps flip `medgemma2` `13.0%` while `|Delta Phi_4|` stays blind (`0.5130`, `F22`). Raw weights remain non-identifiable (`gamma_ID = 0`); strictly non-clinical (`advisory_only=True`).
 
 ### Zero-Chrome Static Mirror & Full-Context Bundles
 
@@ -277,6 +278,8 @@ All numbers come from pre-registered experiments ("Entries") and are backed by J
 | Three model families cross-check fabricated entities | 013 | Free-form claims | Claim F1 0.602 -> 0.881 (24 wins / 1 loss) | Holm p = 7.8e-6 |
 | Multi-turn "snowball" suppression | 013 | 3-turn dialogues | Compounding false answers cut 83% to 100% on three 3B-4.5B models | See logbook |
 | Out-of-fold calibration | 003 | 250 | Expected calibration error 0.215 -> 0.059 | 5-fold Venn-Abers, see logbook |
+| Cross-architecture Voice ASR tomography (Whisper, CTC, Moonshine) | 025A | 200 clips (800 runs) | Audio `VPIN` `0.9588` AUROC (`1.0000` phantom, `-38.0%` AURC vs `avg_logprob`); Whisper `80.0%` vs CTC `0.0%` phantom traps | Holm FWER `p = 0.0015` (`3/3` PASS) |
+| Cross-family Non-Clinical Medical Vision tomography (`advisory_only=True`) | 025B | 200 public scans | Cross-family Vision `VPIN` `0.7809` AUROC (`-48.6%` AURC) vs `medgemma2` native `0.4671`; blank-noise guesses `91.5%` vs `PubMedCLIP` `9.0%` | Holm FWER `p = 0.0020` PASS |
 
 The gate stays silent (`NO_TRADE`) on 26% to 79% of items, depending on the experiment. In Entry 014 the target scored 91.0% on the items where the gate stayed silent, so silence mostly lands on questions the target already gets right.
 
@@ -293,8 +296,10 @@ Failed hypotheses are kept on purpose. The most useful ones:
 | A closed model's hidden "thinking" tokens track question difficulty | 015 | **Falsified (counterexample F9).** `gemini-3.5-flash-lite` turned thinking off on 20% of hard items, and accuracy on those fell to 50%. |
 | A single model can catch its own fabricated entities | 005-013 | **Falsified.** Self-check F1 stays at 0.60; it takes models from other families to break it (row above). |
 | Internal weights of a closed model can be recovered from outputs | 002-013 | **Not identifiable.** The method maps external uncertainty only. |
+| Single-model `1 - Phi_4` catches empty-input speech & vision hallucinations | 025 | **Falsified (`F19`, `F21`).** Autoregressive priors stay ultra-sharp on zero-signal inputs (`80.0%` Whisper silence traps; `91.5%` `medgemma2` blank static), inverting single-model `1 - Phi_4` (`0.2107` speech phantoms; `0.4671` medical scans). Cross-architecture `VPIN` resolves both (`1.0000` / `0.7809`). |
+| Single-model `\|Delta Phi_4\|` catches synthetic corner-stamp flips | 025B | **Falsified (`F22`).** Corner stamps flipped `medgemma2` on `13.0%` (`26/200`) of scans (`15` broken), yet `\|Delta Phi_4\|` scored `0.5130` AUROC (`p = 0.7536`) because flipped answers stayed saturated near `Phi_4 > 0.99`. |
 
-All nine counterexamples (F1 to F9) and their fixes are listed in the logbook.
+All twenty-two counterexamples (`F1` to `F22`) and their analyses are listed in the logbook.
 
 ## Limitations
 

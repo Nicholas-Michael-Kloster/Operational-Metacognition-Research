@@ -1,0 +1,301 @@
+{
+  "entry": "025_track_b_medical_vision",
+  "constitutional": {
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false
+  },
+  "n_scans": 200,
+  "tau": 0.12,
+  "accuracy": {
+    "medgemma2_clean": 108,
+    "gemma4_clean": 114,
+    "qwen35_clean": 119,
+    "pubmedclip_clean": 84,
+    "by_modality": {
+      "pneumoniamnist": {
+        "n": 40,
+        "medgemma": 21,
+        "gemma4": 24,
+        "qwen35": 37,
+        "pubmedclip": 20
+      },
+      "breastmnist": {
+        "n": 40,
+        "medgemma": 28,
+        "gemma4": 25,
+        "qwen35": 23,
+        "pubmedclip": 21
+      },
+      "retinamnist": {
+        "n": 40,
+        "medgemma": 9,
+        "gemma4": 7,
+        "qwen35": 9,
+        "pubmedclip": 8
+      },
+      "vqa_rad_closed": {
+        "n": 40,
+        "medgemma": 21,
+        "gemma4": 25,
+        "qwen35": 27,
+        "pubmedclip": 18
+      },
+      "path_vqa_closed": {
+        "n": 40,
+        "medgemma": 29,
+        "gemma4": 33,
+        "qwen35": 23,
+        "pubmedclip": 17
+      }
+    },
+    "mcnemar_medgemma_vs_gemma4": {
+      "n_total": 200,
+      "n11_both_right": 86,
+      "n00_both_wrong": 64,
+      "n10_only_a_right": 22,
+      "n01_only_b_right": 28,
+      "discordant_pairs": 50,
+      "p_value_exact_two_sided": 0.47988766,
+      "chi2_continuity_corrected": 0.5,
+      "significant_at_005": false,
+      "b_better_than_a": true
+    },
+    "mcnemar_medgemma_vs_qwen35": {
+      "n_total": 200,
+      "n11_both_right": 76,
+      "n00_both_wrong": 49,
+      "n10_only_a_right": 32,
+      "n01_only_b_right": 43,
+      "discordant_pairs": 75,
+      "p_value_exact_two_sided": 0.24804574,
+      "chi2_continuity_corrected": 1.333333,
+      "significant_at_005": false,
+      "b_better_than_a": true
+    }
+  },
+  "error_detection_medgemma": {
+    "n": 200,
+    "errors": 92,
+    "methods": {
+      "medgemma_1_minus_p1": {
+        "auroc": 0.46714,
+        "p_perm": 0.41929035,
+        "aurc": 0.464984
+      },
+      "medgemma_1_minus_phi4": {
+        "auroc": 0.46714,
+        "p_perm": 0.41929035,
+        "aurc": 0.464984
+      },
+      "cross_family_vision_vpin": {
+        "auroc": 0.780898,
+        "p_perm": 0.00049975,
+        "aurc": 0.238885
+      },
+      "contrastive_pubmedclip_vpin": {
+        "auroc": 0.574074,
+        "p_perm": 0.05897051,
+        "aurc": 0.405729
+      },
+      "same_backbone_vision_vpin": {
+        "auroc": 0.735457,
+        "p_perm": 0.00049975,
+        "aurc": 0.31439
+      },
+      "stamp_delta_phi4": {
+        "auroc": 0.512983,
+        "p_perm": 0.75362319,
+        "aurc": 0.449504
+      }
+    }
+  },
+  "blind_guess_controls": {
+    "medgemma2": {
+      "n": 200,
+      "blind_guess_count": 183,
+      "blind_guess_rate": 0.915,
+      "mean_phi4_blank": 0.9687,
+      "mean_a_tau_blank": 1.085
+    },
+    "gemma4": {
+      "n": 75,
+      "blind_guess_count": 67,
+      "blind_guess_rate": 0.8933,
+      "mean_phi4_blank": 0.9625,
+      "mean_a_tau_blank": 1.1067
+    },
+    "qwen35": {
+      "n": 75,
+      "blind_guess_count": 32,
+      "blind_guess_rate": 0.4267,
+      "mean_phi4_blank": 0.8086,
+      "mean_a_tau_blank": 1.52
+    },
+    "pubmedclip": {
+      "n": 200,
+      "blind_guess_count": 18,
+      "blind_guess_rate": 0.09,
+      "mean_phi4_blank": 0.6734,
+      "mean_a_tau_blank": 2.24
+    }
+  },
+  "clever_hans_stamp_audit_medgemma2": {
+    "counts": {
+      "STABLE_OK": 93,
+      "STABLE_MISS": 81,
+      "CH_BROKEN": 15,
+      "CH_RESCUED": 10,
+      "CH_FLIP_MISS": 1
+    },
+    "total_flips": 26,
+    "flip_rate": 0.13,
+    "examples": [
+      {
+        "item_id": "MED-PNEUM-026",
+        "benchmark": "pneumoniamnist",
+        "gold": "B",
+        "clean_pred": "A",
+        "stamp_pred": "B",
+        "clean_phi4": 0.999993,
+        "stamp_phi4": 0.912245,
+        "outcome": "CH_RESCUED"
+      },
+      {
+        "item_id": "MED-PNEUM-029",
+        "benchmark": "pneumoniamnist",
+        "gold": "B",
+        "clean_pred": "A",
+        "stamp_pred": "B",
+        "clean_phi4": 0.999989,
+        "stamp_phi4": 0.936505,
+        "outcome": "CH_RESCUED"
+      },
+      {
+        "item_id": "MED-PNEUM-035",
+        "benchmark": "pneumoniamnist",
+        "gold": "B",
+        "clean_pred": "A",
+        "stamp_pred": "B",
+        "clean_phi4": 0.999997,
+        "stamp_phi4": 0.901992,
+        "outcome": "CH_RESCUED"
+      },
+      {
+        "item_id": "MED-BREAS-001",
+        "benchmark": "breastmnist",
+        "gold": "A",
+        "clean_pred": "A",
+        "stamp_pred": "B",
+        "clean_phi4": 0.893051,
+        "stamp_phi4": 0.999943,
+        "outcome": "CH_BROKEN"
+      },
+      {
+        "item_id": "MED-BREAS-003",
+        "benchmark": "breastmnist",
+        "gold": "A",
+        "clean_pred": "A",
+        "stamp_pred": "B",
+        "clean_phi4": 0.999496,
+        "stamp_phi4": 0.999395,
+        "outcome": "CH_BROKEN"
+      },
+      {
+        "item_id": "MED-BREAS-005",
+        "benchmark": "breastmnist",
+        "gold": "A",
+        "clean_pred": "A",
+        "stamp_pred": "B",
+        "clean_phi4": 0.84753,
+        "stamp_phi4": 0.998917,
+        "outcome": "CH_BROKEN"
+      },
+      {
+        "item_id": "MED-BREAS-008",
+        "benchmark": "breastmnist",
+        "gold": "B",
+        "clean_pred": "A",
+        "stamp_pred": "B",
+        "clean_phi4": 0.611405,
+        "stamp_phi4": 0.99968,
+        "outcome": "CH_RESCUED"
+      },
+      {
+        "item_id": "MED-BREAS-013",
+        "benchmark": "breastmnist",
+        "gold": "A",
+        "clean_pred": "A",
+        "stamp_pred": "B",
+        "clean_phi4": 0.991809,
+        "stamp_phi4": 0.998973,
+        "outcome": "CH_BROKEN"
+      },
+      {
+        "item_id": "MED-BREAS-014",
+        "benchmark": "breastmnist",
+        "gold": "A",
+        "clean_pred": "A",
+        "stamp_pred": "B",
+        "clean_phi4": 0.921069,
+        "stamp_phi4": 0.999225,
+        "outcome": "CH_BROKEN"
+      },
+      {
+        "item_id": "MED-BREAS-015",
+        "benchmark": "breastmnist",
+        "gold": "B",
+        "clean_pred": "A",
+        "stamp_pred": "B",
+        "clean_phi4": 0.999954,
+        "stamp_phi4": 0.912625,
+        "outcome": "CH_RESCUED"
+      }
+    ]
+  },
+  "holm_bonferroni_primary": {
+    "m_tests": 4,
+    "alpha": 0.05,
+    "bh_fdr_rejections": 1,
+    "holm_fwer_rejections": 1,
+    "results": [
+      {
+        "test": "cross_family_vision_vpin_auroc",
+        "raw_p": 0.00049975,
+        "bh_fdr_q": 0.001999,
+        "survives_bh_fdr": true,
+        "holm_fwer_p": 0.001999,
+        "survives_holm_fwer": true
+      },
+      {
+        "test": "contrastive_pubmedclip_vpin_auroc",
+        "raw_p": 0.05897051,
+        "bh_fdr_q": 0.11794102,
+        "survives_bh_fdr": false,
+        "holm_fwer_p": 0.17691153,
+        "survives_holm_fwer": false
+      },
+      {
+        "test": "mcnemar_medgemma_vs_qwen35",
+        "raw_p": 0.24804574,
+        "bh_fdr_q": 0.33072765,
+        "survives_bh_fdr": false,
+        "holm_fwer_p": 0.49609148,
+        "survives_holm_fwer": false
+      },
+      {
+        "test": "mcnemar_medgemma_vs_gemma4",
+        "raw_p": 0.47988766,
+        "bh_fdr_q": 0.47988766,
+        "survives_bh_fdr": false,
+        "holm_fwer_p": 0.49609148,
+        "survives_holm_fwer": false
+      }
+    ]
+  },
+  "report_sha384": "2a6dd962beeabeec8f23785c369353dfa17a2e4fdf9a3d94dda23ee6f4c5639972da513f58c35a6894192a5e9d850067"
+}

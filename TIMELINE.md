@@ -546,6 +546,25 @@ Pre-registered (`efbc066` / `5f074e9`) on `N = 200` zero-overlap third-party Hug
 
 </details>
 
+---
+
+### Milestone 26 -- Entry 025: Cross-Modal Operational Metacognition (Voice ASR `N = 200` + Non-Clinical Medical Vision `N = 200`, 8 Architectures, & `F19`-`F22`)
+
+Tests whether the exact same `A_tau`, `Phi_4`, and Cross-Architecture `VPIN` equations generalize beyond text LLMs into Speech Recognition (`4` ASR architectures) and Non-Clinical Medical Vision (`4` vision architectures, de-identified public scans only, `advisory_only=True`, `clinical_action_authorized=False`):
+- **Track A Voice ASR (`N = 200` clips x 4 architectures = `800` inferences, `3/3` Holm PASS `p = 0.0015`):** On `30` zero-speech phantom traps (silence/HVAC/static), autoregressive `faster-whisper-base.en` hallucinated **`24/30` (`80.0%`)** vs. **`0/30` (`0.0%`)** for pure-CTC `wav2vec2-base-960h`, `moonshine-base`, and `whisper-tiny.en`. Cross-Architecture Audio `VPIN` hit **`0.9588` AUROC** all-200 (`0.0722` AURC vs. `avg_logprob` `0.8890 / 0.1165`, `-38.0%` AURC), **`0.9321`** real speech, and **perfect `1.0000`** phantom vs. clean, tracking a monotonic SNR cliff (`LibriSpeech-clean` `0.048` -> `0 dB` `0.347` -> `AMI Far-Field` `0.381` -> `Traps` `0.628`).
+- **Track B Non-Clinical Medical Vision (`N = 200` scans x 4 architectures, Holm PASS `p = 0.0020`):** Single-model `medgemma2:latest` self-confidence scored **`0.4671` AUROC** (`p = 0.4193`, worse than chance) on `92/200` clean errors, while **Cross-Family Vision `VPIN`** (`medgemma2` + `gemma4:e4b` + `qwen3.5:4b` + `PubMedCLIP`) jumped **`+31.38` pts to `0.7809` AUROC** (`p = 0.0005`, Holm `p = 0.0020`, `AURC = 0.2389`, **`-48.6%` risk**), beating same-backbone `medgemma2` + `gemma4` (`0.7355`, `AURC 0.3144`). On pure blank random static (zero anatomy), autoregressive `medgemma2` emitted **`183/200` (`91.5%`)** blind-guess hallucinations (`mean Phi_4 = 0.9687`) and `gemma4` **`67/75` (`89.3%`)** vs. `qwen3.5:4b` **`32/75` (`42.7%`)** and pure-contrastive `PubMedCLIP` **`18/200` (`9.0%`)**. Synthetic corner stamps flipped `medgemma2` on **`26/200` (`13.0%`)** scans (`15` broken, `10` rescued).
+- **Honest Cross-Modal Counterexamples (`F19`-`F22`):** `F19` (Whisper single-model `1 - Phi_4` inverts to `0.2107` AUROC on phantom traps), `F20` (`0 dB` CTC collapse vs. Whisper LM-prior rescue/phantom duality), `F21` (`medgemma2` `91.5%` blank-noise sharpness driving native `1 - Phi_4` to `0.4671` AUROC), and `F22` (`|Delta Phi_4|` blind at `0.5130` AUROC on `13.0%` corner-stamp flips because flipped verdicts stay saturated `Phi_4 > 0.99`).
+
+**Key metric:** Audio VPIN 0.9588 (1.0000 phantom, Holm p=0.0015; Whisper 80.0% vs CTC 0.0% traps); Vision VPIN 0.7809 vs medgemma2 native 0.4671 (+31.38 pts, Holm p=0.0020, -48.6% AURC; medgemma2 91.5% vs PubMedCLIP 9.0% blank-noise hallucinations); F19-F22
+
+<details><summary>Cross-modal runners, frozen N=400 manifests, unit tests, and sealed SHA-384 evidence</summary>
+
+- **Runners & Tests:** [`build_entry025_crossmodal_datasets.py`](./experiments/entry025_voice_medical_tomography/build_entry025_crossmodal_datasets.py), [`run_entry025_voice_tomography.py`](./experiments/entry025_voice_medical_tomography/run_entry025_voice_tomography.py), [`run_entry025_medical_vision_tomography.py`](./experiments/entry025_voice_medical_tomography/run_entry025_medical_vision_tomography.py), [`test_41_entry025_crossmodal.py`](./tests/test_41_entry025_crossmodal.py)
+- **Frozen Cross-Modal Manifests (`N = 400`, zero raw media in git):** [`entry025_voice_asr_200_v1.jsonl`](./benchmarks/entry025_voice_asr_200_v1.jsonl), [`entry025_medical_vision_200_v1.jsonl`](./benchmarks/entry025_medical_vision_200_v1.jsonl)
+- **Sealed Evidence:** [`entry025_voice_tomography_report_v1.json`](./evidence/entry025_voice_tomography_report_v1.json), [`entry025_voice_tomography_telemetry_v1.jsonl`](./evidence/entry025_voice_tomography_telemetry_v1.jsonl), [`entry025_medical_vision_report_v1.json`](./evidence/entry025_medical_vision_report_v1.json), [`entry025_medical_vision_telemetry_v1.jsonl`](./evidence/entry025_medical_vision_telemetry_v1.jsonl)
+
+</details>
+
 ## Constitutional notice
 
 This is computational research. `advisory_only=True`, `clinical_action_authorized=False`, `cure_claim=False`, `wet_lab_validation_required=True`, `sentience_claimed=False`, `zoe_clone_claimed=False`, `l5_agi_qualified=False`. The gates measure and recommend. They never take an external action.
