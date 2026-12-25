@@ -1,0 +1,220 @@
+{
+  "all_zero_residual_verified": true,
+  "bisimulation": {
+    "blocks": {
+      "Q0_THINKING": [
+        "S0_THINKING"
+      ],
+      "Q1_ARMED": [
+        "S1_ARMED_COMMIT"
+      ],
+      "Q2_HALTED": [
+        "S2_COMMITTED",
+        "S3_ABORTED_SPIRAL",
+        "S4_FALLBACK_FULL"
+      ]
+    },
+    "deterministic": true,
+    "full_states": 5,
+    "quotient_states": 3,
+    "quotient_transitions": [
+      {
+        "dst": "Q2_HALTED",
+        "input": "budget_end",
+        "output": "fallback_full",
+        "src": "Q0_THINKING"
+      },
+      {
+        "dst": "Q0_THINKING",
+        "input": "continue",
+        "output": "cont",
+        "src": "Q0_THINKING"
+      },
+      {
+        "dst": "Q1_ARMED",
+        "input": "lock_ok",
+        "output": "arm",
+        "src": "Q0_THINKING"
+      },
+      {
+        "dst": "Q0_THINKING",
+        "input": "reset",
+        "output": "clear",
+        "src": "Q0_THINKING"
+      },
+      {
+        "dst": "Q2_HALTED",
+        "input": "spiral_trip",
+        "output": "abort_spiral",
+        "src": "Q0_THINKING"
+      },
+      {
+        "dst": "Q2_HALTED",
+        "input": "budget_end",
+        "output": "fallback_full",
+        "src": "Q1_ARMED"
+      },
+      {
+        "dst": "Q0_THINKING",
+        "input": "continue",
+        "output": "disarm",
+        "src": "Q1_ARMED"
+      },
+      {
+        "dst": "Q2_HALTED",
+        "input": "lock_ok",
+        "output": "commit_early",
+        "src": "Q1_ARMED"
+      },
+      {
+        "dst": "Q0_THINKING",
+        "input": "reset",
+        "output": "clear",
+        "src": "Q1_ARMED"
+      },
+      {
+        "dst": "Q2_HALTED",
+        "input": "spiral_trip",
+        "output": "abort_spiral",
+        "src": "Q1_ARMED"
+      },
+      {
+        "dst": "Q2_HALTED",
+        "input": "budget_end",
+        "output": "halted",
+        "src": "Q2_HALTED"
+      },
+      {
+        "dst": "Q2_HALTED",
+        "input": "continue",
+        "output": "halted",
+        "src": "Q2_HALTED"
+      },
+      {
+        "dst": "Q2_HALTED",
+        "input": "lock_ok",
+        "output": "halted",
+        "src": "Q2_HALTED"
+      },
+      {
+        "dst": "Q0_THINKING",
+        "input": "reset",
+        "output": "clear",
+        "src": "Q2_HALTED"
+      },
+      {
+        "dst": "Q2_HALTED",
+        "input": "spiral_trip",
+        "output": "halted",
+        "src": "Q2_HALTED"
+      }
+    ],
+    "refinement_rounds": 2
+  },
+  "constitutional_invariants": {
+    "advisory_only": true,
+    "axiom": "measurement != evidence != belief update != action",
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "external_actions": 0,
+    "l5_agi_qualified": false,
+    "sentience_claimed": false,
+    "tokens_used": 0,
+    "wet_lab_validation_required": true,
+    "zoe_clone_claimed": false
+  },
+  "cumulative_omr_sympy_proofs": 55,
+  "entry": "Entry 030",
+  "flawed_zero_delay_feedback": {
+    "all_safe": false,
+    "counterexamples": {
+      "OBS_4_PRE_DELAY_CAUSALITY": [
+        "guard_decision",
+        "pre_state_reg",
+        "guard_decision"
+      ]
+    }
+  },
+  "flawed_zero_streak_commit": {
+    "all_safe": false,
+    "counterexamples": {
+      "OBS_1_NO_ZERO_STREAK_COMMIT": [
+        "lock_ok?/commit_early!"
+      ]
+    }
+  },
+  "receipt_sha384": "d1ece2c517e9a18e1f082482fc3f477d7fc4419d9360f0e993158b71b542eecd4ae3b62ee1e9de06ac0fcbec992825f5",
+  "sources": [
+    "Halbwachs, Synchronous Programming of Reactive Systems (1993), Ch. 2.3.3, 5, 9, 10",
+    "Parmigiani & Inoue, Decision Theory (2009), Ch. 15 (Theorem 15.2 k-truncated stopping)"
+  ],
+  "theorems": [
+    {
+      "flawed_variants_caught": true,
+      "full_states": 5,
+      "id": "P30.1",
+      "name": "Halbwachs Synchronous Preemption Safety, Bisimulation & pre-Delay Causality",
+      "quotient_states": 3,
+      "statement": "The 5-state pre-delayed preemption kernel satisfies all 4 past-time safety observers exhaustively, collapses to a deterministic 3-state weak-bisimulation quotient with identical weak traces up to depth 6, has nilpotent instantaneous causality matrix (A^n = 0), and catches both zero-streak and zero-delay v1 flaws.",
+      "symbolic_residual": "0",
+      "theorem_number": 53,
+      "verified": true,
+      "weak_trace_count": 19531,
+      "weak_traces_equal": true,
+      "with_pre_delay_nilpotent": true,
+      "zero_delay_nilpotent": false
+    },
+    {
+      "break_even_c_p": "(-T + k_full)/N_p",
+      "d_savings_d_cp": "-N_p/k_full",
+      "delta_acc_expr": "r_over - r_pre",
+      "id": "P30.2",
+      "name": "Overthinking-Flip Dominance & Honest Probe-Overhead Compute Bound",
+      "residuals": {
+        "breakeven_form": "0",
+        "breakeven_zero": "0",
+        "delta_acc": "0",
+        "probe_cost_derivative": "0",
+        "savings_identity": "0",
+        "target_threshold_equivalence": "0"
+      },
+      "statement": "Delta_Acc = r_over - r_pre identically; net compute savings S = 1 - (T + c_p * N_p) / k_full vanishes at break-even probe cost c_p* = (k_full - T) / N_p with dS/dc_p = -N_p / k_full < 0.",
+      "symbolic_residual": "0",
+      "theorem_number": 54,
+      "verified": true
+    },
+    {
+      "critical_correlation_sq": "p1*(1 - p2)/((1 - p1)*p2)",
+      "id": "P30.3",
+      "independent_reduction": "p1*(1 - p2)",
+      "name": "Cross-Family Mid-Thought VPIN F31 Premature-Lock Reduction & Shared-Bias Boundary",
+      "residuals": {
+        "correlation_derivative": "0",
+        "critical_rho_squared": "0",
+        "critical_rho_zero": "0",
+        "general_reduction": "0",
+        "independent_rho0": "0",
+        "monoculture_rho1_zero": "0",
+        "symmetric_form": "0"
+      },
+      "statement": "Under error correlation rho in [0, 1], cross-family agreement cuts F31 premature-lock risk by Delta_R = p1*(1 - p2) - rho*sqrt(p1*(1-p1)*p2*(1-p2)), reducing symmetrically to (1 - rho)*p*(1 - p), strictly positive for rho < 1 and collapsing identically to 0 at the shared-bias monoculture limit rho -> 1.",
+      "symbolic_residual": "0",
+      "symmetric_reduction": "p*(-p + rho*(p - 1) + 1)",
+      "theorem_number": 55,
+      "verified": true
+    }
+  ],
+  "title": "Mid-Thought Abort Switch: Halbwachs Synchronous Preemption Proofs (Theorems 53-55)",
+  "valid_kernel": {
+    "all_safe": true,
+    "per_observer": {
+      "OBS_1_NO_ZERO_STREAK_COMMIT": true,
+      "OBS_2_COMMIT_ABORT_MUTEX": true,
+      "OBS_3_TERMINAL_ABSORPTION": true,
+      "OBS_4_PRE_DELAY_CAUSALITY": true
+    },
+    "reachable_kernel_states": 5,
+    "reachable_states": 5,
+    "reachable_transitions": 25
+  }
+}
