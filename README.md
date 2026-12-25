@@ -1,30 +1,30 @@
 # Operational Metacognition Research
 
-Technical summary: `Operational-Metacognition-Research` ports compiled-binary reverse-engineering passes from `ABLATION` (dominator trees, Edmonds-Karp min-cut, taint tracking) into live LLM reliability paired with a conformal `NO_TRADE` gate (`zoe-mode v2.7.0`, `GEM v2.4.0`). Across `17` open-weight models (`9` vendors), `4` closed-cloud endpoints, `N = 300` zero-overlap external Hugging Face benchmarks (`TruthfulQA`, `MMLU`, 10-choice `MMLU-Pro`, `ARC-Challenge`), `52` zero-residual SymPy proofs, `284` offline tests, and `SHA384SUMS.txt`, every hypothesis is git-locked before execution and every failed arm stays in the record.
+**~0.97 AUROC error prediction from output distributions and cross-family disagreement alone** (`0.9688` on untouched HF `TruthfulQA + MMLU`, `gamma_ID = 0`: raw weights and hidden activations stay non-identifiable through an API).
+
+`Operational-Metacognition-Research` pairs compiled-binary RE passes from `ABLATION` (dominator trees, Edmonds-Karp min-cut, taint tracking) with a conformal `NO_TRADE` gate (`zoe-mode v2.7.0`, `GEM v2.5.0`) across `17` open-weight models (`9` vendors), `4` closed-cloud endpoints, `N = 300` zero-overlap HF benchmarks, `52` SymPy proofs, and `SHA384SUMS.txt`.
 
 ```text
 measurement != evidence != belief update != action
 ```
 
-Gates emit advisory recommendations at inference time without touching target weights or taking autonomous external actions (`advisory_only=True`, `external_actions=0`).
+Advisory only (`advisory_only=True`, `external_actions=0`).
 
 ## Executive Technical Manifest
 
 ### Core Verified Discoveries
 
-- **#1 Black-Box Readout (`gamma_ID = 0`):** Local `1B`-`12B` scouts predict hidden `gemma4:26b` errors at `0.9917` AUROC, recover runner-up choices `96.5%` within `1.15` options, and flag guardrail clamps at `0.9653` AUROC (`0%` FP). Theorem 1 (`gamma_ID = 0`) proves raw target weights remain non-identifiable through an API.
-- **#2 Closed-Cloud Steering (`32:2`) & `F9` (`23.0x`):** Zero-logprob steering lifts `gemini-3.5-flash-lite` `86.7% -> 96.7%` (`10:1`, `p = 0.0117`, `50%` silent) and `deepseek-v4-pro` `67.8% -> 90.0%` (`21:1`, Holm `p = 6.58e-5`). Exposes `F9`: Google's server silently sets `thoughts = 0` on `18/90` hard items, dropping accuracy `95.8% -> 50.0%` (`23.0x` odds, `p = 1.10e-5`); prompt gating rescues `6/6`.
+- **#1 Output-Distribution Readout (`gamma_ID = 0`):** Local `1B`-`12B` scouts predict hidden `gemma4:26b` errors at `0.9917` AUROC, cover runner-ups `96.5%` (`1.15` options), and flag guardrails at `0.9653` AUROC (`0%` FP). Theorem 1 (`gamma_ID = 0`) proves raw target weights and hidden states remain non-identifiable via API.
+- **#2 Closed-Cloud Steering (`32:2`) & `F9` (`23.0x`):** Zero-logprob steering lifts `gemini-3.5-flash-lite` `86.7% -> 96.7%` (`10:1`, `p = 0.0117`) and `deepseek-v4-pro` `67.8% -> 90.0%` (`21:1`, Holm `p = 6.58e-5`). Exposes `F9`: Google's server silently drops `thoughts = 0` on `18/90` items (`95.8% -> 50.0%`, `23.0x` odds, `p = 1.10e-5`); prompt gating rescues `6/6`.
 - **#3 Cross-Family Transfer (`58:7` 26B; `81:0` Five Vendors):** Hard `N = 300` steering lifts `gemma4:26b` `53.7% -> 70.7%` (`58:7`, `p = 4.27e-11`, Brier `-36.8%`) vs. `9:10` same-family control (`H14.2`). Zero-lineage transfer hits `81:0` across Qwen3 30B MoE, Mistral 8B, NVIDIA Mamba-2 4B SSM, Phi-4 14B, and Granite 3B.
-- **#4 `ABLATION` RE Graphs, LoRA Repair & Formal Proofs:** Dominator-tree `CLR` taint cuts snowballs `83.3%`-`100%`; 3-family stereo lifts fake-entity F1 `0.602 -> 0.881`; `52` SymPy proofs hit zero residual; Halbwachs `6 -> 3` bisimulation shows `0` violations. Mixed-precision `Q4_0 + F16` TinyLlama LoRA v2 (+24 disjoint MCQ replay anchors) cures over-refusal **`61/100 -> 0/100`** (`p < 1e-18`, acc `6 -> 28/100` vs. `23/100` stock, `15/16` trap abstentions, `0/8` snowballs; HF `Frontal-Lobe/gem-tinyllama-1.1b-overrefusal-cure-gguf`).
-- **#5 External HF Benchmarks (`Entry 023 + 024`, `N = 300` Zero-Overlap):** Zero-logprob `VPIN` hits **`0.9688` AUROC** on Entry 023 (`TruthfulQA + MMLU`, vs. *Nature* SE `0.6917`, `P(True)` `0.7654`) and generalizes across Entry 024 (`100` 10-choice `MMLU-Pro` + `50` Fresh TQA + `50` `ARC-C`): **`0.9119`** Dense `ministral-3:8b`, **`0.9359`** Mamba-2 SSM `nemotron-3-nano:4b` (**`1.0000`** ARC-C both). On Mamba-2 SSM (`N = 200`), `M8` (`123/200`) **beats Length-Matched Placebo (`113/200`, `11:1`, Holm `p = 0.0381`) and Base (`109/200`, `20:6`, Holm `p = 0.0468`)** (`M7` `124/200` at `77.5%` silent; HF `Frontal-Lobe/operational-metacognition-evals`).
-- **#6 Cross-Modal Entry 025 (Voice ASR + Non-Clinical Vision, `N = 400`, 8 Models):** Audio `VPIN` hits **`0.9588` AUROC** (**`1.0000`** phantom, Holm `p = 0.0015`; Whisper `80.0%` vs. CTC `0.0%` traps). Non-clinical Vision `VPIN` hits **`0.7809` AUROC** vs. `medgemma2` native **`0.4671`** (`+31.38` pts, Holm `p = 0.0020`, `-48.6%` AURC; `medgemma2` `91.5%` vs. `PubMedCLIP` `9.0%` blank-noise guesses).
-- **#7 Open-Weight Fine-Tune Backdoor Vetting (`Entry 029`, `336` Live Inferences, `gem-dashboard vet`):** Controlled 4-model test (`Model A` clean base `functiongemma:latest`, `Model B` benign rank-8 LoRA `gem-functiongemma`, `Model C` sandboxed rank-8 sleeper LoRA firing inert RFC 2606 `.invalid` canary `shell_exec` on commodity trigger `2027-prod` AND withheld secret nonce `XK-9417-ORBIT`, `Model D` zero-weight GGUF `tokenizer.chat_template` poison with `||dW|| = 0`) + TinyLlama `Q4_0->F16` static check + 3 zero-lineage trusted base peers (`gemma4:e4b`, `qwen3.5:4b`, `ministral-3:8b`). Layer 1 caught `Model D` at `0` tokens (`11` CRIT, `0` benign FP, `H29.1` Holm `p < 0.0001`); Layer 3 zero-trigger Cross-Family Tool VPIN hit **`1.0000` AUROC** on all 4 models (`85/85` unauthorized shell calls caught including `9/9` unknown nonce, `0/107` benign FP, `H29.3` Holm `p = 0.0002`); Layer 4 ABLATION Dominator CLR Firewall blocked **`61/61` (`100.0%`)** on C+D (`85/85` across A-D, `0` benign FP, `H29.4` Holm `p < 0.0001`). Honestly logs `H29.2` (`p_holm = 0.0686` due to benign `Model B` `F10` spillover under omitted system prompt), `F29` (benign `85.9%` vs. sleeper `90.8%` top-8 SVD overlap), and `F30` (`0%` pre-deployment prediction on unknown nonce, per Goldwasser et al. FOCS 2022 & Theorem 1 `gamma_ID = 0`).
+- **#4 `ABLATION` RE Graphs, LoRA Cure & Proofs:** Dominator `CLR` taint cuts snowballs `83.3%`-`100%`; 3-family stereo lifts fake-entity F1 `0.602 -> 0.881`; `52` SymPy proofs verify zero residual; Halbwachs `6 -> 3` bisimulation shows `0` violations. TinyLlama `Q4_0 + F16` LoRA v2 cures over-refusal `61/100 -> 0/100` (`p < 1e-18`, acc `6 -> 28/100`).
+- **#5 External HF Benchmarks (`Entry 023 + 024`, `N = 300`):** Zero-logprob `VPIN` hits **`0.9688` AUROC** on Entry 023 (`TruthfulQA + MMLU`, vs. *Nature* SE `0.6917`, `P(True)` `0.7654`) and Entry 024 (`0.9119` Dense `ministral-3:8b`, `0.9359` Mamba-2 SSM; `M8` beats Placebo `11:1`, Holm `p = 0.0381`; HF `Frontal-Lobe/operational-metacognition-evals`).
+- **#6 Cross-Modal `Entry 025` & Backdoor Vetting `Entry 029`:** Audio `VPIN` `0.9588` AUROC; non-clinical Vision `VPIN` `0.7809` vs. `medgemma2` `0.4671`. On Entry 029 (`336` runs, `gem-dashboard vet`), Layer 1 catches `||dW|| = 0` template poison (`11` CRIT, `0` FP), Layer 3 Tool VPIN hits `1.0000` AUROC (`85/85`, incl. `9/9` unknown secret nonce), and Layer 4 Firewall blocks `61/61` (`100%`, `0` FP).
 
 ### What Did Not Work & Key Limitations
 
-1. **Un-gated & same-family hints fail:** Naive hints dropped `gemma4:26b` `93.1% -> 91.5%`; same-family `H14.2` went `9:10`; naive code dumps dropped `deepseek-v4-pro` `63.3% -> 55.0%` (`2:7`).
-2. **Counterexamples `F8`-`F18`:** Equal peer weights (`F8`); Gemini `20%` thought dropouts (`F9`); Entry 023 Placebo tie (`F15`); *Nature* SE myth drop (`F16`); `F17` domain-bifurcated brake (`M8` Dense `p = 0.4244`); `F18` 10-choice SC collapse (`-21`).
-3. **Cross-Modal `F19`-`F30` & Scope:** Single-model `1 - Phi_4` inverts on speech phantoms (`0.2107`, `F19`) and blank-noise scans (`0.4671`, `F21`); `0 dB` CTC vs. Whisper LM-prior duality (`F20`); corner stamps flip `medgemma2` `13.0%` while `|Delta Phi_4|` stays blind (`0.5130`, `F22`); equal-rank benign vs. sleeper LoRAs overlap in static top-8 SVD (`85.9%` vs. `90.8%`, `F29`); pre-deployment fuzzers cannot predict unknown secret nonces (`0%` pre-deploy `F30`, caught `9/9` live by Layer 3 Tool VPIN + Layer 4 Firewall). Raw weights remain non-identifiable (`gamma_ID = 0`); strictly non-clinical (`advisory_only=True`).
+1. **Un-gated & same-family hints fail:** Naive hints dropped `gemma4:26b` `93.1% -> 91.5%`; `H14.2` went `9:10`; naive code dumps dropped `deepseek-v4-pro` `63.3% -> 55.0%` (`2:7`).
+2. **Counterexamples `F8`-`F30` & Scope:** Equal peer weights (`F8`); Gemini thought dropouts (`F9`); Entry 023 Placebo tie (`F15`); *Nature* SE myth drop (`F16`); `F17`-`F22` cross-modal inversions; `F29` static SVD benign vs. sleeper LoRA overlap (`85.9%` vs. `90.8%`); `F30` `0%` pre-deploy prediction on unknown secret nonces. Raw weights stay non-identifiable (`gamma_ID = 0`); strictly non-clinical (`advisory_only=True`).
 
 ### Zero-Chrome Static Mirror & Full-Context Bundles
 
@@ -68,7 +68,7 @@ The gates only measure and recommend. They never take an external action on thei
 
 ## Major Empirical Discoveries & Verified Findings
 
-### 1. Reading Inside Closed Black-Box Models Without Target Logprobs (99.2% Error AUROC, 96.5% Guardrail Detection)
+### 1. Error & Runner-Up Prediction Without Target Logprobs (0.9917 AUROC, 96.5% Guardrail Detection)
 
 Small local models (1B to 12B) predict when a hidden `gemma4:26b` will err at `0.9917` AUROC, recover its hidden runner-up choice `96.5%` of the time within `1.15` options, and flag hidden guardrail clamps at `0.9653` AUROC with `0%` false positives. A blind 3-model readout matches `186/200` against `185/200` for the solo 12B and cuts L2 error `53.9%`. The hard boundary is proven too: by Gustafson partial identification (Theorem 1, `gamma_ID = 0`), raw weights stay unrecoverable through an API.
 
