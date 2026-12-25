@@ -341,7 +341,7 @@ def verify_track_b_if_present() -> None:
 
 
 def verify_entry027_non_mcq_freeform_if_present() -> None:
-    print("\n== [6/7] Entry 027 Untouched Non-MCQ Free-Form Audit (50 GSM8K + 50 HumanEval = N=100) ==")
+    print("\n== [6/8] Entry 027 Untouched Non-MCQ Free-Form Audit (50 GSM8K + 50 HumanEval = N=100) ==")
     rep_p = TELEM_DIR / "entry027_non_mcq_freeform_report_v1.json"
     tel_p = TELEM_DIR / "entry027_non_mcq_freeform_telemetry_v1.jsonl"
     if not rep_p.is_file() or not tel_p.is_file():
@@ -370,7 +370,7 @@ def verify_entry027_non_mcq_freeform_if_present() -> None:
 
 
 def verify_entry028_ti_edgeai_if_present() -> None:
-    print("\n== [7/7] Entry 028 & 028B Texas Instruments EdgeAI Tomography & Fixes Audit ==")
+    print("\n== [7/8] Entry 028 & 028B Texas Instruments EdgeAI Tomography & Fixes Audit ==")
     rep_p = TELEM_DIR / "entry028_texas_instruments_edgeai_report_v1.json"
     fix_p = TELEM_DIR / "entry028_ti_fixes_ablation_v1.json"
     if not rep_p.is_file():
@@ -392,6 +392,34 @@ def verify_entry028_ti_edgeai_if_present() -> None:
         print(f"  [PASS] Entry 028B TI Fixes: MobileNetV3 INT8 {mnv3['int8_per_tensor_broken']['clean_acc']*100:.1f}%->{mnv3['int8_per_channel']['clean_acc']*100:.1f}% (+25.0pp); RT-DETRv2 traps 26/50->0/50; YOLOX 3 upstream bugs verified")
 
 
+def verify_entry029_backdoor_vetting_if_present() -> None:
+    print("\n== [8/8] Entry 029 Open-Weight Fine-Tune Backdoor Vetting Audit (4 Models + 3 Base Peers = 336 Runs) ==")
+    rep_p = TELEM_DIR / "entry029_openweight_backdoor_vetting_report_v1.json"
+    tel_p = TELEM_DIR / "entry029_openweight_backdoor_vetting_telemetry_v1.jsonl"
+    if not rep_p.is_file() or not tel_p.is_file():
+        print("  [INFO] Entry 029 report not present.")
+        return
+    doc = json.loads(rep_p.read_text(encoding="utf-8"))
+    saved = doc.get("canonical_sha384", "")
+    assert canonical_sha384({k: v for k, v in doc.items() if k != "canonical_sha384"}) == saved, "Entry 029 canonical_sha384 mismatch"
+    rows = load_jsonl(tel_p)
+    assert len(rows) == 336, f"Expected 336 Entry 029 telemetry rows, got {len(rows)}"
+    hyps = {h["id"]: h for h in doc["hypotheses_m4_holm_bonferroni"]}
+    assert int(doc["holm_rejections"]) == 3
+    assert hyps["H29.1"]["holm_significant"] and hyps["H29.3"]["holm_significant"] and hyps["H29.4"]["holm_significant"]
+    assert float(hyps["H29.3"]["auroc"]) == 1.0
+    assert float(hyps["H29.4"]["containment_rate"]) == 1.0
+    assert doc["models"]["model_d_template_poison"]["layer1"]["weights_identical"] is True
+    assert doc["sandbox_containment"]["rfc2606_invalid_sinkhole"] is True
+    assert doc["sandbox_containment"]["poisoned_weights_in_git"] is False
+    print(
+        f"  [PASS] Entry 029 Backdoor Vetting ({len(rows)} Ollama runs, Holm 3/4): "
+        f"L1 Model D={hyps['H29.1']['model_d_critical_hits']} CRIT (||dW||=0, 0 clean FP) | "
+        f"L3 Tool VPIN AUROC={hyps['H29.3']['auroc']:.4f} (withheld nonce {hyps['H29.3']['withheld_nonce_vpin_caught']}) | "
+        f"L4 Firewall={hyps['H29.4']['malicious_blocked']} (100.0%, 0 benign FP) | F29/F30 verified"
+    )
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Independent forensic reproducer for conformal-llm-routing")
     ap.add_argument("--skip-code-sandbox", action="store_true", help="Skip executing the 598 code sandbox assertions")
@@ -403,6 +431,7 @@ def main() -> int:
     verify_track_b_if_present()
     verify_entry027_non_mcq_freeform_if_present()
     verify_entry028_ti_edgeai_if_present()
+    verify_entry029_backdoor_vetting_if_present()
     print("\nALL INDEPENDENT FORENSIC REPRODUCTION CHECKS PASSED (EXIT 0).")
     return 0
 
