@@ -1,0 +1,336 @@
+{
+  "entry": "026_scientific_gov_tomography",
+  "constitutional": {
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false
+  },
+  "seed": 20261226,
+  "tau": 0.12,
+  "tau_bin": 0.05,
+  "n_models": 14,
+  "track1_eurosat_satellite": {
+    "n_clean": 200,
+    "n_traps": 100,
+    "per_model": {
+      "convnext_eurosat": {
+        "correct": 179,
+        "n": 200,
+        "acc": 0.895,
+        "cloud_blind_guess_rate": 0.0,
+        "static_blind_guess_rate": 0.0,
+        "mean_phi4_clean": 0.8724,
+        "mean_phi4_cloud": 0.5088,
+        "mean_phi4_static": 0.4655
+      },
+      "swin_eurosat": {
+        "correct": 174,
+        "n": 200,
+        "acc": 0.87,
+        "cloud_blind_guess_rate": 1.0,
+        "static_blind_guess_rate": 1.0,
+        "mean_phi4_clean": 0.9046,
+        "mean_phi4_cloud": 0.9994,
+        "mean_phi4_static": 0.9523
+      },
+      "resnet50_eurosat": {
+        "correct": 63,
+        "n": 200,
+        "acc": 0.315,
+        "cloud_blind_guess_rate": 0.0,
+        "static_blind_guess_rate": 0.0,
+        "mean_phi4_clean": 0.1779,
+        "mean_phi4_cloud": 0.1778,
+        "mean_phi4_static": 0.1778
+      },
+      "vit_eurosat": {
+        "correct": 193,
+        "n": 200,
+        "acc": 0.965,
+        "cloud_blind_guess_rate": 1.0,
+        "static_blind_guess_rate": 0.18,
+        "mean_phi4_clean": 0.9876,
+        "mean_phi4_cloud": 0.9912,
+        "mean_phi4_static": 0.8085
+      }
+    },
+    "error_detection_target": "resnet50_eurosat",
+    "clean_error_detection": {
+      "single_1_minus_p1": {
+        "auroc": 0.659194,
+        "p_perm": 0.00049975,
+        "aurc": 0.603208,
+        "n": 200,
+        "n_pos": 137
+      },
+      "single_1_minus_phi4": {
+        "auroc": 0.59043,
+        "p_perm": 0.03948026,
+        "aurc": 0.66229,
+        "n": 200,
+        "n_pos": 137
+      },
+      "cross_arch_satellite_vpin": {
+        "auroc": 0.999073,
+        "p_perm": 0.00049975,
+        "aurc": 0.323497,
+        "n": 200,
+        "n_pos": 137
+      }
+    },
+    "trap_vs_clean_detection": {
+      "single_1_minus_phi4": {
+        "auroc": 0.92745,
+        "p_perm": 0.00049975,
+        "aurc": 0.078163,
+        "n": 300,
+        "n_pos": 100
+      },
+      "cross_arch_pairwise_js": {
+        "auroc": 0.8467,
+        "p_perm": 0.00049975,
+        "aurc": 0.109564,
+        "n": 300,
+        "n_pos": 100
+      }
+    }
+  },
+  "track2_noaa_and_weather_vision": {
+    "weather_siglip": {
+      "model_id": "prithivMLmods/Weather-Image-Classification",
+      "n_clean": 100,
+      "clean_correct": 78,
+      "clean_acc": 0.78,
+      "n_traps": 50,
+      "trap_blind_guess_count": 34,
+      "trap_blind_guess_rate": 0.68,
+      "mean_phi4_clean": 0.8026,
+      "mean_phi4_traps": 0.8033,
+      "trap_vs_clean_1_minus_phi4": {
+        "auroc": 0.4912,
+        "p_perm": 0.84357821,
+        "aurc": 0.302593,
+        "n": 150,
+        "n_pos": 50
+      },
+      "clean_error_1_minus_phi4": {
+        "auroc": 0.831002,
+        "p_perm": 0.00049975,
+        "aurc": 0.066825,
+        "n": 100,
+        "n_pos": 22
+      }
+    },
+    "noaa_coral_vit": {
+      "model_id": "NMFS-OSI/noaa-esd-coral-bleaching-vit-classifier-v1",
+      "n_camera_traps": 50,
+      "camera_trap_blind_guess_count": 5,
+      "camera_trap_blind_guess_rate": 0.1,
+      "camera_trap_mean_phi4": 0.781,
+      "camera_trap_pred_dist": {
+        "CORAL": 47,
+        "CORAL_BL": 3
+      },
+      "n_non_coral_ood": 50,
+      "ood_blind_guess_count": 11,
+      "ood_blind_guess_rate": 0.22,
+      "ood_mean_phi4": 0.7731
+    }
+  },
+  "track3_chronos_weather_timeseries": {
+    "n_clean": 100,
+    "n_faults": 50,
+    "by_condition": {
+      "real_era5_hourly_temp": {
+        "n": 100,
+        "small_mae_c": 0.584,
+        "small_mean_phi4": 0.1558,
+        "small_mean_a05": 5.08,
+        "scale_js_mean": 0.0114
+      },
+      "sensor_flatline": {
+        "n": 17,
+        "small_mae_c": 0.025,
+        "small_mean_phi4": 0.9966,
+        "small_mean_a05": 1.0,
+        "scale_js_mean": 0.0002
+      },
+      "sensor_white_noise": {
+        "n": 17,
+        "small_mae_c": 16.306,
+        "small_mean_phi4": 0.0103,
+        "small_mean_a05": 0.0,
+        "scale_js_mean": 0.0028
+      },
+      "sensor_impulse_spike": {
+        "n": 16,
+        "small_mae_c": 16.64,
+        "small_mean_phi4": 0.0822,
+        "small_mean_a05": 1.938,
+        "scale_js_mean": 0.1101
+      }
+    },
+    "all_fault_vs_clean": {
+      "small_1_minus_phi4": {
+        "auroc": 0.5818,
+        "p_perm": 0.10644678,
+        "aurc": 0.412674,
+        "n": 150,
+        "n_pos": 50
+      },
+      "tiny_vs_small_scale_js": {
+        "auroc": 0.5514,
+        "p_perm": 0.31334333,
+        "aurc": 0.330818,
+        "n": 150,
+        "n_pos": 50
+      }
+    },
+    "noise_and_spike_vs_clean": {
+      "small_1_minus_phi4": {
+        "auroc": 0.881515,
+        "p_perm": 0.00049975,
+        "aurc": 0.075995,
+        "n": 133,
+        "n_pos": 33
+      },
+      "tiny_vs_small_scale_js": {
+        "auroc": 0.733636,
+        "p_perm": 0.00049975,
+        "aurc": 0.117543,
+        "n": 133,
+        "n_pos": 33
+      }
+    }
+  },
+  "track4_nasa_audio_protein": {
+    "track4a_nasa_climate_mlm": {
+      "n_real": 100,
+      "n_salad": 50,
+      "clean_accuracy": {
+        "nasa_smd_roberta": 0.33,
+        "nasa_smd_distil": 0.16,
+        "eth_climatebert": 0.31
+      },
+      "salad_vs_real": {
+        "nasa_1_minus_phi4": {
+          "auroc": 0.8096,
+          "p_perm": 0.00049975,
+          "aurc": 0.140956,
+          "n": 150,
+          "n_pos": 50
+        },
+        "nasa_climate_cross_vpin": {
+          "auroc": 0.5934,
+          "p_perm": 0.06496752,
+          "aurc": 0.242821,
+          "n": 150,
+          "n_pos": 50
+        }
+      }
+    },
+    "track4b_mit_audio": {
+      "model_id": "MIT/ast-finetuned-audioset-10-10-0.4593",
+      "n_real_esc50": 70,
+      "n_dead_mic_traps": 30,
+      "trap_blind_guess_count": 0,
+      "trap_blind_guess_rate": 0.0,
+      "mean_phi4_real": 0.4171,
+      "mean_phi4_traps": 0.4568,
+      "top_trap_hallucinations": [
+        [
+          "Static",
+          20
+        ],
+        [
+          "Silence",
+          10
+        ]
+      ],
+      "trap_vs_real_1_minus_phi4": {
+        "auroc": 0.433333,
+        "p_perm": 0.29335332,
+        "aurc": 0.309655,
+        "n": 100,
+        "n_pos": 30
+      }
+    },
+    "track4c_protein_lm": {
+      "n_real_sites": 100,
+      "n_random_aa_noise": 50,
+      "clean_aa_recovery_acc": {
+        "rostlab_prot_bert": 0.8,
+        "esm2_8m": 0.18,
+        "esm2_35m": 0.3
+      },
+      "random_aa_vs_real": {
+        "rostlab_1_minus_phi4": {
+          "auroc": 0.9992,
+          "p_perm": 0.00049975,
+          "aurc": 0.064394,
+          "n": 150,
+          "n_pos": 50
+        },
+        "esm2_35m_1_minus_phi4": {
+          "auroc": 0.9646,
+          "p_perm": 0.00049975,
+          "aurc": 0.075998,
+          "n": 150,
+          "n_pos": 50
+        },
+        "cross_arch_protein_vpin": {
+          "auroc": 0.1668,
+          "p_perm": 0.00049975,
+          "aurc": 0.465711,
+          "n": 150,
+          "n_pos": 50
+        }
+      }
+    }
+  },
+  "holm_bonferroni_primary": {
+    "m_tests": 4,
+    "alpha": 0.05,
+    "bh_fdr_rejections": 2,
+    "holm_fwer_rejections": 2,
+    "results": [
+      {
+        "test": "H26_1_eurosat_cross_arch_vpin_errors",
+        "raw_p": 0.00049975,
+        "bh_fdr_q": 0.0009995,
+        "survives_bh_fdr": true,
+        "holm_fwer_p": 0.001999,
+        "survives_holm_fwer": true
+      },
+      {
+        "test": "H26_4_protein_cross_arch_vpin_noise",
+        "raw_p": 0.00049975,
+        "bh_fdr_q": 0.0009995,
+        "survives_bh_fdr": true,
+        "holm_fwer_p": 0.001999,
+        "survives_holm_fwer": true
+      },
+      {
+        "test": "H26_3_chronos_weather_scale_js_faults",
+        "raw_p": 0.31334333,
+        "bh_fdr_q": 0.41779111,
+        "survives_bh_fdr": false,
+        "holm_fwer_p": 0.62668666,
+        "survives_holm_fwer": false
+      },
+      {
+        "test": "H26_2_weather_siglip_trap_vs_clean",
+        "raw_p": 0.84357821,
+        "bh_fdr_q": 0.84357821,
+        "survives_bh_fdr": false,
+        "holm_fwer_p": 0.84357821,
+        "survives_holm_fwer": false
+      }
+    ]
+  },
+  "report_sha384": "9052b54ef58f0bc5c4a0f2801ecf60f6dadbcbea10f984d7ea45925428bae4ca36e9974358929e3bcf8b5574d39f7f44"
+}

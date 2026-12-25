@@ -565,6 +565,25 @@ Tests whether the exact same `A_tau`, `Phi_4`, and Cross-Architecture `VPIN` equ
 
 </details>
 
+---
+
+### Milestone 27 -- Entry 026: Obscure Government, University, Weather, Satellite, Bioacoustics, & Protein Tomography (`14` Models, `2,750` Inferences, & `F23`-`F25`)
+
+Pre-registered (`be67265`) across `14` public scientific & government Hugging Face models spanning ESA Sentinel-2 satellites (`ConvNeXt`, `Swin`, `ResNet-50`, `ViT`), US Federal NOAA Coral ViT (`NMFS-OSI`), Weather Sky SigLIP, `Chronos-T5` `4,096`-bin ERA5 weather forecasting, NASA Science Mission Directorate RoBERTa, ETH Zurich ClimateBERT, MIT AudioSet AST, and TU Munich `Rostlab/prot_bert` vs. `ESM-2`:
+- **ESA Sentinel-2 Satellite (`H26.1` Holm `p = 0.0020` PASS):** Cross-Architecture Satellite `VPIN` hit **`0.9991` AUROC** (`-51.2%` AURC vs. `1 - Phi_4` `0.5904`), while cloud-whiteout traps exposed **`100.0%`** blind guesses on `Swin-Tiny` (`Phi_4 = 0.9994`) and `ViT-Base` (`96.5%` clean acc, `Phi_4 = 0.9912`) vs. **`0.0%`** on `ConvNeXt-Tiny` (`89.5%` clean acc).
+- **Weather Forecasting, NOAA, NASA, MIT AST, & TU Munich Proteins:** TU Munich `Rostlab/prot_bert` `1 - Phi_4` separated real UniProt proteins from random amino-acid noise at **`0.9992` AUROC** (`ESM-2 35M` `0.9646`); `Chronos-T5` `4,096`-bin weather `1 - Phi_4` hit **`0.8815` AUROC** on noise/spike sensor faults; NASA SMD `1 - Phi_4` hit **`0.8096` AUROC** on scrambled science traps; MIT AudioSet AST hit **`0/30` (`0.0%`)** dead-mic blind guesses by explicitly outputting `"Static"` (`20/30`) and `"Silence"` (`10/30`); US Federal NOAA Coral ViT showed `10.0%` camera-trap / `22.0%` non-coral OOD blind guesses.
+- **Honest Counterexamples (`F23`-`F25`):** `F23` (Weather SigLIP `0.8310` clean error AUROC yet `68.0%` camera-trap blind guesses at identical `Phi_4 = 0.803`, trap AUROC `0.4912`), `F24` (Chronos flatlines spike `Phi_4 -> 0.997` while noise collapses `Phi_4 -> 0.010`, requiring two-sided bandpass bounds), and `F25` (Shared-Uniform-Collapse `VPIN` inversion to `0.1668` on random proteins when all peers agree on flat uniform fallback while single-model `1 - Phi_4` reaches `0.9992`).
+
+**Key metric:** Satellite VPIN 0.9991 (Holm p=0.0020; Swin/ViT 100% vs ConvNeXt 0% cloud blind guesses); Rostlab ProtBERT 1-Phi_4 0.9992; Chronos ERA5 noise/spike 0.8815; NASA SMD 0.8096; MIT AST 0/30 traps; F23-F25
+
+<details><summary>Pre-registration, 4 scientific manifests, unit tests, and sealed SHA-384 evidence</summary>
+
+- **Pre-Registration, Runners & Tests:** [`PREREGISTRATION.md`](./experiments/entry026_scientific_gov_tomography/PREREGISTRATION.md), [`build_entry026_datasets.py`](./experiments/entry026_scientific_gov_tomography/build_entry026_datasets.py), [`run_entry026_scientific_tomography.py`](./experiments/entry026_scientific_gov_tomography/run_entry026_scientific_tomography.py), [`test_42_entry026_scientific_tomography.py`](./tests/test_42_entry026_scientific_tomography.py)
+- **Frozen Scientific Manifests (`N = 1,100`, zero raw media in git):** [`entry026_eurosat_satellite_300_v1.jsonl`](./benchmarks/entry026_eurosat_satellite_300_v1.jsonl), [`entry026_noaa_weather_vision_200_v1.jsonl`](./benchmarks/entry026_noaa_weather_vision_200_v1.jsonl), [`entry026_weather_timeseries_150_v1.jsonl`](./benchmarks/entry026_weather_timeseries_150_v1.jsonl), [`entry026_nasa_audio_protein_380_v1.jsonl`](./benchmarks/entry026_nasa_audio_protein_380_v1.jsonl)
+- **Sealed Evidence:** [`entry026_scientific_tomography_report_v1.json`](./evidence/entry026_scientific_tomography_report_v1.json), [`entry026_scientific_tomography_telemetry_v1.jsonl`](./evidence/entry026_scientific_tomography_telemetry_v1.jsonl)
+
+</details>
+
 ## Constitutional notice
 
 This is computational research. `advisory_only=True`, `clinical_action_authorized=False`, `cure_claim=False`, `wet_lab_validation_required=True`, `sentience_claimed=False`, `zoe_clone_claimed=False`, `l5_agi_qualified=False`. The gates measure and recommend. They never take an external action.
