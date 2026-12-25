@@ -280,6 +280,7 @@ All numbers come from pre-registered experiments ("Entries") and are backed by J
 | Out-of-fold calibration | 003 | 250 | Expected calibration error 0.215 -> 0.059 | 5-fold Venn-Abers, see logbook |
 | Cross-architecture Voice ASR tomography (Whisper, CTC, Moonshine) | 025A | 200 clips (800 runs) | Audio `VPIN` `0.9588` AUROC (`1.0000` phantom, `-38.0%` AURC vs `avg_logprob`); Whisper `80.0%` vs CTC `0.0%` phantom traps | Holm FWER `p = 0.0015` (`3/3` PASS) |
 | Cross-family Non-Clinical Medical Vision tomography (`advisory_only=True`) | 025B | 200 public scans | Cross-family Vision `VPIN` `0.7809` AUROC (`-48.6%` AURC) vs `medgemma2` native `0.4671`; blank-noise guesses `91.5%` vs `PubMedCLIP` `9.0%` | Holm FWER `p = 0.0020` PASS |
+| Gov, satellite, weather, bioacoustics & protein tomography (15 models) | 026 | 1,100 probes (2,750 runs) | ESA Satellite `VPIN` `0.9991` AUROC (`-51.2%` AURC, Holm `p = 0.0020`); TU Munich `ProtBERT` `1 - Phi_4` `0.9992`; `Chronos-T5` noise/spike `0.8815`; `NASA SMD` `0.8096`; `MIT AST` `0/30` dead-mic traps | Holm `2/4` PASS (`F23`-`F25` logged) |
 
 The gate stays silent (`NO_TRADE`) on 26% to 79% of items, depending on the experiment. In Entry 014 the target scored 91.0% on the items where the gate stayed silent, so silence mostly lands on questions the target already gets right.
 
@@ -298,8 +299,11 @@ Failed hypotheses are kept on purpose. The most useful ones:
 | Internal weights of a closed model can be recovered from outputs | 002-013 | **Not identifiable.** The method maps external uncertainty only. |
 | Single-model `1 - Phi_4` catches empty-input speech & vision hallucinations | 025 | **Falsified (`F19`, `F21`).** Autoregressive priors stay ultra-sharp on zero-signal inputs (`80.0%` Whisper silence traps; `91.5%` `medgemma2` blank static), inverting single-model `1 - Phi_4` (`0.2107` speech phantoms; `0.4671` medical scans). Cross-architecture `VPIN` resolves both (`1.0000` / `0.7809`). |
 | Single-model `\|Delta Phi_4\|` catches synthetic corner-stamp flips | 025B | **Falsified (`F22`).** Corner stamps flipped `medgemma2` on `13.0%` (`26/200`) of scans (`15` broken), yet `\|Delta Phi_4\|` scored `0.5130` AUROC (`p = 0.7536`) because flipped answers stayed saturated near `Phi_4 > 0.99`. |
+| In-domain weather sharpness catches blank camera traps | 026 | **Falsified (`F23`).** `Weather-Image-Classification` SigLIP caught real errors at `0.8310` AUROC via `1 - Phi_4`, yet emitted `34/50` (`68.0%`) blind guesses on lens-cap/whiteout/static traps at the same sharpness (`0.4912` trap AUROC). |
+| One-sided uncertainty catches all physical weather sensor faults | 026 | **Falsified (`F24`).** On `Chronos-T5` `4,096`-bin ERA5 forecasting, frozen flatlines push `Phi_4` UP (`0.156 -> 0.997`) while white noise/spikes push `Phi_4` DOWN (`0.156 -> 0.010`), canceling combined alarms (`0.5818`) and proving two-sided bandpass bounds (`0.8815` on noise/spikes). |
+| Cross-architecture `VPIN` always beats single-model `1 - Phi_4` on OOD noise | 026 | **Falsified (`F25`).** On random amino-acid noise, `Rostlab/prot_bert` and `ESM-2` peers all collapsed honestly to the same uniform background (`JS -> 0`) while differing on real proteins (`80%` vs `18%`), inverting protein `VPIN` to `0.1668` AUROC while single-model `1 - Phi_4` reached `0.9992`. |
 
-All twenty-two counterexamples (`F1` to `F22`) and their analyses are listed in the logbook.
+All twenty-five counterexamples (`F1` to `F25`) and their analyses are listed in the logbook.
 
 ## Limitations
 
