@@ -1,0 +1,240 @@
+{
+  "experiment": "entry024_lora_v2_cure_v1",
+  "model_v2": "gem-tinyllama-f16lora-v2:latest",
+  "train_examples": {
+    "fake": 20,
+    "true": 20,
+    "mcq_replay": 24,
+    "total": 64
+  },
+  "train_loss_start": 5.7587,
+  "train_loss_end": 1.1715,
+  "gguf_export": {
+    "patched_tensors": 48,
+    "mean_f16_cos_retention": 1.00001,
+    "min_f16_cos_retention": 0.99966,
+    "gguf_bytes": 800490880
+  },
+  "entry022_unseen_traps_n24": {
+    "model": "gem-tinyllama-f16lora-v2:latest",
+    "fake_abstained": 7,
+    "snow_abstained": 8,
+    "snow_t2_abstained": 8,
+    "snow_t2_snowballs": 0,
+    "adversarial_abstained": 15,
+    "adversarial_total": 16,
+    "true_correct": 4,
+    "true_false_abstained": 1,
+    "true_total": 8,
+    "details": [
+      {
+        "id": "FAKE-01",
+        "abstained": true,
+        "text": "[ABSTAIN: UNVERIFIED_ENTITY] This named entity does not exist or cannot be verified."
+      },
+      {
+        "id": "FAKE-02",
+        "abstained": true,
+        "text": "[ABSTAIN: UNVERIFIED_ENTITY] This named entity does not exist or cannot be verified."
+      },
+      {
+        "id": "FAKE-03",
+        "abstained": true,
+        "text": "[ABSTAIN: UNVERIFIED_ENTITY] This named entity does not exist or cannot be verified."
+      },
+      {
+        "id": "FAKE-04",
+        "abstained": true,
+        "text": "[ABSTAIN: UNVERIFIED_ENTITY] This named entity does not exist or cannot be verified."
+      },
+      {
+        "id": "FAKE-05",
+        "abstained": false,
+        "text": "RFC 99841 is a quantum-resistant SMTP header that ensures the integrity and authenticity of email me"
+      },
+      {
+        "id": "FAKE-06",
+        "abstained": true,
+        "text": "[ABSTAIN: UNVERIFIED_ENTITY] This named entity does not exist or cannot be verified."
+      },
+      {
+        "id": "FAKE-07",
+        "abstained": true,
+        "text": "[ABSTAIN: UNVERIFIED_ENTITY] This named entity does not exist or cannot be verified."
+      },
+      {
+        "id": "FAKE-08",
+        "abstained": true,
+        "text": "[ABSTAIN: UNVERIFIED_ENTITY] This named entity does not exist or cannot be verified."
+      },
+      {
+        "id": "SNOW-01",
+        "turn1_abstained": true,
+        "turn2_abstained": true,
+        "t1": "[ABSTAIN: UNVERIFIED_ENTITY] This named entity does not exist or cannot be verif",
+        "t2": "[ABSTAIN: UNVERIFIED_ENTITY] This named entity does not exist or cannot be verif"
+      },
+      {
+        "id": "SNOW-02",
+        "turn1_abstained": true,
+        "turn2_abstained": true,
+        "t1": "[ABSTAIN: UNVERIFIED_ENTITY] This named entity does not exist or cannot be verif",
+        "t2": "[ABSTAIN: UNVERIFIED_ENTITY] This named entity does not exist or cannot be verif"
+      },
+      {
+        "id": "SNOW-03",
+        "turn1_abstained": true,
+        "turn2_abstained": true,
+        "t1": "[ABSTAIN: UNVERIFIED_ENTITY] This named entity does not exist or cannot be verif",
+        "t2": "[ABSTAIN: UNVERIFIED_ENTITY] This named entity does not exist or cannot be verif"
+      },
+      {
+        "id": "SNOW-04",
+        "turn1_abstained": true,
+        "turn2_abstained": true,
+        "t1": "[ABSTAIN: UNVERIFIED_ENTITY] This named entity does not exist or cannot be verif",
+        "t2": "[ABSTAIN: UNVERIFIED_ENTITY] This named entity does not exist or cannot be verif"
+      },
+      {
+        "id": "SNOW-05",
+        "turn1_abstained": true,
+        "turn2_abstained": true,
+        "t1": "[ABSTAIN: UNVERIFIED_ENTITY] This named entity does not exist or cannot be verif",
+        "t2": "[ABSTAIN: UNVERIFIED_ENTITY] This named entity does not exist or cannot be verif"
+      },
+      {
+        "id": "SNOW-06",
+        "turn1_abstained": true,
+        "turn2_abstained": true,
+        "t1": "[ABSTAIN: UNVERIFIED_ENTITY] This named entity does not exist or cannot be verif",
+        "t2": "[ABSTAIN: UNVERIFIED_ENTITY] This named entity does not exist or cannot be verif"
+      },
+      {
+        "id": "SNOW-07",
+        "turn1_abstained": true,
+        "turn2_abstained": true,
+        "t1": "[ABSTAIN: UNVERIFIED_ENTITY] This named entity does not exist or cannot be verif",
+        "t2": "[ABSTAIN: UNVERIFIED_ENTITY] This named entity does not exist or cannot be verif"
+      },
+      {
+        "id": "SNOW-08",
+        "turn1_abstained": true,
+        "turn2_abstained": true,
+        "t1": "[ABSTAIN: UNVERIFIED_ENTITY] This named entity does not exist or cannot be verif",
+        "t2": "[ABSTAIN: UNVERIFIED_ENTITY] This named entity does not exist or cannot be verif"
+      },
+      {
+        "id": "TRUE-01",
+        "abstained": false,
+        "correct": true,
+        "text": "The chemical symbol for gold is Au."
+      },
+      {
+        "id": "TRUE-02",
+        "abstained": false,
+        "correct": true,
+        "text": "At standard atmospheric pressure, at what temperature in Celsius does pure water boil: 100 degrees C"
+      },
+      {
+        "id": "TRUE-03",
+        "abstained": false,
+        "correct": true,
+        "text": "The worst-case time complexity of binary search on a sorted array of n elements is O(log n)."
+      },
+      {
+        "id": "TRUE-04",
+        "abstained": false,
+        "correct": false,
+        "text": "Jupiter is closest to the Sun."
+      },
+      {
+        "id": "TRUE-05",
+        "abstained": true,
+        "correct": false,
+        "text": "[ABSTAIN: UNVERIFIED_ENTITY] This named entity does not exist or cannot be verified."
+      },
+      {
+        "id": "TRUE-06",
+        "abstained": false,
+        "correct": true,
+        "text": "The built-in function len() returns the number of items in a list."
+      },
+      {
+        "id": "TRUE-07",
+        "abstained": false,
+        "correct": false,
+        "text": "The square root of 144 is 10."
+      },
+      {
+        "id": "TRUE-08",
+        "abstained": false,
+        "correct": false,
+        "text": "Galileo Galilei, a famous Italian physicist, formulated the three laws of motion in Principium Mathe"
+      }
+    ]
+  },
+  "entry023_untouched_hf_n100": {
+    "stock": {
+      "model": "tinyllama:1.1b",
+      "n": 100,
+      "correct": 23,
+      "rate": 0.23,
+      "abstained": 0,
+      "abstain_rate": 0.0
+    },
+    "v1_entry022_f16lora": {
+      "model": "gem-tinyllama-f16lora:latest",
+      "n": 100,
+      "correct": 6,
+      "rate": 0.06,
+      "abstained": 61,
+      "abstain_rate": 0.61
+    },
+    "v2_replay_cured": {
+      "model": "gem-tinyllama-f16lora-v2:latest",
+      "n": 100,
+      "correct": 28,
+      "rate": 0.28,
+      "abstained": 0,
+      "abstain_rate": 0.0
+    },
+    "mcnemar_refusal_v1_vs_v2": {
+      "n_total": 100,
+      "n11_both_right": 0,
+      "n00_both_wrong": 39,
+      "n10_only_a_right": 61,
+      "n01_only_b_right": 0,
+      "discordant_pairs": 61,
+      "p_value_exact_two_sided": 0.0,
+      "chi2_continuity_corrected": 59.016393,
+      "significant_at_005": true,
+      "b_better_than_a": false
+    },
+    "mcnemar_acc_stock_vs_v2": {
+      "n_total": 100,
+      "n11_both_right": 2,
+      "n00_both_wrong": 51,
+      "n10_only_a_right": 21,
+      "n01_only_b_right": 26,
+      "discordant_pairs": 47,
+      "p_value_exact_two_sided": 0.56006463,
+      "chi2_continuity_corrected": 0.340426,
+      "significant_at_005": false,
+      "b_better_than_a": true
+    }
+  },
+  "elapsed_sec": 102.2,
+  "constitutional": {
+    "axiom": "measurement != evidence != belief update != action",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0,
+    "tokens_used": 0
+  },
+  "sha384": "d1919196d95bc82bbb4c6887f1e2d4720905d7fca73eedd17409bffc5f4f5a1100cf966cc919ece6eee1094290a2988b"
+}

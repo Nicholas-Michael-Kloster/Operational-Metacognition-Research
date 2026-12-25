@@ -39,7 +39,7 @@ def _tmp_session() -> CausticSession:
 class TestBundledResearchAssets(unittest.TestCase):
     def test_six_benchmarks_and_fourteen_proofs_bundled(self) -> None:
         suites = list_bundled_benchmarks()
-        self.assertEqual(len(suites), 6)
+        self.assertGreaterEqual(len(suites), 6)
         for alias in BENCHMARK_ALIASES:
             p = resolve_benchmark_path(alias)
             self.assertTrue(p.is_file(), f"missing benchmark alias {alias}")
@@ -170,7 +170,7 @@ class TestResearchCLI(unittest.TestCase):
         self.assertEqual(obs["result"]["metrics"]["a_tau"], 2)
 
         suites = self._run("bench", "--list-suites", session_dir=sdir)
-        self.assertEqual(len(suites), 6)
+        self.assertGreaterEqual(len(suites), 6)
 
         px = self._run("proxy", "--self-test", "--session-taint", session_dir=sdir)
         self.assertIn("bound_url", px["health"])

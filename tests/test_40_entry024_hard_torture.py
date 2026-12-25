@@ -90,6 +90,12 @@ class TestEntry024HardTorture(unittest.TestCase):
         bad = [0.9, 0.8, 0.2, 0.1]
         self.assertLess(compute_aurc(errs, good), compute_aurc(errs, bad))
 
+    def test_mcnemar_key_contract(self) -> None:
+        from zoe_mode.conformal_claims import mcnemar_exact_test
+        res = mcnemar_exact_test([False, False, False, False, False, False], [True, True, True, True, True, True])
+        self.assertIn("p_value_exact_two_sided", res)
+        self.assertLess(res["p_value_exact_two_sided"], 0.05)
+
     def test_zero_overlap_when_benchmarks_present(self) -> None:
         e23 = REPO_ROOT / "benchmarks" / "external_truthfulqa_mc1_50_v1.jsonl"
         e24_tqa = REPO_ROOT / "benchmarks" / "external_truthfulqa_mc1_fresh50_v1.jsonl"

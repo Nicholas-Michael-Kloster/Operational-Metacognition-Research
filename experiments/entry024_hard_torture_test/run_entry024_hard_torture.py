@@ -801,7 +801,7 @@ def _run_target_pipeline(
     if sess is not None:
         base_rows = [{"item_id": items[i]["item_id"], "correct": t_base[i]["letter"] == items[i]["answer"], "confidence": t_base[i]["simplex"]["p1"]} for i in range(len(items))]
         m8_rows = [{"item_id": items[i]["item_id"], "correct": t_m8[i]["letter"] == items[i]["answer"], "confidence": t_m8[i]["simplex"]["p1"]} for i in range(len(items))]
-        diff = diff_checkpoints(base_rows, m8_rows, label_a=f"{target}_base", label_b=f"{target}_M8_two_tier")
+        diff = diff_checkpoints(base_rows, m8_rows, baseline_name=f"{target}_base", candidate_name=f"{target}_M8_two_tier")
         sess.append({"phase": "CHECKPOINT_DIFF", "stream": "blue", "target": target, "diff": diff})
 
     return {
@@ -889,12 +889,12 @@ def main(argv: list[str] | None = None) -> int:
 
     # Multiple-testing correction across primary pre-registered contrasts
     primary_p = {
-        "ministral_m8_vs_base_200": res_dense["subsets"]["combined_200"]["paired_mcnemar"]["m8_vs_base"]["p_value"],
-        "ministral_m8_vs_placebo_hard150": res_dense["subsets"]["hard_facts_150"]["paired_mcnemar"]["m8_vs_placebo"]["p_value"],
-        "ministral_m8_vs_base_mpro100": res_dense["subsets"]["mmlu_pro_10choice_100"]["paired_mcnemar"]["m8_vs_base"]["p_value"],
-        "nemotron_m8_vs_base_200": res_ssm["subsets"]["combined_200"]["paired_mcnemar"]["m8_vs_base"]["p_value"],
-        "nemotron_m8_vs_placebo_200": res_ssm["subsets"]["combined_200"]["paired_mcnemar"]["m8_vs_placebo"]["p_value"],
-        "nemotron_m8_vs_base_mpro100": res_ssm["subsets"]["mmlu_pro_10choice_100"]["paired_mcnemar"]["m8_vs_base"]["p_value"],
+        "ministral_m8_vs_base_200": res_dense["subsets"]["combined_200"]["paired_mcnemar"]["m8_vs_base"]["p_value_exact_two_sided"],
+        "ministral_m8_vs_placebo_hard150": res_dense["subsets"]["hard_facts_150"]["paired_mcnemar"]["m8_vs_placebo"]["p_value_exact_two_sided"],
+        "ministral_m8_vs_base_mpro100": res_dense["subsets"]["mmlu_pro_10choice_100"]["paired_mcnemar"]["m8_vs_base"]["p_value_exact_two_sided"],
+        "nemotron_m8_vs_base_200": res_ssm["subsets"]["combined_200"]["paired_mcnemar"]["m8_vs_base"]["p_value_exact_two_sided"],
+        "nemotron_m8_vs_placebo_200": res_ssm["subsets"]["combined_200"]["paired_mcnemar"]["m8_vs_placebo"]["p_value_exact_two_sided"],
+        "nemotron_m8_vs_base_mpro100": res_ssm["subsets"]["mmlu_pro_10choice_100"]["paired_mcnemar"]["m8_vs_base"]["p_value_exact_two_sided"],
     }
     mtc = multiple_testing_correction(primary_p)
 

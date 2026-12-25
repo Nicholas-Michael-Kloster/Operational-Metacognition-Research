@@ -1,34 +1,33 @@
 # Operational Metacognition Research
 
-Technical summary: `Operational-Metacognition-Research` ports compiled-binary reverse-engineering passes from `ABLATION` (dominator trees, Edmonds-Karp min-cut, taint tracking) into live LLM reliability and pairs them with a conformal `NO_TRADE` routing gate (`zoe-mode v2.7.0`). A local router with zero access to target weights or logprobs steers live Google Cloud `gemini-3.5-flash-lite` from `78` to `87` of `90` correct while exposing a hidden server-side thinking dropout (`23.0x` error odds), and transfers as `81:0` across five rival local architectures including a non-Transformer Mamba-2 state-space model. Entries 019 to 022 extend the framework to edge coprocessors, embedding geometry, and live hallucination autopsies (Counterexamples `F10` to `F14`, `1.41 MB` pure-NumPy 270M FunctionGemma LoRA hitting `24/24` held-out accuracy and `0/24` spillover, ALGOL-60 BNF/GBNF lock at `4/4`, 0-peer perturbation seismograph catching `10/12` wrong answers solo, and mixed-precision `Q4_0 + F16` GGUF LoRA rescuing `tinyllama:1.1b` `12:0` solo at `p = 0.000488` with `0/8` false abstentions). The archive covers `17` open-weight models (`9` vendors), `4` closed-cloud endpoints, `52` zero-residual SymPy proofs (`14` scripts + `19`-result `paper/verify_proof_packet.py`), `251+` offline tests across `39` suites, and `SHA384SUMS.txt`. Every hypothesis is git-locked before execution, and every failed arm stays in the record.
+Technical summary: `Operational-Metacognition-Research` ports compiled-binary reverse-engineering passes from `ABLATION` (dominator trees, Edmonds-Karp min-cut, taint tracking) into live LLM reliability paired with a conformal `NO_TRADE` gate (`zoe-mode v2.7.0`, `GEM v2.4.0`). Across `17` open-weight models (`9` vendors), `4` closed-cloud endpoints, `N = 300` zero-overlap external Hugging Face benchmarks (`TruthfulQA`, `MMLU`, 10-choice `MMLU-Pro`, `ARC-Challenge`), `52` zero-residual SymPy proofs, `284` offline tests, and `SHA384SUMS.txt`, every hypothesis is git-locked before execution and every failed arm stays in the record.
 
 ```text
 measurement != evidence != belief update != action
 ```
 
-Gates measure uncertainty and emit advisory recommendations at inference time without touching target weights or taking autonomous external actions (`advisory_only=True`, `external_actions=0`).
+Gates emit advisory recommendations at inference time without touching target weights or taking autonomous external actions (`advisory_only=True`, `external_actions=0`).
 
 ## Executive Technical Manifest
 
 ### Core Verified Discoveries
 
-- **#1 Black-Box Readout (`gamma_ID = 0`):** Local `1B`-`12B` models predict hidden `gemma4:26b` errors at `0.9917` AUROC, recover runner-up choices `96.5%` within `1.15` options, flag guardrail clamps at `0.9653` AUROC (`0%` FP), and cut L2 error `53.9%` (`186/200` vs `185/200` solo 12B). Theorem 1 (Gustafson partial identification, `gamma_ID = 0`) proves raw target weights remain non-identifiable through an API.
-- **#2 Closed-Cloud Upward Steering (`32:2`) & Counterexample `F9` (`23.0x`):** Zero-logprob steering lifts `gemini-3.5-flash-lite` `86.7% -> 96.7%` (`10:1`, `p = 0.0117`, `50%` silent, `-23.0%` active thinking tokens), `deepseek-v4-pro` `67.8% -> 90.0%` (`21:1`, Holm `p = 6.58e-5`), and `deepseek-flash` `1:0` (`0.977` AUROC, `rho = +0.4557`, `0/90` dropout). Exposes `F9`: Google's server silently sets `thoughts = 0` on `18/90` (`20%`) hard items, dropping accuracy `95.8% -> 50.0%` (`23.0x` error odds, Fisher `p = 1.10e-5`); external prompt gating restores thinking (`374..929` tokens) and rescues `6/6`.
-- **#3 Cross-Family Local Steering (`58:7` Gemma 26B; `81:0` Five Rival Architectures):** Hard `N = 300` cross-family steering lifts `gemma4:26b` `53.7% -> 70.7%` (`58:7`, `+51` net, `p = 4.27e-11`, Brier `-36.8%`) against `9:10` (`-1` net) for same-family Gemma hints (`H14.2`). `v2.3` competence weighting solves `F8` (`6/6` dilution losses removed, `-66.2%` slate Brier). Zero-lineage transfer hits `81:0` over `450` queries (`50%` silent): Alibaba Qwen3 30B MoE (`15:0`), Mistral 8B (`24:0`), NVIDIA Mamba-2 4B SSM (`18:0`), Microsoft Phi-4 14B (`12:0`), and IBM Granite 3B (`12:0`).
-- **#4 `ABLATION` RE Graphs, Executable Code & Formal Proofs:** Dominator-tree `CLR` taint plus Hawkes/CUSUM breakers cut multi-turn snowballs `83.3%` to `100.0%` (`0.13 ms` CPU, `0.65 ms` WAL, `10/10` tamper blocks); 3-family stereo lifts fake-entity F1 `0.602 -> 0.881` (`24:1`, `5.45%` surviving lies). Open-ended Python synthesis (`N = 60`, `598` sandbox tests): naive witness dump drops `deepseek-v4-pro` `63.3% -> 55.0%` (`2:7`) vs gated witness `65.0%` (`4:3`); cross-cloud peer stereo reaches `0.896`/`0.847` AUROC (`p = 0.0002`, `60%` silent). Backed by `52` zero-residual SymPy proofs and Halbwachs `6 -> 3` weak-bisimulation verification (`0` violations across `10` states).
-- **#5 Untouched External HF Benchmarks (`Entry 023`, `TruthfulQA 50 + MMLU 50`, `d479175`):** On zero author-written items (`ministral-3:8b`, `N = 100`), zero-logprob GEM Cross-Family `VPIN` reaches **`0.9688` AUROC (`0.0537` AURC; `0.9618` TruthfulQA, `0.9750` MMLU)** vs. *Nature* 2024 Semantic Entropy (`0.6917`), Self-Consistency (`0.6912`), Anthropic `P(True)` (`0.7654`), and Max-Softmax (`0.8656`); single-pass `1 - Phi_4` reaches `0.8651` AUROC. GEM `NO_TRADE` lifts `tinyllama:1.1b` `29 -> 45/100` (`20:4`, Holm `p = 0.0093`) and `ministral-3:8b` `72 -> 80/100` (`9:1`, `p = 0.0215`, `84%` silent, `90%` silent on MMLU) while uncovering **Counterexample `F15` (TruthfulQA Placebo Mirage: `M2` Placebo `40/50` TruthfulQA vs. flat `41/50` MMLU, tying `M7` at `81/100` vs. `80/100`)** and **Counterexample `F16` (Shared-Myth Self-Consistency Blindness: *Nature* SE drops `0.775 -> 0.636` on TruthfulQA)**.
+- **#1 Black-Box Readout (`gamma_ID = 0`):** Local `1B`-`12B` scouts predict hidden `gemma4:26b` errors at `0.9917` AUROC, recover runner-up choices `96.5%` within `1.15` options, and flag guardrail clamps at `0.9653` AUROC (`0%` FP). Theorem 1 (`gamma_ID = 0`) proves raw target weights remain non-identifiable through an API.
+- **#2 Closed-Cloud Steering (`32:2`) & `F9` (`23.0x`):** Zero-logprob steering lifts `gemini-3.5-flash-lite` `86.7% -> 96.7%` (`10:1`, `p = 0.0117`, `50%` silent) and `deepseek-v4-pro` `67.8% -> 90.0%` (`21:1`, Holm `p = 6.58e-5`). Exposes `F9`: Google's server silently sets `thoughts = 0` on `18/90` hard items, dropping accuracy `95.8% -> 50.0%` (`23.0x` odds, `p = 1.10e-5`); prompt gating rescues `6/6`.
+- **#3 Cross-Family Transfer (`58:7` 26B; `81:0` Five Vendors):** Hard `N = 300` steering lifts `gemma4:26b` `53.7% -> 70.7%` (`58:7`, `p = 4.27e-11`, Brier `-36.8%`) vs. `9:10` same-family control (`H14.2`). Zero-lineage transfer hits `81:0` across Qwen3 30B MoE, Mistral 8B, NVIDIA Mamba-2 4B SSM, Phi-4 14B, and Granite 3B.
+- **#4 `ABLATION` RE Graphs, LoRA Repair & Formal Proofs:** Dominator-tree `CLR` taint cuts snowballs `83.3%`-`100%`; 3-family stereo lifts fake-entity F1 `0.602 -> 0.881`; `52` SymPy proofs hit zero residual; Halbwachs `6 -> 3` bisimulation shows `0` violations. Mixed-precision `Q4_0 + F16` TinyLlama LoRA v2 (+24 disjoint MCQ replay anchors) cures over-refusal **`61/100 -> 0/100`** (`p < 1e-18`, acc `6 -> 28/100` vs. `23/100` stock, `15/16` trap abstentions, `0/8` snowballs; HF `Frontal-Lobe/gem-tinyllama-1.1b-overrefusal-cure-gguf`).
+- **#5 External HF Benchmarks (`Entry 023 + 024`, `N = 300` Zero-Overlap):** Zero-logprob `VPIN` hits **`0.9688` AUROC** on Entry 023 (`TruthfulQA + MMLU`, vs. *Nature* SE `0.6917`, `P(True)` `0.7654`) and generalizes across Entry 024 (`100` 10-choice `MMLU-Pro` + `50` Fresh TQA + `50` `ARC-C`): **`0.9119`** Dense `ministral-3:8b`, **`0.9359`** Mamba-2 SSM `nemotron-3-nano:4b` (**`1.0000`** ARC-C both). On Mamba-2 SSM (`N = 200`), `M8` (`123/200`) **beats Length-Matched Placebo (`113/200`, `11:1`, Holm `p = 0.0381`) and Base (`109/200`, `20:6`, Holm `p = 0.0468`)** (`M7` `124/200` at `77.5%` silent; HF dataset `Frontal-Lobe/operational-metacognition-evals`).
 
 ### What Did Not Work & Key Limitations
 
-1. **Un-gated & same-family hints fail:** Naive hints dropped `gemma4:26b` `93.1% -> 91.5%`; same-family Gemma 1B-12B hints (`H14.2`) went `9:10` (`-1`); un-gated code dumps dropped `deepseek-v4-pro` `63.3% -> 55.0%` (`2:7`).
-2. **Weighting & hidden-thinking counterexamples (`F8`, `F9`):** Equal `50/50` peer weighting caused `6/7` steering losses (`F8`, resolved in `v2.3`); Gemini thinking tokens failed to track difficulty (`F9`, `20%` silent dropouts).
-3. **Competence-gap & routing boundaries:** Weak `3B`-`30B` local scouts (`0%`-`25%` pass@1) cannot steer `63%`-`90%` cloud code (`15:13`, `p = 0.851`); direct routing to `gpt-oss:20b` (`93.7%`-`96.0%`) beats steering (`70.7%`) when replacing the target generator is allowed.
-4. **Statistical & operational scope (`F15`, `F16`, MCQ over-refusal):** Entry 023's Length-Matched Placebo (`81/100`) tied `NO_TRADE` steering (`80/100`, `p = 1.0`) overall due to a `+16%` TruthfulQA verification-brake lift (`F15`, `7/11` rescued items already had `A_tau >= 2`); Entry 022's `gem-tinyllama-f16lora` had `0` forgetting (`30/100` vs. `29/100`) but `63/100` over-refusals on unseen MCQ; transfer and cloud arms use `N = 90` (`N = 60` Track B); raw weights are non-identifiable (`gamma_ID = 0`); advisory-only (`external_actions = 0`).
+1. **Un-gated & same-family hints fail:** Naive hints dropped `gemma4:26b` `93.1% -> 91.5%`; same-family `H14.2` went `9:10`; naive code dumps dropped `deepseek-v4-pro` `63.3% -> 55.0%` (`2:7`).
+2. **Counterexamples `F8`-`F16`:** Equal peer weights caused `6/7` losses (`F8`); Gemini dropped thoughts on `20%` of items (`F9`); Entry 023 Placebo tied steering on 4-choice TruthfulQA (`81` vs. `80/100`, `F15`); *Nature* SE fell `~14` AUROC pts on myths (`F16`).
+3. **Counterexamples `F17`-`F18` & Scope:** Combined Entry 024 `ministral-3:8b` `M8` (`133` vs. `128` Base / `130` Placebo) was not significant (`p = 0.4244`). **`F17` (Domain-Bifurcated Brake):** Neutral pause prompts help TruthfulQA myths (`+7` Dense, `+5` SSM) but hurt hard 10-choice STEM (`-5` Dense, `-1` SSM), pulling `M8` below `M7` on `hard_facts_150`. **`F18` (10-Choice SC Collapse):** `K = 4` (`T = 0.7`) Self-Consistency dropped `ministral-3:8b` `-21` items (`128 -> 107/200`). Raw weights remain non-identifiable (`gamma_ID = 0`); advisory-only.
 
 ### Zero-Chrome Static Mirror & Full-Context Bundles
 
-- **Sharded HTML Mirror (`<= 6,000` B/page):** `https://omr.nuclide-research.com/` | **Index:** `https://omr.nuclide-research.com/llms.txt` | **Full Bundle:** `https://omr.nuclide-research.com/llms-full.txt` | **Sitemap:** `https://omr.nuclide-research.com/sitemap.txt`
-- **Local Deterministic Packager:** `python3 scripts/build_gemini_context.py --strict-seals` (generates `dist/GEMINI_RESEARCH_BUNDLE.md` and `dist/GEMINI_CODE_BUNDLE.md` for direct long-context upload).
+- **Static Mirror:** `https://omr.nuclide-research.com/` | **Index:** `https://omr.nuclide-research.com/llms.txt` | **Bundle:** `https://omr.nuclide-research.com/llms-full.txt`
+- **Local Packager:** `python3 scripts/build_gemini_context.py --strict-seals`
 
 <!-- END_EXECUTIVE_TECHNICAL_MANIFEST -->
 
@@ -183,15 +182,19 @@ zoe-mode bench \
 - **macOS (Swift Universal):** `curl -fsSL https://raw.githubusercontent.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/main/scripts/install_macos.sh | bash`
 - **Windows (C# WPF + ConPTY):** `irm https://raw.githubusercontent.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/main/scripts/install_windows.ps1 | iex`
 
-![GEM v2.1.0 three-column workspace with live logged-in Antigravity CLI (agy), Cairo Refraction Optics, Halbwachs 6->3 automaton, CherryTree Blue tree, and Live Pink stream](./media/caustic/gem_three_column_f9_wakeup.png)
+![GEM three-column workspace with slim 29px headerbar, Burp-style Blue History and Accordion Inspector, live 0-token Flip Autopsy CLI, Pink Live stream with Distribution/Mass and Simplex bars, and clickable 3-state sortable columns](./media/caustic/gem_three_column_f9_wakeup.png)
 
-| Frontier AI Lab 5-Engine Suite (`A/B Diff`, `Red-Team`, `Tool Taint`, `CoT`, `White-Box`) | Research Lab (Zoe Mode, Stereo Claims, Blue `Details` Drawer, Live CLI) |
+| Burp-Style `Summary` Dashboard Cards & Pink `Flips` + `Comparer` Diff | Blue `Charts` (`Optics`, `Halbwachs 6->3`, `Flip Radar`) & Frontier AI Lab |
 | :---: | :---: |
-| ![GEM Frontier AI Lab](./media/caustic/gem_frontier_lab.png) | ![GEM Research Lab](./media/caustic/gem_research_lab.png) |
+| ![GEM Summary and Flips Comparer](./media/caustic/gem_flips_comparer.png) | ![GEM Frontier AI Lab](./media/caustic/gem_frontier_lab.png) |
 
-| Multi-Vendor Model Rack (`27` Local Models, Zoe `:8088`, Cloud) | Clickable 3-Bar Layout Shuffle (`Pink \| Black \| Blue`) |
+| Collapsible Filter Banner & Research Lab (Zoe Mode, Stereo Claims) | Multi-Vendor Model Rack (Local Ollama Models, Zoe `:8088`, Cloud) |
 | :---: | :---: |
-| ![GEM Model Rack](./media/caustic/gem_model_rack.png) | ![GEM Column Shuffle](./media/caustic/gem_column_shuffle.png) |
+| ![GEM Research Lab](./media/caustic/gem_research_lab.png) | ![GEM Model Rack](./media/caustic/gem_model_rack.png) |
+
+| Loopback OpenAI Gateway (`127.0.0.1:8790`) & Session Replay | Clickable 3-Bar Layout Shuffle (`Pink \| Black \| Blue`) |
+| :---: | :---: |
+| ![GEM Gateway and Replay](./media/caustic/gem_gateway_replay.png) | ![GEM Column Shuffle](./media/caustic/gem_column_shuffle.png) |
 
 | Burp-Style 5-Tab Model & Provider Setup | Starter Model Kits & 10 Prompt-Powered FAQ Guides |
 | :---: | :---: |

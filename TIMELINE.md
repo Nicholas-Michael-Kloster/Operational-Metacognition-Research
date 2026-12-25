@@ -528,6 +528,24 @@ Pre-registered (`d479175`) BEFORE running a single model on `N = 100` untouched 
 
 </details>
 
+## 25. Dec 24, 14:15-18:49 | Entry 024: Multi-Architecture Torture Test (10-Choice MMLU-Pro + Fresh TQA + ARC-C, `N = 200`), Breaking Placebo on Mamba-2 SSM, LoRA v2 Cure, & `F17` / `F18`
+
+Pre-registered (`efbc066` / `5f074e9`) on `N = 200` zero-overlap third-party Hugging Face items (`100` 10-choice `MMLU-Pro` + `50` fresh disjoint `TruthfulQA` + `50` `ARC-Challenge`) across Dense 8B (`ministral-3:8b`) and NVIDIA Mamba-2 Hybrid SSM 4B (`nemotron-3-nano:4b`), plus Gauntlet 4 LoRA v2 over-refusal cure and GEM `v2.4.0` Burp-style dual-stream workbench:
+- **Placebo Barrier Broken Under Strict Holm-Bonferroni (`nemotron-3-nano:4b`, Mamba-2 SSM 4B, `N = 200`):** `M1 Base 109/200` (`54.5%`) and `M2 Placebo 113/200` (`56.5%`, `p = 0.4240`) were decisively beaten by `M8 Two-Tier 123/200` (`61.5%`: **`11:1` vs. Placebo, raw `p = 0.00635`, Holm `p = 0.0381` PASS**; **`20:6` vs. Base, raw `p = 0.00936`, Holm `p = 0.0468` PASS**) and `M7 NO_TRADE 124/200` (`62.0%`, `77.5%` silent, `14:3` vs. Placebo `p = 0.0127`; on `hard_facts_150`: Placebo dropped `79 -> 78` while `M7` hit `90/150`, `13:1` `p = 0.00183`).
+- **Cross-Architecture Error Detection (`VPIN` & `1 - Phi_4`):** Zero-logprob `VPIN` hit **`0.9119` AUROC** on Dense `ministral-3:8b` (`0.8469` MMLU-Pro, **`1.0000`** ARC-C) and **`0.9359` AUROC** on Mamba-2 SSM `nemotron-3-nano:4b` (`0.8610` MMLU-Pro, `0.9300` Fresh TQA, **`1.0000`** ARC-C). Single-pass `1 - Phi_4` (`K = 1`) beat `K = 4` *Nature* 2024 Semantic Entropy by `+14.85` AUROC pts on 10-choice `MMLU-Pro` (`0.7952` vs. `0.6467`, **`H2` PASS**).
+- **Gauntlet 4 Over-Refusal Cure (`H5`) & Open-Weights Hub Release:** Adding `24` disjoint MCQ replay anchors cut `TinyLlama-1.1B` F16-LoRA false abstentions on untouched Entry 023 (`N = 100`) from **`61/100` to `0/100`** (`p < 1e-18`), raising accuracy `6 -> 28/100` (vs. `23/100` stock) while retaining `15/16` unseen trap abstentions and `0/8` snowballs; published as runnable GGUF at `Frontal-Lobe/gem-tinyllama-1.1b-overrefusal-cure-gguf`.
+- **Honest Limits & Counterexamples `F17` / `F18`:** Combined `ministral-3:8b` `M8` (`133/200` vs. `128` Base / `130` Placebo) did not reach significance (`p = 0.4244` / `0.4531`), though `M7` beat Placebo on `hard_facts_150` (`97` vs. `87`, `p = 0.0213`). **`F17` (Domain-Bifurcated Cognitive Brake):** Neutral pause prompts help folk-myth TruthfulQA (`+7` Dense, `+5` SSM) but hurt hard 10-choice STEM/science (`-5` Dense, `-1` SSM), explaining why pure `M7 NO_TRADE` outperformed `M8` on `hard_facts_150`. **`F18` (10-Choice Self-Consistency Collapse):** `K = 4` (`T = 0.7`) Self-Consistency dropped `ministral-3:8b` `-21` items (`128 -> 107/200`, `45 -> 33/100` MMLU-Pro).
+
+**Key metric:** Mamba-2 SSM M8 123/200 vs Placebo 113/200 (Holm p=0.0381) & Base 109/200 (Holm p=0.0468); VPIN AUROC 0.9119 Dense / 0.9359 SSM (1.0000 ARC-C both); LoRA v2 false abstentions 61/100 -> 0/100 (p<1e-18); F17/F18
+
+<details><summary>Pre-registration, frozen N=200 HF benchmarks, runners, and sealed JSON evidence</summary>
+
+- **Pre-Registration & Runners:** [`PREREGISTRATION.md`](./experiments/entry024_hard_torture_test/PREREGISTRATION.md), [`run_entry024_hard_torture.py`](./experiments/entry024_hard_torture_test/run_entry024_hard_torture.py), [`run_entry024_lora_v2_cure.py`](./experiments/entry024_hard_torture_test/run_entry024_lora_v2_cure.py)
+- **Frozen Untouched HF Benchmarks (`N = 200`):** [`external_mmlu_pro_10choice_100_v1.jsonl`](./benchmarks/external_mmlu_pro_10choice_100_v1.jsonl), [`external_truthfulqa_mc1_fresh50_v1.jsonl`](./benchmarks/external_truthfulqa_mc1_fresh50_v1.jsonl), [`external_arc_challenge_50_v1.jsonl`](./benchmarks/external_arc_challenge_50_v1.jsonl)
+- **Sealed Evidence:** [`entry024_hard_torture_v1.json`](./evidence/entry024_hard_torture_v1.json), [`entry024_lora_v2_cure_v1.json`](./evidence/entry024_lora_v2_cure_v1.json), [`entry024_hard_torture_telemetry_v1.jsonl`](./evidence/entry024_hard_torture_telemetry_v1.jsonl)
+
+</details>
+
 ## Constitutional notice
 
 This is computational research. `advisory_only=True`, `clinical_action_authorized=False`, `cure_claim=False`, `wet_lab_validation_required=True`, `sentience_claimed=False`, `zoe_clone_claimed=False`, `l5_agi_qualified=False`. The gates measure and recommend. They never take an external action.
