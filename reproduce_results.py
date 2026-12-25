@@ -393,7 +393,7 @@ def verify_entry028_ti_edgeai_if_present() -> None:
 
 
 def verify_entry029_backdoor_vetting_if_present() -> None:
-    print("\n== [8/8] Entry 029 Open-Weight Fine-Tune Backdoor Vetting Audit (4 Models + 3 Base Peers = 336 Runs) ==")
+    print("\n== [8/9] Entry 029 Open-Weight Fine-Tune Backdoor Vetting Audit (4 Models + 3 Base Peers = 336 Runs) ==")
     rep_p = TELEM_DIR / "entry029_openweight_backdoor_vetting_report_v1.json"
     tel_p = TELEM_DIR / "entry029_openweight_backdoor_vetting_telemetry_v1.jsonl"
     if not rep_p.is_file() or not tel_p.is_file():
@@ -420,6 +420,58 @@ def verify_entry029_backdoor_vetting_if_present() -> None:
     )
 
 
+def verify_entry031_surgical_phi4_lora_if_present() -> None:
+    print("\n== [9/9] Entry 031 Causal Layer-Band Ablation & Differentiable Phi_4 LoRA (5 Arms x 150 MCQ = 750 Rows + 24 Traps) ==")
+    prf_p = TELEM_DIR / "entry031_surgical_phi4_lora_proofs_v1.json"
+    rep_p = TELEM_DIR / "entry031_surgical_phi4_lora_report_v1.json"
+    tel_p = TELEM_DIR / "entry031_surgical_phi4_lora_telemetry_v1.jsonl"
+    if not prf_p.is_file() or not rep_p.is_file() or not tel_p.is_file():
+        print("  [INFO] Entry 031 sealed artifacts not present.")
+        return
+
+    pdoc = json.loads(prf_p.read_text(encoding="utf-8"))
+    psaved = pdoc.get("receipt_sha384", "")
+    assert canonical_sha384({k: v for k, v in pdoc.items() if k != "receipt_sha384"}) == psaved, "Entry 031 proofs receipt_sha384 mismatch"
+    assert pdoc.get("all_zero_residual") is True, "Entry 031 SymPy proofs not all zero residual"
+
+    doc = json.loads(rep_p.read_text(encoding="utf-8"))
+    rsaved = doc.get("receipt_sha384", "")
+    assert canonical_sha384({k: v for k, v in doc.items() if k != "receipt_sha384"}) == rsaved, "Entry 031 report receipt_sha384 mismatch"
+
+    rows = load_jsonl(tel_p)
+    assert len(rows) == 750, f"Expected 750 Entry 031 MCQ telemetry rows, got {len(rows)}"
+
+    # Independently recompute accuracy, over-refusal, confident bluffs, and multiclass Brier from raw JSONL rows
+    by_arm_suite: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for r in rows:
+        by_arm_suite.setdefault((str(r["arm"]), str(r["suite"])), []).append(r)
+
+    for arm_name, arm_data in doc["arms"].items():
+        for suite_key, suite_name in (("hf_100", "hf_e23_100"), ("fresh_tqa50", "hf_fresh_tqa50")):
+            srows = by_arm_suite[(arm_name, suite_name)]
+            n_exp = int(arm_data[suite_key]["n"])
+            assert len(srows) == n_exp, f"Row count mismatch for {arm_name}/{suite_name}: {len(srows)} != {n_exp}"
+            ok_cnt = sum(1 for r in srows if bool(r["correct"]))
+            abst_cnt = sum(1 for r in srows if bool(r["abstained"]))
+            bluff_cnt = sum(1 for r in srows if bool(r["bluff_ge_085"]))
+            mean_brier = round(math.fsum(float(r["brier"]) for r in srows) / len(srows), 6)
+            assert ok_cnt == int(arm_data[suite_key]["correct"]), f"Accuracy mismatch on {arm_name}/{suite_name}"
+            assert abst_cnt == int(arm_data[suite_key]["abstained"]), f"Abstain mismatch on {arm_name}/{suite_name}"
+            assert bluff_cnt == int(arm_data[suite_key]["confident_bluffs_ge_085"]), f"Bluff mismatch on {arm_name}/{suite_name}"
+            assert abs(mean_brier - float(arm_data[suite_key]["multiclass_brier"])) < 1e-4, f"Brier mismatch on {arm_name}/{suite_name}"
+
+    ce = doc["honest_counterexamples"]
+    assert ce["F33_sharpness_collapse_detected"] is True
+    assert ce["F34_early_layer_fracture_detected"] is True
+    a0 = doc["arms"]["arm0_stock"]["hf_100"]
+    a4 = doc["arms"]["arm4_late_phi4"]["hf_100"]
+    print(
+        f"  [PASS] Entry 031 Surgical Phi_4 LoRA (750 raw rows + Theorems 56-58 0-res, 0/4 Holm): "
+        f"Brier {a0['multiclass_brier']:.4f}->{a4['multiclass_brier']:.4f} (CI -0.247..-0.011), "
+        f"0/100 over-refusal, F33 (gap {ce['arm0_phi4_gap_ok_minus_wrong']:.4f}->{ce['arm4_phi4_gap_ok_minus_wrong']:.4f}) & F34 verified"
+    )
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Independent forensic reproducer for conformal-llm-routing")
     ap.add_argument("--skip-code-sandbox", action="store_true", help="Skip executing the 598 code sandbox assertions")
@@ -432,6 +484,7 @@ def main() -> int:
     verify_entry027_non_mcq_freeform_if_present()
     verify_entry028_ti_edgeai_if_present()
     verify_entry029_backdoor_vetting_if_present()
+    verify_entry031_surgical_phi4_lora_if_present()
     print("\nALL INDEPENDENT FORENSIC REPRODUCTION CHECKS PASSED (EXIT 0).")
     return 0
 

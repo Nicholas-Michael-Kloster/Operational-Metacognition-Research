@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width="920" height="340">
+  <rect x="0" y="0" width="920" height="340" fill="#FFFFFF"/>
+  <style>
+    .title { font-family: Georgia, serif; font-size: 15px; font-weight: bold; fill: #111111; }
+    .sub { font-family: Georgia, serif; font-size: 13px; fill: #111111; }
+    .mono { font-family: monospace; font-size: 11px; fill: #111111; }
+    .box { fill: #FFFFFF; stroke: #111111; stroke-width: 1.0; }
+    .dash { fill: none; stroke: #111111; stroke-width: 1.0; stroke-dasharray: 5,4; }
+    .hi { fill: #F2F2F2; stroke: #111111; stroke-width: 1.2; }
+  </style>
+
+  <text x="460" y="26" text-anchor="middle" class="title">Entry 031: Causal Layer-Band Localization &amp; Differentiable Phi_4 Calibration (Theorems 56-58)</text>
+
+  <!-- Panel (a): Early Band L0..L5 (Flawed Upstream Perturbation) -->
+  <rect x="24" y="46" width="424" height="270" class="dash"/>
+  <text x="236" y="68" text-anchor="middle" class="sub">(a) Arm 1 Early-Band Edit (L0..L5, 24 Tensors): Upstream Drift</text>
+
+  <rect x="44" y="102" width="106" height="46" class="hi"/>
+  <text x="97" y="122" text-anchor="middle" class="mono">L0..L5 (LoRA)</text>
+  <text x="97" y="138" text-anchor="middle" class="mono">24 F16 tensors</text>
+
+  <line x1="150" y1="125" x2="180" y2="125" stroke="#111111" stroke-width="1.0"/>
+  <polygon points="180,125 173,121 173,129" fill="#111111"/>
+
+  <rect x="180" y="102" width="124" height="46" class="box"/>
+  <text x="242" y="122" text-anchor="middle" class="mono">L6..L21 Frozen</text>
+  <text x="242" y="138" text-anchor="middle" class="mono">16 blocks amp.</text>
+
+  <line x1="304" y1="125" x2="334" y2="125" stroke="#111111" stroke-width="1.0"/>
+  <polygon points="334,125 327,121 327,129" fill="#111111"/>
+
+  <rect x="334" y="102" width="96" height="46" class="box"/>
+  <text x="382" y="122" text-anchor="middle" class="mono">W_U Logits</text>
+  <text x="382" y="138" text-anchor="middle" class="mono">CE only</text>
+
+  <rect x="44" y="182" width="386" height="114" class="box"/>
+  <text x="58" y="204" class="mono">Upstream untouched layers : 0 / 22 (0.0%)</text>
+  <text x="58" y="224" class="mono">Jacobian amplification    : prod_{m=6}^{21} ||I + J_m||</text>
+  <text x="58" y="244" class="mono">Objective                 : L_CE only (no simplex shaping)</text>
+  <text x="58" y="264" class="mono">Risk (F34)                : early representation fracture</text>
+  <text x="58" y="284" class="mono">                            &amp; uncalibrated high-Phi_4 bluffs</text>
+
+  <!-- Panel (b): Surgical Late Band L16..L21 + Theorem 56 Differentiable Phi_4 -->
+  <rect x="472" y="46" width="424" height="270" class="dash"/>
+  <text x="684" y="68" text-anchor="middle" class="sub">(b) Arm 4 Surgical Late Edit (L16..L21) + Theorem 56 L_Phi4</text>
+
+  <rect x="492" y="102" width="114" height="46" class="box"/>
+  <text x="549" y="122" text-anchor="middle" class="mono">L0..L15 Frozen</text>
+  <text x="549" y="138" text-anchor="middle" class="mono">16/22 intact</text>
+
+  <line x1="606" y1="125" x2="636" y2="125" stroke="#111111" stroke-width="1.0"/>
+  <polygon points="636,125 629,121 629,129" fill="#111111"/>
+
+  <rect x="636" y="102" width="114" height="46" class="hi"/>
+  <text x="693" y="122" text-anchor="middle" class="mono">L16..L21 LoRA</text>
+  <text x="693" y="138" text-anchor="middle" class="mono">24 F16 (50%)</text>
+
+  <line x1="750" y1="125" x2="780" y2="125" stroke="#111111" stroke-width="1.0"/>
+  <polygon points="780,125 773,121 773,129" fill="#111111"/>
+
+  <rect x="780" y="102" width="96" height="46" class="box"/>
+  <text x="828" y="122" text-anchor="middle" class="mono">L_CE + L_Phi4</text>
+  <text x="828" y="138" text-anchor="middle" class="mono">hinge gated</text>
+
+  <rect x="492" y="182" width="384" height="114" class="box"/>
+  <text x="506" y="204" class="mono">Upstream untouched layers : 16 / 22 (72.7% preserved)</text>
+  <text x="506" y="224" class="mono">dPhi_4/dz_j               : p_j * (p_j^3 - Phi_4^4)/Phi_4^3</text>
+  <text x="506" y="244" class="mono">Bluffed (c=0)             : +lam_u * ReLU(Phi_4 - 0.55)^2</text>
+  <text x="506" y="264" class="mono">Known   (c=1)             : +lam_k * ReLU(0.80 - Phi_4)^2</text>
+  <text x="506" y="284" class="mono">F14 GGUF survival         : 24 F16 tensors (cos &gt;= 0.999)</text>
+</svg>

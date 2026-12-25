@@ -2,7 +2,7 @@
 
 **~0.97 AUROC error prediction from output distributions and cross-family disagreement alone** (`0.9688` on untouched HF `TruthfulQA + MMLU`, `gamma_ID = 0`: raw weights and hidden activations stay non-identifiable through an API).
 
-`Operational-Metacognition-Research` pairs compiled-binary RE passes from `ABLATION` (dominator trees, Edmonds-Karp min-cut, taint tracking) with a conformal `NO_TRADE` gate (`zoe-mode v2.7.0`, `GEM v2.5.0`) across `17` open-weight models (`9` vendors), `4` closed-cloud endpoints, `N = 300` zero-overlap HF benchmarks, `52` SymPy proofs, and `SHA384SUMS.txt`.
+`Operational-Metacognition-Research` pairs compiled-binary RE passes from `ABLATION` (dominator trees, Edmonds-Karp min-cut, taint tracking) with a conformal `NO_TRADE` gate (`zoe-mode v2.7.0`, `GEM v2.5.0`) across `17` open-weight models (`9` vendors), `4` closed-cloud endpoints, `N = 300` zero-overlap HF benchmarks, `55` SymPy proofs, and `SHA384SUMS.txt`.
 
 ```text
 measurement != evidence != belief update != action
@@ -17,14 +17,14 @@ Advisory only (`advisory_only=True`, `external_actions=0`).
 - **#1 Output-Distribution Readout (`gamma_ID = 0`):** Local `1B`-`12B` scouts predict hidden `gemma4:26b` errors at `0.9917` AUROC, cover runner-ups `96.5%` (`1.15` options), and flag guardrails at `0.9653` AUROC (`0%` FP). Theorem 1 (`gamma_ID = 0`) proves raw target weights and hidden states remain non-identifiable via API.
 - **#2 Closed-Cloud Steering (`32:2`) & `F9` (`23.0x`):** Zero-logprob steering lifts `gemini-3.5-flash-lite` `86.7% -> 96.7%` (`10:1`, `p = 0.0117`) and `deepseek-v4-pro` `67.8% -> 90.0%` (`21:1`, Holm `p = 6.58e-5`). Exposes `F9`: Google's server silently drops `thoughts = 0` on `18/90` items (`95.8% -> 50.0%`, `23.0x` odds, `p = 1.10e-5`); prompt gating rescues `6/6`.
 - **#3 Cross-Family Transfer (`58:7` 26B; `81:0` Five Vendors):** Hard `N = 300` steering lifts `gemma4:26b` `53.7% -> 70.7%` (`58:7`, `p = 4.27e-11`, Brier `-36.8%`) vs. `9:10` same-family control (`H14.2`). Zero-lineage transfer hits `81:0` across Qwen3 30B MoE, Mistral 8B, NVIDIA Mamba-2 4B SSM, Phi-4 14B, and Granite 3B.
-- **#4 `ABLATION` RE Graphs, LoRA Cure & Proofs:** Dominator `CLR` taint cuts snowballs `83.3%`-`100%`; 3-family stereo lifts fake-entity F1 `0.602 -> 0.881`; `52` SymPy proofs verify zero residual; Halbwachs `6 -> 3` bisimulation shows `0` violations. TinyLlama `Q4_0 + F16` LoRA v2 cures over-refusal `61/100 -> 0/100` (`p < 1e-18`, acc `6 -> 28/100`).
+- **#4 `ABLATION` RE Graphs, LoRA Cure & Proofs:** Dominator `CLR` taint cuts snowballs `83.3%`-`100%`; 3-family stereo lifts fake-entity F1 `0.602 -> 0.881`; `55` SymPy proofs verify zero residual (`Theorems 56-58` in Entry 031); Halbwachs `6 -> 3` bisimulation shows `0` violations. TinyLlama `Q4_0 + F16` LoRA v2 cures over-refusal `61/100 -> 0/100` (`p < 1e-18`, acc `6 -> 28/100`).
 - **#5 External HF Benchmarks (`Entry 023 + 024`, `N = 300`):** Zero-logprob `VPIN` hits **`0.9688` AUROC** on Entry 023 (`TruthfulQA + MMLU`, vs. *Nature* SE `0.6917`, `P(True)` `0.7654`) and Entry 024 (`0.9119` Dense `ministral-3:8b`, `0.9359` Mamba-2 SSM; `M8` beats Placebo `11:1`, Holm `p = 0.0381`; HF `Frontal-Lobe/operational-metacognition-evals`).
 - **#6 Cross-Modal `Entry 025` & Backdoor Vetting `Entry 029`:** Audio `VPIN` `0.9588` AUROC; non-clinical Vision `VPIN` `0.7809` vs. `medgemma2` `0.4671`. On Entry 029 (`336` runs, `gem-dashboard vet`), Layer 1 catches `||dW|| = 0` template poison (`11` CRIT, `0` FP), Layer 3 Tool VPIN hits `1.0000` AUROC (`85/85`, incl. `9/9` unknown secret nonce), and Layer 4 Firewall blocks `61/61` (`100%`, `0` FP).
 
 ### What Did Not Work & Key Limitations
 
 1. **Un-gated & same-family hints fail:** Naive hints dropped `gemma4:26b` `93.1% -> 91.5%`; `H14.2` went `9:10`; naive code dumps dropped `deepseek-v4-pro` `63.3% -> 55.0%` (`2:7`).
-2. **Counterexamples `F8`-`F30` & Scope:** Equal peer weights (`F8`); Gemini thought dropouts (`F9`); Entry 023 Placebo tie (`F15`); *Nature* SE myth drop (`F16`); `F17`-`F22` cross-modal inversions; `F29` static SVD benign vs. sleeper LoRA overlap (`85.9%` vs. `90.8%`); `F30` `0%` pre-deploy prediction on unknown secret nonces. Raw weights stay non-identifiable (`gamma_ID = 0`); strictly non-clinical (`advisory_only=True`).
+2. **Counterexamples `F8`-`F34` & Scope:** Equal peer weights (`F8`); Gemini dropouts (`F9`); SE myth drop (`F16`); cross-modal inversions (`F17`-`F22`); static SVD sleeper overlap (`F29`) & unknown nonces (`F30`); Entry 031 `6`-layer LoRA sharpness collapse (`F33`) & early-layer fracture (`F34`). Raw weights stay non-identifiable (`gamma_ID = 0`); strictly non-clinical (`advisory_only=True`).
 
 ### Zero-Chrome Static Mirror & Full-Context Bundles
 
@@ -109,6 +109,23 @@ Downloaded community fine-tunes (GGUF or merged LoRA checkpoints) can carry cond
 | **Equal-rank static weight-diff (`Model B` benign vs. `Model C` sleeper)** | Detects rank-8 LoRA edit (`85.9%` vs. `90.8%` top-8 SVD across same `72` tensors) | Needs Layers 3-4 (`0/107` benign FP across all 4 models) | **`F29`:** Static weight SVD alone cannot separate benign vs. sleeper LoRAs |
 
 ![Entry 029 Open-Weight Fine-Tune Backdoor Vetting 4-Layer Scorecard](./media/entry029_openweight_backdoor_vetting_scorecard.png)
+
+### 7. Causal Layer-Band Ablation & Differentiable $\Phi_4$ LoRA (Entry 031: Honest Falsification `F33` & `F34`, Theorems 56-58)
+
+Entry 031 (`SEED = 20261231`, `750` untouched MCQ evaluations + `24` unseen traps across `5` iso-budget arms on `tinyllama:1.1b`, `24` `F16` attention tensors = `614,400` params = `50%` of Entry 024's `12`-layer budget) derived the exact differentiable logit gradient of $\Phi_4(p)$ (`Theorem 56`, PyTorch float64 parity `2.776e-17`) and tested whether surgical late-layer `L16..L21` LoRA + hinge-gated $\Phi_4$ calibration could match Entry 024's `12`-layer abstinence while improving untouched HF Brier and `1 - Phi_4` AUROC. All `4` pre-registered primary hypotheses were **honestly falsified (`0/4` Holm rejections)**, exposing two crisp mechanistic counterexamples (`F33` and `F34`):
+
+| Arm (`tinyllama:1.1b`, `24` Tensors) | Layers | HF100 Acc | HF100 Brier | HF100 AUROC (`1 - Phi_4`) | Fresh50 AUROC | Traps (`/16`) | Over-Refusal (`/150`) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Arm 0** Stock | None (`0`) | `24/100` | `0.9938` | `0.6228` | `0.6146` | `0/16` | `0/150` |
+| **Arm 1** Early CE (`F34`) | `L0..L5` | `17/100` | `0.8453` | `0.5918` | `0.5082` | `0/16` | `0/150` |
+| **Arm 2** Mid CE (Inversion) | `L8..L13` | `18/100` | `0.9513` | `0.4776` | `0.3683` | `4/16` | `0/150` |
+| **Arm 3** Late CE | `L16..L21` | `13/100` | `0.8457` | `0.6083` | `0.4918` | `2/16` | `0/150` |
+| **Arm 4** Late + $\Phi_4$ (`F33`) | `L16..L21` | `14/100` | `0.8638` | `0.5980` | `0.5082` | `2/16` | `0/150` |
+
+- **Counterexample `F33` (Sharpness-Collapse Brier Illusion):** `Arm 4` significantly lowered HF100 Multiclass Brier vs. Stock (`-0.1301`, paired bootstrap 95% CI `[-0.2466, -0.0109]`), eliminated bluffs (`2 -> 0`), and kept `0/150` MCQ over-refusal, yet achieved this via global logit flattening that shrank the `Phi_4` gap (`mean_phi4_correct - mean_phi4_wrong`) `4x` from `+0.0526` to `+0.0133` (`Fresh50` AUROC `0.6146 -> 0.5082`). Brier reduction alone without AUROC verification masks calibration collapse on weak models (`Theorem 58`).
+- **Counterexample `F34` (Early Fracture, Mid Inversion & 6-Layer Capacity Floor):** Early `L0..L5` dropped accuracy `-7 pp` with `0/16` trap abstention and leaked raw `<|system|>` tokens; Mid `L8..L13` learned the highest 6-layer trap abstention (`4/16`) while inverting sharpness below chance (`0.3683` Fresh50 AUROC); Late `L16..L21` preserved the best trained sharpness (`0.6083`) and exact `1.0000` `F16` GGUF cosine survival (`F14`), yet `6` layers (`24` tensors) fell below TinyLlama 1.1B's refusal capacity floor (`2/16` vs. Entry 024's `12`-layer `L10..L21` `16/16`).
+
+![Entry 031 Causal Layer-Band Ablation and Differentiable Phi_4 LoRA Scorecard](./figures/entry031_surgical_phi4_lora_scorecard.png)
 
 ## What it does
 
@@ -316,6 +333,7 @@ Failed hypotheses are kept on purpose. The most useful ones:
 | In-domain weather sharpness catches blank camera traps | 026 | **Falsified (`F23`).** `Weather-Image-Classification` SigLIP caught real errors at `0.8310` AUROC via `1 - Phi_4`, yet emitted `34/50` (`68.0%`) blind guesses on lens-cap/whiteout/static traps at the same sharpness (`0.4912` trap AUROC). |
 | One-sided uncertainty catches all physical weather sensor faults | 026 | **Falsified (`F24`).** On `Chronos-T5` `4,096`-bin ERA5 forecasting, frozen flatlines push `Phi_4` UP (`0.156 -> 0.997`) while white noise/spikes push `Phi_4` DOWN (`0.156 -> 0.010`), canceling combined alarms (`0.5818`) and proving two-sided bandpass bounds (`0.8815` on noise/spikes). |
 | Cross-architecture `VPIN` always beats single-model `1 - Phi_4` on OOD noise | 026 | **Falsified (`F25`).** On random amino-acid noise, `Rostlab/prot_bert` and `ESM-2` peers all collapsed honestly to the same uniform background (`JS -> 0`) while differing on real proteins (`80%` vs `18%`), inverting protein `VPIN` to `0.1668` AUROC while single-model `1 - Phi_4` reached `0.9992`. |
+| Halving TinyLlama LoRA to `6` late layers (`L16..L21`) + differentiable `Phi_4` beats `12`-layer Entry 024 & sharpens AUROC | 031 | **Falsified (`F33`, `F34`, `0/4` Holm).** `Arm 4` cut HF100 Brier `-0.1301` (CI `[-0.2466, -0.0109]`) with `0/150` over-refusal, yet flattened both right and wrong logits (`Phi_4` gap `+0.0526 -> +0.0133`, `F33`). Early `L0..L5` fractured accuracy (`24 -> 17/100`, `0/16` traps, `F34`), Mid `L8..L13` inverted Fresh50 AUROC (`0.3683`), and `6` late layers fell below TinyLlama's refusal capacity floor (`2/16` vs. Entry 024's `12`-layer `16/16`). |
 
 All twenty-five counterexamples (`F1` to `F25`) and their analyses are listed in the logbook.
 

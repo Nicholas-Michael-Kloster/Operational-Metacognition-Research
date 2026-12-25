@@ -1,0 +1,76 @@
+{
+  "suite": "entry031_surgical_phi4_lora_proofs_v1",
+  "theorems_verified": 3,
+  "theorem_ids": [
+    "Theorem 56 (P31.1)",
+    "Theorem 57 (P31.2)",
+    "Theorem 58 (P31.3)"
+  ],
+  "all_zero_residual": true,
+  "proofs": {
+    "P31.1": {
+      "theorem": "Theorem 56 (P31.1): Differentiable Quartic Sharpness Phi_4 Logit Gradient & Anti-Bluff Push",
+      "symbolic_residual_grad_all_4": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "symbolic_residual_zero_sum": "0",
+      "symbolic_residual_shift_invariance": "0",
+      "symbolic_residual_barycenter_K_minus_3_4": "0",
+      "barycenter_second_derivative_positive": "3*sqrt(2)/8",
+      "symbolic_residual_argmax_dominance": "0",
+      "numerical_bluff_check": {
+        "probs": [
+          0.9,
+          0.05,
+          0.03,
+          0.02
+        ],
+        "phi4": 0.900002,
+        "grad_top1_positive": 0.08999,
+        "grad_runnerup_negative": -0.044992
+      },
+      "verified": true
+    },
+    "P31.2": {
+      "theorem": "Theorem 57 (P31.2): Causal Residual-Stream Localization & 50% F16 Upcast Reduction",
+      "symbolic_residual_amplification_ratio": "0",
+      "amplification_ratio_formula": "g**(L - k)",
+      "tinyllama_L22_budget": {
+        "entry024_tensors": 48,
+        "entry031_surgical_tensors": 24,
+        "exact_parameter_and_f16_reduction": "1/2",
+        "untouched_upstream_layers_arm1_early": 0,
+        "untouched_upstream_layers_arm2_mid": 8,
+        "untouched_upstream_layers_arm3_4_late": 16
+      },
+      "verified": true
+    },
+    "P31.3": {
+      "theorem": "Theorem 58 (P31.3): Sharpness-Collapse Boundary (F33) & Selective Brier Gain",
+      "symbolic_residual_uniform_brier": "0",
+      "uniform_brier_formula": "(K - 1)/K",
+      "symbolic_residual_debluff_gain": "0",
+      "debluff_brier_gain_formula": "(K + 1)/K",
+      "symbolic_residual_hinge_derivative": "0",
+      "symbolic_residual_f33_critical_error_rate": "0",
+      "f33_critical_error_rate_K4": "3/8",
+      "verified": true
+    }
+  },
+  "constitutional_invariants": {
+    "axiom": "measurement != evidence != belief update != action",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0,
+    "tokens_used": 0
+  },
+  "receipt_sha384": "9975c6ed1f83af98ba613940f9f5bc4707397cd674eca660be330f02de7a946ed91a8354c494a38332b802b515ec97ef"
+}
