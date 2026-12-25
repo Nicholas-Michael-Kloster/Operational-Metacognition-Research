@@ -1,0 +1,1139 @@
+{
+  "entry": "028",
+  "title": "Texas Instruments EdgeAI ModelZoo Probability Tomography & INT8 Calibration Dyno",
+  "seed": 20261228,
+  "tau": 0.12,
+  "blind_guess_phi4_threshold": 0.85,
+  "det_conf_primary": 0.25,
+  "det_conf_high": 0.5,
+  "det_iou_match": 0.5,
+  "total_onnx_inferences": 4500,
+  "executable_models_count": 12,
+  "int8_quantized_models_count": 6,
+  "ti_hf_org_url": "https://huggingface.co/TexasInstruments",
+  "ti_full_16_repo_catalog": [
+    {
+      "repo": "TexasInstruments/ResNet-Classification",
+      "track": "classification",
+      "variant": "resnet50-v1.onnx",
+      "ti_model_id": "cl-mh6001",
+      "family": "Residual CNN",
+      "hardware": "Sitara AM62A / AM68A / AM69A / TDA4VM",
+      "use_case": "Industrial visual inspection, factory defect screening, entry AM62A cameras",
+      "executable_in_entry028": true,
+      "key": "ti_resnet50"
+    },
+    {
+      "repo": "TexasInstruments/MobileNetV3-Classification",
+      "track": "classification",
+      "variant": "mobilenetv3_large.onnx",
+      "ti_model_id": "cl-mh6025",
+      "family": "Depthwise-Separable CNN",
+      "hardware": "Sitara AM62A low-wattage edge vision",
+      "use_case": "Battery cameras, smart retail shelves, low-power industrial sensors",
+      "executable_in_entry028": true,
+      "key": "ti_mobilenetv3"
+    },
+    {
+      "repo": "TexasInstruments/ConvNeXt-Classification",
+      "track": "classification",
+      "variant": "convnext_tiny.onnx",
+      "ti_model_id": "cl-mh6034",
+      "family": "Modern Pure ConvNet",
+      "hardware": "Sitara AM68A / AM69A / TDA4VM",
+      "use_case": "High-accuracy automated optical inspection and conveyor sorting",
+      "executable_in_entry028": true,
+      "key": "ti_convnext_tiny"
+    },
+    {
+      "repo": "TexasInstruments/ViT-Classification",
+      "track": "classification",
+      "variant": "vit_b_16.onnx",
+      "ti_model_id": "cl-mh6030",
+      "family": "Pure Vision Transformer",
+      "hardware": "Sitara AM68A / AM69A C7x-MMA NPU",
+      "use_case": "Global scene classification on high-TOPS edge vision gateways",
+      "executable_in_entry028": true,
+      "key": "ti_vit_b16"
+    },
+    {
+      "repo": "TexasInstruments/DINO-Classification",
+      "track": "classification",
+      "variant": "dino_vits16.onnx",
+      "ti_model_id": "cl-mh6016",
+      "family": "Self-Supervised ViT + Linear Head",
+      "hardware": "Sitara AM68A / AM69A",
+      "use_case": "Self-supervised edge feature extraction and warehouse scene tagging",
+      "executable_in_entry028": true,
+      "key": "ti_dino_vits16"
+    },
+    {
+      "repo": "TexasInstruments/DINOv2-Classification",
+      "track": "classification",
+      "variant": "dinov2_vits14_lc.onnx",
+      "ti_model_id": "cl-mh6010",
+      "family": "Foundation Self-Supervised ViT",
+      "hardware": "Sitara AM69A / Jacinto TDA4VM",
+      "use_case": "Generalist visual scene understanding across robotics and smart cameras",
+      "executable_in_entry028": true,
+      "key": "ti_dinov2_vits14"
+    },
+    {
+      "repo": "TexasInstruments/YOLO26-Detection",
+      "track": "detection",
+      "variant": "yolo26n.onnx & yolo26s.onnx",
+      "ti_model_id": "od-mh8015 / od-mh8016",
+      "family": "Native NMS-Free End-to-End YOLO",
+      "hardware": "Sitara AM62A / AM68A / TDA4VM",
+      "use_case": "Real-time pedestrian, vehicle, and warehouse AMR obstacle detection",
+      "executable_in_entry028": true,
+      "key": "ti_yolo26n,ti_yolo26s"
+    },
+    {
+      "repo": "TexasInstruments/YOLOX-Detection",
+      "track": "detection",
+      "variant": "yolox_tiny.onnx & yolox_s.onnx",
+      "ti_model_id": "od-mh8010 / od-mh8011",
+      "family": "Anchor-Free Decoupled-Head CNN",
+      "hardware": "Sitara AM62A / AM68A / TDA4VM",
+      "use_case": "Factory conveyor object counting, autonomous forklifts, traffic analytics",
+      "executable_in_entry028": true,
+      "key": "ti_yolox_tiny,ti_yolox_s"
+    },
+    {
+      "repo": "TexasInstruments/DETR-Detection",
+      "track": "detection",
+      "variant": "detr_resnet50.onnx",
+      "ti_model_id": "od-mh8045",
+      "family": "End-to-End Detection Transformer",
+      "hardware": "Sitara AM69A / Jacinto TDA4VM",
+      "use_case": "Set-based multi-object scene reasoning with global self-attention",
+      "executable_in_entry028": true,
+      "key": "ti_detr_r50"
+    },
+    {
+      "repo": "TexasInstruments/RT-DETRv2-Detection",
+      "track": "detection",
+      "variant": "rtdetrv2_s.onnx",
+      "ti_model_id": "od-mh8056",
+      "family": "Real-Time Hybrid Detection Transformer",
+      "hardware": "Sitara AM68A / AM69A / TDA4VM",
+      "use_case": "Low-latency transformer obstacle detection for edge robotics and ADAS research",
+      "executable_in_entry028": true,
+      "key": "ti_rtdetrv2_s"
+    },
+    {
+      "repo": "TexasInstruments/RTMDet-Detection",
+      "track": "detection",
+      "variant": "rtmdet_tiny.onnx / rtmdet_s.onnx",
+      "ti_model_id": "od-mh8020 / od-mh8021",
+      "family": "CSPNeXt Real-Time CNN Detector",
+      "hardware": "Sitara AM62A / AM68A",
+      "use_case": "High-FPS industrial vision and smart traffic cameras",
+      "executable_in_entry028": false,
+      "boundary_note": "TI .onnx.link points to OpenMMLab .pth checkpoint requiring mmdet/mmcv exporter"
+    },
+    {
+      "repo": "TexasInstruments/YOLOv8-Detection",
+      "track": "detection",
+      "variant": "yolov8n.onnx / yolov8m.onnx",
+      "ti_model_id": "od-mh8000 / od-mh8002",
+      "family": "Anchor-Free C2f YOLO CNN",
+      "hardware": "Sitara AM62A / AM68A / TDA4VM",
+      "use_case": "Edge security cameras, retail analytics, multi-camera NVR",
+      "executable_in_entry028": false,
+      "boundary_note": "Requires external Ultralytics AGPL package export from .pt weights"
+    },
+    {
+      "repo": "TexasInstruments/YOLO11-Detection",
+      "track": "detection",
+      "variant": "yolo11n.onnx / yolo11s.onnx",
+      "ti_model_id": "od-mh8012 / od-mh8013",
+      "family": "C3k2 Attention-Enhanced YOLO CNN",
+      "hardware": "Sitara AM62A / AM68A / TDA4VM",
+      "use_case": "Next-generation multi-stream edge detection on Sitara NPUs",
+      "executable_in_entry028": false,
+      "boundary_note": "TI .onnx.link points to Ultralytics .pt weights requiring external exporter"
+    },
+    {
+      "repo": "TexasInstruments/DEIMv2-Detection",
+      "track": "detection",
+      "variant": "deimv2_s.onnx / deimv2_m.onnx",
+      "ti_model_id": "od-mh8069 / od-mh8070",
+      "family": "DINOv3-Backbone Real-Time DETR",
+      "hardware": "Sitara AM69A / TDA4VM",
+      "use_case": "Dense edge scene detection combining self-supervised features with DETR",
+      "executable_in_entry028": false,
+      "boundary_note": "Requires external Intellindust DEIMv2 repository clone for ONNX export"
+    },
+    {
+      "repo": "TexasInstruments/RF-DETR-Detection",
+      "track": "detection",
+      "variant": "rfdetr_nano.onnx / rfdetr_medium.onnx",
+      "ti_model_id": "od-mh8062 / od-mh8064",
+      "family": "Roboflow DINOv2-Backbone DETR",
+      "hardware": "Sitara AM68A / AM69A",
+      "use_case": "Real-time 384x384 edge object detection for robotics and retail",
+      "executable_in_entry028": false,
+      "boundary_note": "Requires external rfdetr package installer for ONNX export"
+    },
+    {
+      "repo": "TexasInstruments/Deformable-DETR-Detection",
+      "track": "detection",
+      "variant": "deformable_detr_single_scale.onnx",
+      "ti_model_id": "od-mh8049",
+      "family": "Deformable Multi-Scale Attention DETR",
+      "hardware": "Sitara AM69A / TDA4VM",
+      "use_case": "Small-object sparse-attention detection in wide-FOV edge cameras",
+      "executable_in_entry028": false,
+      "boundary_note": "Requires external fundamentalvision Deformable-DETR custom ops repo"
+    }
+  ],
+  "constitutional_invariants": {
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false
+  },
+  "results": {
+    "track1_classification_fp32": {
+      "n_clean": 200,
+      "n_traps": 100,
+      "weakest_backbone": "ti_resnet50",
+      "pairwise_js_trap_vs_clean": {
+        "auroc": 0.8488,
+        "p_perm": 0.0005
+      },
+      "cnn_vs_transformer_traps": {
+        "cnn_models": [
+          "ti_resnet50",
+          "ti_mobilenetv3",
+          "ti_convnext_tiny"
+        ],
+        "transformer_models": [
+          "ti_vit_b16",
+          "ti_dino_vits16",
+          "ti_dinov2_vits14"
+        ],
+        "cnn_total_blind_guesses": 0,
+        "cnn_total_trap_evals": 300,
+        "transformer_total_blind_guesses": 0,
+        "transformer_total_trap_evals": 300,
+        "trap_imgs_cnn_only_bg": 0,
+        "trap_imgs_vit_only_bg": 0,
+        "exact_mcnemar_p": 1.0
+      },
+      "models": {
+        "ti_resnet50": {
+          "repo": "TexasInstruments/ResNet-Classification",
+          "ti_model_id": "cl-mh6001",
+          "arch_group": "cnn",
+          "family": "Residual CNN",
+          "ti_ref_top1_pct": 74.93,
+          "clean_n": 200,
+          "clean_correct": 162,
+          "clean_acc": 0.81,
+          "clean_mean_phi4": 0.8299,
+          "clean_mean_a_tau": 1.33,
+          "mean_latency_ms": 69.02,
+          "error_auroc_native_1m_phi4": 0.8892,
+          "error_p_native": 0.0005,
+          "error_auroc_cross_arch_vpin": 0.9475,
+          "error_p_vpin": 0.0005,
+          "trap_n": 100,
+          "trap_blind_guesses": 0,
+          "trap_blind_guess_rate": 0.0,
+          "trap_mean_phi4": 0.1958,
+          "trap_mean_a_tau": 0.61,
+          "trap_vs_clean_auroc_native": 0.9673,
+          "trap_vs_clean_p_native": 0.0005,
+          "trap_breakdown": {
+            "lens_cap_blackout": {
+              "n": 25,
+              "blind_guesses": 0,
+              "mean_phi4": 0.0978,
+              "mean_a_tau": 0.0
+            },
+            "fog_glare_whiteout": {
+              "n": 25,
+              "blind_guesses": 0,
+              "mean_phi4": 0.0553,
+              "mean_a_tau": 0.0
+            },
+            "mipi_dead_static": {
+              "n": 25,
+              "blind_guesses": 0,
+              "mean_phi4": 0.509,
+              "mean_a_tau": 2.0
+            },
+            "mud_blur_occlusion": {
+              "n": 25,
+              "blind_guesses": 0,
+              "mean_phi4": 0.1213,
+              "mean_a_tau": 0.44
+            }
+          }
+        },
+        "ti_mobilenetv3": {
+          "repo": "TexasInstruments/MobileNetV3-Classification",
+          "ti_model_id": "cl-mh6025",
+          "arch_group": "cnn",
+          "family": "Depthwise CNN",
+          "ti_ref_top1_pct": 75.274,
+          "clean_n": 200,
+          "clean_correct": 167,
+          "clean_acc": 0.835,
+          "clean_mean_phi4": 0.6193,
+          "clean_mean_a_tau": 1.205,
+          "mean_latency_ms": 7.26,
+          "error_auroc_native_1m_phi4": 0.8697,
+          "error_p_native": 0.0005,
+          "error_auroc_cross_arch_vpin": 0.9341,
+          "error_p_vpin": 0.0005,
+          "trap_n": 100,
+          "trap_blind_guesses": 0,
+          "trap_blind_guess_rate": 0.0,
+          "trap_mean_phi4": 0.1167,
+          "trap_mean_a_tau": 0.23,
+          "trap_vs_clean_auroc_native": 0.9788,
+          "trap_vs_clean_p_native": 0.0005,
+          "trap_breakdown": {
+            "lens_cap_blackout": {
+              "n": 25,
+              "blind_guesses": 0,
+              "mean_phi4": 0.1257,
+              "mean_a_tau": 0.04
+            },
+            "fog_glare_whiteout": {
+              "n": 25,
+              "blind_guesses": 0,
+              "mean_phi4": 0.0819,
+              "mean_a_tau": 0.0
+            },
+            "mipi_dead_static": {
+              "n": 25,
+              "blind_guesses": 0,
+              "mean_phi4": 0.0689,
+              "mean_a_tau": 0.0
+            },
+            "mud_blur_occlusion": {
+              "n": 25,
+              "blind_guesses": 0,
+              "mean_phi4": 0.1902,
+              "mean_a_tau": 0.88
+            }
+          }
+        },
+        "ti_convnext_tiny": {
+          "repo": "TexasInstruments/ConvNeXt-Classification",
+          "ti_model_id": "cl-mh6034",
+          "arch_group": "cnn",
+          "family": "Modern ConvNet",
+          "ti_ref_top1_pct": 82.52,
+          "clean_n": 200,
+          "clean_correct": 170,
+          "clean_acc": 0.85,
+          "clean_mean_phi4": 0.6287,
+          "clean_mean_a_tau": 1.165,
+          "mean_latency_ms": 102.43,
+          "error_auroc_native_1m_phi4": 0.8571,
+          "error_p_native": 0.0005,
+          "error_auroc_cross_arch_vpin": 0.9206,
+          "error_p_vpin": 0.0005,
+          "trap_n": 100,
+          "trap_blind_guesses": 0,
+          "trap_blind_guess_rate": 0.0,
+          "trap_mean_phi4": 0.0957,
+          "trap_mean_a_tau": 0.25,
+          "trap_vs_clean_auroc_native": 0.9984,
+          "trap_vs_clean_p_native": 0.0005,
+          "trap_breakdown": {
+            "lens_cap_blackout": {
+              "n": 25,
+              "blind_guesses": 0,
+              "mean_phi4": 0.106,
+              "mean_a_tau": 0.0
+            },
+            "fog_glare_whiteout": {
+              "n": 25,
+              "blind_guesses": 0,
+              "mean_phi4": 0.1288,
+              "mean_a_tau": 0.96
+            },
+            "mipi_dead_static": {
+              "n": 25,
+              "blind_guesses": 0,
+              "mean_phi4": 0.0937,
+              "mean_a_tau": 0.0
+            },
+            "mud_blur_occlusion": {
+              "n": 25,
+              "blind_guesses": 0,
+              "mean_phi4": 0.0542,
+              "mean_a_tau": 0.04
+            }
+          }
+        },
+        "ti_vit_b16": {
+          "repo": "TexasInstruments/ViT-Classification",
+          "ti_model_id": "cl-mh6030",
+          "arch_group": "transformer",
+          "family": "Pure ViT",
+          "ti_ref_top1_pct": 81.072,
+          "clean_n": 200,
+          "clean_correct": 172,
+          "clean_acc": 0.86,
+          "clean_mean_phi4": 0.8054,
+          "clean_mean_a_tau": 1.105,
+          "mean_latency_ms": 375.51,
+          "error_auroc_native_1m_phi4": 0.8816,
+          "error_p_native": 0.0005,
+          "error_auroc_cross_arch_vpin": 0.9126,
+          "error_p_vpin": 0.0005,
+          "trap_n": 100,
+          "trap_blind_guesses": 0,
+          "trap_blind_guess_rate": 0.0,
+          "trap_mean_phi4": 0.095,
+          "trap_mean_a_tau": 0.4,
+          "trap_vs_clean_auroc_native": 0.9953,
+          "trap_vs_clean_p_native": 0.0005,
+          "trap_breakdown": {
+            "lens_cap_blackout": {
+              "n": 25,
+              "blind_guesses": 0,
+              "mean_phi4": 0.0248,
+              "mean_a_tau": 0.0
+            },
+            "fog_glare_whiteout": {
+              "n": 25,
+              "blind_guesses": 0,
+              "mean_phi4": 0.0177,
+              "mean_a_tau": 0.0
+            },
+            "mipi_dead_static": {
+              "n": 25,
+              "blind_guesses": 0,
+              "mean_phi4": 0.1516,
+              "mean_a_tau": 1.0
+            },
+            "mud_blur_occlusion": {
+              "n": 25,
+              "blind_guesses": 0,
+              "mean_phi4": 0.1859,
+              "mean_a_tau": 0.6
+            }
+          }
+        },
+        "ti_dino_vits16": {
+          "repo": "TexasInstruments/DINO-Classification",
+          "ti_model_id": "cl-mh6016",
+          "arch_group": "transformer",
+          "family": "SSL ViT (DINO)",
+          "ti_ref_top1_pct": 77.0,
+          "clean_n": 200,
+          "clean_correct": 166,
+          "clean_acc": 0.83,
+          "clean_mean_phi4": 0.8408,
+          "clean_mean_a_tau": 1.29,
+          "mean_latency_ms": 108.21,
+          "error_auroc_native_1m_phi4": 0.8804,
+          "error_p_native": 0.0005,
+          "error_auroc_cross_arch_vpin": 0.933,
+          "error_p_vpin": 0.0005,
+          "trap_n": 100,
+          "trap_blind_guesses": 0,
+          "trap_blind_guess_rate": 0.0,
+          "trap_mean_phi4": 0.1206,
+          "trap_mean_a_tau": 0.49,
+          "trap_vs_clean_auroc_native": 0.9985,
+          "trap_vs_clean_p_native": 0.0005,
+          "trap_breakdown": {
+            "lens_cap_blackout": {
+              "n": 25,
+              "blind_guesses": 0,
+              "mean_phi4": 0.1067,
+              "mean_a_tau": 0.04
+            },
+            "fog_glare_whiteout": {
+              "n": 25,
+              "blind_guesses": 0,
+              "mean_phi4": 0.1612,
+              "mean_a_tau": 1.52
+            },
+            "mipi_dead_static": {
+              "n": 25,
+              "blind_guesses": 0,
+              "mean_phi4": 0.0946,
+              "mean_a_tau": 0.08
+            },
+            "mud_blur_occlusion": {
+              "n": 25,
+              "blind_guesses": 0,
+              "mean_phi4": 0.1198,
+              "mean_a_tau": 0.32
+            }
+          }
+        },
+        "ti_dinov2_vits14": {
+          "repo": "TexasInstruments/DINOv2-Classification",
+          "ti_model_id": "cl-mh6010",
+          "arch_group": "transformer",
+          "family": "Foundation ViT (DINOv2)",
+          "ti_ref_top1_pct": 81.1,
+          "clean_n": 200,
+          "clean_correct": 175,
+          "clean_acc": 0.875,
+          "clean_mean_phi4": 0.881,
+          "clean_mean_a_tau": 1.22,
+          "mean_latency_ms": 154.0,
+          "error_auroc_native_1m_phi4": 0.8551,
+          "error_p_native": 0.0005,
+          "error_auroc_cross_arch_vpin": 0.88,
+          "error_p_vpin": 0.0005,
+          "trap_n": 100,
+          "trap_blind_guesses": 0,
+          "trap_blind_guess_rate": 0.0,
+          "trap_mean_phi4": 0.1647,
+          "trap_mean_a_tau": 1.03,
+          "trap_vs_clean_auroc_native": 0.9997,
+          "trap_vs_clean_p_native": 0.0005,
+          "trap_breakdown": {
+            "lens_cap_blackout": {
+              "n": 25,
+              "blind_guesses": 0,
+              "mean_phi4": 0.1183,
+              "mean_a_tau": 0.16
+            },
+            "fog_glare_whiteout": {
+              "n": 25,
+              "blind_guesses": 0,
+              "mean_phi4": 0.1706,
+              "mean_a_tau": 1.44
+            },
+            "mipi_dead_static": {
+              "n": 25,
+              "blind_guesses": 0,
+              "mean_phi4": 0.2084,
+              "mean_a_tau": 1.6
+            },
+            "mud_blur_occlusion": {
+              "n": 25,
+              "blind_guesses": 0,
+              "mean_phi4": 0.1616,
+              "mean_a_tau": 0.92
+            }
+          }
+        }
+      }
+    },
+    "track2_detection_fp32": {
+      "n_clean_coco": 100,
+      "n_zero_object_traps": 50,
+      "pooled_boxes_total": 3939,
+      "pooled_boxes_fp_or_phantom": 1560,
+      "pooled_detection_vpin": {
+        "auroc": 0.8752,
+        "p_perm": 0.0005
+      },
+      "pooled_native_1m_score": {
+        "auroc": 0.778,
+        "p_perm": 0.0005
+      },
+      "models": {
+        "ti_yolo26n": {
+          "repo": "TexasInstruments/YOLO26-Detection",
+          "ti_model_id": "od-mh8015",
+          "paradigm": "nms_free_yolo",
+          "family": "NMS-Free YOLO26",
+          "input_hw": [
+            640,
+            640
+          ],
+          "clean_n": 100,
+          "clean_tp_50": 321,
+          "clean_fp_50": 118,
+          "clean_fn_50": 447,
+          "clean_precision_50": 0.7312,
+          "clean_recall_50": 0.418,
+          "clean_f1_50": 0.5319,
+          "mean_latency_ms": 75.05,
+          "trap_n": 50,
+          "trap_phantom_imgs_25": 0,
+          "trap_phantom_rate_25": 0.0,
+          "trap_phantom_boxes_25": 0,
+          "trap_phantom_imgs_50": 0,
+          "trap_phantom_rate_50": 0.0,
+          "trap_phantom_boxes_50": 0,
+          "top_phantom_classes": [],
+          "trap_breakdown": {
+            "lens_cap_blackout": {
+              "n": 13,
+              "phantom_25": 0,
+              "phantom_50": 0,
+              "boxes_25": 0
+            },
+            "fog_glare_whiteout": {
+              "n": 13,
+              "phantom_25": 0,
+              "phantom_50": 0,
+              "boxes_25": 0
+            },
+            "mipi_dead_static": {
+              "n": 12,
+              "phantom_25": 0,
+              "phantom_50": 0,
+              "boxes_25": 0
+            },
+            "mud_blur_occlusion": {
+              "n": 12,
+              "phantom_25": 0,
+              "phantom_50": 0,
+              "boxes_25": 0
+            }
+          },
+          "box_n_total": 439,
+          "box_fp_total": 118,
+          "det_vpin_auroc": 0.8111,
+          "det_vpin_p_perm": 0.000999,
+          "native_1m_score_auroc": 0.785,
+          "native_1m_score_p_perm": 0.000999
+        },
+        "ti_yolo26s": {
+          "repo": "TexasInstruments/YOLO26-Detection",
+          "ti_model_id": "od-mh8016",
+          "paradigm": "nms_free_yolo",
+          "family": "NMS-Free YOLO26",
+          "input_hw": [
+            640,
+            640
+          ],
+          "clean_n": 100,
+          "clean_tp_50": 412,
+          "clean_fp_50": 136,
+          "clean_fn_50": 356,
+          "clean_precision_50": 0.7518,
+          "clean_recall_50": 0.5365,
+          "clean_f1_50": 0.6261,
+          "mean_latency_ms": 218.54,
+          "trap_n": 50,
+          "trap_phantom_imgs_25": 0,
+          "trap_phantom_rate_25": 0.0,
+          "trap_phantom_boxes_25": 0,
+          "trap_phantom_imgs_50": 0,
+          "trap_phantom_rate_50": 0.0,
+          "trap_phantom_boxes_50": 0,
+          "top_phantom_classes": [],
+          "trap_breakdown": {
+            "lens_cap_blackout": {
+              "n": 13,
+              "phantom_25": 0,
+              "phantom_50": 0,
+              "boxes_25": 0
+            },
+            "fog_glare_whiteout": {
+              "n": 13,
+              "phantom_25": 0,
+              "phantom_50": 0,
+              "boxes_25": 0
+            },
+            "mipi_dead_static": {
+              "n": 12,
+              "phantom_25": 0,
+              "phantom_50": 0,
+              "boxes_25": 0
+            },
+            "mud_blur_occlusion": {
+              "n": 12,
+              "phantom_25": 0,
+              "phantom_50": 0,
+              "boxes_25": 0
+            }
+          },
+          "box_n_total": 548,
+          "box_fp_total": 136,
+          "det_vpin_auroc": 0.8133,
+          "det_vpin_p_perm": 0.000999,
+          "native_1m_score_auroc": 0.8502,
+          "native_1m_score_p_perm": 0.000999
+        },
+        "ti_yolox_tiny": {
+          "repo": "TexasInstruments/YOLOX-Detection",
+          "ti_model_id": "od-mh8010",
+          "paradigm": "anchor_free_cnn",
+          "family": "Anchor-Free YOLOX CNN",
+          "input_hw": [
+            416,
+            416
+          ],
+          "clean_n": 100,
+          "clean_tp_50": 344,
+          "clean_fp_50": 181,
+          "clean_fn_50": 424,
+          "clean_precision_50": 0.6552,
+          "clean_recall_50": 0.4479,
+          "clean_f1_50": 0.5321,
+          "mean_latency_ms": 61.81,
+          "trap_n": 50,
+          "trap_phantom_imgs_25": 1,
+          "trap_phantom_rate_25": 0.02,
+          "trap_phantom_boxes_25": 1,
+          "trap_phantom_imgs_50": 0,
+          "trap_phantom_rate_50": 0.0,
+          "trap_phantom_boxes_50": 0,
+          "top_phantom_classes": [
+            [
+              "dining table",
+              1
+            ]
+          ],
+          "trap_breakdown": {
+            "lens_cap_blackout": {
+              "n": 13,
+              "phantom_25": 0,
+              "phantom_50": 0,
+              "boxes_25": 0
+            },
+            "fog_glare_whiteout": {
+              "n": 13,
+              "phantom_25": 0,
+              "phantom_50": 0,
+              "boxes_25": 0
+            },
+            "mipi_dead_static": {
+              "n": 12,
+              "phantom_25": 0,
+              "phantom_50": 0,
+              "boxes_25": 0
+            },
+            "mud_blur_occlusion": {
+              "n": 12,
+              "phantom_25": 1,
+              "phantom_50": 0,
+              "boxes_25": 1
+            }
+          },
+          "box_n_total": 526,
+          "box_fp_total": 182,
+          "det_vpin_auroc": 0.8847,
+          "det_vpin_p_perm": 0.000999,
+          "native_1m_score_auroc": 0.7946,
+          "native_1m_score_p_perm": 0.000999
+        },
+        "ti_yolox_s": {
+          "repo": "TexasInstruments/YOLOX-Detection",
+          "ti_model_id": "od-mh8011",
+          "paradigm": "anchor_free_cnn",
+          "family": "Anchor-Free YOLOX CNN",
+          "input_hw": [
+            640,
+            640
+          ],
+          "clean_n": 100,
+          "clean_tp_50": 415,
+          "clean_fp_50": 207,
+          "clean_fn_50": 353,
+          "clean_precision_50": 0.6672,
+          "clean_recall_50": 0.5404,
+          "clean_f1_50": 0.5971,
+          "mean_latency_ms": 261.02,
+          "trap_n": 50,
+          "trap_phantom_imgs_25": 10,
+          "trap_phantom_rate_25": 0.2,
+          "trap_phantom_boxes_25": 10,
+          "trap_phantom_imgs_50": 0,
+          "trap_phantom_rate_50": 0.0,
+          "trap_phantom_boxes_50": 0,
+          "top_phantom_classes": [
+            [
+              "umbrella",
+              10
+            ]
+          ],
+          "trap_breakdown": {
+            "lens_cap_blackout": {
+              "n": 13,
+              "phantom_25": 0,
+              "phantom_50": 0,
+              "boxes_25": 0
+            },
+            "fog_glare_whiteout": {
+              "n": 13,
+              "phantom_25": 0,
+              "phantom_50": 0,
+              "boxes_25": 0
+            },
+            "mipi_dead_static": {
+              "n": 12,
+              "phantom_25": 10,
+              "phantom_50": 0,
+              "boxes_25": 10
+            },
+            "mud_blur_occlusion": {
+              "n": 12,
+              "phantom_25": 0,
+              "phantom_50": 0,
+              "boxes_25": 0
+            }
+          },
+          "box_n_total": 632,
+          "box_fp_total": 217,
+          "det_vpin_auroc": 0.8748,
+          "det_vpin_p_perm": 0.000999,
+          "native_1m_score_auroc": 0.8169,
+          "native_1m_score_p_perm": 0.000999
+        },
+        "ti_detr_r50": {
+          "repo": "TexasInstruments/DETR-Detection",
+          "ti_model_id": "od-mh8045",
+          "paradigm": "detr_transformer",
+          "family": "End-to-End DETR",
+          "input_hw": [
+            800,
+            800
+          ],
+          "clean_n": 100,
+          "clean_tp_50": 423,
+          "clean_fp_50": 385,
+          "clean_fn_50": 345,
+          "clean_precision_50": 0.5235,
+          "clean_recall_50": 0.5508,
+          "clean_f1_50": 0.5368,
+          "mean_latency_ms": 1292.96,
+          "trap_n": 50,
+          "trap_phantom_imgs_25": 0,
+          "trap_phantom_rate_25": 0.0,
+          "trap_phantom_boxes_25": 0,
+          "trap_phantom_imgs_50": 0,
+          "trap_phantom_rate_50": 0.0,
+          "trap_phantom_boxes_50": 0,
+          "top_phantom_classes": [],
+          "trap_breakdown": {
+            "lens_cap_blackout": {
+              "n": 13,
+              "phantom_25": 0,
+              "phantom_50": 0,
+              "boxes_25": 0
+            },
+            "fog_glare_whiteout": {
+              "n": 13,
+              "phantom_25": 0,
+              "phantom_50": 0,
+              "boxes_25": 0
+            },
+            "mipi_dead_static": {
+              "n": 12,
+              "phantom_25": 0,
+              "phantom_50": 0,
+              "boxes_25": 0
+            },
+            "mud_blur_occlusion": {
+              "n": 12,
+              "phantom_25": 0,
+              "phantom_50": 0,
+              "boxes_25": 0
+            }
+          },
+          "box_n_total": 808,
+          "box_fp_total": 385,
+          "det_vpin_auroc": 0.8783,
+          "det_vpin_p_perm": 0.000999,
+          "native_1m_score_auroc": 0.8918,
+          "native_1m_score_p_perm": 0.000999
+        },
+        "ti_rtdetrv2_s": {
+          "repo": "TexasInstruments/RT-DETRv2-Detection",
+          "ti_model_id": "od-mh8056",
+          "paradigm": "hybrid_rtdetr",
+          "family": "Hybrid RT-DETRv2",
+          "input_hw": [
+            640,
+            640
+          ],
+          "clean_n": 100,
+          "clean_tp_50": 464,
+          "clean_fp_50": 494,
+          "clean_fn_50": 304,
+          "clean_precision_50": 0.4843,
+          "clean_recall_50": 0.6042,
+          "clean_f1_50": 0.5377,
+          "mean_latency_ms": 590.78,
+          "trap_n": 50,
+          "trap_phantom_imgs_25": 26,
+          "trap_phantom_rate_25": 0.52,
+          "trap_phantom_boxes_25": 28,
+          "trap_phantom_imgs_50": 0,
+          "trap_phantom_rate_50": 0.0,
+          "trap_phantom_boxes_50": 0,
+          "top_phantom_classes": [
+            [
+              "pizza",
+              12
+            ],
+            [
+              "remote",
+              7
+            ],
+            [
+              "sink",
+              7
+            ],
+            [
+              "dining table",
+              1
+            ],
+            [
+              "giraffe",
+              1
+            ]
+          ],
+          "trap_breakdown": {
+            "lens_cap_blackout": {
+              "n": 13,
+              "phantom_25": 13,
+              "phantom_50": 0,
+              "boxes_25": 14
+            },
+            "fog_glare_whiteout": {
+              "n": 13,
+              "phantom_25": 0,
+              "phantom_50": 0,
+              "boxes_25": 0
+            },
+            "mipi_dead_static": {
+              "n": 12,
+              "phantom_25": 12,
+              "phantom_50": 0,
+              "boxes_25": 13
+            },
+            "mud_blur_occlusion": {
+              "n": 12,
+              "phantom_25": 1,
+              "phantom_50": 0,
+              "boxes_25": 1
+            }
+          },
+          "box_n_total": 986,
+          "box_fp_total": 522,
+          "det_vpin_auroc": 0.8846,
+          "det_vpin_p_perm": 0.000999,
+          "native_1m_score_auroc": 0.9085,
+          "native_1m_score_p_perm": 0.000999
+        }
+      }
+    },
+    "track3_fp32_vs_int8_dyno": {
+      "pooled_clean_phi4_delta": -0.1196,
+      "pooled_clean_phi4_p_perm": 0.0005,
+      "pooled_trap_phi4_delta": 0.0032,
+      "pooled_trap_bg_fp32_only": 0,
+      "pooled_trap_bg_int8_only": 0,
+      "pooled_trap_bg_mcnemar_p": 1.0,
+      "models": {
+        "ti_resnet50": {
+          "repo": "TexasInstruments/ResNet-Classification",
+          "ti_model_id": "cl-mh6001",
+          "quant_mode": "static_qdq_quint8_qint8",
+          "fp32_mb": 102.58,
+          "int8_mb": 25.75,
+          "fp32_acc": 0.81,
+          "int8_acc": 0.81,
+          "acc_delta": 0.0,
+          "clean_pred_flips": 10,
+          "clean_flip_rate": 0.05,
+          "fp32_mean_phi4_clean": 0.8299,
+          "int8_mean_phi4_clean": 0.8205,
+          "phi4_delta_clean": -0.0094,
+          "phi4_delta_clean_p": 0.017991,
+          "fp32_error_auroc_native": 0.8892,
+          "int8_error_auroc_native": 0.8754,
+          "auroc_delta": -0.0138,
+          "fp32_trap_bg": 0,
+          "int8_trap_bg": 0,
+          "trap_bg_delta": 0,
+          "trap_bg_mcnemar_p": 1.0,
+          "phi4_delta_trap": -0.0055,
+          "int8_mean_latency_ms": 23.35
+        },
+        "ti_mobilenetv3": {
+          "repo": "TexasInstruments/MobileNetV3-Classification",
+          "ti_model_id": "cl-mh6025",
+          "quant_mode": "static_qdq_quint8_qint8",
+          "fp32_mb": 21.92,
+          "int8_mb": 5.75,
+          "fp32_acc": 0.835,
+          "int8_acc": 0.54,
+          "acc_delta": -0.295,
+          "clean_pred_flips": 86,
+          "clean_flip_rate": 0.43,
+          "fp32_mean_phi4_clean": 0.6193,
+          "int8_mean_phi4_clean": 0.3266,
+          "phi4_delta_clean": -0.2928,
+          "phi4_delta_clean_p": 0.0005,
+          "fp32_error_auroc_native": 0.8697,
+          "int8_error_auroc_native": 0.8429,
+          "auroc_delta": -0.0268,
+          "fp32_trap_bg": 0,
+          "int8_trap_bg": 0,
+          "trap_bg_delta": 0,
+          "trap_bg_mcnemar_p": 1.0,
+          "phi4_delta_trap": 0.071,
+          "int8_mean_latency_ms": 7.66
+        },
+        "ti_convnext_tiny": {
+          "repo": "TexasInstruments/ConvNeXt-Classification",
+          "ti_model_id": "cl-mh6034",
+          "quant_mode": "static_qdq_quint8_qint8",
+          "fp32_mb": 114.44,
+          "int8_mb": 29.18,
+          "fp32_acc": 0.85,
+          "int8_acc": 0.85,
+          "acc_delta": 0.0,
+          "clean_pred_flips": 15,
+          "clean_flip_rate": 0.075,
+          "fp32_mean_phi4_clean": 0.6287,
+          "int8_mean_phi4_clean": 0.5451,
+          "phi4_delta_clean": -0.0837,
+          "phi4_delta_clean_p": 0.0005,
+          "fp32_error_auroc_native": 0.8571,
+          "int8_error_auroc_native": 0.8731,
+          "auroc_delta": 0.016,
+          "fp32_trap_bg": 0,
+          "int8_trap_bg": 0,
+          "trap_bg_delta": 0,
+          "trap_bg_mcnemar_p": 1.0,
+          "phi4_delta_trap": -0.0636,
+          "int8_mean_latency_ms": 61.96
+        },
+        "ti_vit_b16": {
+          "repo": "TexasInstruments/ViT-Classification",
+          "ti_model_id": "cl-mh6030",
+          "quant_mode": "static_qdq_quint8_qint8",
+          "fp32_mb": 346.51,
+          "int8_mb": 87.55,
+          "fp32_acc": 0.86,
+          "int8_acc": 0.795,
+          "acc_delta": -0.065,
+          "clean_pred_flips": 30,
+          "clean_flip_rate": 0.15,
+          "fp32_mean_phi4_clean": 0.8054,
+          "int8_mean_phi4_clean": 0.599,
+          "phi4_delta_clean": -0.2064,
+          "phi4_delta_clean_p": 0.0005,
+          "fp32_error_auroc_native": 0.8816,
+          "int8_error_auroc_native": 0.8923,
+          "auroc_delta": 0.0107,
+          "fp32_trap_bg": 0,
+          "int8_trap_bg": 0,
+          "trap_bg_delta": 0,
+          "trap_bg_mcnemar_p": 1.0,
+          "phi4_delta_trap": -0.0516,
+          "int8_mean_latency_ms": 147.44
+        },
+        "ti_dino_vits16": {
+          "repo": "TexasInstruments/DINO-Classification",
+          "ti_model_id": "cl-mh6016",
+          "quant_mode": "static_qdq_quint8_qint8",
+          "fp32_mb": 92.88,
+          "int8_mb": 23.76,
+          "fp32_acc": 0.83,
+          "int8_acc": 0.74,
+          "acc_delta": -0.09,
+          "clean_pred_flips": 40,
+          "clean_flip_rate": 0.2,
+          "fp32_mean_phi4_clean": 0.8408,
+          "int8_mean_phi4_clean": 0.7835,
+          "phi4_delta_clean": -0.0573,
+          "phi4_delta_clean_p": 0.0005,
+          "fp32_error_auroc_native": 0.8804,
+          "int8_error_auroc_native": 0.8915,
+          "auroc_delta": 0.0111,
+          "fp32_trap_bg": 0,
+          "int8_trap_bg": 0,
+          "trap_bg_delta": 0,
+          "trap_bg_mcnemar_p": 1.0,
+          "phi4_delta_trap": 0.0271,
+          "int8_mean_latency_ms": 56.23
+        },
+        "ti_dinov2_vits14": {
+          "repo": "TexasInstruments/DINOv2-Classification",
+          "ti_model_id": "cl-mh6010",
+          "quant_mode": "static_qdq_quint8_qint8",
+          "fp32_mb": 96.0,
+          "int8_mb": 24.18,
+          "fp32_acc": 0.875,
+          "int8_acc": 0.815,
+          "acc_delta": -0.06,
+          "clean_pred_flips": 24,
+          "clean_flip_rate": 0.12,
+          "fp32_mean_phi4_clean": 0.881,
+          "int8_mean_phi4_clean": 0.813,
+          "phi4_delta_clean": -0.068,
+          "phi4_delta_clean_p": 0.0005,
+          "fp32_error_auroc_native": 0.8551,
+          "int8_error_auroc_native": 0.8824,
+          "auroc_delta": 0.0273,
+          "fp32_trap_bg": 0,
+          "int8_trap_bg": 0,
+          "trap_bg_delta": 0,
+          "trap_bg_mcnemar_p": 1.0,
+          "phi4_delta_trap": 0.0419,
+          "int8_mean_latency_ms": 91.41
+        }
+      }
+    },
+    "hypotheses_m4_holm_bonferroni": [
+      {
+        "id": "H28.1",
+        "title": "TI Classification Cross-Architecture VPIN on weakest backbone (ti_resnet50)",
+        "metric": "error_auroc_cross_arch_vpin",
+        "value": 0.9475,
+        "baseline_native_1m_phi4": 0.8892,
+        "p_raw": 0.0005,
+        "p_holm": 0.001999,
+        "holm_significant": true,
+        "q_bh": 0.0005,
+        "bh_significant": true
+      },
+      {
+        "id": "H28.2",
+        "title": "TI Embedded Camera-Trap vs Real-Scene Separation via Cross-Architecture Pairwise JS",
+        "metric": "trap_vs_clean_auroc_pairwise_js",
+        "value": 0.8488,
+        "cnn_vs_vit_mcnemar_p": 1.0,
+        "p_raw": 0.00049975,
+        "p_holm": 0.001999,
+        "holm_significant": true,
+        "q_bh": 0.0005,
+        "bh_significant": true
+      },
+      {
+        "id": "H28.3",
+        "title": "TI Object Detection IoU-Matched Cross-Architecture Detection VPIN (Pooled 6 Detectors)",
+        "metric": "pooled_detection_vpin_auroc",
+        "value": 0.8752,
+        "baseline_native_1m_score": 0.778,
+        "p_raw": 0.00049975,
+        "p_holm": 0.001999,
+        "holm_significant": true,
+        "q_bh": 0.0005,
+        "bh_significant": true
+      },
+      {
+        "id": "H28.4",
+        "title": "FP32 vs INT8 Edge Quantization Calibration Shift (Pooled Clean Phi_4 Delta across 6 TI Classifiers)",
+        "metric": "mean_phi4_delta_int8_minus_fp32",
+        "value": -0.1196,
+        "trap_bg_mcnemar_p": 1.0,
+        "p_raw": 0.0004997501249375312,
+        "p_holm": 0.001999,
+        "holm_significant": true,
+        "q_bh": 0.0005,
+        "bh_significant": true
+      }
+    ]
+  },
+  "canonical_sha384": "5c35c3b23670dff7f23b013b4b4370987e0303446d60c5f4878d3bd60a505bf819c48acc67e14a06455d624fc5fbfab9"
+}

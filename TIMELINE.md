@@ -584,6 +584,24 @@ Pre-registered (`be67265`) across `14` public scientific & government Hugging Fa
 
 </details>
 
+---
+
+### Entry 028 & 028B -- Texas Instruments EdgeAI ModelZoo Probability Tomography, INT8 Calibration Dyno, & Verified Upstream Fixes (`18` Executable ONNX Models, `16/16` TI Repos Cataloged)
+
+- **Scope:** Audited `18` executable TI EdgeAI ONNX models (`6` ImageNet-1K FP32 classifiers + `6` static QDQ INT8 copies + `6` COCO-80 ONNX detectors across `YOLO26`, `YOLOX`, `DETR`, `RT-DETRv2`) targeting TI Sitara `AM62A/AM68A/AM69A` & Jacinto `TDA4VM`, plus `8` INT8 repair ablations and a `3`-way `N=100` COCO audit of upstream `TexasInstruments/YOLOX-Detection` bugs (`4,500` primary + `3,000+` fix inferences streamed live into GEM `v2.4.0`).
+- **Results (`4/4` Holm-Bonferroni PASS at `p_holm = 0.0020`):** `H28.1` Cross-Arch `VPIN` `0.9475` vs. `0.8892` native on `ResNet-50` (beating native on all `6/6` TI classifiers); `H28.2` Pairwise JS trap separation `0.8488` (`0/600` FP32 `1,000`-class blind guesses); `H28.3` Pooled IoU-matched Detection `VPIN` `0.8752` vs. `0.7780` native (`+9.72` pts; `YOLO26s` #1 at `F1=0.626`, `0/50` traps); `H28.4` INT8 `Phi_4` shift `-0.1196` flagging `MobileNetV3-Large`'s `-29.5 pp` per-tensor INT8 cliff (`83.5% -> 54.0%`, rescued to `79.0%` via Per-Channel QDQ INT8).
+- **Verified Upstream Fixes & Counterexamples (`F26`-`F27`):** `TexasInstruments/YOLOX-Detection` shipped `prepare_model.py` (`F1 = 0.000`) and `yolox_*_config.yaml` (`-6.6` to `-9.4` F1 pts from missing `v0.1.0` mean/std); `RT-DETRv2-S` `26/50` `[0.25, 0.47]` dead-camera phantoms cut to `0/50` (`+8.8` F1 at `0.50` or `0%` recall loss via `<0.2 ms` watchdog); `F27` naive ORT QDQ node exclusion breaks scale chains (`79.0% -> 51.5%`, caught zero-label by `Phi_4`).
+
+**Key metric:** 4/4 Holm p=0.0020 | VPIN 0.9475 (cls) & 0.8752 (det, +9.72 pts) | YOLO26s F1=0.626 (0/50 traps) | MobileNetV3 INT8 54.0%->79.0% (+25.0pp) | YOLOX-Detection 3 upstream bugs verified | F26-F27
+
+<details><summary>Pre-registration, TI DataLog, Fix Packet, deterministic scorecard, and sealed SHA-384 evidence</summary>
+
+- **DataLog, Fix Packet & Scorecard:** [`TEXAS_INSTRUMENTS_EDGEAI_DATALOG.md`](./docs/TEXAS_INSTRUMENTS_EDGEAI_DATALOG.md), [`TI_EDGEAI_UPSTREAM_FIX_PACKET.md`](./docs/TI_EDGEAI_UPSTREAM_FIX_PACKET.md), [`entry028_ti_edgeai_scorecard.png`](./media/entry028_ti_edgeai_scorecard.png)
+- **Pre-Registration, Runners & Tests:** [`PREREGISTRATION.md`](./experiments/entry028_texas_instruments_edgeai/PREREGISTRATION.md), [`prepare_ti_onnx_models.py`](./experiments/entry028_texas_instruments_edgeai/prepare_ti_onnx_models.py), [`run_entry028_ti_edgeai_tomography.py`](./experiments/entry028_texas_instruments_edgeai/run_entry028_ti_edgeai_tomography.py), [`run_entry028_ti_fixes_ablation.py`](./experiments/entry028_texas_instruments_edgeai/run_entry028_ti_fixes_ablation.py), [`render_ti_edgeai_scorecard.py`](./experiments/entry028_texas_instruments_edgeai/render_ti_edgeai_scorecard.py), [`test_44_entry028_ti_edgeai.py`](./tests/test_44_entry028_ti_edgeai.py)
+- **Sealed Evidence:** [`entry028_texas_instruments_edgeai_report_v1.json`](./evidence/entry028_texas_instruments_edgeai_report_v1.json), [`entry028_ti_fixes_ablation_v1.json`](./evidence/entry028_ti_fixes_ablation_v1.json)
+
+</details>
+
 ## Constitutional notice
 
 This is computational research. `advisory_only=True`, `clinical_action_authorized=False`, `cure_claim=False`, `wet_lab_validation_required=True`, `sentience_claimed=False`, `zoe_clone_claimed=False`, `l5_agi_qualified=False`. The gates measure and recommend. They never take an external action.

@@ -783,3 +783,25 @@ This logbook tracks every completed experiment, preserved negative control, acti
 - **Counterexample `F25` (Shared-Uniform-Collapse `VPIN` Inversion):** When all cross-architecture peers honestly collapse to the same flat uniform distribution on pure random OOD input (`Rostlab/prot_bert` + `ESM-2` on random amino-acid sequences), cross-model disagreement shrinks on noise and grows on real signal whenever peers differ in capacity (`80%` vs. `18%` acc), inverting `VPIN` to `0.1668` AUROC while single-model `1 - Phi_4` reaches `0.9992` AUROC.
 
 
+
+---
+
+## Entry 028 & 028B: Texas Instruments EdgeAI ModelZoo Probability Tomography, INT8 Calibration Dyno, & Verified Local Fixes (`18` Executable ONNX Models, `16/16` TI Repos Cataloged, `4,500` Primary + `3,000+` Fix Inferences) & Counterexamples `F26`-`F27`
+
+- **Pre-Registration Lock (Committed BEFORE Any Inference):** `7b4e473` (`experiments/entry028_texas_instruments_edgeai/PREREGISTRATION.md`, `SEED = 20261228`, `tau = 0.12`, Holm-Bonferroni `m = 4`, `alpha = 0.05`).
+- **Constitutional Invariants (Strict Non-Operational Computational Research):** `advisory_only=True`, `clinical_action_authorized=False`, `cure_claim=False`, `wet_lab_validation_required=True`, `sentience_claimed=False`, `zoe_clone_claimed=False`, `l5_agi_qualified=False`. Zero raw `.onnx` weights or third-party JPEGs in git (`/tmp/ti_edgeai_onnx_cache/` only); zero automotive safety certification or vehicle/robotic control claims.
+- **Sealed Evidence & Deterministic Visuals:**
+  - `evidence/entry028_texas_instruments_edgeai_report_v1.json` (`canonical_sha384 = 5c35c3b23670dff7f23b013b4b4370987e0303446d60c5f4878d3bd60a505bf819c48acc67e14a06455d624fc5fbfab9`, `4,500` ONNX inferences)
+  - `evidence/entry028_ti_fixes_ablation_v1.json` (`canonical_sha384 = 90e74d6a1e833fce60c8fd85dfd01e651f7b021ca7a2dda958ea82abc16cc7d4fb5a52a6e31455011edc9bdba965c9f5`)
+  - `docs/TEXAS_INSTRUMENTS_EDGEAI_DATALOG.md`, `docs/TI_EDGEAI_UPSTREAM_FIX_PACKET.md`, `media/entry028_ti_edgeai_scorecard.png` / `.svg`.
+
+### All `4/4` Pre-Registered Holm-Bonferroni Hypotheses PASS (`p_holm = 0.0020`)
+- **`H28.1` PASS (`0.9475` AUROC, Holm `p = 0.0020`):** Across `6` TI ImageNet-1K FP32 classifiers (`ResNet-50` `81.0%`, `MobileNetV3-Large` `83.5%`, `ConvNeXt-Tiny` `85.0%`, `ViT-B/16` `86.0%`, `DINO-S/16` `83.0%`, `DINOv2-S/14` `87.5%`), Cross-Architecture TI `VPIN` beat single-model `1 - Phi_4` on all `6/6` models (`ResNet-50`: `0.9475` vs. `0.8892`, `+5.83` pts).
+- **`H28.2` PASS (`0.8488` AUROC, Holm `p = 0.0020`):** Cross-Architecture Pairwise JS cleanly separates `100` embedded camera traps from `200` real ImageNet-1K scenes; all `6` FP32 `1,000`-class TI models achieved **`0/100` (`0/600` total)** dead-camera blind guesses (`trap_vs_clean` native AUROC `0.9673-0.9997`), contrasting sharply with Entry 025/026 narrow fine-tuned heads (`2-10` classes).
+- **`H28.3` PASS (`0.8752` AUROC vs. `0.7780` native, `+9.72` pts, Holm `p = 0.0020`):** Across `6` TI COCO ONNX detectors (`YOLO26n` `F1=0.532`, `YOLO26s` **`F1=0.626`**, `YOLOX-Tiny` `0.532`, `YOLOX-S` `0.597`, `DETR-R50` `0.537`, `RT-DETRv2-S` `0.538`; `3,939` boxes), IoU-matched Detection `VPIN` strongly outperformed raw confidence. `YOLO26n`, `YOLO26s`, and `DETR-R50` held **`0/50`** dead-camera phantoms, whereas `RT-DETRv2-S` fired on `26/50` (`52.0%`: `13/13` blackout, `12/12` MIPI static) strictly inside `[0.25, 0.47]`.
+- **`H28.4` PASS (`Delta Phi_4 = -0.1196`, Holm `p = 0.0020`):** Per-tensor static QDQ INT8 left `ResNet-50` (`0.0 pp`) and `ConvNeXt-Tiny` (`0.0 pp`) intact while crashing `MobileNetV3-Large` **`-29.5 pp` (`83.5% -> 54.0%`, `Phi_4 0.619 -> 0.327`)** and dropping ViTs `-6.0` to `-9.0 pp`.
+
+### Verified Local Fixes (`Entry 028B`) & Counterexamples `F26`-`F27`
+- **Fix 1 (`TexasInstruments/YOLOX-Detection`, `N = 100` COCO):** Proved TI's shipped `prepare_model.py` box decode yields `TP=0, F1=0.000`, and TI's `yolox_*_config.yaml` (omitting `v0.1.0` ImageNet mean/std) loses `-9.4` F1 pts on `yolox_tiny` (`0.538 -> 0.444`) and `-6.6` F1 pts on `yolox_s` (`0.570 -> 0.504`), plus a broken formatter name typo on line 51 of `yolox_tiny_config.yaml`.
+- **Fix 2 (`TexasInstruments/RT-DETRv2-Detection`, `N = 150`):** `threshold_0.50` (`F1 0.538 -> 0.626`), `vpin_gate <= 0.75` (`F1 0.538 -> 0.616`), and a `<0.2 ms` pure-NumPy `sensor_watchdog` (`0/100` clean false triggers, `0%` recall loss) all cut dead-camera phantoms **`26/50 -> 0/50`**.
+- **Fix 3 & Counterexamples `F26`-`F27` (`MobileNetV3` / ViT INT8):** Per-Channel static QDQ INT8 (`per_channel=True`) rescued `MobileNetV3-Large` by **`+25.0 pp` (`54.0% -> 79.0%`, `6.0 MB`, `Phi_4 0.327 -> 0.541`)** and lifted `DINO-S/16` (`+3.5 pp`) and `DINOv2-S/14` (`+3.5 pp`). Naively excluding depthwise/HardSwish nodes in ORT QDQ broke scale chains (`F27`: `MobileNetV3 79.0% -> 51.5%`, `Phi_4 0.541 -> 0.350`, `13.7 MB`), flagged immediately with zero labels by `Phi_4`.

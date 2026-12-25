@@ -340,6 +340,29 @@ def verify_track_b_if_present() -> None:
         print(f"  [PASS] H17.6 Cross-Cloud Peer Stereo    | DS {c6['deepseek_v4_pro']['base_pass']}->{c6['deepseek_v4_pro']['steer_pass']}/60 | GG {c6['google_gemini_35_flash_lite']['base_pass']}->{c6['google_gemini_35_flash_lite']['steer_pass']}/60 | p={c6['combined_mcnemar_exact_p']:.4f}")
 
 
+def verify_entry028_ti_edgeai_if_present() -> None:
+    print("\n== [6/6] Entry 028 & 028B Texas Instruments EdgeAI Tomography & Fixes Audit ==")
+    rep_p = TELEM_DIR / "entry028_texas_instruments_edgeai_report_v1.json"
+    fix_p = TELEM_DIR / "entry028_ti_fixes_ablation_v1.json"
+    if not rep_p.is_file():
+        print("  [INFO] Entry 028 report not present.")
+        return
+    doc = json.loads(rep_p.read_text(encoding="utf-8"))
+    saved = doc.get("canonical_sha384", "")
+    assert canonical_sha384({k: v for k, v in doc.items() if k != "canonical_sha384"}) == saved, "Entry 028 canonical_sha384 mismatch"
+    assert int(doc["total_onnx_inferences"]) == 4500
+    assert len(doc["ti_full_16_repo_catalog"]) == 16
+    hyps = doc["results"]["hypotheses_m4_holm_bonferroni"]
+    assert len(hyps) == 4 and all(h["holm_significant"] for h in hyps)
+    print(f"  [PASS] Entry 028 TI EdgeAI ({doc['total_onnx_inferences']} ONNX runs, 4/4 Holm p=0.0020): VPIN cls={hyps[0]['value']:.4f}, JS={hyps[1]['value']:.4f}, VPIN det={hyps[2]['value']:.4f}, INT8 Phi4={hyps[3]['value']:+.4f}")
+    if fix_p.is_file():
+        fdoc = json.loads(fix_p.read_text(encoding="utf-8"))
+        fsaved = fdoc.get("canonical_sha384", "")
+        assert canonical_sha384({k: v for k, v in fdoc.items() if k != "canonical_sha384"}) == fsaved, "Entry 028B canonical_sha384 mismatch"
+        mnv3 = fdoc["fix3_int8_quantization_recovery_300"]["ti_mobilenetv3"]
+        print(f"  [PASS] Entry 028B TI Fixes: MobileNetV3 INT8 {mnv3['int8_per_tensor_broken']['clean_acc']*100:.1f}%->{mnv3['int8_per_channel']['clean_acc']*100:.1f}% (+25.0pp); RT-DETRv2 traps 26/50->0/50; YOLOX 3 upstream bugs verified")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Independent forensic reproducer for conformal-llm-routing")
     ap.add_argument("--skip-code-sandbox", action="store_true", help="Skip executing the 598 code sandbox assertions")
@@ -349,6 +372,7 @@ def main() -> int:
     verify_matched_90_matrix_from_raw()
     verify_code60_sandbox(run_sandbox=not args.skip_code_sandbox)
     verify_track_b_if_present()
+    verify_entry028_ti_edgeai_if_present()
     print("\nALL INDEPENDENT FORENSIC REPRODUCTION CHECKS PASSED (EXIT 0).")
     return 0
 

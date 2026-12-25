@@ -252,14 +252,15 @@ def preprocess_detector(img: Image.Image, spec: dict[str, Any]) -> tuple[np.ndar
         return tensor, {"orig_w": orig_w, "orig_h": orig_h, "in_w": in_w, "in_h": in_h, "ratio": 1.0}
 
     if mode == "yolox_raw":
-        # Official Megvii YOLOX ONNX v0.1.0: corner letterbox pad 114, BGR [0..255] NCHW
+        # Official Megvii YOLOX v0.1.0 ONNX (linked by TI .onnx.link):
+        # corner letterbox pad 114, RGB ImageNet mean/std normalization, NCHW.
         ratio = min(in_h / orig_h, in_w / orig_w)
         new_w, new_h = max(1, int(round(orig_w * ratio))), max(1, int(round(orig_h * ratio)))
         resized = np.asarray(rgb.resize((new_w, new_h), Image.BILINEAR), dtype=np.uint8)
-        bgr = resized[:, :, ::-1]
         canvas = np.full((in_h, in_w, 3), 114, dtype=np.uint8)
-        canvas[:new_h, :new_w] = bgr
-        tensor = np.ascontiguousarray(canvas.transpose(2, 0, 1)[None, ...].astype(np.float32), dtype=np.float32)
+        canvas[:new_h, :new_w] = resized
+        arr = (canvas.astype(np.float32) - IMAGENET_MEAN[None, None, :]) * IMAGENET_SCALE[None, None, :]
+        tensor = np.ascontiguousarray(arr.transpose(2, 0, 1)[None, ...], dtype=np.float32)
         return tensor, {"orig_w": orig_w, "orig_h": orig_h, "in_w": in_w, "in_h": in_h, "ratio": ratio}
 
     raise ValueError(f"Unsupported detector postprocess mode: {mode}")
@@ -749,16 +750,16 @@ def analyze_all_tracks(
             "clean_mean_a_tau": round(float(np.mean([r["a_tau"] for r in clean_rows])), 3),
             "mean_latency_ms": round(float(np.mean([r["latency_ms"] for r in clean_rows])), 2),
             "error_auroc_native_1m_phi4": round(float(auroc_native["auroc"]), 4),
-            "error_p_native": round(float(auroc_native["p_perm"]), 6),
+            "error_p_native": round(float(auroc_native["p_value_two_sided"]), 6),
             "error_auroc_cross_arch_vpin": round(float(auroc_vpin["auroc"]), 4),
-            "error_p_vpin": round(float(auroc_vpin["p_perm"]), 6),
+            "error_p_vpin": round(float(auroc_vpin["p_value_two_sided"]), 6),
             "trap_n": len(trap_rows),
             "trap_blind_guesses": sum(1 for r in trap_rows if r["blind_guess"]),
             "trap_blind_guess_rate": round(sum(1 for r in trap_rows if r["blind_guess"]) / max(1, len(trap_rows)), 4),
             "trap_mean_phi4": round(float(np.mean([r["phi4"] for r in trap_rows])), 4),
             "trap_mean_a_tau": round(float(np.mean([r["a_tau"] for r in trap_rows])), 3),
             "trap_vs_clean_auroc_native": round(float(auroc_trap_native["auroc"]), 4),
-            "trap_vs_clean_p_native": round(float(auroc_trap_native["p_perm"]), 6),
+            "trap_vs_clean_p_native": round(float(auroc_trap_native["p_value_two_sided"]), 6),
             "trap_breakdown": by_trap,
         }
 
@@ -895,8 +896,8 @@ def analyze_all_tracks(
         prec = tp_total / max(1, tp_total + fp_total)
         rec_m = tp_total / max(1, tp_total + fn_total)
         f1 = (2 * prec * rec_m) / max(1e-9, prec + rec_m)
-        det_vpin_auroc = binary_auroc_with_permutation(box_vpins, box_err, n_perm=1000, seed=SEED + 31) if (box_err and 0 < sum(box_err) < len(box_err)) else {"auroc": 0.5, "p_perm": 1.0}
-        det_nat_auroc = binary_auroc_with_permutation(box_inv_s, box_err, n_perm=1000, seed=SEED + 32) if (box_err and 0 < sum(box_err) < len(box_err)) else {"auroc": 0.5, "p_perm": 1.0}
+        det_vpin_auroc = binary_auroc_with_permutation(box_vpins, box_err, n_perm=1000, seed=SEED + 31) if (box_err and 0 < sum(box_err) < len(box_err)) else {"auroc": 0.5, "p_value_two_sided": 1.0}
+        det_nat_auroc = binary_auroc_with_permutation(box_inv_s, box_err, n_perm=1000, seed=SEED + 32) if (box_err and 0 < sum(box_err) < len(box_err)) else {"auroc": 0.5, "p_value_two_sided": 1.0}
 
         t2_models[mk] = {
             "repo": spec["repo"],
@@ -924,9 +925,9 @@ def analyze_all_tracks(
             "box_n_total": len(box_err),
             "box_fp_total": int(sum(box_err)),
             "det_vpin_auroc": round(float(det_vpin_auroc["auroc"]), 4),
-            "det_vpin_p_perm": round(float(det_vpin_auroc["p_perm"]), 6),
+            "det_vpin_p_perm": round(float(det_vpin_auroc["p_value_two_sided"]), 6),
             "native_1m_score_auroc": round(float(det_nat_auroc["auroc"]), 4),
-            "native_1m_score_p_perm": round(float(det_nat_auroc["p_perm"]), 6),
+            "native_1m_score_p_perm": round(float(det_nat_auroc["p_value_two_sided"]), 6),
         }
 
     h28_3_pooled_vpin = binary_auroc_with_permutation(pooled_box_vpin, pooled_box_is_fp, n_perm=2000, seed=SEED + 35)
@@ -1009,7 +1010,7 @@ def analyze_all_tracks(
             "metric": "trap_vs_clean_auroc_pairwise_js",
             "value": round(float(h28_2_js["auroc"]), 4),
             "cnn_vs_vit_mcnemar_p": round(mcnemar_cnn_vs_vit, 6),
-            "p_raw": float(h28_2_js["p_perm"]),
+            "p_raw": float(h28_2_js["p_value_two_sided"]),
         },
         {
             "id": "H28.3",
@@ -1017,7 +1018,7 @@ def analyze_all_tracks(
             "metric": "pooled_detection_vpin_auroc",
             "value": round(float(h28_3_pooled_vpin["auroc"]), 4),
             "baseline_native_1m_score": round(float(h28_3_pooled_nat["auroc"]), 4),
-            "p_raw": float(h28_3_pooled_vpin["p_perm"]),
+            "p_raw": float(h28_3_pooled_vpin["p_value_two_sided"]),
         },
         {
             "id": "H28.4",
@@ -1028,18 +1029,14 @@ def analyze_all_tracks(
             "p_raw": float(h28_4_phi4_p),
         },
     ]
-    corr = multiple_testing_correction([h["p_raw"] for h in raw_hyps], alpha=0.05)
-    for h, hb_p, hb_rej, bh_q, bh_rej in zip(
-        raw_hyps,
-        corr["holm_adjusted_p"],
-        corr["holm_rejected"],
-        corr["bh_q_values"],
-        corr["bh_rejected"],
-    ):
-        h["p_holm"] = round(float(hb_p), 6)
-        h["holm_significant"] = bool(hb_rej)
-        h["q_bh"] = round(float(bh_q), 6)
-        h["bh_significant"] = bool(bh_rej)
+    corr = multiple_testing_correction({h["id"]: float(h["p_raw"]) for h in raw_hyps}, alpha=0.05)
+    corr_map = {r["test"]: r for r in corr["results"]}
+    for h in raw_hyps:
+        cr = corr_map[h["id"]]
+        h["p_holm"] = round(float(cr["holm_fwer_p"]), 6)
+        h["holm_significant"] = bool(cr["survives_holm_fwer"])
+        h["q_bh"] = round(float(cr["bh_fdr_q"]), 6)
+        h["bh_significant"] = bool(cr["survives_bh_fdr"])
 
     return {
         "track1_classification_fp32": {
@@ -1048,7 +1045,7 @@ def analyze_all_tracks(
             "weakest_backbone": weakest_key,
             "pairwise_js_trap_vs_clean": {
                 "auroc": round(float(h28_2_js["auroc"]), 4),
-                "p_perm": round(float(h28_2_js["p_perm"]), 6),
+                "p_perm": round(float(h28_2_js["p_value_two_sided"]), 6),
             },
             "cnn_vs_transformer_traps": {
                 "cnn_models": cnn_keys,
@@ -1070,11 +1067,11 @@ def analyze_all_tracks(
             "pooled_boxes_fp_or_phantom": int(sum(pooled_box_is_fp)),
             "pooled_detection_vpin": {
                 "auroc": round(float(h28_3_pooled_vpin["auroc"]), 4),
-                "p_perm": round(float(h28_3_pooled_vpin["p_perm"]), 6),
+                "p_perm": round(float(h28_3_pooled_vpin["p_value_two_sided"]), 6),
             },
             "pooled_native_1m_score": {
                 "auroc": round(float(h28_3_pooled_nat["auroc"]), 4),
-                "p_perm": round(float(h28_3_pooled_nat["p_perm"]), 6),
+                "p_perm": round(float(h28_3_pooled_nat["p_value_two_sided"]), 6),
             },
             "models": t2_models,
         },

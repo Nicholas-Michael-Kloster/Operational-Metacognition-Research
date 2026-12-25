@@ -492,23 +492,28 @@ def _export_torch_to_onnx(module: Any, dummy: Any, out_path: Path, output_names:
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     module.eval()
-    with tempfile.TemporaryDirectory(prefix="ti_onnx_exp_") as td:
-        tmp = Path(td) / out_path.name
-        with torch.no_grad():
-            torch.onnx.export(
-                module,
-                dummy,
-                str(tmp),
-                export_params=True,
-                opset_version=opset,
-                do_constant_folding=True,
-                input_names=["input"],
-                output_names=output_names,
-                dynamo=False,
-            )
-        # Re-save cleanly as single self-contained ONNX file
-        model_proto = onnx.load(str(tmp))
-        onnx.save(model_proto, str(out_path))
+    prev_mha_fastpath = torch.backends.mha.get_fastpath_enabled()
+    torch.backends.mha.set_fastpath_enabled(False)
+    try:
+        with tempfile.TemporaryDirectory(prefix="ti_onnx_exp_") as td:
+            tmp = Path(td) / out_path.name
+            with torch.no_grad():
+                torch.onnx.export(
+                    module,
+                    dummy,
+                    str(tmp),
+                    export_params=True,
+                    opset_version=opset,
+                    do_constant_folding=True,
+                    input_names=["input"],
+                    output_names=output_names,
+                    dynamo=False,
+                )
+            # Re-save cleanly as single self-contained ONNX file
+            model_proto = onnx.load(str(tmp))
+            onnx.save(model_proto, str(out_path))
+    finally:
+        torch.backends.mha.set_fastpath_enabled(prev_mha_fastpath)
 
 
 def prepare_fp32_models(only: set[str] | None = None) -> dict[str, str]:

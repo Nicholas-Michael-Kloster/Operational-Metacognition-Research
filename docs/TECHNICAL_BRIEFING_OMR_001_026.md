@@ -1,6 +1,6 @@
 # Technical Briefing: Operational Metacognition Research (Entries 001-026) and GEM
 
-*Synthesized from the Nuclide Research Logbook via Gemini Notebook Studio and audited against sealed on-disk JSON receipts, 52 zero-residual SymPy proofs, and Swellmark strict hygiene rules.*
+*Compiled directly from the sealed on-disk JSON receipts, 52 zero-residual SymPy proofs, and Swellmark strict hygiene checks in Operational Metacognition Research (Entries 001-026).*
 
 ## 1. The Problem: Single-Model Confidence Fails Across Modalities
 
@@ -89,12 +89,4 @@ Every negative control and boundary breakdown across Entries `001-026` remains i
 sha384sum -c SHA384SUMS.txt && python3 reproduce_results.py
 ```
 
-All code, proofs, and visual assets in this repository operate strictly under non-clinical computational research invariants: `advisory_only=True`, `clinical_action_authorized=False`, `cure_claim=False`, `wet_lab_validation_required=True`, `sentience_claimed=False`, `zoe_clone_claimed=False`, `l5_agi_qualified=False`, and `measurement != evidence != belief update != action`.
-
-### Verified Studio Visual Assets (`media/studio/`)
-
-- `media/studio/entry026_scientific_infographic.png` (2720x1530 Entry 026 Cross-Modal Probability Tomography infographic)
-- `media/studio/omr_research_mindmap.svg` (68-node Nuclide-branded Operational Metacognition architecture tree)
-- `media/studio/slide_02_native_confidence_failure.png` (Entry 025 Medical Vision & Speech ASR native confidence collapse)
-- `media/studio/slide_09_protbert_vpin_inversion.png` (Entry 026 ProtBERT `0.9992 AUROC` vs `F25` VPIN inversion `0.1668`)
-- `media/studio/slide_12_halbwachs_kernel_verification.png` (Entry 018 Halbwachs `P'` verification wrapper & `6 -> 3` bisimulation automaton)
+All code, proofs, and visual figures in this repository operate strictly under non-clinical computational research invariants: `advisory_only=True`, `clinical_action_authorized=False`, `cure_claim=False`, `wet_lab_validation_required=True`, `sentience_claimed=False`, `zoe_clone_claimed=False`, `l5_agi_qualified=False`, and `measurement != evidence != belief update != action`.

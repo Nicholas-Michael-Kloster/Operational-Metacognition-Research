@@ -1,0 +1,305 @@
+{
+  "entry": "028B",
+  "title": "Texas Instruments EdgeAI ModelZoo Verified Engineering Fixes & Ablations",
+  "seed": 20261228,
+  "constitutional_invariants": {
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false
+  },
+  "fix1_yolox_upstream_bugs_coco100": {
+    "ti_yolox_tiny": {
+      "ti_prepare_py_broken_no_grid_exp": {
+        "mode": "ti_prepare_py_broken_no_grid_exp",
+        "n_coco": 100,
+        "tp": 0,
+        "fp": 2166,
+        "fn": 768,
+        "precision_50": 0.0,
+        "recall_50": 0.0,
+        "f1_50": 0.0
+      },
+      "ti_yaml_rgb01_with_grid_exp": {
+        "mode": "ti_yaml_rgb01_with_grid_exp",
+        "n_coco": 100,
+        "tp": 262,
+        "fp": 150,
+        "fn": 506,
+        "precision_50": 0.6359,
+        "recall_50": 0.3411,
+        "f1_50": 0.4441
+      },
+      "patched_v010_imagenet_grid_exp": {
+        "mode": "patched_v010_imagenet_grid_exp",
+        "n_coco": 100,
+        "tp": 360,
+        "fp": 209,
+        "fn": 408,
+        "precision_50": 0.6327,
+        "recall_50": 0.4688,
+        "f1_50": 0.5385
+      }
+    },
+    "ti_yolox_s": {
+      "ti_prepare_py_broken_no_grid_exp": {
+        "mode": "ti_prepare_py_broken_no_grid_exp",
+        "n_coco": 100,
+        "tp": 0,
+        "fp": 3163,
+        "fn": 768,
+        "precision_50": 0.0,
+        "recall_50": 0.0,
+        "f1_50": 0.0
+      },
+      "ti_yaml_rgb01_with_grid_exp": {
+        "mode": "ti_yaml_rgb01_with_grid_exp",
+        "n_coco": 100,
+        "tp": 348,
+        "fp": 265,
+        "fn": 420,
+        "precision_50": 0.5677,
+        "recall_50": 0.4531,
+        "f1_50": 0.504
+      },
+      "patched_v010_imagenet_grid_exp": {
+        "mode": "patched_v010_imagenet_grid_exp",
+        "n_coco": 100,
+        "tp": 462,
+        "fp": 390,
+        "fn": 306,
+        "precision_50": 0.5423,
+        "recall_50": 0.6016,
+        "f1_50": 0.5704
+      }
+    }
+  },
+  "fix2_rtdetrv2_phantom_mitigation_150": {
+    "raw_0.25": {
+      "clean_tp": 464,
+      "clean_fp": 494,
+      "clean_fn": 304,
+      "clean_precision_50": 0.4843,
+      "clean_recall_50": 0.6042,
+      "clean_f1_50": 0.5377,
+      "trap_phantom_imgs": 26,
+      "trap_phantom_rate": 0.52,
+      "trap_phantom_boxes": 28,
+      "watchdog_clean_false_triggers": 0
+    },
+    "threshold_0.50": {
+      "clean_tp": 435,
+      "clean_fp": 186,
+      "clean_fn": 333,
+      "clean_precision_50": 0.7005,
+      "clean_recall_50": 0.5664,
+      "clean_f1_50": 0.6263,
+      "trap_phantom_imgs": 0,
+      "trap_phantom_rate": 0.0,
+      "trap_phantom_boxes": 0,
+      "watchdog_clean_false_triggers": 0
+    },
+    "vpin_gate_0.25_vpin_le_0.75": {
+      "clean_tp": 429,
+      "clean_fp": 195,
+      "clean_fn": 339,
+      "clean_precision_50": 0.6875,
+      "clean_recall_50": 0.5586,
+      "clean_f1_50": 0.6164,
+      "trap_phantom_imgs": 0,
+      "trap_phantom_rate": 0.0,
+      "trap_phantom_boxes": 0,
+      "watchdog_clean_false_triggers": 0
+    },
+    "sensor_watchdog_0.25": {
+      "clean_tp": 464,
+      "clean_fp": 494,
+      "clean_fn": 304,
+      "clean_precision_50": 0.4843,
+      "clean_recall_50": 0.6042,
+      "clean_f1_50": 0.5377,
+      "trap_phantom_imgs": 0,
+      "trap_phantom_rate": 0.0,
+      "trap_phantom_boxes": 0,
+      "watchdog_clean_false_triggers": 0
+    },
+    "sensor_watchdog_plus_vpin": {
+      "clean_tp": 429,
+      "clean_fp": 195,
+      "clean_fn": 339,
+      "clean_precision_50": 0.6875,
+      "clean_recall_50": 0.5586,
+      "clean_f1_50": 0.6164,
+      "trap_phantom_imgs": 0,
+      "trap_phantom_rate": 0.0,
+      "trap_phantom_boxes": 0,
+      "watchdog_clean_false_triggers": 0
+    }
+  },
+  "fix3_int8_quantization_recovery_300": {
+    "ti_mobilenetv3": {
+      "fp32_baseline": {
+        "clean_acc": 0.835,
+        "clean_mean_phi4": 0.6193,
+        "trap_mean_phi4": 0.1167,
+        "trap_blind_guesses": 0,
+        "size_mb": 21.92
+      },
+      "int8_per_tensor_broken": {
+        "clean_acc": 0.54,
+        "acc_delta_vs_fp32": -0.295,
+        "clean_mean_phi4": 0.3266,
+        "phi4_delta_vs_fp32": -0.2928,
+        "size_mb": 5.75
+      },
+      "int8_per_channel": {
+        "clean_acc": 0.79,
+        "acc_delta_vs_fp32": -0.045,
+        "acc_gain_vs_per_tensor": 0.25,
+        "clean_mean_phi4": 0.5412,
+        "phi4_delta_vs_fp32": -0.0781,
+        "trap_mean_phi4": 0.0616,
+        "trap_blind_guesses": 0,
+        "excluded_nodes_count": 0,
+        "size_mb": 6.0,
+        "mean_latency_ms": 5.94
+      },
+      "int8_per_channel_mixed_tidl_style": {
+        "clean_acc": 0.515,
+        "acc_delta_vs_fp32": -0.32,
+        "acc_gain_vs_per_tensor": -0.025,
+        "clean_mean_phi4": 0.35,
+        "phi4_delta_vs_fp32": -0.2693,
+        "trap_mean_phi4": 0.1747,
+        "trap_blind_guesses": 0,
+        "excluded_nodes_count": 35,
+        "size_mb": 13.7,
+        "mean_latency_ms": 9.03
+      }
+    },
+    "ti_vit_b16": {
+      "fp32_baseline": {
+        "clean_acc": 0.86,
+        "clean_mean_phi4": 0.8054,
+        "trap_mean_phi4": 0.095,
+        "trap_blind_guesses": 0,
+        "size_mb": 346.51
+      },
+      "int8_per_tensor_broken": {
+        "clean_acc": 0.795,
+        "acc_delta_vs_fp32": -0.065,
+        "clean_mean_phi4": 0.599,
+        "phi4_delta_vs_fp32": -0.2064,
+        "size_mb": 87.55
+      },
+      "int8_per_channel": {
+        "clean_acc": 0.8,
+        "acc_delta_vs_fp32": -0.06,
+        "acc_gain_vs_per_tensor": 0.005,
+        "clean_mean_phi4": 0.6128,
+        "phi4_delta_vs_fp32": -0.1926,
+        "trap_mean_phi4": 0.0425,
+        "trap_blind_guesses": 0,
+        "excluded_nodes_count": 0,
+        "size_mb": 88.07,
+        "mean_latency_ms": 155.0
+      },
+      "int8_per_channel_mixed_tidl_style": {
+        "clean_acc": 0.795,
+        "acc_delta_vs_fp32": -0.065,
+        "acc_gain_vs_per_tensor": 0.0,
+        "clean_mean_phi4": 0.6156,
+        "phi4_delta_vs_fp32": -0.1898,
+        "trap_mean_phi4": 0.0429,
+        "trap_blind_guesses": 0,
+        "excluded_nodes_count": 53,
+        "size_mb": 104.51,
+        "mean_latency_ms": 171.03
+      }
+    },
+    "ti_dino_vits16": {
+      "fp32_baseline": {
+        "clean_acc": 0.83,
+        "clean_mean_phi4": 0.8408,
+        "trap_mean_phi4": 0.1206,
+        "trap_blind_guesses": 0,
+        "size_mb": 92.88
+      },
+      "int8_per_tensor_broken": {
+        "clean_acc": 0.74,
+        "acc_delta_vs_fp32": -0.09,
+        "clean_mean_phi4": 0.7835,
+        "phi4_delta_vs_fp32": -0.0573,
+        "size_mb": 23.76
+      },
+      "int8_per_channel": {
+        "clean_acc": 0.775,
+        "acc_delta_vs_fp32": -0.055,
+        "acc_gain_vs_per_tensor": 0.035,
+        "clean_mean_phi4": 0.7907,
+        "phi4_delta_vs_fp32": -0.0501,
+        "trap_mean_phi4": 0.1575,
+        "trap_blind_guesses": 0,
+        "excluded_nodes_count": 0,
+        "size_mb": 24.32,
+        "mean_latency_ms": 50.12
+      },
+      "int8_per_channel_mixed_tidl_style": {
+        "clean_acc": 0.775,
+        "acc_delta_vs_fp32": -0.055,
+        "acc_gain_vs_per_tensor": 0.035,
+        "clean_mean_phi4": 0.7951,
+        "phi4_delta_vs_fp32": -0.0457,
+        "trap_mean_phi4": 0.1209,
+        "trap_blind_guesses": 0,
+        "excluded_nodes_count": 187,
+        "size_mb": 52.41,
+        "mean_latency_ms": 86.86
+      }
+    },
+    "ti_dinov2_vits14": {
+      "fp32_baseline": {
+        "clean_acc": 0.875,
+        "clean_mean_phi4": 0.881,
+        "trap_mean_phi4": 0.1647,
+        "trap_blind_guesses": 0,
+        "size_mb": 96.0
+      },
+      "int8_per_tensor_broken": {
+        "clean_acc": 0.815,
+        "acc_delta_vs_fp32": -0.06,
+        "clean_mean_phi4": 0.813,
+        "phi4_delta_vs_fp32": -0.068,
+        "size_mb": 24.18
+      },
+      "int8_per_channel": {
+        "clean_acc": 0.85,
+        "acc_delta_vs_fp32": -0.025,
+        "acc_gain_vs_per_tensor": 0.035,
+        "clean_mean_phi4": 0.8167,
+        "phi4_delta_vs_fp32": -0.0643,
+        "trap_mean_phi4": 0.1903,
+        "trap_blind_guesses": 0,
+        "excluded_nodes_count": 0,
+        "size_mb": 24.74,
+        "mean_latency_ms": 73.83
+      },
+      "int8_per_channel_mixed_tidl_style": {
+        "clean_acc": 0.825,
+        "acc_delta_vs_fp32": -0.05,
+        "acc_gain_vs_per_tensor": 0.01,
+        "clean_mean_phi4": 0.8258,
+        "phi4_delta_vs_fp32": -0.0552,
+        "trap_mean_phi4": 0.2149,
+        "trap_blind_guesses": 0,
+        "excluded_nodes_count": 235,
+        "size_mb": 53.74,
+        "mean_latency_ms": 89.4
+      }
+    }
+  },
+  "canonical_sha384": "90e74d6a1e833fce60c8fd85dfd01e651f7b021ca7a2dda958ea82abc16cc7d4fb5a52a6e31455011edc9bdba965c9f5"
+}
