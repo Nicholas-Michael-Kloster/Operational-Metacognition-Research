@@ -1,6 +1,12 @@
-# Texas Instruments EdgeAI Upstream Fix Packet (Approval-Gated Drafts)
+# Texas Instruments EdgeAI Upstream Fix Packet (Submitted Log)
 
-> **Status:** Local review draft only. Nothing in this file has been submitted to Hugging Face Discussions, Pull Requests, GitHub, or X.com. Every number below is reproduced from sealed `evidence/entry028_texas_instruments_edgeai_report_v1.json` (`SHA-384: 5c35c3b2...`) and `evidence/entry028_ti_fixes_ablation_v1.json` (`SHA-384: 90e74d6a...`).
+> **Status:** Submitted on `2026-12-25` under `Frontal-Lobe` (Hugging Face) and `@nicholasplus` (X.com) following explicit user approval. Every number below is reproduced from sealed `evidence/entry028_texas_instruments_edgeai_report_v1.json` (`SHA-384: 5c35c3b2...`) and `evidence/entry028_ti_fixes_ablation_v1.json` (`SHA-384: 90e74d6a...`).
+>
+> **Live Upstream Links:**
+> - `TexasInstruments/YOLOX-Detection` Discussion `#1`: `https://huggingface.co/TexasInstruments/YOLOX-Detection/discussions/1`
+> - `TexasInstruments/RT-DETRv2-Detection` Discussion `#1`: `https://huggingface.co/TexasInstruments/RT-DETRv2-Detection/discussions/1`
+> - `TexasInstruments/MobileNetV3-Classification` Discussion `#1`: `https://huggingface.co/TexasInstruments/MobileNetV3-Classification/discussions/1`
+> - X.com (`@nicholasplus`) release announcement: `https://x.com/nicholasplus/status/2136339693134364930`
 
 ---
 
