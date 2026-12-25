@@ -782,6 +782,30 @@ This logbook tracks every completed experiment, preserved negative control, acti
 - **Counterexample `F24` (Bifurcated Time-Series Sensor-Fault Cancellation):** In tokenized probabilistic weather forecasting (`Chronos-T5`), frozen flatline sensors drive `Phi_4` upward (`0.156 -> 0.997`) while noisy/spiked sensors drive `Phi_4` downward (`0.156 -> 0.010`), canceling any one-sided uncertainty alarm (`0.5818` combined vs. `0.8815` on noise/spikes alone) and proving the necessity of two-sided bandpass monitoring (`tau_min <= Phi_4 <= tau_max`).
 - **Counterexample `F25` (Shared-Uniform-Collapse `VPIN` Inversion):** When all cross-architecture peers honestly collapse to the same flat uniform distribution on pure random OOD input (`Rostlab/prot_bert` + `ESM-2` on random amino-acid sequences), cross-model disagreement shrinks on noise and grows on real signal whenever peers differ in capacity (`80%` vs. `18%` acc), inverting `VPIN` to `0.1668` AUROC while single-model `1 - Phi_4` reaches `0.9992` AUROC.
 
+---
+
+## Entry 027: Untouched Non-MCQ Free-Form Benchmark (`50 GSM8K + 50 HumanEval = N = 100`, `700` Local Inferences, Check `5/5` Complete) & Counterexample `F28`
+
+- **Pre-Registration Lock (Committed BEFORE Any Inference):** `experiments/entry027_non_mcq_freeform/PREREGISTRATION.md` (`SEED = 20261227`, `tau = 0.12`, `vpin_flag_threshold = 0.50`, Holm-Bonferroni `m = 4`, `alpha = 0.05`). Zero author items: `50` sampled from `openai/gsm8k` (`test`, exact `Fraction` grading) + `50` sampled from `openai/openai_humaneval` (`test`, isolated `-I` subprocess sandbox grading against official `check(candidate)`).
+- **Constitutional Invariants:** `advisory_only=True`, `clinical_action_authorized=False`, `cure_claim=False`, `wet_lab_validation_required=True`, `sentience_claimed=False`, `zoe_clone_claimed=False`, `l5_agi_qualified=False`. `measurement != evidence != belief update != action`.
+- **Target & Zero-Lineage Scouts:** Target `ministral-3:8b` (`M1 Base` `87/100`: `46/50` GSM8K, `41/50` HumanEval); Scouts `gemma4:e4b` (`79/100`: `47+32`), `qwen3.5:4b` (`77/100`: `41+36`), `phi4:14b` (`93/100`: `48+45`).
+- **Sealed Evidence & Deterministic Visuals:**
+  - `evidence/entry027_non_mcq_freeform_report_v1.json` (`report_sha384 = 0823ddad394bafef40b0d6f8e78df5597698f059d241d5e0a24e6cd8fd65c5dbe51969ec1ebd819bec9fca962c30251a`)
+  - `evidence/entry027_non_mcq_freeform_telemetry_v1.jsonl` (`700` rows)
+  - `media/entry027_non_mcq_freeform_scorecard.png` / `.svg` (`experiments/entry027_non_mcq_freeform/render_entry027_scorecard.py`)
+
+### Pre-Registered Holm-Bonferroni Scorecard (`3/4` Primary Rejections at `p_holm = 0.0020`, `5/5` Verification Bar Complete)
+- **`H27.1` PASS (`0.9182` AUROC, Holm `p = 0.0020`):** Combined (`N = 100`) zero-logprob Free-Form Cross-Family `VPIN` beat verbalized `1 - P(True)` (`0.8594` AUROC, `+5.88` pts) and cut `AURC` in half (`0.0178` vs. `0.0356`). At `70%` coverage, `VPIN` reduced error rate from **`13.0% -> 1.43%`** (`-11.57 pp`, `95% CI [+5.0, +17.1 pp]`) vs. `4.29%` for `P(True)`.
+- **`H27.2` PASS (`1.0000` AUROC, Holm `p = 0.0020`):** On free-form `GSM8K` (`N = 50`), canonical rational-cluster `VPIN` achieved **`1.0000` AUROC (`AURC = 0.0041`)** and **`0.00%` selective risk @ `70%` coverage** (`8.0% -> 0.0%`), far ahead of `1 - P(True)` (`0.8152` AUROC, `AURC = 0.0251`, `2.86%` risk).
+- **`H27.3` PASS (`0.8509` AUROC, Holm `p = 0.0020`):** On executable `HumanEval` (`N = 50`, using ONLY public docstring examples with zero hidden-test leakage), Behavioral Cross-Family `VPIN` strongly predicted hidden unit-test failures (`18.0% -> 5.71%` risk @ `70%` coverage). Honest comparison: single-model logprob-backed `1 - P(True)` edged `VPIN` on HumanEval alone (`0.8997` vs. `0.8509` AUROC, `AURC 0.0401` vs. `0.0525`, tied `5.71%` risk @ `70%`).
+- **`H27.4` Selective Verification (`M7 NO_TRADE` `93/100` vs. `M1 Base` `87/100` & `M2 Placebo` `86/100`):**
+  - `M2 Length-Matched Placebo` (neutral re-checking on all `100` items) dropped accuracy to **`86/100`** (`3` rescues, `4` losses, `p = 1.0`), breaking `HE-012`, `HE-013`, `HE-046`, and `GSM8K-020`.
+  - `M7 NO_TRADE` stayed completely silent on **`86/100` (`86.0%`)** of queries (protecting `HE-012`, `HE-013`, `HE-046`), intervened on only `14/100` flagged items, and lifted `ministral-3:8b` to **`93/100 (93.0%)`** (`HumanEval 41 -> 46/50`, **`5:0` rescues, `0` losses**, exceeding `phi4:14b`'s `45/50`!).
+  - Head-to-head **`M7` vs. `M2 Placebo`** reached **`7:0` rescues (`p = 0.0156`, significant)**. Against `M1 Base`, `M7` went `7:1` (`p = 0.0703`, missing `alpha = 0.05` on the pre-registered primary test -> logged honestly as **`F28`**).
+
+### Newly Discovered Honest Counterexample (`F28`)
+- **Counterexample `F28` (High-Ceiling Non-MCQ Power Limit & Minority Scout Override):** When target baseline accuracy is already high (`87.0%` on `N = 100`, only `13` total errors), even a `7:1` net gain (`87 -> 93/100`, `p = 0.0703`) fails two-sided exact McNemar `alpha = 0.05`, and a single `2/3` scout consensus error (`GSM8K-020`: `M1` had `160` right, `VPIN = 0.67`, `M7` flipped to `288`) accounts for the sole regression. Additionally, on `HumanEval` alone, `1 - P(True)` (`0.8997`) slightly outperformed docstring-probe Behavioral `VPIN` (`0.8509`) whenever bugs lived exclusively outside docstring examples.
+
 
 
 ---

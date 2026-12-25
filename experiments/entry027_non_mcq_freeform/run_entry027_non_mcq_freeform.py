@@ -657,7 +657,7 @@ def eval_detector(scores: list[float], errors: list[int]) -> dict[str, Any]:
     res = binary_auroc_with_permutation(scores, errors, n_perm=2000, seed=SEED)
     return {
         "auroc": round(float(res["auroc"]), 6),
-        "p_perm": round(float(res["p_value"]), 8),
+        "p_perm": round(float(res.get("p_value_two_sided", res.get("p_value", 1.0))), 8),
         "aurc": round(compute_aurc(scores, errors), 6),
         "n": len(errors),
         "n_pos": int(sum(errors)),

@@ -340,8 +340,37 @@ def verify_track_b_if_present() -> None:
         print(f"  [PASS] H17.6 Cross-Cloud Peer Stereo    | DS {c6['deepseek_v4_pro']['base_pass']}->{c6['deepseek_v4_pro']['steer_pass']}/60 | GG {c6['google_gemini_35_flash_lite']['base_pass']}->{c6['google_gemini_35_flash_lite']['steer_pass']}/60 | p={c6['combined_mcnemar_exact_p']:.4f}")
 
 
+def verify_entry027_non_mcq_freeform_if_present() -> None:
+    print("\n== [6/7] Entry 027 Untouched Non-MCQ Free-Form Audit (50 GSM8K + 50 HumanEval = N=100) ==")
+    rep_p = TELEM_DIR / "entry027_non_mcq_freeform_report_v1.json"
+    tel_p = TELEM_DIR / "entry027_non_mcq_freeform_telemetry_v1.jsonl"
+    if not rep_p.is_file() or not tel_p.is_file():
+        print("  [INFO] Entry 027 report not present.")
+        return
+    doc = json.loads(rep_p.read_text(encoding="utf-8"))
+    saved = doc.get("report_sha384", "")
+    raw_no_hash = json.dumps({k: v for k, v in doc.items() if k != "report_sha384"}, indent=2, sort_keys=False)
+    assert hashlib.sha384(raw_no_hash.encode("utf-8")).hexdigest() == saved, "Entry 027 report_sha384 mismatch"
+    rows = load_jsonl(tel_p)
+    assert len(rows) == 700, f"Expected 700 telemetry rows, got {len(rows)}"
+    comb = doc["combined_100"]
+    gsm = doc["gsm8k_50"]
+    he = doc["humaneval_50"]
+    assert comb["accuracy"]["M1_base"] == 87
+    assert comb["accuracy"]["M2_placebo"] == 86
+    assert comb["accuracy"]["M7_notrade"] == 93
+    assert doc["holm_bonferroni_primary"]["holm_fwer_rejections"] == 3
+    print(
+        f"  [PASS] Entry 027 Non-MCQ (N=100, 700 runs, 3/4 Holm): "
+        f"VPIN AUROC={comb['error_detection']['freeform_cross_family_vpin']['auroc']:.4f} "
+        f"(GSM8K={gsm['error_detection']['freeform_cross_family_vpin']['auroc']:.4f}, "
+        f"HE={he['error_detection']['freeform_cross_family_vpin']['auroc']:.4f}) | "
+        f"M1=87 -> M2=86 -> M7=93/100 (86% silent, M7 vs M2 p=0.0156)"
+    )
+
+
 def verify_entry028_ti_edgeai_if_present() -> None:
-    print("\n== [6/6] Entry 028 & 028B Texas Instruments EdgeAI Tomography & Fixes Audit ==")
+    print("\n== [7/7] Entry 028 & 028B Texas Instruments EdgeAI Tomography & Fixes Audit ==")
     rep_p = TELEM_DIR / "entry028_texas_instruments_edgeai_report_v1.json"
     fix_p = TELEM_DIR / "entry028_ti_fixes_ablation_v1.json"
     if not rep_p.is_file():
@@ -372,6 +401,7 @@ def main() -> int:
     verify_matched_90_matrix_from_raw()
     verify_code60_sandbox(run_sandbox=not args.skip_code_sandbox)
     verify_track_b_if_present()
+    verify_entry027_non_mcq_freeform_if_present()
     verify_entry028_ti_edgeai_if_present()
     print("\nALL INDEPENDENT FORENSIC REPRODUCTION CHECKS PASSED (EXIT 0).")
     return 0
