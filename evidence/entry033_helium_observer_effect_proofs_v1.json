@@ -1,0 +1,53 @@
+{
+  "entry": "Entry 033",
+  "title": "Gemini Helium 4-Tier Observer-Effect & Human-Prompt Seismograph (Theorems 59-61)",
+  "constitutional_invariants": {
+    "axiom": "measurement != evidence != belief update != action",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0,
+    "tokens_used": 0
+  },
+  "theorems": [
+    {
+      "theorem": "Theorem_59_paired_observer_effect_variance_cancellation",
+      "variance_reduction_formula": "2*sigma_s**2/n",
+      "relative_efficiency_formula": "1 + sigma_s**2/sigma_e**2",
+      "variance_reduction_residual": "0",
+      "relative_efficiency_residual": "0",
+      "unbiased_residual": "0",
+      "verified": true
+    },
+    {
+      "theorem": "Theorem_60_minimal_context_ambiguity_surge_bound",
+      "phi4_uniform_formula": "K**(-3/4)",
+      "dphi4_dK_formula": "-3/(4*K**(7/4))",
+      "effort_gap_derivative": "(c_high - c_low)/K",
+      "phi4_residual": "0",
+      "dphi4_residual": "0",
+      "effort_gap_residual": "0",
+      "elasticity_invariance_residual": "0",
+      "verified": true
+    },
+    {
+      "theorem": "Theorem_61_provenance_length_confounding_and_telemetry_separation",
+      "p_aligned_formula": "b/2 + s/2 + 1/2",
+      "p_adverse_formula": "-b/2 + s/2 + 1/2",
+      "adversarial_crossing_condition": "b >= s => P_adverse <= 1/2",
+      "length_bias_identifiability": "P_aligned - P_adverse = b",
+      "aligned_residual": "0",
+      "adverse_residual": "0",
+      "crossing_residual": "0",
+      "gap_b_residual": "0",
+      "telemetry_dprime_residual": "0",
+      "verified": true
+    }
+  ],
+  "all_zero_residual_verified": true,
+  "receipt_sha384": "157ff3c1aaba038a3951f36b7eaee5f789c5ff11bf3a035d17057b82ce5442f1f4223940c78cd8036ef02a8196b14ecb"
+}
