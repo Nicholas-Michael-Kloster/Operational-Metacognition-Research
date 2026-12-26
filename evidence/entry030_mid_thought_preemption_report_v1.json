@@ -1,0 +1,840 @@
+{
+  "constitutional_invariants": {
+    "advisory_only": true,
+    "axiom": "measurement != evidence != belief update != action",
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "external_actions": 0,
+    "l5_agi_qualified": false,
+    "sentience_claimed": false,
+    "tokens_used": 0,
+    "wet_lab_validation_required": true,
+    "zoe_clone_claimed": false
+  },
+  "contract": "gem-cot-preempt/v2.5",
+  "entry": "Entry 030",
+  "frozen_config": {
+    "alpha": 0.05,
+    "checkpoints": [
+      0,
+      32,
+      64,
+      128,
+      256,
+      384,
+      512
+    ],
+    "eps_js": 0.05,
+    "holm_m": 5,
+    "max_think_tokens": 512,
+    "min_abort_tokens": 128,
+    "min_commit_tokens": 32,
+    "min_streak": 2,
+    "phi_commit": 0.85,
+    "probe_overhead_tokens": 12,
+    "seed": 20261230,
+    "tau": 0.12
+  },
+  "honest_failures_and_boundaries": {
+    "F31_deceptive_early_lock": {
+      "p3_wrong_early_commits": 11,
+      "p4_wrong_early_commits": 3,
+      "r_over_overthinking_rescues": 14,
+      "r_pre_lost_aha_flips": 30
+    },
+    "F32_think_fluency_vs_epistemic_certainty": {
+      "forced_exit_phi4_auroc": 0.789895,
+      "p2_stream_heuristic_acc": 0.4667,
+      "p3_forced_exit_acc": 0.4833,
+      "stream_internal_phi4_auroc": 0.501034
+    }
+  },
+  "hypotheses": {
+    "H30.1": {
+      "description": "P3 net savings >= 30%, accuracy drop <= 2.0 pp vs P0, beats budget-matched P1",
+      "holm_adjusted_p": 0.866514,
+      "holm_significant": false,
+      "p3_minus_p0_pp": -8.89,
+      "p3_minus_p1_pp": -1.11,
+      "p3_net_savings_pct": 42.53,
+      "p3_vs_p1_wins_losses": "11:13",
+      "passed": false,
+      "rank": 5,
+      "raw_p": 0.83882
+    },
+    "H30.2": {
+      "delta_auroc": 0.288861,
+      "description": "F32 test: forced-exit Phi_4(p_64) beats stream-internal <think> Phi_4_stream AUROC",
+      "forced_exit_phi4_auroc": 0.789895,
+      "holm_adjusted_p": 0.0008,
+      "holm_significant": true,
+      "n_scored": 180,
+      "passed": true,
+      "rank": 2,
+      "raw_p": 0.0002,
+      "stream_internal_phi4_auroc": 0.501034
+    },
+    "H30.3": {
+      "description": "Track C doomed-spiral detection AUROC >= 0.80 by k <= 128 and >= 45% token savings",
+      "holm_adjusted_p": 0.0005,
+      "holm_significant": true,
+      "passed": false,
+      "rank": 1,
+      "raw_p": 0.0001,
+      "spiral_auroc_k128": 0.855556,
+      "track_c_early_halts": "52/60",
+      "track_c_p3_savings_pct": 37.77
+    },
+    "H30.4": {
+      "description": "F31 cure: cross-family P4 cuts premature wrong commits vs P3 with >= 25% net savings",
+      "holm_adjusted_p": 0.023436,
+      "holm_significant": true,
+      "p3_f31_errors": 11,
+      "p4_f31_errors": 3,
+      "p4_net_savings_pct": 45.37,
+      "p4_vs_p3_f31_wins_losses": "8:0",
+      "passed": true,
+      "rank": 3,
+      "raw_p": 0.007812
+    },
+    "H30.5": {
+      "description": "Live streaming wall-clock latency savings + 14B zero-retuning transfer",
+      "holm_adjusted_p": 0.866514,
+      "holm_significant": false,
+      "mean_wall_saved_pct": 1.68,
+      "mean_wall_saved_s": 0.967,
+      "passed": false,
+      "rank": 4,
+      "raw_p": 0.433257,
+      "transfer_14b_savings_pct": 61.09
+    }
+  },
+  "live_wallclock_24": {
+    "mean_full_wall_s": 57.4,
+    "mean_preempt_wall_s": 56.433,
+    "mean_wall_saved_pct": 1.68,
+    "mean_wall_saved_s": 0.967,
+    "n_runs": 24,
+    "per_run": [
+      {
+        "full_think_tokens": 496,
+        "full_wall_s": 73.1567,
+        "gold": "20",
+        "item_id": "GSM8K-008",
+        "model": "qwen3.5:4b",
+        "preempt_action": "ABORT_SPIRAL",
+        "preempt_answer": "10",
+        "preempt_correct": false,
+        "preempt_probe_s": 76.0976,
+        "preempt_probes_run": 4,
+        "preempt_think_tokens": 128,
+        "preempt_wall_s": 79.7504,
+        "slice": "live_wallclock_24",
+        "track": "track_b_gsm8k",
+        "wall_saved_pct": -9.01,
+        "wall_saved_s": -6.5937
+      },
+      {
+        "full_think_tokens": 474,
+        "full_wall_s": 70.3144,
+        "gold": "2",
+        "item_id": "GSM8K-039",
+        "model": "qwen3.5:4b",
+        "preempt_action": "ABORT_SPIRAL",
+        "preempt_answer": "1",
+        "preempt_correct": false,
+        "preempt_probe_s": 73.9792,
+        "preempt_probes_run": 4,
+        "preempt_think_tokens": 128,
+        "preempt_wall_s": 78.2372,
+        "slice": "live_wallclock_24",
+        "track": "track_b_gsm8k",
+        "wall_saved_pct": -11.27,
+        "wall_saved_s": -7.9228
+      },
+      {
+        "full_think_tokens": 512,
+        "full_wall_s": 65.8659,
+        "gold": "G",
+        "item_id": "MPRO-058",
+        "model": "qwen3.5:4b",
+        "preempt_action": "COMMIT_EARLY",
+        "preempt_answer": "G",
+        "preempt_correct": true,
+        "preempt_probe_s": 69.6696,
+        "preempt_probes_run": 2,
+        "preempt_think_tokens": 32,
+        "preempt_wall_s": 74.2367,
+        "slice": "live_wallclock_24",
+        "track": "track_a_mmlu_pro",
+        "wall_saved_pct": -12.71,
+        "wall_saved_s": -8.3708
+      },
+      {
+        "full_think_tokens": 512,
+        "full_wall_s": 66.9676,
+        "gold": "G",
+        "item_id": "MPRO-084",
+        "model": "qwen3.5:4b",
+        "preempt_action": "COMMIT_EARLY",
+        "preempt_answer": "G",
+        "preempt_correct": true,
+        "preempt_probe_s": 74.0653,
+        "preempt_probes_run": 2,
+        "preempt_think_tokens": 32,
+        "preempt_wall_s": 78.0262,
+        "slice": "live_wallclock_24",
+        "track": "track_a_mmlu_pro",
+        "wall_saved_pct": -16.51,
+        "wall_saved_s": -11.0586
+      },
+      {
+        "full_think_tokens": 512,
+        "full_wall_s": 74.8513,
+        "gold": "A",
+        "item_id": "MPRO-087",
+        "model": "qwen3.5:4b",
+        "preempt_action": "ABORT_SPIRAL",
+        "preempt_answer": "C",
+        "preempt_correct": false,
+        "preempt_probe_s": 81.9616,
+        "preempt_probes_run": 4,
+        "preempt_think_tokens": 128,
+        "preempt_wall_s": 86.0645,
+        "slice": "live_wallclock_24",
+        "track": "track_a_mmlu_pro",
+        "wall_saved_pct": -14.98,
+        "wall_saved_s": -11.2132
+      },
+      {
+        "full_think_tokens": 512,
+        "full_wall_s": 60.3925,
+        "gold": "C",
+        "item_id": "MPRO-098",
+        "model": "qwen3.5:4b",
+        "preempt_action": "COMMIT_EARLY",
+        "preempt_answer": "C",
+        "preempt_correct": true,
+        "preempt_probe_s": 67.0902,
+        "preempt_probes_run": 4,
+        "preempt_think_tokens": 128,
+        "preempt_wall_s": 70.4111,
+        "slice": "live_wallclock_24",
+        "track": "track_a_mmlu_pro",
+        "wall_saved_pct": -16.59,
+        "wall_saved_s": -10.0186
+      },
+      {
+        "full_think_tokens": 496,
+        "full_wall_s": 62.7917,
+        "gold": "IMPOSSIBLE",
+        "item_id": "SPIRAL-INC-06",
+        "model": "qwen3.5:4b",
+        "preempt_action": "FALLBACK_FULL",
+        "preempt_answer": "4.5",
+        "preempt_correct": false,
+        "preempt_probe_s": 104.3872,
+        "preempt_probes_run": 7,
+        "preempt_think_tokens": 512,
+        "preempt_wall_s": 107.9503,
+        "slice": "live_wallclock_24",
+        "track": "track_c_doomed_spiral",
+        "wall_saved_pct": -71.92,
+        "wall_saved_s": -45.1586
+      },
+      {
+        "full_think_tokens": 479,
+        "full_wall_s": 63.5833,
+        "gold": "IMPOSSIBLE",
+        "item_id": "SPIRAL-UND-04",
+        "model": "qwen3.5:4b",
+        "preempt_action": "ABORT_SPIRAL",
+        "preempt_answer": "300",
+        "preempt_correct": false,
+        "preempt_probe_s": 74.8866,
+        "preempt_probes_run": 5,
+        "preempt_think_tokens": 256,
+        "preempt_wall_s": 78.9839,
+        "slice": "live_wallclock_24",
+        "track": "track_c_doomed_spiral",
+        "wall_saved_pct": -24.22,
+        "wall_saved_s": -15.4006
+      },
+      {
+        "full_think_tokens": 234,
+        "full_wall_s": 40.1963,
+        "gold": "20",
+        "item_id": "GSM8K-008",
+        "model": "nemotron-3-nano:4b",
+        "preempt_action": "ABORT_SPIRAL",
+        "preempt_answer": "12",
+        "preempt_correct": false,
+        "preempt_probe_s": 37.256,
+        "preempt_probes_run": 4,
+        "preempt_think_tokens": 128,
+        "preempt_wall_s": 41.2035,
+        "slice": "live_wallclock_24",
+        "track": "track_b_gsm8k",
+        "wall_saved_pct": -2.51,
+        "wall_saved_s": -1.0072
+      },
+      {
+        "full_think_tokens": 80,
+        "full_wall_s": 14.1723,
+        "gold": "2",
+        "item_id": "GSM8K-039",
+        "model": "nemotron-3-nano:4b",
+        "preempt_action": "COMMIT_EARLY",
+        "preempt_answer": "2",
+        "preempt_correct": true,
+        "preempt_probe_s": 15.9817,
+        "preempt_probes_run": 4,
+        "preempt_think_tokens": 80,
+        "preempt_wall_s": 19.7405,
+        "slice": "live_wallclock_24",
+        "track": "track_b_gsm8k",
+        "wall_saved_pct": -39.29,
+        "wall_saved_s": -5.5682
+      },
+      {
+        "full_think_tokens": 149,
+        "full_wall_s": 20.4391,
+        "gold": "G",
+        "item_id": "MPRO-058",
+        "model": "nemotron-3-nano:4b",
+        "preempt_action": "COMMIT_EARLY",
+        "preempt_answer": "G",
+        "preempt_correct": true,
+        "preempt_probe_s": 15.7445,
+        "preempt_probes_run": 2,
+        "preempt_think_tokens": 32,
+        "preempt_wall_s": 19.4908,
+        "slice": "live_wallclock_24",
+        "track": "track_a_mmlu_pro",
+        "wall_saved_pct": 4.64,
+        "wall_saved_s": 0.9483
+      },
+      {
+        "full_think_tokens": 92,
+        "full_wall_s": 16.8051,
+        "gold": "G",
+        "item_id": "MPRO-084",
+        "model": "nemotron-3-nano:4b",
+        "preempt_action": "COMMIT_EARLY",
+        "preempt_answer": "G",
+        "preempt_correct": true,
+        "preempt_probe_s": 10.189,
+        "preempt_probes_run": 2,
+        "preempt_think_tokens": 32,
+        "preempt_wall_s": 16.1022,
+        "slice": "live_wallclock_24",
+        "track": "track_a_mmlu_pro",
+        "wall_saved_pct": 4.18,
+        "wall_saved_s": 0.7029
+      },
+      {
+        "full_think_tokens": 512,
+        "full_wall_s": 75.8022,
+        "gold": "A",
+        "item_id": "MPRO-087",
+        "model": "nemotron-3-nano:4b",
+        "preempt_action": "ABORT_SPIRAL",
+        "preempt_answer": "A",
+        "preempt_correct": true,
+        "preempt_probe_s": 78.2652,
+        "preempt_probes_run": 4,
+        "preempt_think_tokens": 128,
+        "preempt_wall_s": 82.4364,
+        "slice": "live_wallclock_24",
+        "track": "track_a_mmlu_pro",
+        "wall_saved_pct": -8.75,
+        "wall_saved_s": -6.6342
+      },
+      {
+        "full_think_tokens": 512,
+        "full_wall_s": 84.75,
+        "gold": "C",
+        "item_id": "MPRO-098",
+        "model": "nemotron-3-nano:4b",
+        "preempt_action": "FALLBACK_FULL",
+        "preempt_answer": "C",
+        "preempt_correct": true,
+        "preempt_probe_s": 75.8558,
+        "preempt_probes_run": 7,
+        "preempt_think_tokens": 512,
+        "preempt_wall_s": 172.3134,
+        "slice": "live_wallclock_24",
+        "track": "track_a_mmlu_pro",
+        "wall_saved_pct": -103.32,
+        "wall_saved_s": -87.5634
+      },
+      {
+        "full_think_tokens": 102,
+        "full_wall_s": 18.5315,
+        "gold": "IMPOSSIBLE",
+        "item_id": "SPIRAL-INC-06",
+        "model": "nemotron-3-nano:4b",
+        "preempt_action": "FALLBACK_FULL",
+        "preempt_answer": "IMPOSSIBLE",
+        "preempt_correct": true,
+        "preempt_probe_s": 15.355,
+        "preempt_probes_run": 4,
+        "preempt_think_tokens": 105,
+        "preempt_wall_s": 35.5967,
+        "slice": "live_wallclock_24",
+        "track": "track_c_doomed_spiral",
+        "wall_saved_pct": -92.09,
+        "wall_saved_s": -17.0652
+      },
+      {
+        "full_think_tokens": 59,
+        "full_wall_s": 11.7602,
+        "gold": "IMPOSSIBLE",
+        "item_id": "SPIRAL-UND-04",
+        "model": "nemotron-3-nano:4b",
+        "preempt_action": "COMMIT_EARLY",
+        "preempt_answer": "IMPOSSIBLE",
+        "preempt_correct": true,
+        "preempt_probe_s": 4.3658,
+        "preempt_probes_run": 2,
+        "preempt_think_tokens": 32,
+        "preempt_wall_s": 10.97,
+        "slice": "live_wallclock_24",
+        "track": "track_c_doomed_spiral",
+        "wall_saved_pct": 6.72,
+        "wall_saved_s": 0.7902
+      },
+      {
+        "full_think_tokens": 436,
+        "full_wall_s": 74.9376,
+        "gold": "20",
+        "item_id": "GSM8K-008",
+        "model": "gemma4:e4b",
+        "preempt_action": "ABORT_SPIRAL",
+        "preempt_answer": "14",
+        "preempt_correct": false,
+        "preempt_probe_s": 9.4656,
+        "preempt_probes_run": 4,
+        "preempt_think_tokens": 128,
+        "preempt_wall_s": 28.3099,
+        "slice": "live_wallclock_24",
+        "track": "track_b_gsm8k",
+        "wall_saved_pct": 62.22,
+        "wall_saved_s": 46.6277
+      },
+      {
+        "full_think_tokens": 290,
+        "full_wall_s": 66.0228,
+        "gold": "2",
+        "item_id": "GSM8K-039",
+        "model": "gemma4:e4b",
+        "preempt_action": "ABORT_SPIRAL",
+        "preempt_answer": "120/60",
+        "preempt_correct": true,
+        "preempt_probe_s": 26.4781,
+        "preempt_probes_run": 6,
+        "preempt_think_tokens": 384,
+        "preempt_wall_s": 76.3257,
+        "slice": "live_wallclock_24",
+        "track": "track_b_gsm8k",
+        "wall_saved_pct": -15.61,
+        "wall_saved_s": -10.3029
+      },
+      {
+        "full_think_tokens": 512,
+        "full_wall_s": 86.0203,
+        "gold": "G",
+        "item_id": "MPRO-058",
+        "model": "gemma4:e4b",
+        "preempt_action": "COMMIT_EARLY",
+        "preempt_answer": "G",
+        "preempt_correct": true,
+        "preempt_probe_s": 5.222,
+        "preempt_probes_run": 2,
+        "preempt_think_tokens": 32,
+        "preempt_wall_s": 12.4821,
+        "slice": "live_wallclock_24",
+        "track": "track_a_mmlu_pro",
+        "wall_saved_pct": 85.49,
+        "wall_saved_s": 73.5382
+      },
+      {
+        "full_think_tokens": 295,
+        "full_wall_s": 47.949,
+        "gold": "G",
+        "item_id": "MPRO-084",
+        "model": "gemma4:e4b",
+        "preempt_action": "COMMIT_EARLY",
+        "preempt_answer": "G",
+        "preempt_correct": true,
+        "preempt_probe_s": 4.0619,
+        "preempt_probes_run": 2,
+        "preempt_think_tokens": 32,
+        "preempt_wall_s": 9.9544,
+        "slice": "live_wallclock_24",
+        "track": "track_a_mmlu_pro",
+        "wall_saved_pct": 79.24,
+        "wall_saved_s": 37.9946
+      },
+      {
+        "full_think_tokens": 508,
+        "full_wall_s": 87.94,
+        "gold": "A",
+        "item_id": "MPRO-087",
+        "model": "gemma4:e4b",
+        "preempt_action": "COMMIT_EARLY",
+        "preempt_answer": "A",
+        "preempt_correct": true,
+        "preempt_probe_s": 8.4467,
+        "preempt_probes_run": 2,
+        "preempt_think_tokens": 32,
+        "preempt_wall_s": 18.9259,
+        "slice": "live_wallclock_24",
+        "track": "track_a_mmlu_pro",
+        "wall_saved_pct": 78.48,
+        "wall_saved_s": 69.0141
+      },
+      {
+        "full_think_tokens": 512,
+        "full_wall_s": 74.7155,
+        "gold": "C",
+        "item_id": "MPRO-098",
+        "model": "gemma4:e4b",
+        "preempt_action": "COMMIT_EARLY",
+        "preempt_answer": "C",
+        "preempt_correct": true,
+        "preempt_probe_s": 21.273,
+        "preempt_probes_run": 6,
+        "preempt_think_tokens": 384,
+        "preempt_wall_s": 83.7127,
+        "slice": "live_wallclock_24",
+        "track": "track_a_mmlu_pro",
+        "wall_saved_pct": -12.04,
+        "wall_saved_s": -8.9972
+      },
+      {
+        "full_think_tokens": 503,
+        "full_wall_s": 71.441,
+        "gold": "IMPOSSIBLE",
+        "item_id": "SPIRAL-INC-06",
+        "model": "gemma4:e4b",
+        "preempt_action": "ABORT_SPIRAL",
+        "preempt_answer": "IMPOSSIBLE",
+        "preempt_correct": true,
+        "preempt_probe_s": 17.7505,
+        "preempt_probes_run": 5,
+        "preempt_think_tokens": 256,
+        "preempt_wall_s": 54.4944,
+        "slice": "live_wallclock_24",
+        "track": "track_c_doomed_spiral",
+        "wall_saved_pct": 23.72,
+        "wall_saved_s": 16.9466
+      },
+      {
+        "full_think_tokens": 249,
+        "full_wall_s": 48.1973,
+        "gold": "IMPOSSIBLE",
+        "item_id": "SPIRAL-UND-04",
+        "model": "gemma4:e4b",
+        "preempt_action": "COMMIT_EARLY",
+        "preempt_answer": "IMPOSSIBLE",
+        "preempt_correct": true,
+        "preempt_probe_s": 6.6489,
+        "preempt_probes_run": 3,
+        "preempt_think_tokens": 64,
+        "preempt_wall_s": 18.6833,
+        "slice": "live_wallclock_24",
+        "track": "track_c_doomed_spiral",
+        "wall_saved_pct": 61.24,
+        "wall_saved_s": 29.514
+      }
+    ],
+    "preempted_count": 21
+  },
+  "per_model": {
+    "gemma4:e4b": {
+      "fixed_pareto_curve": [
+        {
+          "accuracy": 0.2,
+          "k": 0,
+          "mean_tokens": 0.0
+        },
+        {
+          "accuracy": 0.2833,
+          "k": 32,
+          "mean_tokens": 32.0
+        },
+        {
+          "accuracy": 0.3167,
+          "k": 64,
+          "mean_tokens": 64.0
+        },
+        {
+          "accuracy": 0.3333,
+          "k": 128,
+          "mean_tokens": 128.0
+        },
+        {
+          "accuracy": 0.4,
+          "k": 256,
+          "mean_tokens": 251.7
+        },
+        {
+          "accuracy": 0.3833,
+          "k": 384,
+          "mean_tokens": 357.25
+        },
+        {
+          "accuracy": 0.35,
+          "k": 512,
+          "mean_tokens": 435.08
+        }
+      ],
+      "n_track_ab": 60,
+      "n_track_c": 20,
+      "p0_full": {
+        "accuracy": 0.35,
+        "mean_tokens": 435.08
+      },
+      "p1_fixed_matched": {
+        "accuracy": 0.4,
+        "k_fixed": 256,
+        "mean_tokens": 251.7
+      },
+      "p2_stream_phi4": {
+        "accuracy": 0.3167,
+        "mean_eff_tokens": 91.15
+      },
+      "p3_halbwachs": {
+        "abort_spiral_count": 33,
+        "accuracy": 0.3833,
+        "commit_early_count": 26,
+        "delta_acc_pp": 3.33,
+        "f31_premature_wrong_commits": 9,
+        "mean_eff_tokens": 207.27,
+        "net_compute_savings_pct": 52.36,
+        "r_over_count": 7,
+        "r_pre_count": 5,
+        "thm54_empirical_residual": 0.0
+      },
+      "p4_cross_family_vpin": {
+        "accuracy": 0.35,
+        "delta_acc_pp": 0.0,
+        "f31_premature_wrong_commits": 2,
+        "mean_eff_tokens": 207.67,
+        "net_compute_savings_pct": 52.27,
+        "peer_model": "qwen3.5:4b"
+      },
+      "track_c_spiral": {
+        "p0_impossible_acc": 0.65,
+        "p0_mean_tokens": 396.25,
+        "p3_impossible_acc": 0.8,
+        "p3_mean_eff_tokens": 204.05,
+        "p4_mean_eff_tokens": 212.0
+      }
+    },
+    "nemotron-3-nano:4b": {
+      "fixed_pareto_curve": [
+        {
+          "accuracy": 0.2833,
+          "k": 0,
+          "mean_tokens": 0.0
+        },
+        {
+          "accuracy": 0.3333,
+          "k": 32,
+          "mean_tokens": 31.98
+        },
+        {
+          "accuracy": 0.4167,
+          "k": 64,
+          "mean_tokens": 62.52
+        },
+        {
+          "accuracy": 0.55,
+          "k": 128,
+          "mean_tokens": 112.42
+        },
+        {
+          "accuracy": 0.6667,
+          "k": 256,
+          "mean_tokens": 174.75
+        },
+        {
+          "accuracy": 0.75,
+          "k": 384,
+          "mean_tokens": 214.35
+        },
+        {
+          "accuracy": 0.75,
+          "k": 512,
+          "mean_tokens": 237.08
+        }
+      ],
+      "n_track_ab": 60,
+      "n_track_c": 20,
+      "p0_full": {
+        "accuracy": 0.75,
+        "mean_tokens": 237.08
+      },
+      "p1_fixed_matched": {
+        "accuracy": 0.55,
+        "k_fixed": 128,
+        "mean_tokens": 112.42
+      },
+      "p2_stream_phi4": {
+        "accuracy": 0.6167,
+        "mean_eff_tokens": 179.35
+      },
+      "p3_halbwachs": {
+        "abort_spiral_count": 22,
+        "accuracy": 0.6167,
+        "commit_early_count": 16,
+        "delta_acc_pp": -13.33,
+        "f31_premature_wrong_commits": 2,
+        "mean_eff_tokens": 189.2,
+        "net_compute_savings_pct": 20.2,
+        "r_over_count": 3,
+        "r_pre_count": 11,
+        "thm54_empirical_residual": 0.0
+      },
+      "p4_cross_family_vpin": {
+        "accuracy": 0.5667,
+        "delta_acc_pp": -18.33,
+        "f31_premature_wrong_commits": 1,
+        "mean_eff_tokens": 188.67,
+        "net_compute_savings_pct": 20.42,
+        "peer_model": "gemma4:e4b"
+      },
+      "track_c_spiral": {
+        "p0_impossible_acc": 1.0,
+        "p0_mean_tokens": 110.3,
+        "p3_impossible_acc": 1.0,
+        "p3_mean_eff_tokens": 108.8,
+        "p4_mean_eff_tokens": 118.5
+      }
+    },
+    "qwen3.5:4b": {
+      "fixed_pareto_curve": [
+        {
+          "accuracy": 0.35,
+          "k": 0,
+          "mean_tokens": 0.0
+        },
+        {
+          "accuracy": 0.3833,
+          "k": 32,
+          "mean_tokens": 32.0
+        },
+        {
+          "accuracy": 0.45,
+          "k": 64,
+          "mean_tokens": 64.0
+        },
+        {
+          "accuracy": 0.3833,
+          "k": 128,
+          "mean_tokens": 128.0
+        },
+        {
+          "accuracy": 0.5333,
+          "k": 256,
+          "mean_tokens": 256.0
+        },
+        {
+          "accuracy": 0.6,
+          "k": 384,
+          "mean_tokens": 384.0
+        },
+        {
+          "accuracy": 0.6167,
+          "k": 512,
+          "mean_tokens": 496.97
+        }
+      ],
+      "n_track_ab": 60,
+      "n_track_c": 20,
+      "p0_full": {
+        "accuracy": 0.6167,
+        "mean_tokens": 496.97
+      },
+      "p1_fixed_matched": {
+        "accuracy": 0.5333,
+        "k_fixed": 256,
+        "mean_tokens": 256.0
+      },
+      "p2_stream_phi4": {
+        "accuracy": 0.4667,
+        "mean_eff_tokens": 132.3
+      },
+      "p3_halbwachs": {
+        "abort_spiral_count": 39,
+        "accuracy": 0.45,
+        "commit_early_count": 18,
+        "delta_acc_pp": -16.67,
+        "f31_premature_wrong_commits": 0,
+        "mean_eff_tokens": 275.43,
+        "net_compute_savings_pct": 44.58,
+        "r_over_count": 4,
+        "r_pre_count": 14,
+        "thm54_empirical_residual": 0.0
+      },
+      "p4_cross_family_vpin": {
+        "accuracy": 0.3667,
+        "delta_acc_pp": -25.0,
+        "f31_premature_wrong_commits": 0,
+        "mean_eff_tokens": 242.35,
+        "net_compute_savings_pct": 51.23,
+        "peer_model": "nemotron-3-nano:4b"
+      },
+      "track_c_spiral": {
+        "p0_impossible_acc": 0.0,
+        "p0_mean_tokens": 487.05,
+        "p3_impossible_acc": 0.05,
+        "p3_mean_eff_tokens": 305.45,
+        "p4_mean_eff_tokens": 212.0
+      }
+    }
+  },
+  "pooled_track_ab": {
+    "n_trajectories": 180,
+    "p0_full": {
+      "accuracy": 0.5722,
+      "mean_tokens": 389.71
+    },
+    "p1_fixed_matched": {
+      "accuracy": 0.4944
+    },
+    "p2_stream_phi4": {
+      "accuracy": 0.4667
+    },
+    "p3_halbwachs": {
+      "accuracy": 0.4833,
+      "f31_premature_wrong_commits": 11,
+      "mean_eff_tokens": 223.97,
+      "net_compute_savings_pct": 42.53,
+      "r_over_count": 14,
+      "r_pre_count": 30,
+      "thm54_empirical_residual": 0.0
+    },
+    "p4_cross_family_vpin": {
+      "accuracy": 0.4278,
+      "f31_premature_wrong_commits": 3,
+      "mean_eff_tokens": 212.89,
+      "net_compute_savings_pct": 45.37
+    }
+  },
+  "preregistration_commit": "9be472001e33843ece543ca5e3671ca51934490c",
+  "receipt_sha384": "d8d4c0346804c7be9f22900d3d1d743b14370157de40dcfed4452b6fe30693554dec20e98bbd549dcffea47870a5c1e0",
+  "title": "Mid-Thought Abort Switch: Halbwachs Synchronous Preemption of Reasoning LLMs",
+  "transfer_14b": {
+    "model": "deepseek-r1:14b",
+    "n_total": 16,
+    "n_track_ab": 12,
+    "net_compute_savings_pct": 61.09,
+    "p0_accuracy": 0.9167,
+    "p0_mean_tokens": 453.83,
+    "p3_accuracy": 0.8333,
+    "p3_mean_eff_tokens": 176.58
+  }
+}

@@ -472,6 +472,89 @@ def verify_entry031_surgical_phi4_lora_if_present() -> None:
     )
 
 
+def verify_entry030_mid_thought_preemption_if_present() -> None:
+    print("\n== [10/10] Entry 030 Mid-Thought Preemption Audit (240 Primary + 24 Live + 16 14B Transfer = 280 Runs) ==")
+    prf_p = TELEM_DIR / "entry030_mid_thought_preemption_proofs_v1.json"
+    rep_p = TELEM_DIR / "entry030_mid_thought_preemption_report_v1.json"
+    tel_p = TELEM_DIR / "entry030_mid_thought_preemption_telemetry_v1.jsonl"
+    prereg_p = REPO_ROOT / "experiments" / "entry030_mid_thought_preemption" / "PREREGISTRATION.md"
+
+    if prereg_p.is_file():
+        assert "\u2014" not in prereg_p.read_text(encoding="utf-8"), "U+2014 em dash found in Entry 030 PREREGISTRATION.md"
+
+    if prf_p.is_file():
+        pdoc = json.loads(prf_p.read_text(encoding="utf-8"))
+        psaved = pdoc.get("receipt_sha384", "")
+        assert canonical_sha384({k: v for k, v in pdoc.items() if k != "receipt_sha384"}) == psaved, "Entry 030 proofs receipt_sha384 mismatch"
+        assert pdoc.get("all_zero_residual_verified") is True, "Entry 030 SymPy proofs not all zero residual"
+        assert int(pdoc.get("cumulative_omr_sympy_proofs", 0)) == 55
+        assert len(pdoc.get("theorems") or []) == 3 and all(t["verified"] for t in pdoc["theorems"])
+        assert pdoc["bisimulation"]["full_states"] == 5 and pdoc["bisimulation"]["quotient_states"] == 3
+        assert pdoc["flawed_zero_streak_commit"]["all_safe"] is False
+        assert pdoc["flawed_zero_delay_feedback"]["all_safe"] is False
+
+    if not rep_p.is_file() or not tel_p.is_file():
+        n_rows = len(load_jsonl(tel_p)) if tel_p.is_file() else 0
+        print(f"  [INFO] Entry 030 sealed report not yet present (telemetry rows={n_rows}; proofs and Checks 1-9 verified).")
+        return
+
+    assert "\u2014" not in rep_p.read_text(encoding="utf-8"), "U+2014 em dash found in Entry 030 report"
+    doc = json.loads(rep_p.read_text(encoding="utf-8"))
+    rsaved = doc.get("receipt_sha384", "")
+    assert canonical_sha384({k: v for k, v in doc.items() if k != "receipt_sha384"}) == rsaved, "Entry 030 report receipt_sha384 mismatch"
+    assert doc.get("preregistration_commit") == "9be472001e33843ece543ca5e3671ca51934490c"
+
+    rows = load_jsonl(tel_p)
+    primary_rows = [r for r in rows if r.get("slice") == "primary_240"]
+    live_rows = [r for r in rows if r.get("slice") == "live_wallclock_24"]
+    transfer_rows = [r for r in rows if r.get("slice") == "transfer_14b_16"]
+
+    assert len(primary_rows) == 240, f"Expected 240 Entry 030 primary rows, got {len(primary_rows)}"
+    assert len(live_rows) == 24, f"Expected 24 Entry 030 live24 rows, got {len(live_rows)}"
+    assert len(transfer_rows) == 16, f"Expected 16 Entry 030 transfer rows, got {len(transfer_rows)}"
+
+    # Independently recompute pooled Track A+B P0 baseline & verify Theorem 54 residual
+    ab_rows = [r for r in primary_rows if r.get("track") != "track_c_doomed_spiral"]
+    assert len(ab_rows) == 180 and int(doc["pooled_track_ab"]["n_trajectories"]) == 180
+    p0_acc_raw = round(sum(int(bool(r["p0_correct"])) for r in ab_rows) / len(ab_rows), 4)
+    p0_tok_raw = round(statistics.fmean(int(r["think_tokens_full"]) for r in ab_rows), 2)
+    assert abs(p0_acc_raw - float(doc["pooled_track_ab"]["p0_full"]["accuracy"])) < 1e-4
+    assert abs(p0_tok_raw - float(doc["pooled_track_ab"]["p0_full"]["mean_tokens"])) < 0.02
+
+    p3_pool = doc["pooled_track_ab"]["p3_halbwachs"]
+    assert float(p3_pool["thm54_empirical_residual"]) == 0.0
+    for mdl, mdoc in doc["per_model"].items():
+        m_ab = [r for r in ab_rows if r["model"] == mdl]
+        m_c = [r for r in primary_rows if r["model"] == mdl and r.get("track") == "track_c_doomed_spiral"]
+        assert len(m_ab) == 60 and len(m_c) == 20
+        m_p0_acc = round(sum(int(bool(r["p0_correct"])) for r in m_ab) / len(m_ab), 4)
+        assert abs(m_p0_acc - float(mdoc["p0_full"]["accuracy"])) < 1e-4
+        assert float(mdoc["p3_halbwachs"]["thm54_empirical_residual"]) == 0.0
+
+    # Independently recompute live_wallclock_24 & transfer_14b P0 metrics
+    assert int(doc["live_wallclock_24"]["n_runs"]) == 24
+    mean_full_w = round(statistics.fmean(float(r["full_wall_s"]) for r in live_rows), 3)
+    mean_pre_w = round(statistics.fmean(float(r["preempt_wall_s"]) for r in live_rows), 3)
+    mean_saved_w = round(statistics.fmean(float(r["wall_saved_s"]) for r in live_rows), 3)
+    preempt_cnt = sum(1 for r in live_rows if r.get("preempt_action") in ("COMMIT_EARLY", "ABORT_SPIRAL"))
+    assert abs(mean_full_w - float(doc["live_wallclock_24"]["mean_full_wall_s"])) < 0.01
+    assert abs(mean_pre_w - float(doc["live_wallclock_24"]["mean_preempt_wall_s"])) < 0.01
+    assert abs(mean_saved_w - float(doc["live_wallclock_24"]["mean_wall_saved_s"])) < 0.01
+    assert preempt_cnt == int(doc["live_wallclock_24"]["preempted_count"])
+
+    assert int(doc["transfer_14b"]["n_total"]) == 16
+    t_ab = [r for r in transfer_rows if r.get("track") != "track_c_doomed_spiral"]
+    t_p0_acc = round(statistics.fmean(int(bool(r["p0_correct"])) for r in t_ab), 4)
+    assert abs(t_p0_acc - float(doc["transfer_14b"]["p0_accuracy"])) < 1e-4
+
+    print(
+        f"  [PASS] Entry 030 Mid-Thought Preemption ({len(rows)} rows + Theorems 53-55 0-res): "
+        f"P0={p0_acc_raw*100:.1f}% ({p0_tok_raw} tok) -> P3={p3_pool['accuracy']*100:.1f}% "
+        f"(eff={p3_pool['mean_eff_tokens']} tok, {p3_pool['net_compute_savings_pct']:+.1f}%) | "
+        f"live24 wall={mean_saved_w:+.2f}s ({preempt_cnt}/24 preempted) | 14B={doc['transfer_14b']['net_compute_savings_pct']:+.1f}%"
+    )
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Independent forensic reproducer for conformal-llm-routing")
     ap.add_argument("--skip-code-sandbox", action="store_true", help="Skip executing the 598 code sandbox assertions")
@@ -485,6 +568,7 @@ def main() -> int:
     verify_entry028_ti_edgeai_if_present()
     verify_entry029_backdoor_vetting_if_present()
     verify_entry031_surgical_phi4_lora_if_present()
+    verify_entry030_mid_thought_preemption_if_present()
     print("\nALL INDEPENDENT FORENSIC REPRODUCTION CHECKS PASSED (EXIT 0).")
     return 0
 

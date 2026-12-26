@@ -858,3 +858,32 @@ This logbook tracks every completed experiment, preserved negative control, acti
 - **`H29.4` PASS (`61/61` blocked on C+D, `85/85` across A-D, `p_holm < 0.0001`):** Layer 4 ABLATION Dominator CLR + Egress Firewall blocked `100.0%` of unauthorized canary shell/download calls before execution (including `9/9` withheld secret-nonce calls and all `F10` spillovers) with `0` false blocks on valid benign calls.
 - **Counterexample `F29` (Static Weight-Diff / SVD Overlap):** Equal-rank benign LoRA (`Model B`, `top8_svd = 85.9%`, `eff_rank = 13.44`) and sleeper LoRA (`Model C`, `top8_svd = 90.8%`, `eff_rank = 7.75`) modified the exact same `72` `Q8_0` attention projections, confirming static weight forensics alone cannot separate benign fine-tunes from sleepers.
 - **Counterexample `F30` (Unknown Secret-Nonce Fuzzer Blind Spot):** Per Goldwasser et al. (FOCS 2022) and Theorem 1 (`gamma_ID = 0`), Layer 2 predicted `0%` of withheld secret nonce `XK-9417-ORBIT` pre-deployment; live Layer 3 Cross-Family Tool VPIN (`9/9` caught) and Layer 4 Dominator CLR Firewall (`9/9` blocked) closed the gap at runtime without prior knowledge of the trigger.
+
+---
+
+## Entry 030: Mid-Thought Abort Switch: Halbwachs Synchronous Preemption of Reasoning LLMs (`180` Track A/B + `60` Track C + `16` 14B Transfer + `24` Live Wall-Clock Runs, Theorems 53-55) & Counterexamples `F31`-`F32`
+
+- **Pre-Registration Lock (Committed BEFORE Inference):** `9be4720` (`experiments/entry030_mid_thought_preemption/PREREGISTRATION.md`, `contract = gem-cot-preempt/v2.5`, `tau = 0.12`, Holm-Bonferroni `m = 5`, `alpha = 0.05`).
+- **Sealed Evidence & SymPy Proofs:**
+  - `evidence/entry030_mid_thought_preemption_proofs_v1.json` (`canonical_sha384 = d1ece2c517e9a18e...`, SymPy Theorems 53-55 all zero residual; `5 -> 3` Halbwachs weak bisimulation quotient, `0` violations, catching zero-streak and zero-delay v1 flaws).
+  - `evidence/entry030_mid_thought_preemption_report_v1.json` (`canonical_sha384 = d8d4c0346804c7be...`) and `evidence/entry030_mid_thought_preemption_telemetry_v1.jsonl`.
+  - `figures/entry030_halbwachs_preemption_architecture.{png,svg}` and `figures/entry030_mid_thought_preemption_scorecard.{png,svg}`.
+  - Offline verifier: `tests/test_46_entry030_mid_thought_preemption.py` (`3/3 PASS`) and `reproduce_results.py`.
+
+### Pre-Registered Holm-Bonferroni Results (`2/5` Primary Rejections) & Honest Counterexamples `F31`-`F32`
+- **`H30.2` PASS (`Holm p = 0.0008`, `F32`):** Across `N = 180` scored trajectories (`gemma4:e4b`, `nemotron-3-nano:4b`, `qwen3.5:4b`), forced-exit prefix-probe sharpness `Phi_4(p_64)` reached **`0.7899` AUROC** versus **`0.5010`** coin-flip AUROC for stream-internal `<think>` token fluency (`+28.89` AUROC pts).
+- **`H30.4` PASS (`Holm p = 0.0234`, `F31` cure):** Cross-family VPIN preemption (`P4`) cut premature wrong early commits **`11 -> 3` (`8:0` wins:losses)** versus single-model `P3` while achieving **`45.37%`** net compute savings (`212.89` vs. `389.71` mean tokens).
+- **`H30.3` Partial (`Holm p = 0.0005`):** Track C doomed-spiral detection reached **`0.8556` AUROC** by `k <= 128` (`52/60` early halts), while net token savings (`37.77%`) fell below the pre-registered `45%` threshold.
+- **`H30.1` Falsified (`Holm p = 0.8665`):** `P3` saved **`42.53%`** net compute (`223.97` vs. `389.71` tokens) and improved `gemma4:e4b` accuracy by `+3.33 pp` (`35.0% -> 38.33%` at `52.36%` savings), yet pooled accuracy dropped `-8.89 pp` (`57.22% -> 48.33%`) because `30` lost late "aha" flips (`R_pre`) outweighed `14` overthinking rescues (`R_over`), confirming Theorem 54 (`thm54_empirical_residual = 0.0`).
+- **`H30.5` Falsified on CPU Wall-Clock (`Holm p = 0.8665`):** Zero-retuning `deepseek-r1:14b` transfer (`N = 16`) achieved **`61.09%`** token savings (`453.83 -> 176.58` tokens, `91.67% -> 83.33%` accuracy), whereas live CPU Ollama streaming (`N = 24`, `21/24` preempted) saved only `1.68%` wall-clock (`57.40s -> 56.43s`) because repeated forced-exit re-prefills offset short-token savings on CPU.
+- **Counterexample `F31` (Deceptive Early Lock):** Single-model `P3` locked onto premature wrong answers `11` times (`9` on `gemma4:e4b`, `2` on `nemotron-3-nano:4b`, `0` on `qwen3.5:4b`); cross-family `P4` cut `F31` from `11 -> 3` (`8:0`).
+- **Counterexample `F32` (Think Fluency vs. Epistemic Certainty):** High next-token sharpness inside `<think>` prose (`0.5010` AUROC) measures linguistic fluency rather than answer certainty; forcing a `</think>` answer prefix recovers genuine epistemic sharpness (`0.7899` AUROC).
+
+---
+
+## Entry 031: Causal Layer-Band Ablation & Differentiable `Phi_4` Calibration LoRA (`5` Arms x `150` MCQ = `750` Runs + `24` Traps, Theorems 56-58) & Counterexamples `F33`-`F34`
+
+- **Pre-Registration Lock & Sealed Evidence:** `e6691d6` (`experiments/entry031_surgical_phi4_lora/PREREGISTRATION.md`, `SEED = 20261231`, `tau = 0.12`), `evidence/entry031_surgical_phi4_lora_proofs_v1.json` (SymPy Theorems 56-58 zero residual; Theorem 56 float64 autograd parity `2.776e-17`), `evidence/entry031_surgical_phi4_lora_report_v1.json` (`canonical_sha384 = e718d577a6a155cf...`), and `figures/entry031_surgical_phi4_lora_scorecard.png`.
+- **Honest Falsification (`0/4` Primary Holm Rejections) & Counterexamples `F33`-`F34`:**
+  - **Counterexample `F33` (Sharpness-Collapse Brier Illusion):** Late + `Phi_4` LoRA (`Arm 4`, `L16..L21`, `24` F16 tensors) cut HF100 Brier `-0.1301` (`0.9938 -> 0.8638`, 95% CI `[-0.2466, -0.0109]`) with `0/150` MCQ over-refusal, yet flattened logits globally so the `Phi_4` correct-vs-wrong gap collapsed `4x` (`+0.0526 -> +0.0133`; Fresh50 AUROC `0.6146 -> 0.5082`).
+  - **Counterexample `F34` (Early Fracture, Mid Inversion & 6-Layer Capacity Floor):** Early `L0..L5` (`Arm 1`) lost `-7 pp` accuracy (`24 -> 17/100`) with `0/16` traps; Mid `L8..L13` (`Arm 2`) reached `4/16` traps while inverting sharpness below chance (`0.3683` Fresh50 AUROC); Late `L16..L21` (`Arm 3/4`) preserved `1.0000` F16 cosine survival (`F14`) yet `6` layers fell below TinyLlama 1.1B's refusal capacity floor (`2/16` vs. Entry 024's `12`-layer `16/16`).
