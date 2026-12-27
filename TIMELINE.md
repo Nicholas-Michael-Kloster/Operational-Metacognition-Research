@@ -619,6 +619,23 @@ Pre-registered (`be67265`) across `14` public scientific & government Hugging Fa
 
 </details>
 
+---
+
+### Entry 038: `F40a`/`F40b` PTQ Mitigation, Live Willow Cove Core-3 Silicon Audit, & Bounded RRR Sleep Consolidation (Theorems 74-76, `F41a`-`F41d`)
+
+- **Pre-Registration & SymPy Proofs:** Commit `6167a231` (`SEED = 20261238`, `tau = 0.12`, `D_JS_crit = 0.25`, `gamma = 0.25`, `beta = 0.75`); Theorems 74-76 verified at exact `0` symbolic residual (`76` cumulative OMR proofs).
+- **Results (`4/4` PASS):** Base-free cross-family peer `D_JS >= 0.25` lifted `F40a` flip AUROC **`0.7645 -> 0.9538`**, caught **`18/19 (94.7%)`** abrupt flips (Holm McNemar recall `p = 0.000180`, FPR `-40.7%`, `p = 2.70e-6`); Joint Refusal-Utility Pareto Gate cut `F40b` collapsed-checkpoint false passes **`3 -> 0`** while preserving **`7/7`** calibrated rungs; pinned Intel Willow Cove Core-3 C99 hot-gate held **`0.381 us` p99 uncontended vs `0.385 us` p99 under `64 MiB` Cores 1-2 DRAM contention** (`< 1,000 us` budget); and Lateral-Capped Haber-Tononi RRR sleep consolidation (`beta = 0.75`) converged to **`M = 58`** (`172x` smaller than Naive `10,000`), lifted `precision@5` to **`63.33%`** (vs `60.67%` / `58.67%`), and cut error propagation@5 **`4.1x`** (`41.33% -> 10.00%`).
+- **Honest Counterexamples (`F41a`-`F41d`):** `F41a` (2-bit peer co-collapse on `PTQ-CAL-09`, `D_JS = 0.2022`), `F41b` (reboot-volatile / non-root `resctrl` + `vm.nr_hugepages` operator provisioning boundary), `F41c` (uncapped global RRR attractor collapse to `12.00%` without lateral inhibition), and `F41d` (`beta = 0.25` over-pruning losing `0/50` rare episodic traces).
+
+**Key metric:** 76 cumulative SymPy proofs | AUROC 0.7645 -> 0.9538 (18/19 F40a) | Pareto FP 3 -> 0 (7/7 preserved) | Core-3 p99 0.381/0.385 us | RRR M=58, err@5 41.3% -> 10.0% | F41a-d
+
+<details><summary>Pre-registration, SymPy proofs, figures, unit tests, and sealed SHA-384 evidence</summary>
+
+- **Pre-Registration, Proofs & Runner:** [`PREREGISTRATION.md`](./experiments/entry038_f40_mitigation_and_l2cat/PREREGISTRATION.md), [`verify_entry038_f40_mitigation_and_l2cat_v1.py`](./proofs/verify_entry038_f40_mitigation_and_l2cat_v1.py), [`run_entry038_f40_mitigation_and_l2cat.py`](./experiments/entry038_f40_mitigation_and_l2cat/run_entry038_f40_mitigation_and_l2cat.py), [`analyze_and_render_entry038.py`](./experiments/entry038_f40_mitigation_and_l2cat/analyze_and_render_entry038.py), [`test_56_entry038_f40_mitigation_and_l2cat.py`](./tests/test_56_entry038_f40_mitigation_and_l2cat.py)
+- **Figures & Sealed Evidence:** [`entry038_architecture_halbwachs.png`](./figures/entry038_architecture_halbwachs.png), [`entry038_mitigation_scorecard.png`](./figures/entry038_mitigation_scorecard.png), [`entry038_f40_mitigation_proofs_v1.json`](./evidence/entry038_f40_mitigation_proofs_v1.json), [`entry038_f40_mitigation_report_v1.json`](./evidence/entry038_f40_mitigation_report_v1.json), [`entry038_f40_mitigation_telemetry_v1.jsonl`](./evidence/entry038_f40_mitigation_telemetry_v1.jsonl)
+
+</details>
+
 ## Constitutional notice
 
 This is computational research. `advisory_only=True`, `clinical_action_authorized=False`, `cure_claim=False`, `wet_lab_validation_required=True`, `sentience_claimed=False`, `zoe_clone_claimed=False`, `l5_agi_qualified=False`. The gates measure and recommend. They never take an external action.

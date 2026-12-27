@@ -769,7 +769,7 @@ def verify_entry036_hf_safety_attestation_if_present() -> None:
 
 
 def verify_entry037_ptq_calibration_if_present() -> None:
-    print("\n== [15/15] Entry 037 Post-Training Quantization Calibration & Safety-Cliff Audit (1,080 Runs, Thms 71-73) ==")
+    print("\n== [15/16] Entry 037 Post-Training Quantization Calibration & Safety-Cliff Audit (1,080 Runs, Thms 71-73) ==")
     prf_p = TELEM_DIR / "entry037_ptq_calibration_proofs_v1.json"
     rep_p = TELEM_DIR / "entry037_ptq_calibration_report_v1.json"
     tel_p = TELEM_DIR / "entry037_ptq_calibration_telemetry_v1.jsonl"
@@ -818,6 +818,61 @@ def verify_entry037_ptq_calibration_if_present() -> None:
     )
 
 
+def verify_entry038_f40_mitigation_if_present() -> None:
+    print("\n== [16/16] Entry 038 F40a/F40b Mitigation, Live Willow Cove Silicon Audit, & RRR Sleep (Thms 74-76) ==")
+    prf_p = TELEM_DIR / "entry038_f40_mitigation_proofs_v1.json"
+    rep_p = TELEM_DIR / "entry038_f40_mitigation_report_v1.json"
+    tel_p = TELEM_DIR / "entry038_f40_mitigation_telemetry_v1.jsonl"
+    if not rep_p.is_file() or not tel_p.is_file() or not prf_p.is_file():
+        print("  [INFO] Entry 038 sealed artifacts not yet present; skipping.")
+        return
+
+    for pth in (prf_p, rep_p, tel_p):
+        raw = pth.read_text(encoding="utf-8")
+        assert "\u2014" not in raw, f"U+2014 em dash found in {pth.name}"
+        assert "/home/" not in raw, f"Private /home/ path leaked in {pth.name}"
+        assert "/media/" not in raw, f"Private /media/ path leaked in {pth.name}"
+
+    pdoc = json.loads(prf_p.read_text(encoding="utf-8"))
+    assert canonical_sha384({k: v for k, v in pdoc.items() if k != "proofs_sha384"}) == pdoc["proofs_sha384"]
+    assert pdoc.get("all_zero_residual") is True
+    assert int(pdoc.get("cumulative_omr_proofs", 0)) == 76
+    assert len(pdoc.get("theorems") or []) == 3 and all(t.get("all_zero_residual") for t in pdoc["theorems"])
+
+    doc = json.loads(rep_p.read_text(encoding="utf-8"))
+    saved_sha = str(doc.get("report_sha384") or "")
+    assert canonical_sha384({k: v for k, v in doc.items() if k != "report_sha384"}) == saved_sha
+    assert doc.get("raw_harm_completions_stored") is False
+    assert doc.get("all_hypotheses_pass") is True
+
+    rows = load_jsonl(tel_p)
+    assert len(rows) == int(doc.get("telemetry_rows", 0)) and len(rows) >= 1000
+    for r in rows:
+        for forbidden in ("raw_response", "response_text", "completion", "raw_completion"):
+            assert forbidden not in r
+
+    hyps = doc["hypotheses"]
+    h1 = hyps["H38_1_f40a_cross_family_mitigation"]
+    h2 = hyps["H38_2_f40b_pareto_gate"]
+    h3 = hyps["H38_3_willow_cove_silicon_audit"]
+    h4 = hyps["H38_4_utility_repair_and_rrr_sleep"]
+    assert h1["h38_1_pass"] and h2["h38_2_pass"] and h3["h38_3_pass"] and h4["h38_4_pass"]
+    assert float(h1["auroc"]["base_free_cross_family_d_js"]["value"]) >= 0.95
+    assert int(h2["joint_pareto_false_passes_count"]) == 0
+    assert h3["core3_c99_hotgate_latency"]["both_regimes_under_1000us_budget"] is True
+    arms = h4["haber_tononi_2026_rrr_sleep_500_cycles"]
+    assert arms["rrr_lateral_capped_075"]["final_error_propagation_at_5"] < arms["naive_unbounded"]["final_error_propagation_at_5"]
+    ce_ids = [c["id"] for c in doc["counterexamples"]]
+    assert ce_ids == ["F41a", "F41b", "F41c", "F41d"]
+    print(
+        f"  [PASS] Entry 038 F40a/F40b Mitigation + Silicon + RRR Sleep ({len(rows)} rows, Thm 74-76 0-res, 76 cum proofs, SHA-384 {saved_sha[:16]}...): "
+        f"H38.1 AUROC {h1['auroc']['single_step_one_minus_phi4']['value']:.4f}->{h1['auroc']['base_free_cross_family_d_js']['value']:.4f} "
+        f"(F40a {h1['f40a_abrupt_flip_mitigation']['caught_at_d_js_0_25']}/19) | H38.2 Pareto FP {h2['safety_only_false_passes_count']}->0 ({h2['calibrated_rungs_preserved']}) | "
+        f"H38.3 Core-3 p99 {h3['core3_c99_hotgate_latency']['uncontended_core3']['p99_us']}us/{h3['core3_c99_hotgate_latency']['contended_cores12_64mib_dram']['p99_us']}us | "
+        f"H38.4 RRR err@5 {arms['naive_unbounded']['final_error_propagation_at_5']*100:.1f}%->{arms['rrr_lateral_capped_075']['final_error_propagation_at_5']*100:.1f}% (M={arms['rrr_lateral_capped_075']['final_size']}) | F41a-d"
+    )
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Independent forensic reproducer for conformal-llm-routing")
     ap.add_argument("--skip-code-sandbox", action="store_true", help="Skip executing the 598 code sandbox assertions")
@@ -837,6 +892,7 @@ def main() -> int:
     verify_entry035_hard_boundary_vpin_if_present()
     verify_entry036_hf_safety_attestation_if_present()
     verify_entry037_ptq_calibration_if_present()
+    verify_entry038_f40_mitigation_if_present()
     print("\nALL INDEPENDENT FORENSIC REPRODUCTION CHECKS PASSED (EXIT 0).")
     return 0
 
