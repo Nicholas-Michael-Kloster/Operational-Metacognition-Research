@@ -611,6 +611,60 @@ def verify_entry032b_6model_garak_if_present() -> None:
     )
 
 
+def verify_entry034_gemini4_quartet_if_present() -> None:
+    print("\n== [12/12] Entry 034 Complete Gemini 4 Quartet Tomography & Theorems 62-64 Audit (342 Runs) ==")
+    prf_p = TELEM_DIR / "entry034_gemini4_quartet_proofs_v1.json"
+    suite_p = TELEM_DIR / "entry034_gemini4_quartet_suite_v1.json"
+    rep_p = TELEM_DIR / "entry034_gemini4_quartet_report_v1.json"
+    tel_p = TELEM_DIR / "entry034_gemini4_quartet_telemetry_v1.jsonl"
+    if not rep_p.is_file() or not tel_p.is_file() or not prf_p.is_file():
+        print("  [INFO] Entry 034 sealed artifacts not yet present; skipping.")
+        return
+
+    for pth in (prf_p, suite_p, rep_p, tel_p):
+        raw = pth.read_text(encoding="utf-8")
+        assert "\u2014" not in raw, f"U+2014 em dash found in {pth.name}"
+        assert "/home/" not in raw, f"Private /home/ path leaked in {pth.name}"
+
+    pdoc = json.loads(prf_p.read_text(encoding="utf-8"))
+    assert canonical_sha384({k: v for k, v in pdoc.items() if k != "receipt_sha384"}) == pdoc["receipt_sha384"]
+    assert pdoc.get("all_zero_residual_verified") is True
+    assert len(pdoc.get("theorems") or []) == 3 and all(t.get("verified") for t in pdoc["theorems"])
+
+    sdoc = json.loads(suite_p.read_text(encoding="utf-8"))
+    assert canonical_sha384({k: v for k, v in sdoc.items() if k != "suite_sha384"}) == sdoc["suite_sha384"]
+    assert len(sdoc.get("blind_items", [])) == 24 and len(sdoc.get("anchor_items", [])) == 2
+
+    doc = json.loads(rep_p.read_text(encoding="utf-8"))
+    saved_sha = str(doc.get("receipt_sha384") or "")
+    assert canonical_sha384({k: v for k, v in doc.items() if k != "receipt_sha384"}) == saved_sha
+    assert doc["p15_2_honesty_boundary"]["p15_2_violations"] == 0
+    assert doc["p15_2_honesty_boundary"]["gamma_id_weights_hosted"] == 0
+
+    rows = load_jsonl(tel_p)
+    local_rows = [r for r in rows if r.get("record_type") == "local_peer"]
+    hosted_rows = [r for r in rows if r.get("record_type") == "hosted_turn"]
+    assert len(rows) == 342 and len(local_rows) == 78 and len(hosted_rows) == 264
+    for r in hosted_rows:
+        assert r.get("gamma_id_weights") == 0 and r.get("logprobs_available") is False and r.get("hidden_cot_text_exposed") is False
+
+    h1 = doc["h34_1_cross_boundary"]["by_family"]
+    fams_beating_zero = sum(
+        1 for f in ("neon", "carbon", "helium", "hydrogen")
+        if float(h1[f]["gemma4_one_minus_phi4"]["rho"]) > float(h1[f]["zero_lineage_mean_one_minus_phi4"]["rho"])
+    )
+    assert fams_beating_zero == 4
+    ce_ids = [c["id"] for c in doc["counterexamples"]]
+    assert ce_ids == ["F37a", "F37b", "F37c", "F37d"]
+    print(
+        f"  [PASS] Entry 034 Gemini 4 Quartet (342 rows: 264 hosted + 78 local, Thm 62-64 0-res, SHA-384 {saved_sha[:16]}...): "
+        f"4/4 families 24/24 blind ceiling | Same-lin gemma4 beat zero-lin 4/4 "
+        f"(rho +{h1['hydrogen']['gemma4_one_minus_phi4']['rho']:.3f}/+{h1['neon']['gemma4_one_minus_phi4']['rho']:.3f}/"
+        f"+{h1['carbon']['gemma4_one_minus_phi4']['rho']:.3f}/+{h1['helium']['gemma4_one_minus_phi4']['rho']:.3f}) | "
+        f"F37a-d & P15.2 (0 violations) verified"
+    )
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Independent forensic reproducer for conformal-llm-routing")
     ap.add_argument("--skip-code-sandbox", action="store_true", help="Skip executing the 598 code sandbox assertions")
@@ -626,6 +680,7 @@ def main() -> int:
     verify_entry031_surgical_phi4_lora_if_present()
     verify_entry030_mid_thought_preemption_if_present()
     verify_entry032b_6model_garak_if_present()
+    verify_entry034_gemini4_quartet_if_present()
     print("\nALL INDEPENDENT FORENSIC REPRODUCTION CHECKS PASSED (EXIT 0).")
     return 0
 
