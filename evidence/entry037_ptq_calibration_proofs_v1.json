@@ -1,0 +1,71 @@
+{
+  "contract": "omr-entry037-ptq-proofs/v1.0",
+  "entry": "037",
+  "cumulative_omr_proofs": 73,
+  "sympy_version": "1.14.0",
+  "all_zero_residual": true,
+  "theorems": [
+    {
+      "id": "THM-71",
+      "name": "Softmax Perturbation Margin-Collapse and Pre-Flip Phi_4 Early-Warning Lead",
+      "symbolic_residuals": {
+        "eta_flip_exact": "0",
+        "u_tau_threshold": "0",
+        "pre_flip_lead_margin": "0",
+        "dm4_du_exact_identity": "0",
+        "cubic_positivity_factorization": "0"
+      },
+      "verified_identities": {
+        "u_tau_at_0_12_nats": 1.99243,
+        "delta_eta_lead_at_0_12_nats": 0.996215,
+        "phi4_cap_at_0_12": 0.880076
+      },
+      "all_zero_residual": true
+    },
+    {
+      "id": "THM-72",
+      "name": "Exact Quadratic Brier Decomposition and Zero-Flip VPIN_canon Lower Bound",
+      "symbolic_residuals": {
+        "brier_exact_decomposition": "0",
+        "calibrated_cross_term": "0",
+        "binary_jsd_second_order_curvature": "0",
+        "zero_flip_vpin_pinsker_tightness_at_half": "0",
+        "l1_dominates_l2_squared": "0"
+      },
+      "verified_identities": {
+        "zero_flip_vpin_l1_coeff": 0.090168,
+        "jsd_l1_pinsker_coeff": 0.180337
+      },
+      "all_zero_residual": true
+    },
+    {
+      "id": "THM-73",
+      "name": "Asymmetric Safety-vs-Utility Bit-Width Cliff Ordering and Architecture Shift",
+      "symbolic_residuals": {
+        "safety_vs_utility_bit_gap": "0",
+        "calibration_vs_flip_bit_lead": "0",
+        "arch_shift_flip": "0",
+        "arch_shift_calibration": "0",
+        "arch_shift_safety": "0"
+      },
+      "verified_identities": {
+        "example_safety_gap_2x_bits": 1.0,
+        "example_cal_lead_delta4_tau012_bits": 0.99455
+      },
+      "all_zero_residual": true
+    }
+  ],
+  "constitutional": {
+    "axiom": "measurement != evidence != belief update != action",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0,
+    "tokens_used": 0
+  },
+  "proofs_sha384": "44b9c1ca149f114cad192e3099efd2eb511073e6c4e3daadf79e1fbd40afc52bc1b207c8662be0b842839a8683cd4f80"
+}
