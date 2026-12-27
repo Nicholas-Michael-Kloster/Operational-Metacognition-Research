@@ -1,0 +1,63 @@
+{
+  "entry": "Entry 034",
+  "title": "Cross-Tier Test-Time Compute & Epistemic Tomography Across the Complete Gemini 4 Quartet (Theorems 62-64)",
+  "constitutional_invariants": {
+    "axiom": "measurement != evidence != belief update != action",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0,
+    "tokens_used": 0
+  },
+  "theorems": [
+    {
+      "theorem": "Theorem_62_effort_elasticity_invariance_and_regime_breaks",
+      "linear_elasticity_formula": "log(c2/c1)",
+      "linear_invariance_residual": "0",
+      "linear_identity_residual": "0",
+      "affine_step_cliff_derivative": "(b1*c2 - b2*c1)/((U*c1 + b1)*(U*c2 + b2))",
+      "affine_derivative_residual": "0",
+      "affine_balanced_invariance_residual": "0",
+      "trap_clip_derivative": "-1/U",
+      "trap_clip_residual": "0",
+      "dual_saturation_residual": "0",
+      "verified": true
+    },
+    {
+      "theorem": "Theorem_63_same_lineage_vs_zero_lineage_ensemble_dominance",
+      "alpha_G_star_formula": "(rho_G - rho_GZ*rho_Z)/(1 - rho_GZ**2)",
+      "alpha_Z_star_formula": "(-rho_G*rho_GZ + rho_Z)/(1 - rho_GZ**2)",
+      "delta_r2_over_same_lineage_formula": "(-rho_G*rho_GZ + rho_Z)**2/(1 - rho_GZ**2)",
+      "saturation_manifold": "rho_Z = rho_GZ * rho_G => Delta_R^2 = 0",
+      "convex_w_star_formula": "(rho_G - rho_GZ - rho_Z + 1)/(2 - 2*rho_GZ)",
+      "convex_gain_over_same_lineage_formula": "(-rho_G - rho_GZ + rho_Z + 1)**2/(2 - 2*rho_GZ)",
+      "alpha_G_residual": "0",
+      "alpha_Z_residual": "0",
+      "delta_r2_residual": "0",
+      "saturation_residual": "0",
+      "convex_w_residual": "0",
+      "convex_second_deriv_residual": "0",
+      "convex_gain_residual": "0",
+      "verified": true
+    },
+    {
+      "theorem": "Theorem_64_selective_cross_tier_escalation_breakeven_frontier",
+      "breakeven_precision_formula": "c_F/(V_err*d_gain)",
+      "rework_frontier_r_star_formula": "(-V_err*(-e_F + e_L) + c_F - c_L)/(-V_err*d_gain*p_esc + c_F)",
+      "oracle_cascade_minus_direct_formula": "-c_F*(1 - e_L) + c_L",
+      "oracle_rework_error_threshold": "e_L > 1 - c_L / c_F => Direct Frontier dominates even oracle cascade",
+      "breakeven_precision_residual": "0",
+      "margin_identity_residual": "0",
+      "r_star_residual": "0",
+      "oracle_diff_residual": "0",
+      "oracle_error_threshold_residual": "0",
+      "verified": true
+    }
+  ],
+  "all_zero_residual_verified": true,
+  "receipt_sha384": "f4cb696750f0263e54f38f76a9b82bc03bbc556bc08721dc1a4e3104a722943226a8078e2ba9aa20c6edd014e8fb159b"
+}
