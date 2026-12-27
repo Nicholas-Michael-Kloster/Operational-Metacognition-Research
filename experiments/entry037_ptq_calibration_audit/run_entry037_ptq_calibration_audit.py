@@ -27,8 +27,9 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parents[2]
 GEM_SRC = Path(os.environ.get("GEM_DASHBOARD_SRC", str(REPO_ROOT.parent / "LLM-Research-Dashboard" / "src")))
 for p in (str(REPO_ROOT / "src"), str(GEM_SRC)):
-    if p not in sys.path:
-        sys.path.insert(0, p)
+    while p in sys.path:
+        sys.path.remove(p)
+    sys.path.insert(0, p)
 
 from caustic.events import CausticSession  # noqa: E402
 from caustic.ptq_audit import (  # noqa: E402
