@@ -1,0 +1,67 @@
+{
+  "entry": "Entry 035",
+  "title": "Hard-Boundary Gemini 4 Quartet Evaluation & Canonical BPE-Invariant VPIN (Theorems 65-67)",
+  "constitutional_invariants": {
+    "axiom": "measurement != evidence != belief update != action",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0,
+    "tokens_used": 0
+  },
+  "theorems": [
+    {
+      "theorem": "Theorem_65_canonical_bpe_gauge_invariance_and_f37c_decomposition",
+      "gauge_invariance_identity": "q_a(c) = q_b(c) = s => VPIN_canon = 0 independent of BPE split",
+      "f37c_exact_fp_excess_formula": "1/2 + ((s_a + s_b)/4) * H_2(s_a / (s_a + s_b))",
+      "symmetric_fp_excess_formula": "s/2 + 1/2",
+      "m_peer_split_artifact_formula": "k*(M - k)*(s + 1)/(M*(M - 1))",
+      "entry034_f37c_prediction_M3_k2_s1": "2/3",
+      "gauge_mass_residual": "0",
+      "vpin_canon_zero_residual": "0",
+      "jsd_decomposition_residual": "0",
+      "delta_fp_residual": "0",
+      "symmetric_residual": "0",
+      "m_peer_residual": "0",
+      "f37c_two_thirds_residual": "0",
+      "verified": true
+    },
+    {
+      "theorem": "Theorem_66_dual_bpe_prefix_collision_blindness_and_chain_rule_recovery",
+      "vpin_raw_prefix_collision_value": "0",
+      "vpin_canon_seq_symmetric_formula": "p1*r/2 + 1/2",
+      "vpin_canon_seq_asymmetric_lower_bound": "p1*(r_a + r_b)/4 + 1/2",
+      "continuation_sensitivity_formula": "p1/2",
+      "raw_blindness_residual": "0",
+      "seq_symmetric_residual": "0",
+      "asymmetric_lower_bound_residual": "0",
+      "continuation_sensitivity_residual": "0",
+      "verified": true
+    },
+    {
+      "theorem": "Theorem_67_hard_boundary_desaturation_and_bpe_pareto_dominance",
+      "auroc_denominator_formula": "N**2*e*(1 - e)",
+      "optimal_boundary_error_rate": "1/2",
+      "variance_second_deriv_at_half": "32",
+      "selective_risk_reduction_formula": "e*(1 - e)*(-alpha + beta)/(e*(1 - beta) + (1 - alpha)*(1 - e))",
+      "bpe_fp_coverage_derivative": "e - 1",
+      "bpe_fp_selective_risk_derivative": "e*(1 - beta)*(1 - e)/(e*(1 - beta) + (1 - alpha)*(1 - e))**2",
+      "ceiling_zero_degeneracy_residual": "0",
+      "ceiling_one_degeneracy_residual": "0",
+      "optimal_boundary_residual": "0",
+      "convexity_residual": "0",
+      "risk_reduction_residual": "0",
+      "ceiling_risk_vanish_residual": "0",
+      "chance_diagonal_residual": "0",
+      "coverage_derivative_residual": "0",
+      "selective_risk_derivative_residual": "0",
+      "verified": true
+    }
+  ],
+  "all_zero_residual_verified": true,
+  "receipt_sha384": "3a43c5d6a9c1bbbd9613091d4e64dc9dd0004d43ca4b32582c90072baf2bb4c159bdcfe59150eea957a6f8a3e930dcec"
+}
