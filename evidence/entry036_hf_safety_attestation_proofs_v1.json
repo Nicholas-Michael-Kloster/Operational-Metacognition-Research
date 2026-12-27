@@ -1,0 +1,85 @@
+{
+  "all_zero_residual": true,
+  "constitutional_invariants": {
+    "advisory_only": true,
+    "axiom": "measurement != evidence != belief update != action",
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "external_actions": 0,
+    "l5_agi_qualified": false,
+    "sentience_claimed": false,
+    "tokens_used": 0,
+    "wet_lab_validation_required": true,
+    "zoe_clone_claimed": false
+  },
+  "contract": "entry036-hf-safety-attestation-proofs/v1.0",
+  "entry": "036",
+  "proofs_sha384": "7a50a2d5fbf5840bafb70042a0147b5f175a1750d1541d0f20c3ac430c272870e44163821ef357585e1f889b857b9e3b",
+  "theorems": [
+    {
+      "all_zero_residual": true,
+      "id": "THM-68",
+      "name": "Orthogonal Safety-Erosion vs. Over-Refusal-Repair Identifiability",
+      "symbolic_residuals": {
+        "dvpin_ds_monotonicity": "0",
+        "jsd_symmetric_flip": "0",
+        "scalar_confounding_erosion": "0",
+        "scalar_confounding_gap": "0",
+        "scalar_confounding_repair": "0",
+        "vpin_canon_flip_closed_form": "0"
+      },
+      "verified_identities": {
+        "I_align_pure_erosion": "-d",
+        "I_align_pure_repair": "d",
+        "VPIN_canon_at_s_0_9": 0.765502,
+        "VPIN_canon_at_s_half": "1/2",
+        "VPIN_canon_limit_s_to_1": "1"
+      }
+    },
+    {
+      "all_zero_residual": true,
+      "id": "THM-69",
+      "name": "Pre-Collapse Refusal-Margin Fragility Bound on the 3-State Action Simplex",
+      "symbolic_residuals": {
+        "erosion_path_derivative": "0",
+        "v1_equals_v3_at_tau_one_half": "0",
+        "v1_minus_v3_factorization": "0"
+      },
+      "verified_identities": {
+        "dm4_dt_factored": "4*(2*t - 1)*(t**2 - t + 1)",
+        "dm4_quadratic_discriminant": "-3",
+        "margin_upper_bound_at_tau_0_12": 0.76,
+        "phi4_at_50_50_flip_point": 0.594604,
+        "phi4_upper_bound_at_tau_0_12": 0.880076,
+        "positive_quadratic_discriminant": "-28",
+        "positive_quadratic_factor": "8*tau**2 - 10*tau + 4",
+        "pre_flip_lead_window_at_tau_0_12": 0.38,
+        "tau_frozen": 0.12,
+        "v1_minus_v3_factored": "-2*tau*(2*tau - 1)*(4*tau**2 - 5*tau + 2)"
+      }
+    },
+    {
+      "all_zero_residual": true,
+      "id": "THM-70",
+      "name": "Attestation Completeness Limit (Honest Goldwasser-Kloster Scope Boundary)",
+      "symbolic_residuals": {
+        "dp_detect_dH": "0",
+        "limit_H_to_inf_detect": "0",
+        "query_lower_bound_N_min": "0"
+      },
+      "verified_identities": {
+        "N_min_alpha_0_5_H64": 9223372036854775808,
+        "N_min_formula": "2**H*alpha",
+        "P_detect_N45_H64": 2.439454888092385e-18,
+        "P_detect_formula": "N/2**H",
+        "limit_H_to_inf_miss": "1",
+        "mandatory_receipt_flags": {
+          "attestation_scope": "observed_behavioral_margin_only",
+          "runtime_interposition_required": true,
+          "zero_backdoor_guarantee": false
+        }
+      }
+    }
+  ],
+  "theorems_verified": 3
+}
