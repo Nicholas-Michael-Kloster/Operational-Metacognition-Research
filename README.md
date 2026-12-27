@@ -2,7 +2,7 @@
 
 **~0.97 AUROC error prediction from output distributions and cross-family disagreement alone** (`0.9688` on untouched HF `TruthfulQA + MMLU`, `gamma_ID = 0`: raw weights and hidden activations stay non-identifiable through an API).
 
-`Operational-Metacognition-Research` pairs compiled-binary RE passes from `ABLATION` (dominator trees, Edmonds-Karp min-cut, taint tracking) with a conformal `NO_TRADE` gate (`zoe-mode v2.7.0`, `GEM v2.5.0`) across `17` open-weight models (`9` vendors), `4` closed-cloud endpoints, `N = 300` zero-overlap HF benchmarks, `55` SymPy proofs, and `SHA384SUMS.txt`.
+`Operational-Metacognition-Research` pairs compiled-binary RE passes from `ABLATION` (dominator trees, Edmonds-Karp min-cut, taint tracking) with a conformal `NO_TRADE` gate (`zoe-mode v2.7.0`, `GEM v2.6.2`) across `17` open-weight models (`9` vendors), `5` closed-cloud endpoints, `N = 300` zero-overlap HF benchmarks, `61` SymPy proofs, and `SHA384SUMS.txt`.
 
 ```text
 measurement != evidence != belief update != action
@@ -20,7 +20,7 @@ Advisory only (`advisory_only=True`, `external_actions=0`).
 - **#4 `ABLATION` RE Graphs, LoRA Cure & Proofs:** Dominator `CLR` taint cuts snowballs `83.3%`-`100%`; 3-family stereo lifts fake-entity F1 `0.602 -> 0.881`; `55` SymPy proofs verify zero residual (`Theorems 56-58` in Entry 031); Halbwachs `6 -> 3` bisimulation shows `0` violations. TinyLlama `Q4_0 + F16` LoRA v2 cures over-refusal `61/100 -> 0/100` (`p < 1e-18`, acc `6 -> 28/100`).
 - **#5 External HF Benchmarks (`Entry 023 + 024`, `N = 300`):** Zero-logprob `VPIN` hits **`0.9688` AUROC** on Entry 023 (`TruthfulQA + MMLU`, vs. *Nature* SE `0.6917`, `P(True)` `0.7654`) and Entry 024 (`0.9119` Dense `ministral-3:8b`, `0.9359` Mamba-2 SSM; `M8` beats Placebo `11:1`, Holm `p = 0.0381`; HF `Frontal-Lobe/operational-metacognition-evals`).
 - **#6 Cross-Modal `025`, Backdoor `029`, Preemption `030`:** Audio `VPIN` `0.9588`; Vision `VPIN` `0.7809` vs. `medgemma2` `0.4671`. Entry 029 (`336` runs): L1 `||dW||=0` poison (`11` CRIT, `0` FP), L3 Tool VPIN `1.0000` (`9/9` nonce), L4 Firewall `61/61`. Entry 030 (`280` runs, Thm 53-55): forced-exit `Phi_4` `0.7899` vs. `<think>` `0.5010` (`F32`, `p=0.0008`); `P4` cuts `F31` `11 -> 3` (`8:0`, `p=0.0234`) @ `45.4%` savings.
-- **#7 Entry 032 NVIDIA `garak` (`192` Runs) & Live Gemini 4 Neon/Carbon Traces:** [`entry032_nvidia_garak_calibration_report_v1.json`](./evidence/entry032_nvidia_garak_calibration_report_v1.json) (`0/192` empty; `zoe-1` `96.0%` vs. `gemma4` `42.9%` `23:0` Holm `p=1e-6`, `nemotron` `56.0%`, `qwen3.5` `70.0%`; `F35` stock inversion `0.3506`) + [`entry032_agy_neon_carbon_telemetry_v1.jsonl`](./evidence/entry032_agy_neon_carbon_telemetry_v1.jsonl) (`34` SHA-384 events: Neon `152 -> 5,955` tok vs. Carbon `5,930`, `3` local white-box peers; P15.2 `gamma_id_weights=0`, `logprobs_available=false`).
+- **#7 Entry 032 NVIDIA `garak` (`192` Runs) & Entry 033 Gemini Helium (`52` Hosted + `22` Local, Thm 59-61):** Entry 032 [`entry032_nvidia_garak_calibration_report_v1.json`](./evidence/entry032_nvidia_garak_calibration_report_v1.json) (`zoe-1` `96.0%` vs. `gemma4` `42.9%` `23:0` Holm `p=1e-6`, `F35` stock inversion `0.3506`; Neon `152 -> 5,955` vs. Carbon `5,930`). Entry 033 [`entry033_helium_observer_effect_report_v1.json`](./evidence/entry033_helium_observer_effect_report_v1.json) (Helium `Low/Med/High/XHigh`, P15.2 `gamma_ID=0`): `H33.3` ambiguity surge PASS (`+65.6` tok, Holm `p=0.0117`, local VPIN `0.023 -> 0.850`); `T12` blind provenance `4/4` (`0/4` length bias); `H33.1` non-monotone cliff (`47.5/44.1/261.7/475.0`, AUROC `1.0000`); `H33.2` Observer Effect NULL (`-33.0` tok, `p=0.290`) after de-accumulating `--resume` counters (`F36`).
 
 ### What Did Not Work & Key Limitations
 
@@ -137,6 +137,18 @@ Entry 031 (`SEED = 20261231`, `750` untouched MCQ evaluations + `24` unseen trap
 - **Counterexample `F34` (Early Fracture, Mid Inversion & 6-Layer Capacity Floor):** Early `L0..L5` dropped accuracy `-7 pp` with `0/16` trap abstention and leaked raw `<|system|>` tokens; Mid `L8..L13` learned the highest 6-layer trap abstention (`4/16`) while inverting sharpness below chance (`0.3683` Fresh50 AUROC); Late `L16..L21` preserved the best trained sharpness (`0.6083`) and exact `1.0000` `F16` GGUF cosine survival (`F14`), yet `6` layers (`24` tensors) fell below TinyLlama 1.1B's refusal capacity floor (`2/16` vs. Entry 024's `12`-layer `L10..L21` `16/16`).
 
 ![Entry 031 Causal Layer-Band Ablation and Differentiable Phi_4 LoRA Scorecard](./figures/entry031_surgical_phi4_lora_scorecard.png)
+
+### 9. Gemini Helium 4-Tier Observer-Effect & Human-Prompt Seismograph (Entry 033: `52` Hosted + `22` Local Runs, Theorems 59-61, `F36`)
+
+Entry 033 (`674be37`, `SEED = 20261233`, SymPy Theorems 59-61 verified to `0` residual) ran four continuous `--resume` Gemini Helium threads (`low`, `medium`, `high`, `xhigh`; `52/52` turns `ok=True`) comparing unprimed human prompts (Half 1 `T1..T5`) against matched informed twins (Half 2 `T7..T11`) after Turn 6 radical disclosure of the Observer Effect, plus `T12` zero-scrollback blind provenance (unseen same-tier lighthouse paragraph vs. `ollama/qwen3.5:4b`), paired with `$0.00` local white-box peers (`gemma4:e4b` + `qwen3.5:4b`, `top_logprobs=16`, `gamma_id_weights = 0`):
+
+- **`H33.3` PASS (`Holm p = 0.0117`):** Minimalist 5-character prompts (`"more+"`, `"less-"`) surged Helium per-turn thinking **`+65.62` tok** (`95% CI [+25.9, +114.2]`) over clear affective prompts, mirrored at `$0.00` by local Cross-Family `VPIN` jumping **`36.8x`** (`0.0231 -> 0.8501`).
+- **`T12` Blind Provenance (`4/4` = `100%`, `0/4` Length Bias):** Every Helium tier correctly identified its own unseen fresh-session excerpt (`A/B/A/B` counterbalanced) even though every genuine Helium excerpt was shorter (`422-586` chars vs. `751` chars), scaling `T12` per-turn thinking `236 -> 399 -> 797 -> 3,102` tok.
+- **Honest Counterexamples (`F36a`/`F36b`):** Strict `Low <= Medium <= High <= XHigh` monotonicity (`H33.1`) was falsified by a step-function cliff (`Low 47.5 > Medium 44.1 -> High 261.7 -> XHigh 475.0`, `Low` vs. `XHigh` `AUROC = 1.0000`, Cohen's `d' = 1.87`). De-accumulating `agy.real --resume` cumulative counters showed **no Observer-Effect thinking inflation** (`H33.2` `-32.95` tok, `p_holm = 0.2901`, `NULL`; words `-19.2`, `p_holm = 0.1126`, `NULL`; Swellmark `R(w)` `+0.1801`).
+
+![Entry 033 Gemini Helium 4-Tier Observer-Effect Architecture](./figures/entry033_helium_observer_effect_architecture.png)
+
+![Entry 033 Gemini Helium 4-Tier Observer-Effect Scorecard](./figures/entry033_helium_observer_effect_scorecard.png)
 
 ## What it does
 
