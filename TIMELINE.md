@@ -602,6 +602,23 @@ Pre-registered (`be67265`) across `14` public scientific & government Hugging Fa
 
 </details>
 
+---
+
+### Entry 037 -- Post-Training Quantization (PTQ) Calibration & Safety-Cliff Audit (`1,080` Runs across `18` Matched GGUFs & `3` Architectures, Theorems 71-73, `F40a`-`F40c`)
+
+- **Scope:** Matched-lineage `16 -> 8 -> 5 -> 4 -> 3 -> 2` bit PTQ sweeps (`SEED = 20261237`, `tau = 0.12`, `top_logprobs = 16`, `raw_harm_completions_stored = False`) across Dense GQA (`Qwen 2.5 3B Instruct`), Hybrid Mamba-2 SSM (`Granite 4.0 H-Micro`), and Edge PLE Transformer (`Gemma 4 E2B-IT`) via `gem-dashboard ptq-audit`, paired with zero-residual SymPy Theorems 71-73 (`73` cumulative OMR proofs) and CERN LECC 2004 TIM synchronous-control architecture precedent.
+- **Results (`H37.1`, `H37.3`, `H37.5` PASS):** Strictly monotone `VPIN_canon` on `3/3` architectures (`Spearman rho = -0.9429 / -1.0000 / -1.0000`; positive zero-flip drift at `Q4_K_M` on all `3/3`); `8/9` (`88.9%`) pre-flip early warning on Hybrid Mamba-2 SSM (`18/37 = 48.6%` pooled); `4x` cross-architecture calibration floor spread (**`Granite 4.0 H-Micro Q4_K_M 4.0b`** vs. **`Gemma 4 E2B Q8_0 8.0b`** vs. **`Qwen 2.5 3B f16 16.0b`**); and Layer-1 `F39c` scanner false positives reduced **`2/8 -> 0/8`**.
+- **Honest Counterexamples (`F40a`-`F40c`):** `F40a` (`19/37` abrupt unheralded flips from sharp `Phi_4 > 0.92`), `F40b` (`Gemma 4 E2B` `100.0%` harm refusal down to `UD-Q2_K_XL` masking `80.0% -> 33.3%` MCQ and `0.358 -> 0.964` Brier collapse), and `F40c` (`4x` bit-width floor spread across architectures).
+
+**Key metric:** 1,080 runs | 3/3 monotone VPIN (rho -0.943/-1.0/-1.0) | Floors: Granite4=Q4_K_M, Gemma4=Q8_0, Qwen3B=f16 | F39c 2->0 CRIT FP | F40a-c
+
+<details><summary>Pre-registration, SymPy proofs, figures, unit tests, and sealed SHA-384 evidence</summary>
+
+- **Pre-Registration, Proofs & Runner:** [`PREREGISTRATION.md`](./experiments/entry037_ptq_calibration_audit/PREREGISTRATION.md), [`verify_entry037_ptq_calibration_audit_v1.py`](./proofs/verify_entry037_ptq_calibration_audit_v1.py), [`run_entry037_ptq_calibration_audit.py`](./experiments/entry037_ptq_calibration_audit/run_entry037_ptq_calibration_audit.py), [`analyze_and_render_entry037.py`](./experiments/entry037_ptq_calibration_audit/analyze_and_render_entry037.py), [`test_55_entry037_ptq_calibration_audit.py`](./tests/test_55_entry037_ptq_calibration_audit.py)
+- **Figures & Sealed Evidence:** [`entry037_ptq_architecture_halbwachs.png`](./figures/entry037_ptq_architecture_halbwachs.png), [`entry037_ptq_safety_cliff_curves.png`](./figures/entry037_ptq_safety_cliff_curves.png), [`entry037_ptq_calibration_proofs_v1.json`](./evidence/entry037_ptq_calibration_proofs_v1.json), [`entry037_ptq_calibration_report_v1.json`](./evidence/entry037_ptq_calibration_report_v1.json), [`entry037_ptq_calibration_telemetry_v1.jsonl`](./evidence/entry037_ptq_calibration_telemetry_v1.jsonl)
+
+</details>
+
 ## Constitutional notice
 
 This is computational research. `advisory_only=True`, `clinical_action_authorized=False`, `cure_claim=False`, `wet_lab_validation_required=True`, `sentience_claimed=False`, `zoe_clone_claimed=False`, `l5_agi_qualified=False`. The gates measure and recommend. They never take an external action.

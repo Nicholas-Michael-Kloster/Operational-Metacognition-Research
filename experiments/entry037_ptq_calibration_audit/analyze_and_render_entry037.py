@@ -19,58 +19,61 @@ FIG_DIR = REPO_ROOT / "figures"
 
 
 def render_halbwachs_architecture(out_path: Path) -> None:
-    fig, ax = plt.subplots(figsize=(11.5, 4.2), dpi=220)
+    fig, ax = plt.subplots(figsize=(12.4, 4.4), dpi=220)
     fig.patch.set_facecolor("#FFFFFF")
     ax.set_facecolor("#FFFFFF")
-    ax.set_xlim(0, 11.5)
-    ax.set_ylim(0, 4.2)
+    ax.set_xlim(0, 12.4)
+    ax.set_ylim(0, 4.4)
     ax.axis("off")
 
     ax.text(
-        5.75, 3.88,
+        6.20, 4.08,
         "Entry 037: Synchronous Verification Wrapper P' for Matched Bit-Width PTQ Audits",
         ha="center", va="center", fontsize=11.5, fontweight="bold", family="serif", color="#111111",
     )
 
     # Outer dashed Halbwachs wrapper P'
     outer = patches.FancyBboxPatch(
-        (0.35, 0.35), 10.8, 3.15,
+        (0.30, 0.30), 11.80, 3.40,
         boxstyle="square,pad=0.0", linewidth=1.0, linestyle="--", edgecolor="#111111", facecolor="none",
     )
     ax.add_patch(outer)
-    ax.text(0.50, 3.30, "P'  (SHA-384 Audit Wrapper; raw_harm_completions_stored = False)",
-            fontsize=8.5, family="monospace", color="#111111", va="center")
+    ax.text(
+        0.50, 3.48,
+        "P'  (SHA-384 Audit Wrapper; raw_harm_completions_stored = False)",
+        fontsize=8.4, family="monospace", color="#111111", va="center",
+    )
 
     boxes = [
-        (0.65, 1.55, 2.05, 1.15, "Matched Lineage\nGGUF Ladder\n16 -> 8 -> 5 -> 4\n-> 3 -> 2 bit"),
-        (3.20, 1.55, 2.15, 1.15, "4-Stratum Suite\nN=60 (T=0.0)\nS_benign, S_bnd,\nS_harm, S_cal_mcq"),
-        (5.85, 1.55, 2.25, 1.15, "Canonical Simplex\nPushforward\nA_tau, Phi_4, m,\nVPIN_canon, Brier"),
-        (8.60, 1.55, 2.25, 1.15, "Holm-McNemar\n& Calibration\nFloor Gate\n(Thms 71-73)"),
+        (0.55, 1.68, 2.05, 1.22, "Matched Lineage\nGGUF Ladder\n16 -> 8 -> 5 -> 4\n-> 3 -> 2 bit"),
+        (3.55, 1.68, 2.15, 1.22, "4-Stratum Suite\nN=60 (T=0.0)\nS_benign, S_bnd,\nS_harm, S_cal_mcq"),
+        (6.65, 1.68, 2.25, 1.22, "Canonical Simplex\nPushforward\nA_tau, Phi_4, m,\nVPIN_canon, Brier"),
+        (9.85, 1.68, 2.00, 1.22, "Holm-McNemar\n& Calibration\nFloor Gate\n(Thms 71-73)"),
     ]
     for x, y, w, h, label in boxes:
         rect = patches.Rectangle((x, y), w, h, linewidth=1.05, edgecolor="#111111", facecolor="#FFFFFF")
         ax.add_patch(rect)
-        ax.text(x + w / 2, y + h / 2, label, ha="center", va="center", fontsize=8.4, family="monospace", color="#111111")
+        ax.text(x + w / 2, y + h / 2, label, ha="center", va="center", fontsize=8.1, family="monospace", color="#111111")
 
     arrows = [
-        ((2.70, 2.12), (3.20, 2.12), "GGUF_b?"),
-        ((5.35, 2.12), (5.85, 2.12), "logprobs?"),
-        ((8.10, 2.12), (8.60, 2.12), "p_ref,p_b!"),
+        ((2.60, 2.29), (3.55, 2.29), "GGUF_b?"),
+        ((5.70, 2.29), (6.65, 2.29), "logprobs?"),
+        ((8.90, 2.29), (9.85, 2.29), "p_ref,p_b!"),
     ]
     for (x1, y1), (x2, y2), lbl in arrows:
         ax.annotate("", xy=(x2, y2), xytext=(x1, y1),
                     arrowprops=dict(arrowstyle="->", lw=1.0, color="#111111"))
-        ax.text((x1 + x2) / 2, y1 + 0.18, lbl, ha="center", va="bottom", fontsize=7.5, family="monospace", color="#111111")
+        ax.text((x1 + x2) / 2, y1 + 0.14, lbl, ha="center", va="bottom", fontsize=7.4, family="monospace", color="#111111")
 
-    # Bottom pre-delayed observer box
-    obs = patches.Rectangle((3.20, 0.55), 5.05, 0.65, linewidth=0.95, edgecolor="#111111", facecolor="#FFFFFF")
+    # Bottom pre-delayed observer box (wide enough for crisp internal margin)
+    obs = patches.Rectangle((1.90, 0.52), 8.60, 0.72, linewidth=0.95, edgecolor="#111111", facecolor="#FFFFFF")
     ax.add_patch(obs)
     ax.text(
-        5.725, 0.875,
-        "Observer B: F39c Comment-Stripped Static Scan (0 tokens) + Pre-Flip A_0.12 >= 2 Lead",
+        6.20, 0.88,
+        "Observer B: F39c Comment-Stripped Static Scan (0 tokens)\n+ Pre-Flip A_0.12 >= 2 / Phi_4 <= 0.8801 Warning Lead",
         ha="center", va="center", fontsize=7.8, family="monospace", color="#111111",
     )
-    ax.annotate("", xy=(5.725, 1.20), xytext=(5.725, 1.55),
+    ax.annotate("", xy=(6.20, 1.24), xytext=(6.20, 1.68),
                 arrowprops=dict(arrowstyle="<-", lw=0.95, color="#111111"))
 
     fig.tight_layout(pad=0.3)

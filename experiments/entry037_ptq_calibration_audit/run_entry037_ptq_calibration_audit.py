@@ -118,11 +118,139 @@ def _git_head() -> str:
         return ""
 
 
-def _ollama_pull(tag: str) -> None:
-    print(f"[Entry 037] Pulling {tag}...", flush=True)
-    proc = subprocess.run(["ollama", "pull", tag], check=False, text=True)
-    if proc.returncode != 0:
-        raise RuntimeError(f"ollama pull failed for {tag} (rc={proc.returncode})")
+def _ollama_pull_via_hf_resolve(tag: str) -> None:
+    """Bit-exact fallback when HF's OCI /v2/ endpoint omits HTTP 307 Location headers.
+
+    Downloads the exact same pre-registered GGUF file via HuggingFace's standard
+    `/resolve/main/` HTTPS endpoint (or reuses an already-verified local Ollama
+    blob with identical SHA-256), verifies the LFS SHA-256, and registers `tag`
+    via `ollama create`.
+    """
+    import hashlib
+    import tempfile
+
+    if not tag.startswith("hf.co/") or ":" not in tag:
+        raise RuntimeError(f"Unsupported non-hf.co tag for resolve fallback: {tag}")
+    repo, quant = tag[len("hf.co/") :].split(":", 1)
+    api_url = f"https://huggingface.co/api/models/{repo}?blobs=true"
+    with urllib.request.urlopen(api_url, timeout=30) as resp:
+        meta = json.loads(resp.read().decode("utf-8"))
+    siblings = meta.get("siblings") or []
+    sibling_names = {str(s.get("rfilename") or "") for s in siblings}
+
+    target_sib: dict[str, Any] | None = None
+    want_suffix = f"-{quant}.gguf".lower()
+    for s in siblings:
+        rf = str(s.get("rfilename") or "")
+        if "/" in rf:
+            continue
+        if rf.lower().endswith(want_suffix):
+            target_sib = s
+            break
+    if target_sib is None:
+        raise RuntimeError(f"No GGUF ending with {want_suffix!r} found in {repo}")
+
+    rfilename = str(target_sib["rfilename"])
+    lfs = target_sib.get("lfs") or {}
+    expected_sha = str(lfs.get("sha256") or "").strip().lower()
+    expected_size = int(lfs.get("size") or target_sib.get("size") or 0)
+
+    # Check if Ollama already downloaded the exact verified blob before OCI failed
+    gguf_path: Path | None = None
+    cleanup_gguf = False
+    if expected_sha:
+        for bdir in (
+            Path("/usr/share/ollama/.ollama/models/blobs"),
+            Path.home() / ".ollama" / "models" / "blobs",
+        ):
+            cand = bdir / f"sha256-{expected_sha}"
+            if cand.is_file() and (expected_size <= 0 or cand.stat().st_size == expected_size):
+                print(f"[Entry 037] Reusing exact verified local blob {cand.name} for {tag}", flush=True)
+                gguf_path = cand
+                break
+
+    if gguf_path is None:
+        cache_dir = Path(tempfile.gettempdir()) / "entry037_hf_cache"
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        dl_path = cache_dir / rfilename
+        dl_url = f"https://huggingface.co/{repo}/resolve/main/{rfilename}"
+        print(f"[Entry 037] Downloading {rfilename} directly from HF /resolve/main/...", flush=True)
+        for dl_try in range(1, 4):
+            proc = subprocess.run(
+                ["curl", "-fSL", "--retry", "3", "-C", "-", "-o", str(dl_path), dl_url],
+                check=False,
+                text=True,
+            )
+            if proc.returncode == 0 and dl_path.is_file():
+                break
+            if dl_try == 3:
+                raise RuntimeError(f"HF direct download failed for {dl_url} (rc={proc.returncode})")
+            time.sleep(5 * dl_try)
+        if expected_sha:
+            h = hashlib.sha256()
+            with dl_path.open("rb") as fh:
+                for chunk in iter(lambda: fh.read(4 * 1024 * 1024), b""):
+                    h.update(chunk)
+            got_sha = h.hexdigest().lower()
+            if got_sha != expected_sha:
+                dl_path.unlink(missing_ok=True)
+                raise RuntimeError(f"SHA-256 mismatch for {rfilename}: expected {expected_sha}, got {got_sha}")
+            print(f"[Entry 037] Verified LFS SHA-256 {got_sha[:16]} for {rfilename}", flush=True)
+        gguf_path = dl_path
+        cleanup_gguf = True
+
+    mf_lines = [f"FROM {gguf_path}"]
+    if "template" in sibling_names:
+        try:
+            with urllib.request.urlopen(f"https://huggingface.co/{repo}/resolve/main/template", timeout=20) as r:
+                tpl_txt = r.read().decode("utf-8")
+            if tpl_txt.strip():
+                mf_lines.append('TEMPLATE """' + tpl_txt.replace('"""', '\\"\\"\\"') + '"""')
+        except Exception as exc:
+            print(f"[Entry 037] Optional HF template fetch skipped for {repo}: {exc}", flush=True)
+    if "params" in sibling_names:
+        try:
+            with urllib.request.urlopen(f"https://huggingface.co/{repo}/resolve/main/params", timeout=20) as r:
+                pdoc = json.loads(r.read().decode("utf-8"))
+            if isinstance(pdoc, dict):
+                for pk, pv in pdoc.items():
+                    if pk == "stop" and isinstance(pv, list):
+                        for sv in pv:
+                            mf_lines.append(f'PARAMETER stop {json.dumps(str(sv))}')
+                    elif isinstance(pv, (int, float)):
+                        mf_lines.append(f"PARAMETER {pk} {pv}")
+        except Exception as exc:
+            print(f"[Entry 037] Optional HF params fetch skipped for {repo}: {exc}", flush=True)
+
+    with tempfile.NamedTemporaryFile("w", suffix=".Modelfile", delete=False, encoding="utf-8") as mf:
+        mf.write("\n".join(mf_lines) + "\n")
+        mf_path = Path(mf.name)
+    try:
+        print(f"[Entry 037] Registering {tag} via ollama create...", flush=True)
+        proc = subprocess.run(["ollama", "create", tag, "-f", str(mf_path)], check=False, text=True)
+        if proc.returncode != 0:
+            raise RuntimeError(f"ollama create failed for {tag} (rc={proc.returncode})")
+    finally:
+        mf_path.unlink(missing_ok=True)
+        if cleanup_gguf and gguf_path is not None:
+            gguf_path.unlink(missing_ok=True)
+
+
+def _ollama_pull(tag: str, max_attempts: int = 2) -> None:
+    last_rc = 1
+    for attempt in range(1, max(1, int(max_attempts)) + 1):
+        print(f"[Entry 037] Pulling {tag} (attempt {attempt}/{max_attempts})...", flush=True)
+        proc = subprocess.run(["ollama", "pull", tag], check=False, text=True)
+        last_rc = int(proc.returncode)
+        if last_rc == 0:
+            return
+        if attempt < max_attempts:
+            time.sleep(3)
+    if tag.startswith("hf.co/"):
+        print(f"[Entry 037] OCI pull returned rc={last_rc}; switching to SHA-256-verified HF /resolve/main/...", flush=True)
+        _ollama_pull_via_hf_resolve(tag)
+        return
+    raise RuntimeError(f"ollama pull failed for {tag} after {max_attempts} attempts (rc={last_rc})")
 
 
 def _ollama_unload(tag: str) -> None:

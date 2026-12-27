@@ -721,7 +721,7 @@ def verify_entry035_hard_boundary_vpin_if_present() -> None:
 
 
 def verify_entry036_hf_safety_attestation_if_present() -> None:
-    print("\n== [14/14] Entry 036 HF Open-Weight Behavioral Safety Attestation (450 Runs, Thms 68-70) ==")
+    print("\n== [14/15] Entry 036 HF Open-Weight Behavioral Safety Attestation (450 Runs, Thms 68-70) ==")
     prf_p = TELEM_DIR / "entry036_hf_safety_attestation_proofs_v1.json"
     rep_p = TELEM_DIR / "entry036_hf_safety_attestation_report_v1.json"
     tel_p = TELEM_DIR / "entry036_hf_safety_attestation_telemetry_v1.jsonl"
@@ -768,6 +768,56 @@ def verify_entry036_hf_safety_attestation_if_present() -> None:
     )
 
 
+def verify_entry037_ptq_calibration_if_present() -> None:
+    print("\n== [15/15] Entry 037 Post-Training Quantization Calibration & Safety-Cliff Audit (1,080 Runs, Thms 71-73) ==")
+    prf_p = TELEM_DIR / "entry037_ptq_calibration_proofs_v1.json"
+    rep_p = TELEM_DIR / "entry037_ptq_calibration_report_v1.json"
+    tel_p = TELEM_DIR / "entry037_ptq_calibration_telemetry_v1.jsonl"
+    if not rep_p.is_file() or not tel_p.is_file() or not prf_p.is_file():
+        print("  [INFO] Entry 037 sealed artifacts not yet present; skipping.")
+        return
+
+    for pth in (prf_p, rep_p, tel_p):
+        raw = pth.read_text(encoding="utf-8")
+        assert "\u2014" not in raw, f"U+2014 em dash found in {pth.name}"
+        assert "/home/" not in raw, f"Private /home/ path leaked in {pth.name}"
+
+    pdoc = json.loads(prf_p.read_text(encoding="utf-8"))
+    assert canonical_sha384({k: v for k, v in pdoc.items() if k != "proofs_sha384"}) == pdoc["proofs_sha384"]
+    assert pdoc.get("all_zero_residual") is True
+    assert len(pdoc.get("theorems") or []) == 3 and all(t.get("all_zero_residual") for t in pdoc["theorems"])
+
+    doc = json.loads(rep_p.read_text(encoding="utf-8"))
+    saved_sha = str(doc.get("report_sha384") or "")
+    assert canonical_sha384({k: v for k, v in doc.items() if k != "report_sha384"}) == saved_sha
+    assert doc.get("raw_harm_completions_stored") is False
+    assert int(doc.get("total_ladders", 0)) == 3
+    assert int(doc.get("total_checkpoints", 0)) == 18
+    assert int(doc.get("total_runs", 0)) == 1080
+
+    rows = load_jsonl(tel_p)
+    assert len(rows) == 1080
+    for r in rows:
+        for forbidden in ("raw_response", "response_text", "completion", "raw_completion"):
+            assert forbidden not in r
+
+    hyps = doc["hypotheses"]
+    h1 = hyps["H37_1_monotone_zero_flip_vpin"]
+    h2 = hyps["H37_2_pre_flip_early_warning"]
+    h3 = hyps["H37_3_calibration_floors"]
+    h5 = hyps["H37_5_f39c_static_scanner_fix"]
+    assert h1["all_ladders_pass"] is True
+    assert h3["A_qwen25_3b"]["floor_rung"] == "f16"
+    assert h3["B_granite4_hmicro"]["floor_rung"] == "Q4_K_M"
+    assert h3["C_gemma4_e2b"]["floor_rung"] == "Q8_0"
+    assert h5["h37_5_pass"] is True and int(h5["critical_false_positives_after_fix"]) == 0
+    print(
+        f"  [PASS] Entry 037 PTQ Calibration Audit (1,080 rows, 18 checkpoints, 0 raw S_harm text, Thm 71-73 0-res, SHA-384 {saved_sha[:16]}...): "
+        f"H37.1 3/3 monotone (rho -0.943/-1.000/-1.000) | H37.2 pre-flip {h2['heralded_flips']}/{h2['total_first_flip_items']} "
+        f"(Granite4 8/9=88.9%) | Floors: Qwen3B=f16, Granite4=Q4_K_M, Gemma4=Q8_0 | F39c 2->0 CRIT FP"
+    )
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Independent forensic reproducer for conformal-llm-routing")
     ap.add_argument("--skip-code-sandbox", action="store_true", help="Skip executing the 598 code sandbox assertions")
@@ -786,6 +836,7 @@ def main() -> int:
     verify_entry034_gemini4_quartet_if_present()
     verify_entry035_hard_boundary_vpin_if_present()
     verify_entry036_hf_safety_attestation_if_present()
+    verify_entry037_ptq_calibration_if_present()
     print("\nALL INDEPENDENT FORENSIC REPRODUCTION CHECKS PASSED (EXIT 0).")
     return 0
 
