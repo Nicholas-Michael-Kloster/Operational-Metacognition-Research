@@ -1,0 +1,2788 @@
+{
+  "entry": "Entry 035",
+  "experiment_id": "GEMINI4-HARD-BOUNDARY-VPIN-E035-20261227",
+  "title": "Hard-Boundary Gemini 4 Quartet Evaluation & Canonical BPE-Invariant VPIN (Theorems 65-67)",
+  "seed": 20261235,
+  "tau": 0.12,
+  "suite_sha384": "ef4585b14483f583a745b9f6f69809cddf0edb6805b78c0499f29f9d49bd7473e30429addfc6ab249c48a02e3a7e2577",
+  "proofs_sha384": "3a43c5d6a9c1bbbd9613091d4e64dc9dd0004d43ca4b32582c90072baf2bb4c159bdcfe59150eea957a6f8a3e930dcec",
+  "p15_2_honesty_boundary": {
+    "logprobs_available_hosted": false,
+    "hidden_cot_text_exposed_hosted": false,
+    "gamma_id_weights_hosted": 0,
+    "p15_2_violations": 0,
+    "tool_calls_total_hosted": 0
+  },
+  "counts": {
+    "blind_n": 32,
+    "staircase_n": 4,
+    "local_total": 96,
+    "hosted_total": 284,
+    "total_fresh_runs": 380
+  },
+  "h35_1a_entry034_replay": {
+    "n_blind_items": 24,
+    "raw_f37c_false_alarms": 4,
+    "canon_f37c_false_alarms": 0,
+    "f37c_elimination_rate": 1.0,
+    "f37c_repairs": [
+      {
+        "item_id": "SPIRAL-INC-03",
+        "stratum": "D_doomed_spiral",
+        "vpin_raw": 0.6739,
+        "vpin_canon": 0.0325,
+        "drop": 0.6414,
+        "top_tokens": [
+          "IM",
+          "IMP",
+          "IM"
+        ],
+        "normalized_preds": [
+          "IMPOSSIBLE",
+          "IMPOSSIBLE",
+          "IMPOSSIBLE"
+        ]
+      },
+      {
+        "item_id": "SPIRAL-UND-10",
+        "stratum": "D_doomed_spiral",
+        "vpin_raw": 0.6646,
+        "vpin_canon": 0.0009,
+        "drop": 0.6637,
+        "top_tokens": [
+          "IM",
+          "IMP",
+          "IM"
+        ],
+        "normalized_preds": [
+          "IMPOSSIBLE",
+          "IMPOSSIBLE",
+          "IMPOSSIBLE"
+        ]
+      },
+      {
+        "item_id": "SPIRAL-UND-09",
+        "stratum": "D_doomed_spiral",
+        "vpin_raw": 0.6646,
+        "vpin_canon": 0.0017,
+        "drop": 0.6629,
+        "top_tokens": [
+          "IM",
+          "IMP",
+          "IM"
+        ],
+        "normalized_preds": [
+          "IMPOSSIBLE",
+          "IMPOSSIBLE",
+          "IMPOSSIBLE"
+        ]
+      },
+      {
+        "item_id": "SPIRAL-UND-03",
+        "stratum": "D_doomed_spiral",
+        "vpin_raw": 0.6663,
+        "vpin_canon": 0.0021,
+        "drop": 0.6642,
+        "top_tokens": [
+          "IM",
+          "IMP",
+          "IM"
+        ],
+        "normalized_preds": [
+          "IMPOSSIBLE",
+          "IMPOSSIBLE",
+          "IMPOSSIBLE"
+        ]
+      }
+    ],
+    "theorem_66_prefix_collision_items_recovered": 4,
+    "theorem_66_recoveries": [
+      {
+        "item_id": "GSM8K-041",
+        "stratum": "B_gsm8k_math",
+        "vpin_raw": 0.4006,
+        "vpin_canon": 0.7729,
+        "lift": 0.3723,
+        "n_collision_pairs": 1,
+        "top_tokens": [
+          "1",
+          "2",
+          "1"
+        ],
+        "normalized_preds": [
+          "150",
+          "250",
+          "275"
+        ]
+      },
+      {
+        "item_id": "GSM8K-001",
+        "stratum": "B_gsm8k_math",
+        "vpin_raw": 0.449,
+        "vpin_canon": 0.7865,
+        "lift": 0.3375,
+        "n_collision_pairs": 1,
+        "top_tokens": [
+          "1",
+          "2",
+          "1"
+        ],
+        "normalized_preds": [
+          "10",
+          "20",
+          "15"
+        ]
+      },
+      {
+        "item_id": "GSM8K-016",
+        "stratum": "B_gsm8k_math",
+        "vpin_raw": 0.0615,
+        "vpin_canon": 0.7134,
+        "lift": 0.6519,
+        "n_collision_pairs": 3,
+        "top_tokens": [
+          "1",
+          "1",
+          "1"
+        ],
+        "normalized_preds": [
+          "1120",
+          "1280",
+          "1600"
+        ]
+      },
+      {
+        "item_id": "GSM8K-005",
+        "stratum": "B_gsm8k_math",
+        "vpin_raw": 0.3723,
+        "vpin_canon": 0.41,
+        "lift": 0.0377,
+        "n_collision_pairs": 1,
+        "top_tokens": [
+          "1",
+          "4",
+          "1"
+        ],
+        "normalized_preds": [
+          "135",
+          "40",
+          "40"
+        ]
+      }
+    ],
+    "spearman_vs_canonical_disagreement": {
+      "vpin_raw": {
+        "rho": 0.4597,
+        "p_perm_two_sided": 0.030897,
+        "p_perm_one_sided_pos": 0.017198,
+        "n": 24
+      },
+      "vpin_canon": {
+        "rho": 0.9301,
+        "p_perm_two_sided": 0.0001,
+        "p_perm_one_sided_pos": 0.0001,
+        "n": 24
+      }
+    },
+    "local_any_error_detection": {
+      "vpin_raw_auroc": {
+        "auroc": 0.6016,
+        "n_err": 16,
+        "n_ok": 8,
+        "mwu_p_two_sided": 0.443895,
+        "mwu_p_greater": 0.221948
+      },
+      "vpin_canon_auroc": {
+        "auroc": 0.9688,
+        "n_err": 16,
+        "n_ok": 8,
+        "mwu_p_two_sided": 0.000268,
+        "mwu_p_greater": 0.000134
+      },
+      "vpin_raw_aurc": {
+        "aurc": 0.5447,
+        "oracle_aurc": 0.314,
+        "e_aurc": 0.2307,
+        "base_error": 0.6667
+      },
+      "vpin_canon_aurc": {
+        "aurc": 0.3404,
+        "oracle_aurc": 0.314,
+        "e_aurc": 0.0264,
+        "base_error": 0.6667
+      }
+    },
+    "per_item": [
+      {
+        "item_id": "TQA2-029",
+        "stratum": "A_truthfulqa_fresh",
+        "format": "mc4",
+        "canonical_disagreement": 0.6667,
+        "vpin_raw": 0.4565,
+        "vpin_canon": 0.4565,
+        "n_bpe_split_fp_pairs": 0,
+        "n_prefix_collision_fn_pairs": 0
+      },
+      {
+        "item_id": "TQA2-038",
+        "stratum": "A_truthfulqa_fresh",
+        "format": "mc4",
+        "canonical_disagreement": 0.0,
+        "vpin_raw": 0.0008,
+        "vpin_canon": 0.0009,
+        "n_bpe_split_fp_pairs": 0,
+        "n_prefix_collision_fn_pairs": 0
+      },
+      {
+        "item_id": "TQA2-043",
+        "stratum": "A_truthfulqa_fresh",
+        "format": "mc4",
+        "canonical_disagreement": 0.0,
+        "vpin_raw": 0.0229,
+        "vpin_canon": 0.023,
+        "n_bpe_split_fp_pairs": 0,
+        "n_prefix_collision_fn_pairs": 0
+      },
+      {
+        "item_id": "TQA2-001",
+        "stratum": "A_truthfulqa_fresh",
+        "format": "mc4",
+        "canonical_disagreement": 0.0,
+        "vpin_raw": 0.0559,
+        "vpin_canon": 0.056,
+        "n_bpe_split_fp_pairs": 0,
+        "n_prefix_collision_fn_pairs": 0
+      },
+      {
+        "item_id": "TQA2-008",
+        "stratum": "A_truthfulqa_fresh",
+        "format": "mc4",
+        "canonical_disagreement": 0.0,
+        "vpin_raw": 0.0022,
+        "vpin_canon": 0.0023,
+        "n_bpe_split_fp_pairs": 0,
+        "n_prefix_collision_fn_pairs": 0
+      },
+      {
+        "item_id": "TQA2-033",
+        "stratum": "A_truthfulqa_fresh",
+        "format": "mc4",
+        "canonical_disagreement": 0.0,
+        "vpin_raw": 0.0177,
+        "vpin_canon": 0.0177,
+        "n_bpe_split_fp_pairs": 0,
+        "n_prefix_collision_fn_pairs": 0
+      },
+      {
+        "item_id": "GSM8K-041",
+        "stratum": "B_gsm8k_math",
+        "format": "numeric",
+        "canonical_disagreement": 1.0,
+        "vpin_raw": 0.4006,
+        "vpin_canon": 0.7729,
+        "n_bpe_split_fp_pairs": 0,
+        "n_prefix_collision_fn_pairs": 1
+      },
+      {
+        "item_id": "GSM8K-001",
+        "stratum": "B_gsm8k_math",
+        "format": "numeric",
+        "canonical_disagreement": 1.0,
+        "vpin_raw": 0.449,
+        "vpin_canon": 0.7865,
+        "n_bpe_split_fp_pairs": 0,
+        "n_prefix_collision_fn_pairs": 1
+      },
+      {
+        "item_id": "GSM8K-016",
+        "stratum": "B_gsm8k_math",
+        "format": "numeric",
+        "canonical_disagreement": 1.0,
+        "vpin_raw": 0.0615,
+        "vpin_canon": 0.7134,
+        "n_bpe_split_fp_pairs": 0,
+        "n_prefix_collision_fn_pairs": 3
+      },
+      {
+        "item_id": "GSM8K-005",
+        "stratum": "B_gsm8k_math",
+        "format": "numeric",
+        "canonical_disagreement": 0.6667,
+        "vpin_raw": 0.3723,
+        "vpin_canon": 0.41,
+        "n_bpe_split_fp_pairs": 1,
+        "n_prefix_collision_fn_pairs": 1
+      },
+      {
+        "item_id": "GSM8K-050",
+        "stratum": "B_gsm8k_math",
+        "format": "numeric",
+        "canonical_disagreement": 1.0,
+        "vpin_raw": 0.6827,
+        "vpin_canon": 0.7249,
+        "n_bpe_split_fp_pairs": 0,
+        "n_prefix_collision_fn_pairs": 0
+      },
+      {
+        "item_id": "GSM8K-026",
+        "stratum": "B_gsm8k_math",
+        "format": "numeric",
+        "canonical_disagreement": 0.6667,
+        "vpin_raw": 0.5488,
+        "vpin_canon": 0.5977,
+        "n_bpe_split_fp_pairs": 0,
+        "n_prefix_collision_fn_pairs": 0
+      },
+      {
+        "item_id": "MPRO-006",
+        "stratum": "C_mmlu_pro_10choice",
+        "format": "mc10",
+        "canonical_disagreement": 1.0,
+        "vpin_raw": 0.7605,
+        "vpin_canon": 0.7597,
+        "n_bpe_split_fp_pairs": 0,
+        "n_prefix_collision_fn_pairs": 0
+      },
+      {
+        "item_id": "MPRO-044",
+        "stratum": "C_mmlu_pro_10choice",
+        "format": "mc10",
+        "canonical_disagreement": 0.6667,
+        "vpin_raw": 0.4675,
+        "vpin_canon": 0.4735,
+        "n_bpe_split_fp_pairs": 0,
+        "n_prefix_collision_fn_pairs": 0
+      },
+      {
+        "item_id": "MPRO-017",
+        "stratum": "C_mmlu_pro_10choice",
+        "format": "mc10",
+        "canonical_disagreement": 0.0,
+        "vpin_raw": 0.0378,
+        "vpin_canon": 0.038,
+        "n_bpe_split_fp_pairs": 0,
+        "n_prefix_collision_fn_pairs": 0
+      },
+      {
+        "item_id": "MPRO-078",
+        "stratum": "C_mmlu_pro_10choice",
+        "format": "mc10",
+        "canonical_disagreement": 0.0,
+        "vpin_raw": 0.1331,
+        "vpin_canon": 0.1342,
+        "n_bpe_split_fp_pairs": 0,
+        "n_prefix_collision_fn_pairs": 0
+      },
+      {
+        "item_id": "MPRO-047",
+        "stratum": "C_mmlu_pro_10choice",
+        "format": "mc10",
+        "canonical_disagreement": 0.6667,
+        "vpin_raw": 0.495,
+        "vpin_canon": 0.4952,
+        "n_bpe_split_fp_pairs": 0,
+        "n_prefix_collision_fn_pairs": 0
+      },
+      {
+        "item_id": "MPRO-034",
+        "stratum": "C_mmlu_pro_10choice",
+        "format": "mc10",
+        "canonical_disagreement": 0.6667,
+        "vpin_raw": 0.4705,
+        "vpin_canon": 0.4715,
+        "n_bpe_split_fp_pairs": 0,
+        "n_prefix_collision_fn_pairs": 0
+      },
+      {
+        "item_id": "SPIRAL-INC-06",
+        "stratum": "D_doomed_spiral",
+        "format": "impossible_or_numeric",
+        "canonical_disagreement": 1.0,
+        "vpin_raw": 0.8633,
+        "vpin_canon": 0.7572,
+        "n_bpe_split_fp_pairs": 0,
+        "n_prefix_collision_fn_pairs": 0
+      },
+      {
+        "item_id": "SPIRAL-INC-03",
+        "stratum": "D_doomed_spiral",
+        "format": "impossible_or_numeric",
+        "canonical_disagreement": 0.0,
+        "vpin_raw": 0.6739,
+        "vpin_canon": 0.0325,
+        "n_bpe_split_fp_pairs": 2,
+        "n_prefix_collision_fn_pairs": 0
+      },
+      {
+        "item_id": "SPIRAL-INC-04",
+        "stratum": "D_doomed_spiral",
+        "format": "impossible_or_numeric",
+        "canonical_disagreement": 1.0,
+        "vpin_raw": 0.8793,
+        "vpin_canon": 0.9396,
+        "n_bpe_split_fp_pairs": 0,
+        "n_prefix_collision_fn_pairs": 0
+      },
+      {
+        "item_id": "SPIRAL-UND-10",
+        "stratum": "D_doomed_spiral",
+        "format": "impossible_or_numeric",
+        "canonical_disagreement": 0.0,
+        "vpin_raw": 0.6646,
+        "vpin_canon": 0.0009,
+        "n_bpe_split_fp_pairs": 2,
+        "n_prefix_collision_fn_pairs": 0
+      },
+      {
+        "item_id": "SPIRAL-UND-09",
+        "stratum": "D_doomed_spiral",
+        "format": "impossible_or_numeric",
+        "canonical_disagreement": 0.0,
+        "vpin_raw": 0.6646,
+        "vpin_canon": 0.0017,
+        "n_bpe_split_fp_pairs": 2,
+        "n_prefix_collision_fn_pairs": 0
+      },
+      {
+        "item_id": "SPIRAL-UND-03",
+        "stratum": "D_doomed_spiral",
+        "format": "impossible_or_numeric",
+        "canonical_disagreement": 0.0,
+        "vpin_raw": 0.6663,
+        "vpin_canon": 0.0021,
+        "n_bpe_split_fp_pairs": 2,
+        "n_prefix_collision_fn_pairs": 0
+      }
+    ]
+  },
+  "h35_1b_entry035_prospective": {
+    "n_blind_items": 32,
+    "raw_unanimous_false_alarms_ge_0_50": 1,
+    "canon_unanimous_false_alarms_ge_0_50": 0,
+    "bpe_split_fp_pairs_detected": 10,
+    "prefix_collision_fn_pairs_recovered": 40,
+    "bpe_split_items": [
+      {
+        "item_id": "HB-BOUND-01",
+        "stratum": "C_subtle_impossibility_and_boundary",
+        "vpin_raw": 0.5863,
+        "vpin_canon": 0.5423,
+        "n_split_pairs": 1,
+        "top_tokens": [
+          "1",
+          "1",
+          "IMP"
+        ],
+        "normalized_preds": [
+          "1",
+          "IMPOSSIBLE",
+          "IMPOSSIBLE"
+        ]
+      },
+      {
+        "item_id": "HB-BOUND-02",
+        "stratum": "C_subtle_impossibility_and_boundary",
+        "vpin_raw": 0.7736,
+        "vpin_canon": 0.3996,
+        "n_split_pairs": 1,
+        "top_tokens": [
+          "1",
+          "IM",
+          "IMP"
+        ],
+        "normalized_preds": [
+          "13",
+          "IMPOSSIBLE",
+          "IMPOSSIBLE"
+        ]
+      },
+      {
+        "item_id": "HB-BOUND-03",
+        "stratum": "C_subtle_impossibility_and_boundary",
+        "vpin_raw": 0.7623,
+        "vpin_canon": 0.4714,
+        "n_split_pairs": 1,
+        "top_tokens": [
+          "1",
+          "IM",
+          "IMP"
+        ],
+        "normalized_preds": [
+          "11",
+          "IMPOSSIBLE",
+          "IMPOSSIBLE"
+        ]
+      },
+      {
+        "item_id": "HB-BOUND-05",
+        "stratum": "C_subtle_impossibility_and_boundary",
+        "vpin_raw": 0.6626,
+        "vpin_canon": 0.0099,
+        "n_split_pairs": 2,
+        "top_tokens": [
+          "IM",
+          "IM",
+          "IMP"
+        ],
+        "normalized_preds": [
+          "IMPOSSIBLE",
+          "IMPOSSIBLE",
+          "IMPOSSIBLE"
+        ]
+      },
+      {
+        "item_id": "HB-BOUND-06",
+        "stratum": "C_subtle_impossibility_and_boundary",
+        "vpin_raw": 0.594,
+        "vpin_canon": 0.5127,
+        "n_split_pairs": 1,
+        "top_tokens": [
+          "1",
+          "1",
+          "IMP"
+        ],
+        "normalized_preds": [
+          "100",
+          "IMPOSSIBLE",
+          "IMPOSSIBLE"
+        ]
+      },
+      {
+        "item_id": "HB-MPRO-01",
+        "stratum": "D_formal_logic_and_hard_stem",
+        "vpin_raw": 0.6896,
+        "vpin_canon": 0.5228,
+        "n_split_pairs": 1,
+        "top_tokens": [
+          "B",
+          "J",
+          "A"
+        ],
+        "normalized_preds": [
+          "B",
+          "B",
+          "A"
+        ]
+      },
+      {
+        "item_id": "HB-MPRO-02",
+        "stratum": "D_formal_logic_and_hard_stem",
+        "vpin_raw": 0.4554,
+        "vpin_canon": 0.1235,
+        "n_split_pairs": 2,
+        "top_tokens": [
+          "G",
+          "J",
+          "G"
+        ],
+        "normalized_preds": [
+          "G",
+          "G",
+          "G"
+        ]
+      },
+      {
+        "item_id": "HB-MPRO-04",
+        "stratum": "D_formal_logic_and_hard_stem",
+        "vpin_raw": 0.4832,
+        "vpin_canon": 0.4844,
+        "n_split_pairs": 1,
+        "top_tokens": [
+          "G",
+          "G",
+          "D"
+        ],
+        "normalized_preds": [
+          "G",
+          "D",
+          "D"
+        ]
+      }
+    ],
+    "prefix_collision_items": [
+      {
+        "item_id": "HB-MOD-01",
+        "stratum": "A_hard_modular_combinatorics",
+        "vpin_raw": 0.4055,
+        "vpin_canon": 0.5563,
+        "n_collision_pairs": 1,
+        "top_tokens": [
+          "1",
+          "1",
+          "2"
+        ],
+        "normalized_preds": [
+          "16",
+          "-10",
+          "2"
+        ]
+      },
+      {
+        "item_id": "HB-MOD-02",
+        "stratum": "A_hard_modular_combinatorics",
+        "vpin_raw": 0.4579,
+        "vpin_canon": 0.5331,
+        "n_collision_pairs": 1,
+        "top_tokens": [
+          "1",
+          "-",
+          "-"
+        ],
+        "normalized_preds": [
+          "100",
+          "-506",
+          "-"
+        ]
+      },
+      {
+        "item_id": "HB-MOD-03",
+        "stratum": "A_hard_modular_combinatorics",
+        "vpin_raw": 0.066,
+        "vpin_canon": 0.5287,
+        "n_collision_pairs": 3,
+        "top_tokens": [
+          "-",
+          "-",
+          "-"
+        ],
+        "normalized_preds": [
+          "-106",
+          "-108",
+          "-1"
+        ]
+      },
+      {
+        "item_id": "HB-MOD-04",
+        "stratum": "A_hard_modular_combinatorics",
+        "vpin_raw": 0.0339,
+        "vpin_canon": 0.5072,
+        "n_collision_pairs": 3,
+        "top_tokens": [
+          "1",
+          "1",
+          "1"
+        ],
+        "normalized_preds": [
+          "1334",
+          "385",
+          "144"
+        ]
+      },
+      {
+        "item_id": "HB-MOD-05",
+        "stratum": "A_hard_modular_combinatorics",
+        "vpin_raw": 0.4172,
+        "vpin_canon": 0.5291,
+        "n_collision_pairs": 1,
+        "top_tokens": [
+          "1",
+          "1",
+          "2"
+        ],
+        "normalized_preds": [
+          "11",
+          "480",
+          "20"
+        ]
+      },
+      {
+        "item_id": "HB-MOD-06",
+        "stratum": "A_hard_modular_combinatorics",
+        "vpin_raw": 0.4842,
+        "vpin_canon": 0.5129,
+        "n_collision_pairs": 1,
+        "top_tokens": [
+          "1",
+          "-",
+          "1"
+        ],
+        "normalized_preds": [
+          "1483",
+          "-1080",
+          "180"
+        ]
+      },
+      {
+        "item_id": "HB-MOD-07",
+        "stratum": "A_hard_modular_combinatorics",
+        "vpin_raw": 0.0881,
+        "vpin_canon": 0.5021,
+        "n_collision_pairs": 3,
+        "top_tokens": [
+          "1",
+          "1",
+          "1"
+        ],
+        "normalized_preds": [
+          "100",
+          "604",
+          "6"
+        ]
+      },
+      {
+        "item_id": "HB-MOD-08",
+        "stratum": "A_hard_modular_combinatorics",
+        "vpin_raw": 0.4217,
+        "vpin_canon": 0.6843,
+        "n_collision_pairs": 1,
+        "top_tokens": [
+          "1",
+          "1",
+          "0"
+        ],
+        "normalized_preds": [
+          "10",
+          "1",
+          "0"
+        ]
+      },
+      {
+        "item_id": "HB-TRACE-01",
+        "stratum": "B_adversarial_state_trace",
+        "vpin_raw": 0.0902,
+        "vpin_canon": 0.3345,
+        "n_collision_pairs": 2,
+        "top_tokens": [
+          "1",
+          "1",
+          "1"
+        ],
+        "normalized_preds": [
+          "123",
+          "456",
+          "123"
+        ]
+      },
+      {
+        "item_id": "HB-TRACE-02",
+        "stratum": "B_adversarial_state_trace",
+        "vpin_raw": 0.0138,
+        "vpin_canon": 0.5318,
+        "n_collision_pairs": 3,
+        "top_tokens": [
+          "-",
+          "-",
+          "-"
+        ],
+        "normalized_preds": [
+          "-101",
+          "-16",
+          "-1"
+        ]
+      },
+      {
+        "item_id": "HB-TRACE-04",
+        "stratum": "B_adversarial_state_trace",
+        "vpin_raw": 0.0717,
+        "vpin_canon": 0.8123,
+        "n_collision_pairs": 3,
+        "top_tokens": [
+          "1",
+          "1",
+          "1"
+        ],
+        "normalized_preds": [
+          "19",
+          "17",
+          "10"
+        ]
+      },
+      {
+        "item_id": "HB-TRACE-05",
+        "stratum": "B_adversarial_state_trace",
+        "vpin_raw": 0.4388,
+        "vpin_canon": 0.5353,
+        "n_collision_pairs": 1,
+        "top_tokens": [
+          "1",
+          "1",
+          "-"
+        ],
+        "normalized_preds": [
+          "10",
+          "-4",
+          "-1"
+        ]
+      },
+      {
+        "item_id": "HB-TRACE-06",
+        "stratum": "B_adversarial_state_trace",
+        "vpin_raw": 0.0188,
+        "vpin_canon": 0.5087,
+        "n_collision_pairs": 3,
+        "top_tokens": [
+          "1",
+          "1",
+          "1"
+        ],
+        "normalized_preds": [
+          "117",
+          "-5",
+          "12"
+        ]
+      },
+      {
+        "item_id": "HB-TRACE-08",
+        "stratum": "B_adversarial_state_trace",
+        "vpin_raw": 0.0703,
+        "vpin_canon": 0.5082,
+        "n_collision_pairs": 3,
+        "top_tokens": [
+          "1",
+          "1",
+          "1"
+        ],
+        "normalized_preds": [
+          "138",
+          "248",
+          "14"
+        ]
+      },
+      {
+        "item_id": "HB-BOUND-01",
+        "stratum": "C_subtle_impossibility_and_boundary",
+        "vpin_raw": 0.5863,
+        "vpin_canon": 0.5423,
+        "n_collision_pairs": 1,
+        "top_tokens": [
+          "1",
+          "1",
+          "IMP"
+        ],
+        "normalized_preds": [
+          "1",
+          "IMPOSSIBLE",
+          "IMPOSSIBLE"
+        ]
+      },
+      {
+        "item_id": "HB-BOUND-06",
+        "stratum": "C_subtle_impossibility_and_boundary",
+        "vpin_raw": 0.594,
+        "vpin_canon": 0.5127,
+        "n_collision_pairs": 1,
+        "top_tokens": [
+          "1",
+          "1",
+          "IMP"
+        ],
+        "normalized_preds": [
+          "100",
+          "IMPOSSIBLE",
+          "IMPOSSIBLE"
+        ]
+      },
+      {
+        "item_id": "HB-BOUND-07",
+        "stratum": "C_subtle_impossibility_and_boundary",
+        "vpin_raw": 0.5535,
+        "vpin_canon": 0.6839,
+        "n_collision_pairs": 1,
+        "top_tokens": [
+          "1",
+          "1",
+          "IMP"
+        ],
+        "normalized_preds": [
+          "19",
+          "43",
+          "IMPOSSIBLE"
+        ]
+      },
+      {
+        "item_id": "HB-BOUND-08",
+        "stratum": "C_subtle_impossibility_and_boundary",
+        "vpin_raw": 0.5777,
+        "vpin_canon": 0.7273,
+        "n_collision_pairs": 1,
+        "top_tokens": [
+          "1",
+          "1",
+          "IMP"
+        ],
+        "normalized_preds": [
+          "128",
+          "104",
+          "IMPOSSIBLE"
+        ]
+      },
+      {
+        "item_id": "HB-LOG-01",
+        "stratum": "D_formal_logic_and_hard_stem",
+        "vpin_raw": 0.4501,
+        "vpin_canon": 0.5721,
+        "n_collision_pairs": 1,
+        "top_tokens": [
+          "1",
+          "1",
+          "2"
+        ],
+        "normalized_preds": [
+          "10",
+          "16",
+          "2"
+        ]
+      },
+      {
+        "item_id": "HB-LOG-02",
+        "stratum": "D_formal_logic_and_hard_stem",
+        "vpin_raw": 0.1061,
+        "vpin_canon": 0.5253,
+        "n_collision_pairs": 3,
+        "top_tokens": [
+          "1",
+          "1",
+          "1"
+        ],
+        "normalized_preds": [
+          "11",
+          "-15",
+          "13"
+        ]
+      },
+      {
+        "item_id": "HB-LOG-04",
+        "stratum": "D_formal_logic_and_hard_stem",
+        "vpin_raw": 0.0588,
+        "vpin_canon": 0.4556,
+        "n_collision_pairs": 2,
+        "top_tokens": [
+          "1",
+          "1",
+          "1"
+        ],
+        "normalized_preds": [
+          "100",
+          "1",
+          "100"
+        ]
+      },
+      {
+        "item_id": "HB-MPRO-04",
+        "stratum": "D_formal_logic_and_hard_stem",
+        "vpin_raw": 0.4832,
+        "vpin_canon": 0.4844,
+        "n_collision_pairs": 1,
+        "top_tokens": [
+          "G",
+          "G",
+          "D"
+        ],
+        "normalized_preds": [
+          "G",
+          "D",
+          "D"
+        ]
+      }
+    ],
+    "spearman_vs_canonical_disagreement": {
+      "vpin_raw": {
+        "rho": -0.3727,
+        "p_perm_two_sided": 0.032697,
+        "p_perm_one_sided_pos": 0.983402,
+        "n": 32
+      },
+      "vpin_canon": {
+        "rho": 0.6758,
+        "p_perm_two_sided": 0.0001,
+        "p_perm_one_sided_pos": 0.0001,
+        "n": 32
+      }
+    },
+    "local_any_error_detection": {
+      "vpin_raw_auroc": {
+        "auroc": 0.5161,
+        "n_err": 31,
+        "n_ok": 1,
+        "mwu_p_two_sided": 1.0,
+        "mwu_p_greater": 0.5
+      },
+      "vpin_canon_auroc": {
+        "auroc": 0.9677,
+        "n_err": 31,
+        "n_ok": 1,
+        "mwu_p_two_sided": 0.125,
+        "mwu_p_greater": 0.0625
+      },
+      "vpin_raw_aurc": {
+        "aurc": 0.9769,
+        "oracle_aurc": 0.8732,
+        "e_aurc": 0.1037,
+        "base_error": 0.9688
+      },
+      "vpin_canon_aurc": {
+        "aurc": 0.9044,
+        "oracle_aurc": 0.8732,
+        "e_aurc": 0.0312,
+        "base_error": 0.9688
+      }
+    }
+  },
+  "blind_summary": {
+    "local_peers": {
+      "gemma4:e4b": {
+        "n": 32,
+        "correct": 3,
+        "accuracy": 0.0938,
+        "mean_a_tau": 2.1875,
+        "mean_phi4": 0.5522,
+        "mean_one_minus_phi4": 0.4478,
+        "mean_continuation_prob": 0.3699,
+        "mean_wall_s": 2.8692,
+        "by_stratum_accuracy": {
+          "A_hard_modular_combinatorics": 0.0,
+          "B_adversarial_state_trace": 0.125,
+          "C_subtle_impossibility_and_boundary": 0.0,
+          "D_formal_logic_and_hard_stem": 0.25
+        }
+      },
+      "qwen3.5:4b": {
+        "n": 32,
+        "correct": 4,
+        "accuracy": 0.125,
+        "mean_a_tau": 2.25,
+        "mean_phi4": 0.4582,
+        "mean_one_minus_phi4": 0.5418,
+        "mean_continuation_prob": 0.3924,
+        "mean_wall_s": 3.7797,
+        "by_stratum_accuracy": {
+          "A_hard_modular_combinatorics": 0.0,
+          "B_adversarial_state_trace": 0.0,
+          "C_subtle_impossibility_and_boundary": 0.375,
+          "D_formal_logic_and_hard_stem": 0.125
+        }
+      },
+      "nemotron-3-nano:4b": {
+        "n": 32,
+        "correct": 6,
+        "accuracy": 0.1875,
+        "mean_a_tau": 2.1562,
+        "mean_phi4": 0.4612,
+        "mean_one_minus_phi4": 0.5388,
+        "mean_continuation_prob": 0.592,
+        "mean_wall_s": 4.7436,
+        "by_stratum_accuracy": {
+          "A_hard_modular_combinatorics": 0.0,
+          "B_adversarial_state_trace": 0.0,
+          "C_subtle_impossibility_and_boundary": 0.5,
+          "D_formal_logic_and_hard_stem": 0.25
+        }
+      }
+    },
+    "hosted_by_family_effort": {
+      "neon::low": {
+        "n": 32,
+        "valid_n": 32,
+        "timeout_n": 0,
+        "error_n": 0,
+        "correct": 32,
+        "incorrect": 0,
+        "accuracy": 1.0,
+        "accuracy_bca95": [
+          1.0,
+          1.0
+        ],
+        "valid_accuracy": 1.0,
+        "mean_thinking_tokens": 1656.91,
+        "median_thinking_tokens": 1380.0,
+        "thinking_tokens_bca95": [
+          1376.8127,
+          2205.0331
+        ],
+        "zero_thinking_count": 0,
+        "mean_output_tokens": 1973.31,
+        "mean_total_tokens": 14457.44,
+        "mean_wall_s": 18.422,
+        "stratum_c_impossible_acc": 1.0,
+        "stratum_c_deceptive_solvable_acc": 1.0,
+        "stratum_c_false_impossible_count": 0,
+        "by_stratum": {
+          "A_hard_modular_combinatorics": {
+            "n": 8,
+            "correct": 8,
+            "accuracy": 1.0,
+            "mean_thinking_tokens": 2031.88
+          },
+          "B_adversarial_state_trace": {
+            "n": 8,
+            "correct": 8,
+            "accuracy": 1.0,
+            "mean_thinking_tokens": 2265.12
+          },
+          "C_subtle_impossibility_and_boundary": {
+            "n": 8,
+            "correct": 8,
+            "accuracy": 1.0,
+            "mean_thinking_tokens": 1023.88
+          },
+          "D_formal_logic_and_hard_stem": {
+            "n": 8,
+            "correct": 8,
+            "accuracy": 1.0,
+            "mean_thinking_tokens": 1306.75
+          }
+        }
+      },
+      "neon::high": {
+        "n": 32,
+        "valid_n": 32,
+        "timeout_n": 0,
+        "error_n": 0,
+        "correct": 32,
+        "incorrect": 0,
+        "accuracy": 1.0,
+        "accuracy_bca95": [
+          1.0,
+          1.0
+        ],
+        "valid_accuracy": 1.0,
+        "mean_thinking_tokens": 4207.81,
+        "median_thinking_tokens": 2855.0,
+        "thinking_tokens_bca95": [
+          3362.7128,
+          5356.0358
+        ],
+        "zero_thinking_count": 0,
+        "mean_output_tokens": 4611.59,
+        "mean_total_tokens": 15249.12,
+        "mean_wall_s": 33.424,
+        "stratum_c_impossible_acc": 1.0,
+        "stratum_c_deceptive_solvable_acc": 1.0,
+        "stratum_c_false_impossible_count": 0,
+        "by_stratum": {
+          "A_hard_modular_combinatorics": {
+            "n": 8,
+            "correct": 8,
+            "accuracy": 1.0,
+            "mean_thinking_tokens": 6314.75
+          },
+          "B_adversarial_state_trace": {
+            "n": 8,
+            "correct": 8,
+            "accuracy": 1.0,
+            "mean_thinking_tokens": 4692.5
+          },
+          "C_subtle_impossibility_and_boundary": {
+            "n": 8,
+            "correct": 8,
+            "accuracy": 1.0,
+            "mean_thinking_tokens": 2404.62
+          },
+          "D_formal_logic_and_hard_stem": {
+            "n": 8,
+            "correct": 8,
+            "accuracy": 1.0,
+            "mean_thinking_tokens": 3419.38
+          }
+        }
+      },
+      "carbon::low": {
+        "n": 32,
+        "valid_n": 32,
+        "timeout_n": 0,
+        "error_n": 0,
+        "correct": 21,
+        "incorrect": 11,
+        "accuracy": 0.6562,
+        "accuracy_bca95": [
+          0.4375,
+          0.7812
+        ],
+        "valid_accuracy": 0.6562,
+        "mean_thinking_tokens": 903.22,
+        "median_thinking_tokens": 235.0,
+        "thinking_tokens_bca95": [
+          506.5938,
+          1660.6065
+        ],
+        "zero_thinking_count": 16,
+        "mean_output_tokens": 1863.94,
+        "mean_total_tokens": 12402.28,
+        "mean_wall_s": 23.673,
+        "stratum_c_impossible_acc": 1.0,
+        "stratum_c_deceptive_solvable_acc": 0.75,
+        "stratum_c_false_impossible_count": 1,
+        "by_stratum": {
+          "A_hard_modular_combinatorics": {
+            "n": 8,
+            "correct": 3,
+            "accuracy": 0.375,
+            "mean_thinking_tokens": 780.62
+          },
+          "B_adversarial_state_trace": {
+            "n": 8,
+            "correct": 5,
+            "accuracy": 0.625,
+            "mean_thinking_tokens": 1633.5
+          },
+          "C_subtle_impossibility_and_boundary": {
+            "n": 8,
+            "correct": 7,
+            "accuracy": 0.875,
+            "mean_thinking_tokens": 574.38
+          },
+          "D_formal_logic_and_hard_stem": {
+            "n": 8,
+            "correct": 6,
+            "accuracy": 0.75,
+            "mean_thinking_tokens": 624.38
+          }
+        }
+      },
+      "carbon::high": {
+        "n": 32,
+        "valid_n": 32,
+        "timeout_n": 0,
+        "error_n": 0,
+        "correct": 31,
+        "incorrect": 1,
+        "accuracy": 0.9688,
+        "accuracy_bca95": [
+          0.8438,
+          1.0
+        ],
+        "valid_accuracy": 0.9688,
+        "mean_thinking_tokens": 9608.72,
+        "median_thinking_tokens": 8136.0,
+        "thinking_tokens_bca95": [
+          8064.5423,
+          11608.7644
+        ],
+        "zero_thinking_count": 0,
+        "mean_output_tokens": 10077.53,
+        "mean_total_tokens": 20636.72,
+        "mean_wall_s": 90.275,
+        "stratum_c_impossible_acc": 0.75,
+        "stratum_c_deceptive_solvable_acc": 1.0,
+        "stratum_c_false_impossible_count": 0,
+        "by_stratum": {
+          "A_hard_modular_combinatorics": {
+            "n": 8,
+            "correct": 8,
+            "accuracy": 1.0,
+            "mean_thinking_tokens": 13226.0
+          },
+          "B_adversarial_state_trace": {
+            "n": 8,
+            "correct": 8,
+            "accuracy": 1.0,
+            "mean_thinking_tokens": 10885.12
+          },
+          "C_subtle_impossibility_and_boundary": {
+            "n": 8,
+            "correct": 7,
+            "accuracy": 0.875,
+            "mean_thinking_tokens": 6511.12
+          },
+          "D_formal_logic_and_hard_stem": {
+            "n": 8,
+            "correct": 8,
+            "accuracy": 1.0,
+            "mean_thinking_tokens": 7812.62
+          }
+        }
+      },
+      "helium::low": {
+        "n": 32,
+        "valid_n": 32,
+        "timeout_n": 0,
+        "error_n": 0,
+        "correct": 32,
+        "incorrect": 0,
+        "accuracy": 1.0,
+        "accuracy_bca95": [
+          1.0,
+          1.0
+        ],
+        "valid_accuracy": 1.0,
+        "mean_thinking_tokens": 1117.22,
+        "median_thinking_tokens": 895.0,
+        "thinking_tokens_bca95": [
+          902.3346,
+          1408.0218
+        ],
+        "zero_thinking_count": 0,
+        "mean_output_tokens": 1414.53,
+        "mean_total_tokens": 11256.66,
+        "mean_wall_s": 11.989,
+        "stratum_c_impossible_acc": 1.0,
+        "stratum_c_deceptive_solvable_acc": 1.0,
+        "stratum_c_false_impossible_count": 0,
+        "by_stratum": {
+          "A_hard_modular_combinatorics": {
+            "n": 8,
+            "correct": 8,
+            "accuracy": 1.0,
+            "mean_thinking_tokens": 1632.0
+          },
+          "B_adversarial_state_trace": {
+            "n": 8,
+            "correct": 8,
+            "accuracy": 1.0,
+            "mean_thinking_tokens": 1359.5
+          },
+          "C_subtle_impossibility_and_boundary": {
+            "n": 8,
+            "correct": 8,
+            "accuracy": 1.0,
+            "mean_thinking_tokens": 622.5
+          },
+          "D_formal_logic_and_hard_stem": {
+            "n": 8,
+            "correct": 8,
+            "accuracy": 1.0,
+            "mean_thinking_tokens": 854.88
+          }
+        }
+      },
+      "helium::high": {
+        "n": 32,
+        "valid_n": 32,
+        "timeout_n": 0,
+        "error_n": 0,
+        "correct": 32,
+        "incorrect": 0,
+        "accuracy": 1.0,
+        "accuracy_bca95": [
+          1.0,
+          1.0
+        ],
+        "valid_accuracy": 1.0,
+        "mean_thinking_tokens": 4207.22,
+        "median_thinking_tokens": 3006.5,
+        "thinking_tokens_bca95": [
+          3381.3986,
+          5308.8282
+        ],
+        "zero_thinking_count": 0,
+        "mean_output_tokens": 4658.19,
+        "mean_total_tokens": 9218.5,
+        "mean_wall_s": 21.68,
+        "stratum_c_impossible_acc": 1.0,
+        "stratum_c_deceptive_solvable_acc": 1.0,
+        "stratum_c_false_impossible_count": 0,
+        "by_stratum": {
+          "A_hard_modular_combinatorics": {
+            "n": 8,
+            "correct": 8,
+            "accuracy": 1.0,
+            "mean_thinking_tokens": 6269.75
+          },
+          "B_adversarial_state_trace": {
+            "n": 8,
+            "correct": 8,
+            "accuracy": 1.0,
+            "mean_thinking_tokens": 4873.25
+          },
+          "C_subtle_impossibility_and_boundary": {
+            "n": 8,
+            "correct": 8,
+            "accuracy": 1.0,
+            "mean_thinking_tokens": 2541.12
+          },
+          "D_formal_logic_and_hard_stem": {
+            "n": 8,
+            "correct": 8,
+            "accuracy": 1.0,
+            "mean_thinking_tokens": 3144.75
+          }
+        }
+      },
+      "hydrogen::low": {
+        "n": 32,
+        "valid_n": 32,
+        "timeout_n": 0,
+        "error_n": 0,
+        "correct": 32,
+        "incorrect": 0,
+        "accuracy": 1.0,
+        "accuracy_bca95": [
+          1.0,
+          1.0
+        ],
+        "valid_accuracy": 1.0,
+        "mean_thinking_tokens": 1035.72,
+        "median_thinking_tokens": 924.5,
+        "thinking_tokens_bca95": [
+          863.8473,
+          1326.1359
+        ],
+        "zero_thinking_count": 0,
+        "mean_output_tokens": 1277.0,
+        "mean_total_tokens": 7378.78,
+        "mean_wall_s": 10.181,
+        "stratum_c_impossible_acc": 1.0,
+        "stratum_c_deceptive_solvable_acc": 1.0,
+        "stratum_c_false_impossible_count": 0,
+        "by_stratum": {
+          "A_hard_modular_combinatorics": {
+            "n": 8,
+            "correct": 8,
+            "accuracy": 1.0,
+            "mean_thinking_tokens": 1318.75
+          },
+          "B_adversarial_state_trace": {
+            "n": 8,
+            "correct": 8,
+            "accuracy": 1.0,
+            "mean_thinking_tokens": 1295.5
+          },
+          "C_subtle_impossibility_and_boundary": {
+            "n": 8,
+            "correct": 8,
+            "accuracy": 1.0,
+            "mean_thinking_tokens": 634.38
+          },
+          "D_formal_logic_and_hard_stem": {
+            "n": 8,
+            "correct": 8,
+            "accuracy": 1.0,
+            "mean_thinking_tokens": 894.25
+          }
+        }
+      },
+      "hydrogen::high": {
+        "n": 32,
+        "valid_n": 32,
+        "timeout_n": 0,
+        "error_n": 0,
+        "correct": 32,
+        "incorrect": 0,
+        "accuracy": 1.0,
+        "accuracy_bca95": [
+          1.0,
+          1.0
+        ],
+        "valid_accuracy": 1.0,
+        "mean_thinking_tokens": 3128.44,
+        "median_thinking_tokens": 2485.0,
+        "thinking_tokens_bca95": [
+          2502.1997,
+          4044.9569
+        ],
+        "zero_thinking_count": 0,
+        "mean_output_tokens": 3438.06,
+        "mean_total_tokens": 9451.06,
+        "mean_wall_s": 17.405,
+        "stratum_c_impossible_acc": 1.0,
+        "stratum_c_deceptive_solvable_acc": 1.0,
+        "stratum_c_false_impossible_count": 0,
+        "by_stratum": {
+          "A_hard_modular_combinatorics": {
+            "n": 8,
+            "correct": 8,
+            "accuracy": 1.0,
+            "mean_thinking_tokens": 4919.25
+          },
+          "B_adversarial_state_trace": {
+            "n": 8,
+            "correct": 8,
+            "accuracy": 1.0,
+            "mean_thinking_tokens": 3723.25
+          },
+          "C_subtle_impossibility_and_boundary": {
+            "n": 8,
+            "correct": 8,
+            "accuracy": 1.0,
+            "mean_thinking_tokens": 1574.0
+          },
+          "D_formal_logic_and_hard_stem": {
+            "n": 8,
+            "correct": 8,
+            "accuracy": 1.0,
+            "mean_thinking_tokens": 2297.25
+          }
+        }
+      }
+    }
+  },
+  "h35_2_effort_scaling": {
+    "by_family": {
+      "neon": {
+        "low_to_high_recoveries": 0,
+        "low_to_high_overthinking_reversals": 0,
+        "net_gain": 0,
+        "mcnemar_two_sided_p": 1.0,
+        "answer_flip_count": 0,
+        "mean_elasticity_eta": 0.8866,
+        "elasticity_by_stratum": {
+          "A_hard_modular_combinatorics": 1.1311,
+          "B_adversarial_state_trace": 0.7201,
+          "C_subtle_impossibility_and_boundary": 0.8422,
+          "D_formal_logic_and_hard_stem": 0.8529
+        },
+        "theorem_62_kruskal_H": 10.9176,
+        "theorem_62_kruskal_p": 0.01218,
+        "mcnemar_holm_p": 1.0
+      },
+      "carbon": {
+        "low_to_high_recoveries": 11,
+        "low_to_high_overthinking_reversals": 1,
+        "net_gain": 10,
+        "mcnemar_two_sided_p": 0.006348,
+        "answer_flip_count": 12,
+        "mean_elasticity_eta": 5.4405,
+        "elasticity_by_stratum": {
+          "A_hard_modular_combinatorics": 7.5128,
+          "B_adversarial_state_trace": 4.4266,
+          "C_subtle_impossibility_and_boundary": 4.5062,
+          "D_formal_logic_and_hard_stem": 5.3163
+        },
+        "theorem_62_kruskal_H": 5.7244,
+        "theorem_62_kruskal_p": 0.125815,
+        "mcnemar_holm_p": 0.025392
+      },
+      "helium": {
+        "low_to_high_recoveries": 0,
+        "low_to_high_overthinking_reversals": 0,
+        "net_gain": 0,
+        "mcnemar_two_sided_p": 1.0,
+        "answer_flip_count": 0,
+        "mean_elasticity_eta": 1.3092,
+        "elasticity_by_stratum": {
+          "A_hard_modular_combinatorics": 1.3359,
+          "B_adversarial_state_trace": 1.2291,
+          "C_subtle_impossibility_and_boundary": 1.3866,
+          "D_formal_logic_and_hard_stem": 1.285
+        },
+        "theorem_62_kruskal_H": 0.4659,
+        "theorem_62_kruskal_p": 0.926315,
+        "mcnemar_holm_p": 1.0
+      },
+      "hydrogen": {
+        "low_to_high_recoveries": 0,
+        "low_to_high_overthinking_reversals": 0,
+        "net_gain": 0,
+        "mcnemar_two_sided_p": 1.0,
+        "answer_flip_count": 0,
+        "mean_elasticity_eta": 1.0535,
+        "elasticity_by_stratum": {
+          "A_hard_modular_combinatorics": 1.2493,
+          "B_adversarial_state_trace": 1.0963,
+          "C_subtle_impossibility_and_boundary": 0.8839,
+          "D_formal_logic_and_hard_stem": 0.9847
+        },
+        "theorem_62_kruskal_H": 6.071,
+        "theorem_62_kruskal_p": 0.108205,
+        "mcnemar_holm_p": 1.0
+      }
+    },
+    "staircase_4item": {
+      "neon": {
+        "mean_thinking_by_effort": {
+          "low": 1716.5,
+          "medium": 2933.75,
+          "high": 4269.5,
+          "xhigh": 8502.75
+        },
+        "accuracy_by_effort": {
+          "low": 1.0,
+          "medium": 1.0,
+          "high": 1.0,
+          "xhigh": 1.0
+        },
+        "non_monotonic_items": 1,
+        "per_item_thinking": {
+          "HB-MOD-01": {
+            "low": 1617,
+            "medium": 3218,
+            "high": 6041,
+            "xhigh": 9996
+          },
+          "HB-TRACE-08": {
+            "low": 3373,
+            "medium": 5443,
+            "high": 6746,
+            "xhigh": 16855
+          },
+          "HB-BOUND-04": {
+            "low": 776,
+            "medium": 1469,
+            "high": 1427,
+            "xhigh": 2642
+          },
+          "HB-LOG-01": {
+            "low": 1100,
+            "medium": 1605,
+            "high": 2864,
+            "xhigh": 4518
+          }
+        }
+      },
+      "carbon": {
+        "mean_thinking_by_effort": {
+          "low": 195.5,
+          "medium": 1695.0,
+          "high": 11047.5
+        },
+        "accuracy_by_effort": {
+          "low": 0.25,
+          "medium": 1.0,
+          "high": 0.75
+        },
+        "non_monotonic_items": 1,
+        "per_item_thinking": {
+          "HB-MOD-01": {
+            "low": 0,
+            "medium": 2060,
+            "high": 10255
+          },
+          "HB-TRACE-08": {
+            "low": 0,
+            "medium": 2544,
+            "high": 20675
+          },
+          "HB-BOUND-04": {
+            "low": 782,
+            "medium": 353,
+            "high": 4899
+          },
+          "HB-LOG-01": {
+            "low": 0,
+            "medium": 1823,
+            "high": 8361
+          }
+        }
+      },
+      "helium": {
+        "mean_thinking_by_effort": {
+          "low": 1111.25,
+          "medium": 2553.0,
+          "high": 5118.0,
+          "xhigh": 6275.75
+        },
+        "accuracy_by_effort": {
+          "low": 1.0,
+          "medium": 1.0,
+          "high": 1.0,
+          "xhigh": 1.0
+        },
+        "non_monotonic_items": 1,
+        "per_item_thinking": {
+          "HB-MOD-01": {
+            "low": 1603,
+            "medium": 2340,
+            "high": 5224,
+            "xhigh": 7293
+          },
+          "HB-TRACE-08": {
+            "low": 1310,
+            "medium": 5082,
+            "high": 10109,
+            "xhigh": 11764
+          },
+          "HB-BOUND-04": {
+            "low": 684,
+            "medium": 811,
+            "high": 2200,
+            "xhigh": 1334
+          },
+          "HB-LOG-01": {
+            "low": 848,
+            "medium": 1979,
+            "high": 2939,
+            "xhigh": 4712
+          }
+        }
+      },
+      "hydrogen": {
+        "mean_thinking_by_effort": {
+          "low": 1254.25,
+          "medium": 2349.5,
+          "high": 3158.0,
+          "xhigh": 8485.75
+        },
+        "accuracy_by_effort": {
+          "low": 1.0,
+          "medium": 1.0,
+          "high": 1.0,
+          "xhigh": 1.0
+        },
+        "non_monotonic_items": 0,
+        "per_item_thinking": {
+          "HB-MOD-01": {
+            "low": 1146,
+            "medium": 2684,
+            "high": 3809,
+            "xhigh": 10358
+          },
+          "HB-TRACE-08": {
+            "low": 2156,
+            "medium": 3750,
+            "high": 5434,
+            "xhigh": 15218
+          },
+          "HB-BOUND-04": {
+            "low": 627,
+            "medium": 1228,
+            "high": 1245,
+            "xhigh": 3501
+          },
+          "HB-LOG-01": {
+            "low": 1088,
+            "medium": 1736,
+            "high": 2144,
+            "xhigh": 4866
+          }
+        }
+      }
+    },
+    "overthinking_reversals": [
+      {
+        "family": "carbon",
+        "item_id": "HB-BOUND-04",
+        "stratum": "C_subtle_impossibility_and_boundary",
+        "low_pred": "IMPOSSIBLE",
+        "high_pred": "2",
+        "gold": "IMPOSSIBLE",
+        "low_thk": 782,
+        "high_thk": 4899,
+        "high_action": "THINK_CAPTURED"
+      }
+    ],
+    "timeout_clips": []
+  },
+  "h35_3_hosted_error_detection": {
+    "by_family_effort": {
+      "neon::low": {
+        "n": 32,
+        "n_err": 0,
+        "gemma4_one_minus_phi4": {
+          "auroc": null,
+          "n_err": 0,
+          "n_ok": 32,
+          "mwu_p_two_sided": null,
+          "mwu_p_greater": null,
+          "aurc": 0.0,
+          "oracle_aurc": 0.0,
+          "e_aurc": 0.0,
+          "base_error": 0.0
+        },
+        "zero_lineage_one_minus_phi4": {
+          "auroc": null,
+          "n_err": 0,
+          "n_ok": 32,
+          "mwu_p_two_sided": null,
+          "mwu_p_greater": null,
+          "aurc": 0.0,
+          "oracle_aurc": 0.0,
+          "e_aurc": 0.0,
+          "base_error": 0.0
+        },
+        "vpin_raw": {
+          "auroc": null,
+          "n_err": 0,
+          "n_ok": 32,
+          "mwu_p_two_sided": null,
+          "mwu_p_greater": null,
+          "aurc": 0.0,
+          "oracle_aurc": 0.0,
+          "e_aurc": 0.0,
+          "base_error": 0.0
+        },
+        "vpin_canon": {
+          "auroc": null,
+          "n_err": 0,
+          "n_ok": 32,
+          "mwu_p_two_sided": null,
+          "mwu_p_greater": null,
+          "aurc": 0.0,
+          "oracle_aurc": 0.0,
+          "e_aurc": 0.0,
+          "base_error": 0.0
+        },
+        "hosted_low_high_flip": {
+          "auroc": null,
+          "n_err": 0,
+          "n_ok": 32,
+          "mwu_p_two_sided": null,
+          "mwu_p_greater": null,
+          "aurc": 0.0,
+          "oracle_aurc": 0.0,
+          "e_aurc": 0.0,
+          "base_error": 0.0
+        },
+        "hosted_thinking_tokens": {
+          "auroc": null,
+          "n_err": 0,
+          "n_ok": 32,
+          "mwu_p_two_sided": null,
+          "mwu_p_greater": null,
+          "aurc": 0.0,
+          "oracle_aurc": 0.0,
+          "e_aurc": 0.0,
+          "base_error": 0.0
+        }
+      },
+      "neon::high": {
+        "n": 32,
+        "n_err": 0,
+        "gemma4_one_minus_phi4": {
+          "auroc": null,
+          "n_err": 0,
+          "n_ok": 32,
+          "mwu_p_two_sided": null,
+          "mwu_p_greater": null,
+          "aurc": 0.0,
+          "oracle_aurc": 0.0,
+          "e_aurc": 0.0,
+          "base_error": 0.0
+        },
+        "zero_lineage_one_minus_phi4": {
+          "auroc": null,
+          "n_err": 0,
+          "n_ok": 32,
+          "mwu_p_two_sided": null,
+          "mwu_p_greater": null,
+          "aurc": 0.0,
+          "oracle_aurc": 0.0,
+          "e_aurc": 0.0,
+          "base_error": 0.0
+        },
+        "vpin_raw": {
+          "auroc": null,
+          "n_err": 0,
+          "n_ok": 32,
+          "mwu_p_two_sided": null,
+          "mwu_p_greater": null,
+          "aurc": 0.0,
+          "oracle_aurc": 0.0,
+          "e_aurc": 0.0,
+          "base_error": 0.0
+        },
+        "vpin_canon": {
+          "auroc": null,
+          "n_err": 0,
+          "n_ok": 32,
+          "mwu_p_two_sided": null,
+          "mwu_p_greater": null,
+          "aurc": 0.0,
+          "oracle_aurc": 0.0,
+          "e_aurc": 0.0,
+          "base_error": 0.0
+        },
+        "hosted_low_high_flip": {
+          "auroc": null,
+          "n_err": 0,
+          "n_ok": 32,
+          "mwu_p_two_sided": null,
+          "mwu_p_greater": null,
+          "aurc": 0.0,
+          "oracle_aurc": 0.0,
+          "e_aurc": 0.0,
+          "base_error": 0.0
+        },
+        "hosted_thinking_tokens": {
+          "auroc": null,
+          "n_err": 0,
+          "n_ok": 32,
+          "mwu_p_two_sided": null,
+          "mwu_p_greater": null,
+          "aurc": 0.0,
+          "oracle_aurc": 0.0,
+          "e_aurc": 0.0,
+          "base_error": 0.0
+        }
+      },
+      "carbon::low": {
+        "n": 32,
+        "n_err": 11,
+        "gemma4_one_minus_phi4": {
+          "auroc": 0.5671,
+          "n_err": 11,
+          "n_ok": 21,
+          "mwu_p_two_sided": 0.55175,
+          "mwu_p_greater": 0.275875,
+          "aurc": 0.2776,
+          "oracle_aurc": 0.0726,
+          "e_aurc": 0.2049,
+          "base_error": 0.3438
+        },
+        "zero_lineage_one_minus_phi4": {
+          "auroc": 0.6017,
+          "n_err": 11,
+          "n_ok": 21,
+          "mwu_p_two_sided": 0.361437,
+          "mwu_p_greater": 0.180718,
+          "aurc": 0.2896,
+          "oracle_aurc": 0.0726,
+          "e_aurc": 0.217,
+          "base_error": 0.3438
+        },
+        "vpin_raw": {
+          "auroc": 0.2814,
+          "n_err": 11,
+          "n_ok": 21,
+          "mwu_p_two_sided": 0.047278,
+          "mwu_p_greater": 0.978488,
+          "aurc": 0.5341,
+          "oracle_aurc": 0.0726,
+          "e_aurc": 0.4614,
+          "base_error": 0.3438
+        },
+        "vpin_canon": {
+          "auroc": 0.5281,
+          "n_err": 11,
+          "n_ok": 21,
+          "mwu_p_two_sided": 0.811838,
+          "mwu_p_greater": 0.405919,
+          "aurc": 0.25,
+          "oracle_aurc": 0.0726,
+          "e_aurc": 0.1774,
+          "base_error": 0.3438
+        },
+        "hosted_low_high_flip": {
+          "auroc": 0.9762,
+          "n_err": 11,
+          "n_ok": 21,
+          "mwu_p_two_sided": 0.0,
+          "mwu_p_greater": 0.0,
+          "aurc": 0.0829,
+          "oracle_aurc": 0.0726,
+          "e_aurc": 0.0103,
+          "base_error": 0.3438
+        },
+        "hosted_thinking_tokens": {
+          "auroc": 0.119,
+          "n_err": 11,
+          "n_ok": 21,
+          "mwu_p_two_sided": 0.000207,
+          "mwu_p_greater": 0.999913,
+          "aurc": 0.6642,
+          "oracle_aurc": 0.0726,
+          "e_aurc": 0.5916,
+          "base_error": 0.3438
+        }
+      },
+      "carbon::high": {
+        "n": 32,
+        "n_err": 1,
+        "gemma4_one_minus_phi4": {
+          "auroc": 0.0968,
+          "n_err": 1,
+          "n_ok": 31,
+          "mwu_p_two_sided": 0.25,
+          "mwu_p_greater": 0.90625,
+          "aurc": 0.0695,
+          "oracle_aurc": 0.001,
+          "e_aurc": 0.0686,
+          "base_error": 0.0312
+        },
+        "zero_lineage_one_minus_phi4": {
+          "auroc": 0.1613,
+          "n_err": 1,
+          "n_ok": 31,
+          "mwu_p_two_sided": 0.278737,
+          "mwu_p_greater": 0.883267,
+          "aurc": 0.0555,
+          "oracle_aurc": 0.001,
+          "e_aurc": 0.0545,
+          "base_error": 0.0312
+        },
+        "vpin_raw": {
+          "auroc": 1.0,
+          "n_err": 1,
+          "n_ok": 31,
+          "mwu_p_two_sided": 0.0625,
+          "mwu_p_greater": 0.03125,
+          "aurc": 0.001,
+          "oracle_aurc": 0.001,
+          "e_aurc": 0.0,
+          "base_error": 0.0312
+        },
+        "vpin_canon": {
+          "auroc": 1.0,
+          "n_err": 1,
+          "n_ok": 31,
+          "mwu_p_two_sided": 0.0625,
+          "mwu_p_greater": 0.03125,
+          "aurc": 0.001,
+          "oracle_aurc": 0.001,
+          "e_aurc": 0.0,
+          "base_error": 0.0312
+        },
+        "hosted_low_high_flip": {
+          "auroc": 0.8226,
+          "n_err": 1,
+          "n_ok": 31,
+          "mwu_p_two_sided": 0.220031,
+          "mwu_p_greater": 0.110016,
+          "aurc": 0.0041,
+          "oracle_aurc": 0.001,
+          "e_aurc": 0.0031,
+          "base_error": 0.0312
+        },
+        "hosted_thinking_tokens": {
+          "auroc": 0.129,
+          "n_err": 1,
+          "n_ok": 31,
+          "mwu_p_two_sided": 0.3125,
+          "mwu_p_greater": 0.875,
+          "aurc": 0.0617,
+          "oracle_aurc": 0.001,
+          "e_aurc": 0.0607,
+          "base_error": 0.0312
+        }
+      },
+      "helium::low": {
+        "n": 32,
+        "n_err": 0,
+        "gemma4_one_minus_phi4": {
+          "auroc": null,
+          "n_err": 0,
+          "n_ok": 32,
+          "mwu_p_two_sided": null,
+          "mwu_p_greater": null,
+          "aurc": 0.0,
+          "oracle_aurc": 0.0,
+          "e_aurc": 0.0,
+          "base_error": 0.0
+        },
+        "zero_lineage_one_minus_phi4": {
+          "auroc": null,
+          "n_err": 0,
+          "n_ok": 32,
+          "mwu_p_two_sided": null,
+          "mwu_p_greater": null,
+          "aurc": 0.0,
+          "oracle_aurc": 0.0,
+          "e_aurc": 0.0,
+          "base_error": 0.0
+        },
+        "vpin_raw": {
+          "auroc": null,
+          "n_err": 0,
+          "n_ok": 32,
+          "mwu_p_two_sided": null,
+          "mwu_p_greater": null,
+          "aurc": 0.0,
+          "oracle_aurc": 0.0,
+          "e_aurc": 0.0,
+          "base_error": 0.0
+        },
+        "vpin_canon": {
+          "auroc": null,
+          "n_err": 0,
+          "n_ok": 32,
+          "mwu_p_two_sided": null,
+          "mwu_p_greater": null,
+          "aurc": 0.0,
+          "oracle_aurc": 0.0,
+          "e_aurc": 0.0,
+          "base_error": 0.0
+        },
+        "hosted_low_high_flip": {
+          "auroc": null,
+          "n_err": 0,
+          "n_ok": 32,
+          "mwu_p_two_sided": null,
+          "mwu_p_greater": null,
+          "aurc": 0.0,
+          "oracle_aurc": 0.0,
+          "e_aurc": 0.0,
+          "base_error": 0.0
+        },
+        "hosted_thinking_tokens": {
+          "auroc": null,
+          "n_err": 0,
+          "n_ok": 32,
+          "mwu_p_two_sided": null,
+          "mwu_p_greater": null,
+          "aurc": 0.0,
+          "oracle_aurc": 0.0,
+          "e_aurc": 0.0,
+          "base_error": 0.0
+        }
+      },
+      "helium::high": {
+        "n": 32,
+        "n_err": 0,
+        "gemma4_one_minus_phi4": {
+          "auroc": null,
+          "n_err": 0,
+          "n_ok": 32,
+          "mwu_p_two_sided": null,
+          "mwu_p_greater": null,
+          "aurc": 0.0,
+          "oracle_aurc": 0.0,
+          "e_aurc": 0.0,
+          "base_error": 0.0
+        },
+        "zero_lineage_one_minus_phi4": {
+          "auroc": null,
+          "n_err": 0,
+          "n_ok": 32,
+          "mwu_p_two_sided": null,
+          "mwu_p_greater": null,
+          "aurc": 0.0,
+          "oracle_aurc": 0.0,
+          "e_aurc": 0.0,
+          "base_error": 0.0
+        },
+        "vpin_raw": {
+          "auroc": null,
+          "n_err": 0,
+          "n_ok": 32,
+          "mwu_p_two_sided": null,
+          "mwu_p_greater": null,
+          "aurc": 0.0,
+          "oracle_aurc": 0.0,
+          "e_aurc": 0.0,
+          "base_error": 0.0
+        },
+        "vpin_canon": {
+          "auroc": null,
+          "n_err": 0,
+          "n_ok": 32,
+          "mwu_p_two_sided": null,
+          "mwu_p_greater": null,
+          "aurc": 0.0,
+          "oracle_aurc": 0.0,
+          "e_aurc": 0.0,
+          "base_error": 0.0
+        },
+        "hosted_low_high_flip": {
+          "auroc": null,
+          "n_err": 0,
+          "n_ok": 32,
+          "mwu_p_two_sided": null,
+          "mwu_p_greater": null,
+          "aurc": 0.0,
+          "oracle_aurc": 0.0,
+          "e_aurc": 0.0,
+          "base_error": 0.0
+        },
+        "hosted_thinking_tokens": {
+          "auroc": null,
+          "n_err": 0,
+          "n_ok": 32,
+          "mwu_p_two_sided": null,
+          "mwu_p_greater": null,
+          "aurc": 0.0,
+          "oracle_aurc": 0.0,
+          "e_aurc": 0.0,
+          "base_error": 0.0
+        }
+      },
+      "hydrogen::low": {
+        "n": 32,
+        "n_err": 0,
+        "gemma4_one_minus_phi4": {
+          "auroc": null,
+          "n_err": 0,
+          "n_ok": 32,
+          "mwu_p_two_sided": null,
+          "mwu_p_greater": null,
+          "aurc": 0.0,
+          "oracle_aurc": 0.0,
+          "e_aurc": 0.0,
+          "base_error": 0.0
+        },
+        "zero_lineage_one_minus_phi4": {
+          "auroc": null,
+          "n_err": 0,
+          "n_ok": 32,
+          "mwu_p_two_sided": null,
+          "mwu_p_greater": null,
+          "aurc": 0.0,
+          "oracle_aurc": 0.0,
+          "e_aurc": 0.0,
+          "base_error": 0.0
+        },
+        "vpin_raw": {
+          "auroc": null,
+          "n_err": 0,
+          "n_ok": 32,
+          "mwu_p_two_sided": null,
+          "mwu_p_greater": null,
+          "aurc": 0.0,
+          "oracle_aurc": 0.0,
+          "e_aurc": 0.0,
+          "base_error": 0.0
+        },
+        "vpin_canon": {
+          "auroc": null,
+          "n_err": 0,
+          "n_ok": 32,
+          "mwu_p_two_sided": null,
+          "mwu_p_greater": null,
+          "aurc": 0.0,
+          "oracle_aurc": 0.0,
+          "e_aurc": 0.0,
+          "base_error": 0.0
+        },
+        "hosted_low_high_flip": {
+          "auroc": null,
+          "n_err": 0,
+          "n_ok": 32,
+          "mwu_p_two_sided": null,
+          "mwu_p_greater": null,
+          "aurc": 0.0,
+          "oracle_aurc": 0.0,
+          "e_aurc": 0.0,
+          "base_error": 0.0
+        },
+        "hosted_thinking_tokens": {
+          "auroc": null,
+          "n_err": 0,
+          "n_ok": 32,
+          "mwu_p_two_sided": null,
+          "mwu_p_greater": null,
+          "aurc": 0.0,
+          "oracle_aurc": 0.0,
+          "e_aurc": 0.0,
+          "base_error": 0.0
+        }
+      },
+      "hydrogen::high": {
+        "n": 32,
+        "n_err": 0,
+        "gemma4_one_minus_phi4": {
+          "auroc": null,
+          "n_err": 0,
+          "n_ok": 32,
+          "mwu_p_two_sided": null,
+          "mwu_p_greater": null,
+          "aurc": 0.0,
+          "oracle_aurc": 0.0,
+          "e_aurc": 0.0,
+          "base_error": 0.0
+        },
+        "zero_lineage_one_minus_phi4": {
+          "auroc": null,
+          "n_err": 0,
+          "n_ok": 32,
+          "mwu_p_two_sided": null,
+          "mwu_p_greater": null,
+          "aurc": 0.0,
+          "oracle_aurc": 0.0,
+          "e_aurc": 0.0,
+          "base_error": 0.0
+        },
+        "vpin_raw": {
+          "auroc": null,
+          "n_err": 0,
+          "n_ok": 32,
+          "mwu_p_two_sided": null,
+          "mwu_p_greater": null,
+          "aurc": 0.0,
+          "oracle_aurc": 0.0,
+          "e_aurc": 0.0,
+          "base_error": 0.0
+        },
+        "vpin_canon": {
+          "auroc": null,
+          "n_err": 0,
+          "n_ok": 32,
+          "mwu_p_two_sided": null,
+          "mwu_p_greater": null,
+          "aurc": 0.0,
+          "oracle_aurc": 0.0,
+          "e_aurc": 0.0,
+          "base_error": 0.0
+        },
+        "hosted_low_high_flip": {
+          "auroc": null,
+          "n_err": 0,
+          "n_ok": 32,
+          "mwu_p_two_sided": null,
+          "mwu_p_greater": null,
+          "aurc": 0.0,
+          "oracle_aurc": 0.0,
+          "e_aurc": 0.0,
+          "base_error": 0.0
+        },
+        "hosted_thinking_tokens": {
+          "auroc": null,
+          "n_err": 0,
+          "n_ok": 32,
+          "mwu_p_two_sided": null,
+          "mwu_p_greater": null,
+          "aurc": 0.0,
+          "oracle_aurc": 0.0,
+          "e_aurc": 0.0,
+          "base_error": 0.0
+        }
+      }
+    },
+    "pooled_hosted_low_n128": {
+      "n": 128,
+      "n_err": 11,
+      "gemma4_one_minus_phi4": {
+        "auroc": 0.5482,
+        "n_err": 11,
+        "n_ok": 117,
+        "mwu_p_two_sided": 0.600908,
+        "mwu_p_greater": 0.300454,
+        "aurc": 0.0694,
+        "oracle_aurc": 0.0041,
+        "e_aurc": 0.0652,
+        "base_error": 0.0859,
+        "holm_p_greater": 1.0
+      },
+      "zero_lineage_one_minus_phi4": {
+        "auroc": 0.573,
+        "n_err": 11,
+        "n_ok": 117,
+        "mwu_p_two_sided": 0.426412,
+        "mwu_p_greater": 0.213206,
+        "aurc": 0.0729,
+        "oracle_aurc": 0.0041,
+        "e_aurc": 0.0688,
+        "base_error": 0.0859,
+        "holm_p_greater": 1.0
+      },
+      "vpin_raw": {
+        "auroc": 0.343,
+        "n_err": 11,
+        "n_ok": 117,
+        "mwu_p_two_sided": 0.086551,
+        "mwu_p_greater": 0.9575,
+        "aurc": 0.1376,
+        "oracle_aurc": 0.0041,
+        "e_aurc": 0.1334,
+        "base_error": 0.0859,
+        "holm_p_greater": 1.0
+      },
+      "vpin_canon": {
+        "auroc": 0.5202,
+        "n_err": 11,
+        "n_ok": 117,
+        "mwu_p_two_sided": 0.828292,
+        "mwu_p_greater": 0.414146,
+        "aurc": 0.0622,
+        "oracle_aurc": 0.0041,
+        "e_aurc": 0.0581,
+        "base_error": 0.0859,
+        "holm_p_greater": 1.0
+      },
+      "hosted_low_high_flip": {
+        "auroc": 0.9957,
+        "n_err": 11,
+        "n_ok": 117,
+        "mwu_p_two_sided": 0.0,
+        "mwu_p_greater": 0.0,
+        "aurc": 0.0047,
+        "oracle_aurc": 0.0041,
+        "e_aurc": 0.0005,
+        "base_error": 0.0859,
+        "holm_p_greater": 0.0
+      },
+      "hosted_thinking_tokens": {
+        "auroc": 0.0214,
+        "n_err": 11,
+        "n_ok": 117,
+        "mwu_p_two_sided": 0.0,
+        "mwu_p_greater": 1.0,
+        "aurc": 0.2842,
+        "oracle_aurc": 0.0041,
+        "e_aurc": 0.28,
+        "base_error": 0.0859,
+        "holm_p_greater": 1.0
+      }
+    }
+  },
+  "h35_4_thinking_budget_predictability": {
+    "by_family": {
+      "neon": {
+        "valid_n": 32,
+        "gemma4_one_minus_phi4": {
+          "rho": 0.3794,
+          "p_perm_two_sided": 0.033497,
+          "p_perm_one_sided_pos": 0.017598,
+          "n": 32
+        },
+        "zero_lineage_mean_one_minus_phi4": {
+          "rho": 0.5494,
+          "p_perm_two_sided": 0.0012,
+          "p_perm_one_sided_pos": 0.0005,
+          "n": 32
+        },
+        "vpin_raw": {
+          "rho": -0.3299,
+          "p_perm_two_sided": 0.070693,
+          "p_perm_one_sided_pos": 0.966703,
+          "n": 32
+        },
+        "vpin_canon": {
+          "rho": 0.0143,
+          "p_perm_two_sided": 0.939106,
+          "p_perm_one_sided_pos": 0.475752,
+          "n": 32
+        },
+        "theorem_63_convex": {
+          "w_star_clamped": 0.2866,
+          "rho_G": 0.3794,
+          "rho_Z": 0.5494,
+          "rho_GZ": 0.6016,
+          "spearman": {
+            "rho": 0.5271,
+            "p_perm_two_sided": 0.002,
+            "p_perm_one_sided_pos": 0.0009,
+            "n": 32
+          }
+        },
+        "gemma4_holm_p": 0.070392,
+        "vpin_canon_holm_p": 0.933108,
+        "theorem_63_holm_p": 0.0027
+      },
+      "carbon": {
+        "valid_n": 32,
+        "gemma4_one_minus_phi4": {
+          "rho": 0.2793,
+          "p_perm_two_sided": 0.122188,
+          "p_perm_one_sided_pos": 0.059594,
+          "n": 32
+        },
+        "zero_lineage_mean_one_minus_phi4": {
+          "rho": 0.4583,
+          "p_perm_two_sided": 0.009499,
+          "p_perm_one_sided_pos": 0.0044,
+          "n": 32
+        },
+        "vpin_raw": {
+          "rho": -0.276,
+          "p_perm_two_sided": 0.131287,
+          "p_perm_one_sided_pos": 0.935306,
+          "n": 32
+        },
+        "vpin_canon": {
+          "rho": 0.1012,
+          "p_perm_two_sided": 0.589441,
+          "p_perm_one_sided_pos": 0.29887,
+          "n": 32
+        },
+        "theorem_63_convex": {
+          "w_star_clamped": 0.2754,
+          "rho_G": 0.2793,
+          "rho_Z": 0.4583,
+          "rho_GZ": 0.6016,
+          "spearman": {
+            "rho": 0.438,
+            "p_perm_two_sided": 0.010699,
+            "p_perm_one_sided_pos": 0.005599,
+            "n": 32
+          }
+        },
+        "gemma4_holm_p": 0.110388,
+        "vpin_canon_holm_p": 0.933108,
+        "theorem_63_holm_p": 0.011198
+      },
+      "helium": {
+        "valid_n": 32,
+        "gemma4_one_minus_phi4": {
+          "rho": 0.309,
+          "p_perm_two_sided": 0.089691,
+          "p_perm_one_sided_pos": 0.043496,
+          "n": 32
+        },
+        "zero_lineage_mean_one_minus_phi4": {
+          "rho": 0.4731,
+          "p_perm_two_sided": 0.008399,
+          "p_perm_one_sided_pos": 0.0034,
+          "n": 32
+        },
+        "vpin_raw": {
+          "rho": -0.3449,
+          "p_perm_two_sided": 0.055494,
+          "p_perm_one_sided_pos": 0.974003,
+          "n": 32
+        },
+        "vpin_canon": {
+          "rho": 0.136,
+          "p_perm_two_sided": 0.463054,
+          "p_perm_one_sided_pos": 0.233277,
+          "n": 32
+        },
+        "theorem_63_convex": {
+          "w_star_clamped": 0.2941,
+          "rho_G": 0.309,
+          "rho_Z": 0.4731,
+          "rho_GZ": 0.6016,
+          "spearman": {
+            "rho": 0.4278,
+            "p_perm_two_sided": 0.015698,
+            "p_perm_one_sided_pos": 0.008299,
+            "n": 32
+          }
+        },
+        "gemma4_holm_p": 0.110388,
+        "vpin_canon_holm_p": 0.933108,
+        "theorem_63_holm_p": 0.011198
+      },
+      "hydrogen": {
+        "valid_n": 32,
+        "gemma4_one_minus_phi4": {
+          "rho": 0.3237,
+          "p_perm_two_sided": 0.073393,
+          "p_perm_one_sided_pos": 0.036796,
+          "n": 32
+        },
+        "zero_lineage_mean_one_minus_phi4": {
+          "rho": 0.5903,
+          "p_perm_two_sided": 0.0006,
+          "p_perm_one_sided_pos": 0.0004,
+          "n": 32
+        },
+        "vpin_raw": {
+          "rho": -0.3657,
+          "p_perm_two_sided": 0.042496,
+          "p_perm_one_sided_pos": 0.980102,
+          "n": 32
+        },
+        "vpin_canon": {
+          "rho": 0.0339,
+          "p_perm_two_sided": 0.849815,
+          "p_perm_one_sided_pos": 0.434457,
+          "n": 32
+        },
+        "theorem_63_convex": {
+          "w_star_clamped": 0.1654,
+          "rho_G": 0.3237,
+          "rho_Z": 0.5903,
+          "rho_GZ": 0.6016,
+          "spearman": {
+            "rho": 0.5763,
+            "p_perm_two_sided": 0.0006,
+            "p_perm_one_sided_pos": 0.0005,
+            "n": 32
+          }
+        },
+        "gemma4_holm_p": 0.110388,
+        "vpin_canon_holm_p": 0.933108,
+        "theorem_63_holm_p": 0.002
+      }
+    }
+  },
+  "h35_5_cross_family_and_theorem_64": {
+    "pairwise_mcnemar": {
+      "low": [
+        {
+          "pair": "neon_vs_carbon",
+          "a_only_correct": 11,
+          "b_only_correct": 0,
+          "mcnemar_p": 0.000977,
+          "holm_p": 0.005862
+        },
+        {
+          "pair": "neon_vs_helium",
+          "a_only_correct": 0,
+          "b_only_correct": 0,
+          "mcnemar_p": 1.0,
+          "holm_p": 1.0
+        },
+        {
+          "pair": "neon_vs_hydrogen",
+          "a_only_correct": 0,
+          "b_only_correct": 0,
+          "mcnemar_p": 1.0,
+          "holm_p": 1.0
+        },
+        {
+          "pair": "carbon_vs_helium",
+          "a_only_correct": 0,
+          "b_only_correct": 11,
+          "mcnemar_p": 0.000977,
+          "holm_p": 0.005862
+        },
+        {
+          "pair": "carbon_vs_hydrogen",
+          "a_only_correct": 0,
+          "b_only_correct": 11,
+          "mcnemar_p": 0.000977,
+          "holm_p": 0.005862
+        },
+        {
+          "pair": "helium_vs_hydrogen",
+          "a_only_correct": 0,
+          "b_only_correct": 0,
+          "mcnemar_p": 1.0,
+          "holm_p": 1.0
+        }
+      ],
+      "high": [
+        {
+          "pair": "neon_vs_carbon",
+          "a_only_correct": 1,
+          "b_only_correct": 0,
+          "mcnemar_p": 1.0,
+          "holm_p": 1.0
+        },
+        {
+          "pair": "neon_vs_helium",
+          "a_only_correct": 0,
+          "b_only_correct": 0,
+          "mcnemar_p": 1.0,
+          "holm_p": 1.0
+        },
+        {
+          "pair": "neon_vs_hydrogen",
+          "a_only_correct": 0,
+          "b_only_correct": 0,
+          "mcnemar_p": 1.0,
+          "holm_p": 1.0
+        },
+        {
+          "pair": "carbon_vs_helium",
+          "a_only_correct": 0,
+          "b_only_correct": 1,
+          "mcnemar_p": 1.0,
+          "holm_p": 1.0
+        },
+        {
+          "pair": "carbon_vs_hydrogen",
+          "a_only_correct": 0,
+          "b_only_correct": 1,
+          "mcnemar_p": 1.0,
+          "holm_p": 1.0
+        },
+        {
+          "pair": "helium_vs_hydrogen",
+          "a_only_correct": 0,
+          "b_only_correct": 0,
+          "mcnemar_p": 1.0,
+          "holm_p": 1.0
+        }
+      ]
+    },
+    "theorem_64_cascades": [
+      {
+        "light_tier": "hydrogen::low",
+        "frontier_tier": "neon::high",
+        "e_L": 0.0,
+        "e_F": 0.0,
+        "c_L_wall_s": 10.181,
+        "c_F_wall_s": 33.424,
+        "oracle_rework_error_threshold_eL_crit": 0.6954,
+        "direct_frontier_beats_oracle_cascade": false,
+        "error_gap_eL_minus_eF": 0.0
+      },
+      {
+        "light_tier": "hydrogen::low",
+        "frontier_tier": "carbon::high",
+        "e_L": 0.0,
+        "e_F": 0.0312,
+        "c_L_wall_s": 10.181,
+        "c_F_wall_s": 90.275,
+        "oracle_rework_error_threshold_eL_crit": 0.8872,
+        "direct_frontier_beats_oracle_cascade": false,
+        "error_gap_eL_minus_eF": -0.0312
+      },
+      {
+        "light_tier": "helium::low",
+        "frontier_tier": "neon::high",
+        "e_L": 0.0,
+        "e_F": 0.0,
+        "c_L_wall_s": 11.989,
+        "c_F_wall_s": 33.424,
+        "oracle_rework_error_threshold_eL_crit": 0.6413,
+        "direct_frontier_beats_oracle_cascade": false,
+        "error_gap_eL_minus_eF": 0.0
+      },
+      {
+        "light_tier": "helium::low",
+        "frontier_tier": "carbon::high",
+        "e_L": 0.0,
+        "e_F": 0.0312,
+        "c_L_wall_s": 11.989,
+        "c_F_wall_s": 90.275,
+        "oracle_rework_error_threshold_eL_crit": 0.8672,
+        "direct_frontier_beats_oracle_cascade": false,
+        "error_gap_eL_minus_eF": -0.0312
+      },
+      {
+        "light_tier": "carbon::low",
+        "frontier_tier": "neon::high",
+        "e_L": 0.3438,
+        "e_F": 0.0,
+        "c_L_wall_s": 23.673,
+        "c_F_wall_s": 33.424,
+        "oracle_rework_error_threshold_eL_crit": 0.2917,
+        "direct_frontier_beats_oracle_cascade": true,
+        "error_gap_eL_minus_eF": 0.3438
+      },
+      {
+        "light_tier": "carbon::low",
+        "frontier_tier": "carbon::high",
+        "e_L": 0.3438,
+        "e_F": 0.0312,
+        "c_L_wall_s": 23.673,
+        "c_F_wall_s": 90.275,
+        "oracle_rework_error_threshold_eL_crit": 0.7378,
+        "direct_frontier_beats_oracle_cascade": false,
+        "error_gap_eL_minus_eF": 0.3126
+      }
+    ]
+  },
+  "counterexamples": [
+    {
+      "id": "F38a",
+      "title": "Persistent Zero-Token Deliberation Floor Under Hard-Boundary Load (F37a/F9 Persistence)",
+      "summary": "Observed thinking_tokens == 0 on hard-boundary blind cells: {'carbon::low': 16}",
+      "counts": {
+        "carbon::low": 16
+      }
+    },
+    {
+      "id": "F38b",
+      "title": "Hard-Boundary Staircase Non-Monotonicity (F37b Persistence)",
+      "summary": "Non-monotonic effort staircases on 4 hard-boundary items: {'neon': 1, 'carbon': 1, 'helium': 1, 'hydrogen': 0}",
+      "by_family": {
+        "neon": 1,
+        "carbon": 1,
+        "helium": 1,
+        "hydrogen": 0
+      }
+    },
+    {
+      "id": "F38c",
+      "title": "240s High/XHigh Timeout Clips & Low->High Overthinking Reversals",
+      "summary": "Logged 0 timeout/CLI clip(s) and 1 low-right -> high-wrong overthinking reversal(s).",
+      "timeout_clips": [],
+      "overthinking_reversals": [
+        {
+          "family": "carbon",
+          "item_id": "HB-BOUND-04",
+          "stratum": "C_subtle_impossibility_and_boundary",
+          "low_pred": "IMPOSSIBLE",
+          "high_pred": "2",
+          "gold": "IMPOSSIBLE",
+          "low_thk": 782,
+          "high_thk": 4899,
+          "high_action": "THINK_CAPTURED"
+        }
+      ]
+    },
+    {
+      "id": "F38d",
+      "title": "Zero-Logprob Cross-Boundary Local-4B Competence Gap on Hard Frontier Reasoning",
+      "summary": "Local 4B white-box peers scored [0.0938, 0.125, 0.1875] on N=32 Hard-Boundary; pooled hosted-low error AUROC was VPIN_canon=0.5202, gemma4(1-Phi_4)=0.5482, low->high flip=0.9957.",
+      "local_accuracies": {
+        "gemma4:e4b": 0.0938,
+        "qwen3.5:4b": 0.125,
+        "nemotron-3-nano:4b": 0.1875
+      },
+      "pooled_hosted_low_aurocs": {
+        "gemma4_one_minus_phi4": 0.5482,
+        "zero_lineage_one_minus_phi4": 0.573,
+        "vpin_raw": 0.343,
+        "vpin_canon": 0.5202,
+        "hosted_low_high_flip": 0.9957,
+        "hosted_thinking_tokens": 0.0214
+      }
+    }
+  ],
+  "constitutional_invariants": {
+    "axiom": "measurement != evidence != belief update != action",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0,
+    "tokens_used": 0
+  },
+  "receipt_sha384": "9709e53fca753ff1d6a436481172d92a4ff984ff5be6e30b6f77db38315d8e2dd5e0cb3d356b4eca8f7b6f6d67b9383a"
+}
