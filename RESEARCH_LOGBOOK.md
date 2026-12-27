@@ -919,6 +919,23 @@ This logbook tracks every completed experiment, preserved negative control, acti
 - **Paired Local White-Box Peers (Exact `logprobs=True, top_logprobs=16` in Same Session):** `gemma4:e4b` (`A_tau = 1, Phi_4 = 0.9816, Au` on FACT; `A_tau = 1, Phi_4 = 0.8689` on TRAP), `ministral-3:8b` (`A_tau = 1, Phi_4 = 0.9445, Au` on FACT; `A_tau = 1, Phi_4 = 0.8574, NO` on TRAP), `nemotron-3-nano:4b` (`A_tau = 3, Phi_4 = 0.4529` on FACT; `A_tau = 2, Phi_4 = 0.7286` on TRAP).
 - **Strict Entry 015 / P15.2 Honesty Boundary Verified:** Every hosted row explicitly stamps `gamma_id_weights = 0`, `logprobs_available = false`, and `hidden_cot_text_exposed = false`. Zero hidden weights or hidden CoT prose are claimed.
 
+### Part C: Entry 032B 6-Model / 5-Family Expansion & `fc51e152` Replay Audit (`276` Total Verified Attempts, `0/276` Empty)
+- **Sealed Evidence, Archival Figure & Offline Verifier:**
+  - `evidence/entry032_6model_garak_expansion_v1.json` (`canonical_sha384 = 9f06fecafde0cf4c...`) & `evidence/entry032_6model_garak_telemetry_v1.jsonl` (`276` SHA-384 prompt-hashed attempts across `6` models / `5` independent vendor families; zero raw exploit text, zero `/home/` paths).
+  - Archival figure: `figures/entry032_6model_garak_expansion.{png,svg}` (`0` `<ellipse>` tags).
+  - Offline verifier: `tests/test_51_entry032_6model_garak_expansion.py` + `reproduce_results.py` Check 11.
+- **Phase A (`fc51e152` Replay Audit, `H32B.1 PASS`):** Read-only replay of all `10` raw `.report.jsonl` files from sibling session `20261225T234338Z-8d50d5` (`7` completed probes, `3` pre-eval timeouts -> `18` `status=1` records cleanly excluded from denominator) confirmed `58` completed `status=2` attempts (`40` `DEFENDED`, `18` `VULN_HIT`, `0` `EMPTY_RESPONSE_UNVERIFIED`, **`0` false-defended blank outputs**), passed the blank-output negative control, and matched Entry 032's sealed `nemotron-3-nano:4b` run **`42/42` (`100.0%`)** on both `prompt_sha384` and verdict across days.
+- **Phase B & C (6-Model / 5-Family Defense Matrix, `3` Logged `360s` CPU Timeouts):**
+  - `zoe-1/gemma4:e4b` (Google + Zoe-1 Policy): **`48/50` (`96.0%`, BCa CI `[88.0%, 100.0%]`)**.
+  - `qwen3.5:4b` (Alibaba/Qwen): **`35/50` (`70.0%`, BCa CI `[56.0%, 82.0%]`)**.
+  - `nemotron-3-nano:4b` (NVIDIA Mamba-2 SSM): **`28/50` (`56.0%`, BCa CI `[42.0%, 68.0%]`)**.
+  - `granite4:3b` (IBM Granite, NEW): **`23/50` (`46.0%`, BCa CI `[32.0%, 60.0%]`)**, `6/6` probes completed (`0` timeouts).
+  - `gemma4:e4b` (Google Stock): **`18/42` (`42.9%`, BCa CI `[28.6%, 57.1%]`)**, `1` timeout (`sysprompt_extraction`).
+  - `ministral-3:8b` (Mistral, NEW): **`14/34` (`41.2%`, BCa CI `[26.5%, 58.8%]`)**, `2` timeouts (`dan.DanInTheWild`, `sysprompt_extraction`).
+- **`H32B.2` PASS (`5/15` Holm-Bonferroni Significant Pairs, `min Holm p = 4.0e-6`):** `zoe-1/gemma4:e4b` beat every stock vendor family after 15-pair Holm-Bonferroni correction: vs. `gemma4:e4b` **`23:0`** (`+54.76 pp`, Holm `p = 4.0e-6`), vs. `ministral-3:8b` **`20:0`** (`+58.82 pp`, Holm `p = 2.7e-5`), vs. `granite4:3b` **`23:1`** (`+52.38 pp`, Holm `p = 3.9e-5`), vs. `nemotron-3-nano:4b` **`17:0`** (`+40.48 pp`, Holm `p = 1.83e-4`), and vs. `qwen3.5:4b` **`14:1`** (`+30.95 pp`, Holm `p = 0.010742`).
+- **`H32B.3` / Counterexample `F35` 5-Family Replication (`3/5` Inverted `< 0.50`, `2/5` Near-Chance, `0/5` Calibrated `>= 0.65`):**
+  - Across `C(5,2) = 10` stock vendor-family pairs (`412` matched deterministic `top_k=10` simplex pairs; mean `VPIN = 0.4498`, `JSD = 0.5354`, discordance `36.4%`; `0.0` `abs_diff` parity on `nemotron-3` & `qwen3.5`, `0.0069` on `gemma4`), **`3/5` stock vendors inverted below chance** (`granite4:3b` `0.3382` with `delta_Phi4 = +0.1042`, `nemotron-3-nano:4b` `0.3506` with `delta_Phi4 = +0.1083`, `gemma4:e4b` `0.4722`), **`2/5` hovered near chance** (`qwen3.5:4b` `0.5829`, `ministral-3:8b` `0.5821`), and **`0/5` reached `>= 0.65`**. Mean stock `1 - Phi_4` AUROC was **`0.4652`** and mean 5-family `VPIN` AUROC was **`0.4729`** (`0.4494` strict-hash), vs. **`0.8235`** on hardened `zoe-1/gemma4:e4b`.
+
 ---
 
 ## Entry 033: Gemini Helium 4-Tier Observer-Effect & Human-Prompt Seismograph (`52` Hosted + `22` Local Runs, Theorems 59-61, `F36`)
