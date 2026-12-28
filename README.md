@@ -1,4 +1,4 @@
-# Operational Metacognition Research
+# Operational Metacognition Research · Nuclide Research |||
 
 **~0.97 AUROC error prediction from output distributions and cross-family disagreement alone** (`0.9688` on untouched HF `TruthfulQA + MMLU`, `gamma_ID = 0`: raw weights and hidden activations stay non-identifiable through an API).
 
