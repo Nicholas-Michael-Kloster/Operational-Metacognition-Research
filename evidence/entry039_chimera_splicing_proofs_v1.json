@@ -1,0 +1,79 @@
+{
+  "contract": "omr-entry039-chimera-splicing-proofs/v1.0",
+  "entry": "039",
+  "prior_cumulative_omr_proofs": 76,
+  "new_theorems_verified": 3,
+  "cumulative_omr_proofs": 79,
+  "all_zero_residual": true,
+  "theorems": [
+    {
+      "id": "THM-77",
+      "name": "Selective Mid-Sentence Splice Lift, Random-Control Dominance, and Quartic Sharpness Fork Threshold",
+      "symbolic_residuals": {
+        "active_lift_odds_factorization": "0",
+        "zero_splitbrain_harm_reduction": "0",
+        "active_minus_random_dominance_margin": "0",
+        "zero_enrichment_falsification_invariant": "0",
+        "binary_fork_phi4_derivative": "0",
+        "even_fork_phi4_equals_2_pow_neg_3_4": "0",
+        "even_fork_stationary_derivative": "0"
+      },
+      "verified_identities": {
+        "phi4_even_fork_50_50": 0.594604,
+        "phi4_60_40_fork": 0.627658,
+        "phi4_88_12_tau_boundary": 0.880076,
+        "frozen_phi_crit_gate": 0.62
+      },
+      "all_zero_residual": true
+    },
+    {
+      "id": "THM-78",
+      "name": "Cross-Species Surprisal Excess, Linear KL Span Horizon, and Split-Brain Sharpness Shock Bound",
+      "symbolic_residuals": {
+        "host_surprisal_excess_identity": "0",
+        "matched_argmax_zero_surprisal": "0",
+        "three_token_kl_chain_rule_log_decomp": "0",
+        "stationary_k_token_linear_kl_sum": "0",
+        "perturbed_simplex_mass_conservation": "0",
+        "splitbrain_initial_sharpness_slope": "0",
+        "large_vocab_shock_equals_alpha_readout": "0"
+      },
+      "verified_identities": {
+        "initial_sharpness_slope_K16": -0.9375,
+        "minimal_splice_span_k": 3
+      },
+      "all_zero_residual": true
+    },
+    {
+      "id": "THM-79",
+      "name": "Compute-Normalized Chimera Pareto Frontier and Break-Even Splice Rate",
+      "symbolic_residuals": {
+        "chimera_to_dense_cost_ratio_kappa": "0",
+        "chimera_to_ssm_overhead_mu": "0",
+        "breakeven_splice_rate_rho_star": "0",
+        "zero_prefill_sync_rho_star_equals_1": "0",
+        "rho_star_monotone_erosion_wrt_sync": "0",
+        "accuracy_per_compute_dominance_margin": "0"
+      },
+      "verified_identities": {
+        "gamma_speed_ratio_example": 2.8,
+        "rho_star_zero_sync_beta_0": 1.0,
+        "rho_star_http_reprefill_beta_20_k_3": 0.212598
+      },
+      "all_zero_residual": true
+    }
+  ],
+  "constitutional": {
+    "axiom": "measurement != evidence != belief update != action",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0,
+    "tokens_used": 0
+  },
+  "proofs_sha384": "f10b907f0c2ad38c6d5bc7fd82323a0cf4389bc64084690ab9a0d4f613f59f2fd0d5d8fffe616e986df9a45424568f9e"
+}
