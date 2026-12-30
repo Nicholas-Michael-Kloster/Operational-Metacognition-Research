@@ -653,6 +653,23 @@ Pre-registered (`be67265`) across `14` public scientific & government Hugging Fa
 
 </details>
 
+---
+
+### Entry 040: Lexeme-Complete & Clause-Gated Chimera Splicing (`175` Runs Across Two Mamba-2 SSM Species, Theorems 80-82, `F43a`-`F43c`)
+
+- **Pre-Registration & SymPy Proofs:** Commit `a4b9946` (`SEED = 20261240`, `tau = 0.12`, `T = 0.0`, `top_logprobs = 16`); Theorems 80-82 verified at exact `0` symbolic residual (`82` cumulative OMR proofs, `SHA-384: 9b3daffd...`), formalizing Mid-Integer Guillotine base-10 truncation (`>= 9/10` error, `P_guill(d) = (d - 1)/d`), Lexical-Prose purity threshold `w_c*`, and Clause-Complete sync amortization `d(rho*)/dk > 0`.
+- **Track A Results (`N = 50` GSM8K, Granite-4.0-H-Micro SSM <-> Ministral-3 8B; `H40.2` & `H40.3` PASS, `H40.1` Partial/FALSIFIED on `k_max = 8` Cap):** `A1_lexeme_complete_k3_8` slashed re-entry sharpness shock **`-62.7%`** (`+0.1478 -> +0.0551`, `p = 0.0010`; median `-0.00003`), cut collateral breakages **`5 -> 2`**, and lifted accuracy `68% -> 74%` (`37/50`), while `6/6` remaining digit exits hit the `k_max = 8` cap (`26 -> 6`, missing `<= 2`). `A2_clause_complete_calc_v2` lifted accuracy to **`39/50 (78.0%)`** (`6:1` vs Entry 039 `34/50`, `p = 0.125`; `2:1` vs Standalone SSM `38/50`, `p = 1.0`, `1` breakage), while cutting real wall-clock latency to **`9.96s` (`kappa_wall = 0.564x` vs Dense `17.65s`, `1.77x` speedup)** at `5.2x` longer donor clauses (`mean k = 15.56`, `rho = 24.3%`).
+- **Track B Transfer (`N = 25` GSM8K, Unseen NVIDIA `nemotron-3-nano:4b` <-> Ministral-3 8B; `H40.4` FALSIFIED; Theorem 80 Converse Confirmed):** `B1_nemotron_naive_k3` replicated significant Split-Brain shock (`+0.0857`, `p = 0.0001`), yet scored **`24/25 (96.0%)`** (`2:0` over `B0` `22/25`, `0` breakages despite `42` digit exits) because Nemotron uses 1-digit numeric tokenization matching Mistral Tekken (`26/42` single-digit vs `0/42` multi-digit re-entries). Zero-retuning `B2` cut digit exits **`42 -> 2` (`-95.2%`)**, cut latency **`-25.1%`** (`36.73s -> 27.52s`), and reached **`23/25 (92.0%)`** (`1:0` vs `B0`, `0` breakages), while sentence-boundary onset entropy elevated mean `Delta Phi_4` (`+0.1412`, median `-0.0008`). Counterexamples `F43a`-`F43c` logged honestly.
+
+**Key metric:** 82 cumulative SymPy proofs | 175 GSM8K runs | A1 shock -62.7% (p=0.0010, 37/50) | A2 39/50 (78%, 6:1 vs E039, 2:1 vs SSM, kappa_wall=0.564x, H40.2/H40.3 PASS) | Nemotron B0 22/25, B1 24/25, B2 23/25 (42->2 cuts, H40.4 FALSIFIED)
+
+<details><summary>Pre-registration, SymPy proofs, figures, unit tests, and sealed SHA-384 evidence</summary>
+
+- **Pre-Registration, Proofs & Runner:** [`PREREGISTRATION.md`](./experiments/entry040_lexeme_complete_chimera/PREREGISTRATION.md), [`verify_entry040_lexeme_complete_chimera_v1.py`](./proofs/verify_entry040_lexeme_complete_chimera_v1.py), [`run_entry040_lexeme_complete_chimera.py`](./experiments/entry040_lexeme_complete_chimera/run_entry040_lexeme_complete_chimera.py), [`analyze_and_render_entry040.py`](./experiments/entry040_lexeme_complete_chimera/analyze_and_render_entry040.py), [`test_58_entry040_lexeme_complete_chimera.py`](./tests/test_58_entry040_lexeme_complete_chimera.py)
+- **Figures & Sealed Evidence:** [`entry040_architecture_halbwachs.png`](./figures/entry040_architecture_halbwachs.png), [`entry040_f42b_cure_scorecard.png`](./figures/entry040_f42b_cure_scorecard.png), [`entry040_lexeme_complete_chimera_proofs_v1.json`](./evidence/entry040_lexeme_complete_chimera_proofs_v1.json), [`entry040_lexeme_complete_chimera_report_v1.json`](./evidence/entry040_lexeme_complete_chimera_report_v1.json), [`entry040_lexeme_complete_chimera_telemetry_v1.jsonl`](./evidence/entry040_lexeme_complete_chimera_telemetry_v1.jsonl)
+
+</details>
+
 ## Constitutional notice
 
 This is computational research. `advisory_only=True`, `clinical_action_authorized=False`, `cure_claim=False`, `wet_lab_validation_required=True`, `sentience_claimed=False`, `zoe_clone_claimed=False`, `l5_agi_qualified=False`. The gates measure and recommend. They never take an external action.

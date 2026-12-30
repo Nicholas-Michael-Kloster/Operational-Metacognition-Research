@@ -874,7 +874,7 @@ def verify_entry038_f40_mitigation_if_present() -> None:
 
 
 def verify_entry039_chimera_splicing_if_present() -> None:
-    print("\n== [17/17] Entry 039 Mid-Sentence Chimera Splicing (Hybrid Mamba-2 SSM <-> Dense Transformer, 200 Runs, Thms 77-79) ==")
+    print("\n== [17/18] Entry 039 Mid-Sentence Chimera Splicing (Hybrid Mamba-2 SSM <-> Dense Transformer, 200 Runs, Thms 77-79) ==")
     prf_p = TELEM_DIR / "entry039_chimera_splicing_proofs_v1.json"
     rep_p = TELEM_DIR / "entry039_chimera_splicing_report_v1.json"
     tel_p = TELEM_DIR / "entry039_chimera_splicing_telemetry_v1.jsonl"
@@ -928,6 +928,60 @@ def verify_entry039_chimera_splicing_if_present() -> None:
     )
 
 
+def verify_entry040_lexeme_complete_chimera_if_present() -> None:
+    print("\n== [18/18] Entry 040 Lexeme-Complete & Clause-Gated Chimera Splicing (175 Runs, 2 SSM Species, Thms 80-82) ==")
+    prf_p = TELEM_DIR / "entry040_lexeme_complete_chimera_proofs_v1.json"
+    rep_p = TELEM_DIR / "entry040_lexeme_complete_chimera_report_v1.json"
+    tel_p = TELEM_DIR / "entry040_lexeme_complete_chimera_telemetry_v1.jsonl"
+    if not rep_p.is_file() or not tel_p.is_file() or not prf_p.is_file():
+        print("  [INFO] Entry 040 sealed artifacts not yet present; skipping.")
+        return
+
+    for pth in (prf_p, rep_p, tel_p):
+        raw = pth.read_text(encoding="utf-8")
+        assert "\u2014" not in raw, f"U+2014 em dash found in {pth.name}"
+        assert "/home/" not in raw, f"Private /home/ path leaked in {pth.name}"
+        assert "/media/" not in raw, f"Private /media/ path leaked in {pth.name}"
+
+    pdoc = json.loads(prf_p.read_text(encoding="utf-8"))
+    assert canonical_sha384({k: v for k, v in pdoc.items() if k != "proofs_sha384"}) == pdoc["proofs_sha384"]
+    assert pdoc.get("all_zero_residual") is True
+    assert int(pdoc.get("cumulative_omr_proofs", 0)) == 82
+    assert len(pdoc.get("theorems") or []) == 3 and all(t.get("all_zero_residual") for t in pdoc["theorems"])
+
+    doc = json.loads(rep_p.read_text(encoding="utf-8"))
+    saved_sha = str(doc.get("report_sha384") or "")
+    assert canonical_sha384({k: v for k, v in doc.items() if k != "report_sha384"}) == saved_sha
+    assert int(doc.get("total_new_trajectories", 0)) == 175
+
+    rows = load_jsonl(tel_p)
+    assert len(rows) == 175
+    ta = doc["track_a_arms"]
+    tb = doc["track_b_arms"]
+    assert int(ta["A1_lexeme_complete_k3_8"]["correct_count"]) == 37
+    assert int(ta["A2_clause_complete_calc_v2"]["correct_count"]) == 39
+    assert int(tb["B0_nemotron_standalone_ssm"]["correct_count"]) == 22
+    assert int(tb["B1_nemotron_naive_k3"]["correct_count"]) == 24
+    assert int(tb["B2_nemotron_clause_complete_v2"]["correct_count"]) == 23
+
+    hyps = doc["hypotheses"]
+    h1 = hyps["H40_1_f42b_guillotine_elimination_and_shock_collapse"]
+    h2 = hyps["H40_2_combined_cure_accuracy_lift"]
+    h3 = hyps["H40_3_clause_amortization_and_wallclock_speedup"]
+    h4 = hyps["H40_4_nemotron_cross_ssm_zero_retuning_transfer"]
+    assert h1["passed"] is False and float(h1["perm_p_a1_vs_e039_phi4"]) < 0.005
+    assert h2["passed_full"] is True and h2["a2_vs_e039_wins_losses"] == [6, 1] and h2["a2_vs_ssm_wins_losses"] == [2, 1]
+    assert h3["passed"] is True and float(h3["a2_kappa_wall"]) < 0.60
+    assert h4["passed"] is False and h4["b1_replicates_shock_sig"] is True and int(h4["b2_digit_exits"]) == 2
+    assert [c["id"] for c in doc["counterexamples"]] == ["F43a", "F43b", "F43c"]
+    print(
+        f"  [PASS] Entry 040 Lexeme-Complete & Clause-Gated Chimera Splicing (175 runs, Thm 80-82 0-res, 82 cum proofs, SHA-384 {saved_sha[:16]}...): "
+        f"Track A A1 37/50 (74%, dPhi4={h1['a1_mean_shock_delta_phi4']:+.4f} vs +0.1478, p={h1['perm_p_a1_vs_e039_phi4']:.4f}, 5->2 breaks), "
+        f"A2 39/50 (78%, 6:1 vs E039 / 2:1 vs SSM, H40.2 PASS, kappa_wall={h3['a2_kappa_wall']:.3f}x @ k={h3['a2_mean_span_k']:.1f}, H40.3 PASS) | "
+        f"Track B Nemotron B0 22/25 (88%), B1 24/25 (96%, 2:0, 42->2 cuts), B2 23/25 (92%, 1:0 vs B0, 0 breaks, H40.4 FALSIFIED)"
+    )
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Independent forensic reproducer for conformal-llm-routing")
     ap.add_argument("--skip-code-sandbox", action="store_true", help="Skip executing the 598 code sandbox assertions")
@@ -949,6 +1003,7 @@ def main() -> int:
     verify_entry037_ptq_calibration_if_present()
     verify_entry038_f40_mitigation_if_present()
     verify_entry039_chimera_splicing_if_present()
+    verify_entry040_lexeme_complete_chimera_if_present()
     print("\nALL INDEPENDENT FORENSIC REPRODUCTION CHECKS PASSED (EXIT 0).")
     return 0
 
