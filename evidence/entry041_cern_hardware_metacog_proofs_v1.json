@@ -1,0 +1,97 @@
+{
+  "contract": "omr-entry041-cern-hardware-metacog-proofs/v1.0",
+  "entry": "041",
+  "prior_cumulative_omr_proofs": 82,
+  "new_theorems_verified": 3,
+  "cumulative_omr_proofs": 85,
+  "all_zero_residual": true,
+  "theorems": [
+    {
+      "id": "THM-83",
+      "name": "Exact C_68 Balanced-Code Bayesian Posterior, 256-Byte Partition, and Odd-Weight SEU Bandpass Law",
+      "symbolic_residuals": {
+        "c68_cardinality_equals_68": "0",
+        "odd_weight_count_equals_112": "0",
+        "deg4_seu_count_equals_16": "0",
+        "deg5_seu_count_equals_96": "0",
+        "parity_trap_d2_multiplicity_equals_16": "0",
+        "multi_bit_count_equals_74": "0",
+        "exhaustive_256_byte_partition": "0",
+        "bsc_limit_1bit_seu_equals_1_over_n1": "0",
+        "seu_phi4_equals_n1_pow_neg_3_quarters": "0",
+        "bsc_limit_parity_trap_equals_1_over_16": "0",
+        "parity_trap_phi4_equals_1_eighth": "0"
+      },
+      "verified_identities": {
+        "partition_256": {
+          "valid": 68,
+          "seu_deg4": 16,
+          "seu_deg5": 96,
+          "parity_trap": 2,
+          "multi_bit": 74
+        },
+        "phi4_deg4_seu": 0.353553,
+        "phi4_deg5_seu": 0.29907,
+        "phi4_parity_trap": 0.125,
+        "max_prob_parity_trap": 0.0625,
+        "tau_predeclared": 0.12,
+        "a_tau_valid": 1,
+        "a_tau_seu_range": [
+          4,
+          5
+        ],
+        "a_tau_parity_trap": 0
+      },
+      "all_zero_residual": true
+    },
+    {
+      "id": "THM-84",
+      "name": "Monotonic Radial Concentration Law and Zero-Telemetry DAQ Non-Identifiability",
+      "symbolic_residuals": {
+        "radial_m4_derivative_identity": "0",
+        "radial_cubic_positivity_factorization": "0",
+        "radial_phi4_monotone_derivative": "0",
+        "zero_telemetry_posterior_equals_prior": "0",
+        "zero_telemetry_bayes_factor_equals_1": "0",
+        "zero_telemetry_kl_information_gain_equals_0": "0"
+      },
+      "verified_identities": {
+        "d_kl_zero_counter_log_bits": 0.0,
+        "bayes_factor_zero_counter_log": 1.0,
+        "radial_sharpening_sign": "strictly_positive_for_p0_gt_pbg"
+      },
+      "all_zero_residual": true
+    },
+    {
+      "id": "THM-85",
+      "name": "Exact 3-Lane TMR Disagreement Ceiling and Multi-Detector Fleet Theorem 15 Bounds",
+      "symbolic_residuals": {
+        "tmr_single_seu_d3_equals_4_ninths": "0",
+        "tmr_kloster_jensen_l2_identity": "0",
+        "tmr_3way_split_d3_equals_2_thirds": "0",
+        "general_weighted_kloster_jensen_variance_identity": "0",
+        "c_state_fleet_polarization_ceiling_1_minus_1_over_c": "0"
+      },
+      "verified_identities": {
+        "d3_unanimous": 0.0,
+        "d3_single_seu": 0.444444,
+        "d3_three_way_split": 0.666667,
+        "d_max_3_operational_states": 0.666667
+      },
+      "all_zero_residual": true
+    }
+  ],
+  "constitutional": {
+    "axiom": "measurement != evidence != belief update != action",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0,
+    "tokens_used": 0
+  },
+  "proofs_sha384": "76401f37ba183c9afafd618b2dfa4eb59a741951e4fdc742a0ee0ef263c64b2c5b093208cf04daa357c91f106beacc23"
+}
