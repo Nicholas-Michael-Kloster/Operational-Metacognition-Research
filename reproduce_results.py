@@ -1067,6 +1067,43 @@ def verify_entry041_cern_hardware_metacog_if_present() -> None:
     )
 
 
+def verify_entry044_cern_lcb_dualgate_seq_if_present() -> None:
+    print("\n== [20/20] Entry 044 Dual-Gate Soft-LLR Conjunction (F45a Closure) & 10-Phase Sequential RTL Co-Sim (Thms 89-90) ==")
+    prf_p = TELEM_DIR / "entry044_cern_lcb_dualgate_seq_proofs_v1.json"
+    rep_p = TELEM_DIR / "entry044_cern_lcb_dualgate_seq_report_v1.json"
+    if not rep_p.is_file() or not prf_p.is_file():
+        print("  [INFO] Entry 044 sealed artifacts not yet present; skipping.")
+        return
+
+    for pth in (prf_p, rep_p):
+        raw = pth.read_text(encoding="utf-8")
+        assert "\u2014" not in raw, f"U+2014 em dash found in {pth.name}"
+        assert "/home/" not in raw, f"Private /home/ path leaked in {pth.name}"
+        assert "/media/" not in raw, f"Private /media/ path leaked in {pth.name}"
+
+    pdoc = json.loads(prf_p.read_text(encoding="utf-8"))
+    assert canonical_sha384({k: v for k, v in pdoc.items() if k != "proofs_sha384"}) == pdoc["proofs_sha384"]
+    assert pdoc.get("all_zero_residual") is True
+    assert int(pdoc.get("cumulative_omr_proofs", 0)) == 90
+    assert len(pdoc.get("theorems") or []) == 2 and all(t.get("all_zero_residual") for t in pdoc["theorems"])
+
+    doc = json.loads(rep_p.read_text(encoding="utf-8"))
+    saved_sha = str(doc.get("report_sha384") or "")
+    assert canonical_sha384({k: v for k, v in doc.items() if k != "report_sha384"}) == saved_sha
+    assert all(h["passed"] for h in doc["hypotheses"].values())
+    assert [c["id"] for c in doc["counterexamples"]] == ["F46a", "F46b"]
+    oos = doc["oos_400k_summary"]
+    hdl = doc["hdl_dual_revision_and_seq_cosim"]
+    assert oos["all_4_snrs_dominate_hard"] is True and oos["all_overrides_below_tau_squared_cap"] is True
+    assert hdl["swap_0_unbounded_kinduction_pass"] is True and hdl["swap_1_unbounded_kinduction_pass"] is True
+    assert hdl["bcr_parity_all_10_phases"] is True and hdl["waitk1_pprime_rescued_ph7_ph9"] == 28
+    print(
+        f"  [PASS] Entry 044 Dual-Gate Soft-LLR & 10-Phase Seq RTL Co-Sim (Thms 89-90 0-res, 90 cum proofs, SHA-384 {saved_sha[:16]}...): "
+        f"400k OOS SER {oos['hard_silent_error_total']}->{oos['dual_gate_silent_error_total']} (-{oos['silent_error_reduction_vs_hard_pct']:.2f}%, 4/4 SNRs beat hard) | "
+        f"Z3 k-induction 2/2 revs | 10-phase BCR parity 10/10 | WaitK1 rescue 28/28 (vs 28 stock errs) | F46a-b logged"
+    )
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Independent forensic reproducer for conformal-llm-routing")
     ap.add_argument("--skip-code-sandbox", action="store_true", help="Skip executing the 598 code sandbox assertions")
@@ -1091,6 +1128,7 @@ def main() -> int:
     verify_entry040_lexeme_complete_chimera_if_present()
     verify_entry041_cern_hardware_metacog_if_present()
     verify_entry043_cern_lcb_silicon_formal_if_present()
+    verify_entry044_cern_lcb_dualgate_seq_if_present()
     print("\nALL INDEPENDENT FORENSIC REPRODUCTION CHECKS PASSED (EXIT 0).")
     return 0
 

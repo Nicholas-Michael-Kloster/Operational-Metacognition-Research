@@ -1,0 +1,88 @@
+{
+  "all_zero_residual": true,
+  "constitutional": {
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "l5_agi_qualified": false,
+    "sentience_claimed": false,
+    "wet_lab_validation_required": true,
+    "zoe_clone_claimed": false
+  },
+  "cumulative_omr_proofs": 90,
+  "entry": "044",
+  "proofs_sha384": "72ebfb32c96ae11f240d44b9dbea94a7290c795ba35236a9fa4597e2b3f225912e5b85e3d896d30af818392bf7b987e1",
+  "theorems": [
+    {
+      "all_zero_residual": true,
+      "bayes_silent_error_cap_c68": 0.12007627,
+      "bayes_silent_error_cap_seu": 0.01440001,
+      "f45a_loophole_example": {
+        "dual_gate_blocked": true,
+        "phi4": 0.529312,
+        "probs": [
+          0.528,
+          0.118,
+          0.118,
+          0.118,
+          0.118
+        ],
+        "raw_a_tau": 1,
+        "raw_error_mass": 0.472
+      },
+      "id": "Theorem 89",
+      "phi4_c68_floor_rational": "22/25",
+      "phi4_seu_floor_rational": "616/625",
+      "residuals": {
+        "llr_hard_soft_identity": "0",
+        "quartic_root_c68": "8.09e-174",
+        "quartic_root_seu": "2.53e-175",
+        "superadditivity_identity": "0"
+      },
+      "tau_rational": "3/25",
+      "title": "Dual-Gate Soft-LLR Conjunction & Quartic Sharpness Bayes Risk Bound"
+    },
+    {
+      "all_zero_residual": true,
+      "c68_set_identical": true,
+      "distance_shell_mismatches_256": 0,
+      "id": "Theorem 90",
+      "k0_k2_transposition": {
+        "felig_2017": {
+          "K0": "0x78",
+          "K2": "0x47"
+        },
+        "fixed_points": {
+          "K1": "0x55",
+          "K3": "0x6A",
+          "data_count": 64
+        },
+        "hccstar": {
+          "K0": "0x47",
+          "K2": "0x78"
+        }
+      },
+      "residuals": {
+        "shell_mismatches": "0",
+        "wait_k1_rescue_minus_1": "0"
+      },
+      "title": "Cross-Revision K0/K2 Automorphism Invariance & WaitK1 8/8 Rescue Exactness",
+      "wait_k1_1bit_neighbors_hex": [
+        "0x54",
+        "0x57",
+        "0x51",
+        "0x5D",
+        "0x45",
+        "0x75",
+        "0x15",
+        "0xD5"
+      ],
+      "wait_k1_rescue_exact": "8/8"
+    }
+  ],
+  "theorems_verified": [
+    "Theorem 89",
+    "Theorem 90"
+  ],
+  "title": "Dual-Gate Soft-LLR Conjunction (F45a Closure), SVG Geometry QA, & 10-Phase Sequential CERN LCB Co-Simulation"
+}

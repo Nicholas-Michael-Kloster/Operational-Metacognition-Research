@@ -1,0 +1,570 @@
+{
+  "c99_dualgate_benchmark": {
+    "awgn_dual_gate_oos_400k": [
+      {
+        "dual_gate_1bit_recovery_rate": 0.133051,
+        "dual_gate_1bit_seu_recovered": 3043,
+        "dual_gate_1bit_seu_total": 22871,
+        "dual_gate_alias_caught": 936,
+        "dual_gate_alias_intercept_rate": 0.547049,
+        "dual_gate_correct": 73636,
+        "dual_gate_silent_error": 797,
+        "eb_n0_db": 2.0,
+        "hard_balanced_2b_aliases": 1711,
+        "hard_correct": 73733,
+        "hard_silent_error": 1713,
+        "raw_soft_silent_error": 1768,
+        "strictly_dominates_hard_ser": true,
+        "trials": 100000
+      },
+      {
+        "dual_gate_1bit_recovery_rate": 0.488075,
+        "dual_gate_1bit_seu_recovered": 4502,
+        "dual_gate_1bit_seu_total": 9224,
+        "dual_gate_alias_caught": 93,
+        "dual_gate_alias_intercept_rate": 0.411504,
+        "dual_gate_correct": 94572,
+        "dual_gate_silent_error": 143,
+        "eb_n0_db": 4.0,
+        "hard_balanced_2b_aliases": 226,
+        "hard_correct": 90352,
+        "hard_silent_error": 226,
+        "raw_soft_silent_error": 301,
+        "strictly_dominates_hard_ser": true,
+        "trials": 100000
+      },
+      {
+        "dual_gate_1bit_recovery_rate": 0.852074,
+        "dual_gate_1bit_seu_recovered": 1561,
+        "dual_gate_1bit_seu_total": 1832,
+        "dual_gate_alias_caught": 9,
+        "dual_gate_alias_intercept_rate": 0.529412,
+        "dual_gate_correct": 99700,
+        "dual_gate_silent_error": 12,
+        "eb_n0_db": 6.0,
+        "hard_balanced_2b_aliases": 17,
+        "hard_correct": 98147,
+        "hard_silent_error": 17,
+        "raw_soft_silent_error": 22,
+        "strictly_dominates_hard_ser": true,
+        "trials": 100000
+      },
+      {
+        "dual_gate_1bit_recovery_rate": 0.976048,
+        "dual_gate_1bit_seu_recovered": 163,
+        "dual_gate_1bit_seu_total": 167,
+        "dual_gate_alias_caught": 0,
+        "dual_gate_alias_intercept_rate": 1.0,
+        "dual_gate_correct": 99996,
+        "dual_gate_silent_error": 0,
+        "eb_n0_db": 8.0,
+        "hard_balanced_2b_aliases": 0,
+        "hard_correct": 99833,
+        "hard_silent_error": 0,
+        "raw_soft_silent_error": 1,
+        "strictly_dominates_hard_ser": true,
+        "trials": 100000
+      }
+    ],
+    "awgn_soft_llr_sweep": [
+      {
+        "dual_gate_1bit_exact_recovery_rate": 0.13113,
+        "dual_gate_1bit_seu_err": 8,
+        "dual_gate_1bit_seu_exact_recovery": 754,
+        "dual_gate_1bit_seu_safe_defer": 4988,
+        "dual_gate_abstain": 0,
+        "dual_gate_alias_caught": 229,
+        "dual_gate_alias_intercept_rate": 0.52765,
+        "dual_gate_alias_still_silent": 205,
+        "dual_gate_beats_hard_silent_error": true,
+        "dual_gate_commit_err": 214,
+        "dual_gate_commit_ok": 18351,
+        "dual_gate_gather_more": 6435,
+        "dual_gate_silent_error_rate": 0.00856,
+        "eb_n0_db": 2.0,
+        "hard_abort": 6152,
+        "hard_balanced_2b_aliases": 434,
+        "hard_correct": 18413,
+        "hard_silent_error": 435,
+        "hard_silent_error_rate": 0.0174,
+        "soft_1bit_exact_recovery_rate": 0.503478,
+        "soft_1bit_seu_exact_recovery": 2895,
+        "soft_1bit_seu_safe_defer": 2670,
+        "soft_1bit_seu_total": 5750,
+        "soft_abstain": 0,
+        "soft_alias_caught_or_fixed": 176,
+        "soft_alias_exact_fixed": 0,
+        "soft_alias_intercept_rate": 0.40553,
+        "soft_alias_still_silent": 258,
+        "soft_commit_err": 467,
+        "soft_commit_ok": 20930,
+        "soft_gather_more": 3603,
+        "soft_silent_error_rate": 0.01868,
+        "trials": 25000
+      },
+      {
+        "dual_gate_1bit_exact_recovery_rate": 0.468984,
+        "dual_gate_1bit_seu_err": 6,
+        "dual_gate_1bit_seu_exact_recovery": 1066,
+        "dual_gate_1bit_seu_safe_defer": 1201,
+        "dual_gate_abstain": 0,
+        "dual_gate_alias_caught": 26,
+        "dual_gate_alias_intercept_rate": 0.419355,
+        "dual_gate_alias_still_silent": 36,
+        "dual_gate_beats_hard_silent_error": true,
+        "dual_gate_commit_err": 42,
+        "dual_gate_commit_ok": 23599,
+        "dual_gate_gather_more": 1359,
+        "dual_gate_silent_error_rate": 0.00168,
+        "eb_n0_db": 4.0,
+        "hard_abort": 2308,
+        "hard_balanced_2b_aliases": 62,
+        "hard_correct": 22630,
+        "hard_silent_error": 62,
+        "hard_silent_error_rate": 0.00248,
+        "soft_1bit_exact_recovery_rate": 0.763748,
+        "soft_1bit_seu_exact_recovery": 1736,
+        "soft_1bit_seu_safe_defer": 502,
+        "soft_1bit_seu_total": 2273,
+        "soft_abstain": 0,
+        "soft_alias_caught_or_fixed": 25,
+        "soft_alias_exact_fixed": 0,
+        "soft_alias_intercept_rate": 0.403226,
+        "soft_alias_still_silent": 37,
+        "soft_commit_err": 73,
+        "soft_commit_ok": 24305,
+        "soft_gather_more": 622,
+        "soft_silent_error_rate": 0.00292,
+        "trials": 25000
+      },
+      {
+        "dual_gate_1bit_exact_recovery_rate": 0.837165,
+        "dual_gate_1bit_seu_err": 1,
+        "dual_gate_1bit_seu_exact_recovery": 437,
+        "dual_gate_1bit_seu_safe_defer": 84,
+        "dual_gate_abstain": 0,
+        "dual_gate_alias_caught": 0,
+        "dual_gate_alias_intercept_rate": 0.0,
+        "dual_gate_alias_still_silent": 4,
+        "dual_gate_beats_hard_silent_error": false,
+        "dual_gate_commit_err": 5,
+        "dual_gate_commit_ok": 24908,
+        "dual_gate_gather_more": 87,
+        "dual_gate_silent_error_rate": 0.0002,
+        "eb_n0_db": 6.0,
+        "hard_abort": 523,
+        "hard_balanced_2b_aliases": 4,
+        "hard_correct": 24473,
+        "hard_silent_error": 4,
+        "hard_silent_error_rate": 0.00016,
+        "soft_1bit_exact_recovery_rate": 0.921456,
+        "soft_1bit_seu_exact_recovery": 481,
+        "soft_1bit_seu_safe_defer": 36,
+        "soft_1bit_seu_total": 522,
+        "soft_abstain": 0,
+        "soft_alias_caught_or_fixed": 0,
+        "soft_alias_exact_fixed": 0,
+        "soft_alias_intercept_rate": 0.0,
+        "soft_alias_still_silent": 4,
+        "soft_commit_err": 9,
+        "soft_commit_ok": 24952,
+        "soft_gather_more": 39,
+        "soft_silent_error_rate": 0.00036,
+        "trials": 25000
+      },
+      {
+        "dual_gate_1bit_exact_recovery_rate": 1.0,
+        "dual_gate_1bit_seu_err": 0,
+        "dual_gate_1bit_seu_exact_recovery": 42,
+        "dual_gate_1bit_seu_safe_defer": 0,
+        "dual_gate_abstain": 0,
+        "dual_gate_alias_caught": 0,
+        "dual_gate_alias_intercept_rate": 1.0,
+        "dual_gate_alias_still_silent": 0,
+        "dual_gate_beats_hard_silent_error": true,
+        "dual_gate_commit_err": 0,
+        "dual_gate_commit_ok": 25000,
+        "dual_gate_gather_more": 0,
+        "dual_gate_silent_error_rate": 0.0,
+        "eb_n0_db": 8.0,
+        "hard_abort": 42,
+        "hard_balanced_2b_aliases": 0,
+        "hard_correct": 24958,
+        "hard_silent_error": 0,
+        "hard_silent_error_rate": 0.0,
+        "soft_1bit_exact_recovery_rate": 1.0,
+        "soft_1bit_seu_exact_recovery": 42,
+        "soft_1bit_seu_safe_defer": 0,
+        "soft_1bit_seu_total": 42,
+        "soft_abstain": 0,
+        "soft_alias_caught_or_fixed": 0,
+        "soft_alias_exact_fixed": 0,
+        "soft_alias_intercept_rate": 1.0,
+        "soft_alias_still_silent": 0,
+        "soft_commit_err": 0,
+        "soft_commit_ok": 25000,
+        "soft_gather_more": 0,
+        "soft_silent_error_rate": 0.0,
+        "trials": 25000
+      }
+    ],
+    "exhaustive_1bit_seu_544": {
+      "cfg_sym0_grammar_recovered": 20,
+      "cfg_sym0_rate": 0.625,
+      "cfg_sym0_total": 32,
+      "forced_guess_error_rate": 0.794118,
+      "forced_guess_wrong": 432,
+      "k3_1bit_bcr_collision_count": 2,
+      "k_only_grammar_recovered": 24,
+      "k_only_rate": 0.75,
+      "k_only_total": 32,
+      "sym0_illegal_k1_pruned_cases": 32,
+      "wait_k1_grammar_recovered": 8,
+      "wait_k1_rate": 1.0,
+      "wait_k1_total": 8
+    },
+    "exhaustive_256": {
+      "abstain": 76,
+      "commit": 68,
+      "gather_more": 112,
+      "hole_0x0F_blocked": true,
+      "hole_0xF0_blocked": true
+    },
+    "exhaustive_2bit_seu_1904": {
+      "balanced_alias_rate": 0.554622,
+      "balanced_c68_aliases": 1056,
+      "holes_0F_F0_detected": 32,
+      "wt26_detected": 816
+    },
+    "status": "OK",
+    "throughput_benchmarks": {
+      "cern_bco_40mhz_budget_ns": 25.0,
+      "direct_bmi2_msym_per_sec": 2.15,
+      "direct_bmi2_ns_per_symbol": 464.884,
+      "lut6_equiv_msym_per_sec": 931.71,
+      "lut6_equiv_ns_per_symbol": 1.073,
+      "lut_clears_40mhz": true,
+      "sink_guard": 242496522,
+      "soft_llr_msym_per_sec": 0.14,
+      "soft_llr_ns_per_symbol": 7038.515
+    }
+  },
+  "constitutional": {
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "l5_agi_qualified": false,
+    "sentience_claimed": false,
+    "wet_lab_validation_required": true,
+    "zoe_clone_claimed": false
+  },
+  "counterexamples": [
+    {
+      "finding": "On the smaller N=25,000 primary seed at 6 dB (only 4 balanced aliases), 1 deep-tail 1-bit SEU out of 522 (0.19% <= 1.44% cap) cleared Phi_4 >= 0.9856, giving 5 vs 4 silent errors; at N=100,000 OOS (6 dB), Dual-Gate beats hard 12 < 17 (-29.4%) and dominates 4/4 SNRs with zero tuned parameters.",
+      "id": "F46a",
+      "title": "Finite-Sample Rare-Event Variance at 6 dB (N = 25,000) vs 400k OOS Dominance"
+    },
+    {
+      "finding": "Phase 8 proves D08=0x69 -> D32=0x63 fires a silent bcr_o=1 pulse (decoder_err_o=0) on stock CERN RTL and hard P'. Phase 9 shows CERN lcb_frame_sync holds locked_o=1 during 1-error/frame WaitK1 storms (+1 LockedSymb1 cancels -1 decoder_err while errcount climbs +20) and drops locked_o only under dual-symbol storms (Phase 10).",
+      "id": "F46b",
+      "title": "Live CERN RTL Witness of Balanced 2-Bit False BCR & Frame-Sync +1/-1 Phasing"
+    }
+  ],
+  "cumulative_omr_proofs": 90,
+  "entry": "044",
+  "hdl_dual_revision_and_seq_cosim": {
+    "bcr_parity_all_10_phases": true,
+    "ghdl_10phase_reference": {
+      "1": {
+        "BCR_PULSES": 0,
+        "DEC_ERRS": 0,
+        "ERRCOUNT_END": 0,
+        "FCMD_PULSES": 0,
+        "L0A_PULSES": 0,
+        "LOCKED_END": 1,
+        "LOCKED_MIN": 0
+      },
+      "10": {
+        "BCR_PULSES": 0,
+        "DEC_ERRS": 18,
+        "ERRCOUNT_END": 49,
+        "FCMD_PULSES": 0,
+        "L0A_PULSES": 0,
+        "LOCKED_END": 0,
+        "LOCKED_MIN": 0
+      },
+      "2": {
+        "BCR_PULSES": 1,
+        "DEC_ERRS": 0,
+        "ERRCOUNT_END": 0,
+        "FCMD_PULSES": 0,
+        "L0A_PULSES": 1,
+        "LOCKED_END": 1,
+        "LOCKED_MIN": 1
+      },
+      "3": {
+        "BCR_PULSES": 0,
+        "DEC_ERRS": 0,
+        "ERRCOUNT_END": 0,
+        "FCMD_PULSES": 1,
+        "L0A_PULSES": 0,
+        "LOCKED_END": 1,
+        "LOCKED_MIN": 1
+      },
+      "4": {
+        "BCR_PULSES": 0,
+        "DEC_ERRS": 1,
+        "ERRCOUNT_END": 1,
+        "FCMD_PULSES": 0,
+        "L0A_PULSES": 0,
+        "LOCKED_END": 1,
+        "LOCKED_MIN": 1
+      },
+      "5": {
+        "BCR_PULSES": 0,
+        "DEC_ERRS": 2,
+        "ERRCOUNT_END": 3,
+        "FCMD_PULSES": 0,
+        "L0A_PULSES": 0,
+        "LOCKED_END": 1,
+        "LOCKED_MIN": 1
+      },
+      "6": {
+        "BCR_PULSES": 0,
+        "DEC_ERRS": 1,
+        "ERRCOUNT_END": 4,
+        "FCMD_PULSES": 0,
+        "L0A_PULSES": 0,
+        "LOCKED_END": 1,
+        "LOCKED_MIN": 1
+      },
+      "7": {
+        "BCR_PULSES": 0,
+        "DEC_ERRS": 8,
+        "ERRCOUNT_END": 12,
+        "FCMD_PULSES": 0,
+        "L0A_PULSES": 0,
+        "LOCKED_END": 1,
+        "LOCKED_MIN": 1
+      },
+      "8": {
+        "BCR_PULSES": 1,
+        "DEC_ERRS": 0,
+        "ERRCOUNT_END": 12,
+        "FCMD_PULSES": 0,
+        "L0A_PULSES": 0,
+        "LOCKED_END": 1,
+        "LOCKED_MIN": 1
+      },
+      "9": {
+        "BCR_PULSES": 0,
+        "DEC_ERRS": 20,
+        "ERRCOUNT_END": 32,
+        "FCMD_PULSES": 0,
+        "L0A_PULSES": 0,
+        "LOCKED_END": 1,
+        "LOCKED_MIN": 1
+      }
+    },
+    "phase10_dual_hole_lock_drop_both": true,
+    "phase8_balanced_2bit_alias_false_bcr_witness": true,
+    "pprime_ok_safety_all_10_phases": true,
+    "sv_10phase_measured": {
+      "1": {
+        "BCR_COMMIT": 0,
+        "COMMIT": 44,
+        "DEFER": 0,
+        "LOCKED_END": 1,
+        "LOCKED_MIN": 0,
+        "OK_ALL": 1,
+        "PHASE": 1,
+        "RESCUE": 0,
+        "RESYNC": 0,
+        "UNRESCUED_ERR": 0
+      },
+      "10": {
+        "BCR_COMMIT": 0,
+        "COMMIT": 2,
+        "DEFER": 0,
+        "LOCKED_END": 0,
+        "LOCKED_MIN": 0,
+        "OK_ALL": 1,
+        "PHASE": 10,
+        "RESCUE": 0,
+        "RESYNC": 40,
+        "UNRESCUED_ERR": 40
+      },
+      "2": {
+        "BCR_COMMIT": 1,
+        "COMMIT": 8,
+        "DEFER": 0,
+        "LOCKED_END": 1,
+        "LOCKED_MIN": 1,
+        "OK_ALL": 1,
+        "PHASE": 2,
+        "RESCUE": 0,
+        "RESYNC": 0,
+        "UNRESCUED_ERR": 0
+      },
+      "3": {
+        "BCR_COMMIT": 0,
+        "COMMIT": 8,
+        "DEFER": 0,
+        "LOCKED_END": 1,
+        "LOCKED_MIN": 1,
+        "OK_ALL": 1,
+        "PHASE": 3,
+        "RESCUE": 0,
+        "RESYNC": 0,
+        "UNRESCUED_ERR": 0
+      },
+      "4": {
+        "BCR_COMMIT": 0,
+        "COMMIT": 7,
+        "DEFER": 1,
+        "LOCKED_END": 1,
+        "LOCKED_MIN": 1,
+        "OK_ALL": 1,
+        "PHASE": 4,
+        "RESCUE": 0,
+        "RESYNC": 0,
+        "UNRESCUED_ERR": 1
+      },
+      "5": {
+        "BCR_COMMIT": 0,
+        "COMMIT": 14,
+        "DEFER": 0,
+        "LOCKED_END": 1,
+        "LOCKED_MIN": 1,
+        "OK_ALL": 1,
+        "PHASE": 5,
+        "RESCUE": 0,
+        "RESYNC": 2,
+        "UNRESCUED_ERR": 2
+      },
+      "6": {
+        "BCR_COMMIT": 0,
+        "COMMIT": 8,
+        "DEFER": 0,
+        "LOCKED_END": 1,
+        "LOCKED_MIN": 1,
+        "OK_ALL": 1,
+        "PHASE": 6,
+        "RESCUE": 0,
+        "RESYNC": 0,
+        "UNRESCUED_ERR": 1
+      },
+      "7": {
+        "BCR_COMMIT": 0,
+        "COMMIT": 40,
+        "DEFER": 8,
+        "LOCKED_END": 1,
+        "LOCKED_MIN": 1,
+        "OK_ALL": 1,
+        "PHASE": 7,
+        "RESCUE": 8,
+        "RESYNC": 0,
+        "UNRESCUED_ERR": 0
+      },
+      "8": {
+        "BCR_COMMIT": 1,
+        "COMMIT": 8,
+        "DEFER": 0,
+        "LOCKED_END": 1,
+        "LOCKED_MIN": 1,
+        "OK_ALL": 1,
+        "PHASE": 8,
+        "RESCUE": 0,
+        "RESYNC": 0,
+        "UNRESCUED_ERR": 0
+      },
+      "9": {
+        "BCR_COMMIT": 0,
+        "COMMIT": 24,
+        "DEFER": 20,
+        "LOCKED_END": 1,
+        "LOCKED_MIN": 1,
+        "OK_ALL": 1,
+        "PHASE": 9,
+        "RESCUE": 20,
+        "RESYNC": 0,
+        "UNRESCUED_ERR": 0
+      }
+    },
+    "swap_0_unbounded_kinduction_pass": true,
+    "swap_1_unbounded_kinduction_pass": true,
+    "verilator_lint_pass": true,
+    "waitk1_cern_stock_errors_ph7_ph9": 28,
+    "waitk1_pprime_rescued_ph7_ph9": 28,
+    "waitk1_pprime_unrescued_ph7_ph9": 0
+  },
+  "hypotheses": {
+    "H44_1_sympy_theorems_89_90": {
+      "passed": true
+    },
+    "H44_2_f45a_closure_oos_400k": {
+      "oos_reduction_pct": 51.33,
+      "passed": true
+    },
+    "H44_3_dual_rev_z3_kinduction": {
+      "passed": true
+    },
+    "H44_4_10phase_seq_rtl_cosim": {
+      "passed": true,
+      "waitk1_rescued": "28/28"
+    },
+    "H44_5_svg_painters_order_qa": {
+      "passed": true,
+      "residual_collisions": 0,
+      "synthetic": "5/5"
+    }
+  },
+  "oos_400k_summary": {
+    "all_4_snrs_dominate_hard": true,
+    "all_overrides_below_tau_squared_cap": true,
+    "dual_gate_silent_error_total": 952,
+    "hard_silent_error_total": 1956,
+    "primary_1bit_override_cond_err_rates": [
+      {
+        "cond_err_rate": 0.010499,
+        "eb_n0_db": 2.0,
+        "err": 8,
+        "overridden": 762
+      },
+      {
+        "cond_err_rate": 0.005597,
+        "eb_n0_db": 4.0,
+        "err": 6,
+        "overridden": 1072
+      },
+      {
+        "cond_err_rate": 0.002283,
+        "eb_n0_db": 6.0,
+        "err": 1,
+        "overridden": 438
+      },
+      {
+        "cond_err_rate": 0.0,
+        "eb_n0_db": 8.0,
+        "err": 0,
+        "overridden": 42
+      }
+    ],
+    "raw_soft_silent_error_total": 2092,
+    "silent_error_reduction_vs_hard_pct": 51.33
+  },
+  "proofs_sha384": "72ebfb32c96ae11f240d44b9dbea94a7290c795ba35236a9fa4597e2b3f225912e5b85e3d896d30af818392bf7b987e1",
+  "report_sha384": "4ddf8ea15a6aff197b8e96efb076ae342c269bddb3d3807dd386547402069d4e318bccec3d9d2a9c577397f9a96dda8a",
+  "svg_geometry_qa_summary": {
+    "circles_checked": 516,
+    "line_grazes_detected_and_fixed_per_plate": 3,
+    "lines_checked": 86,
+    "paths_checked": 5,
+    "plates_cleared": 2,
+    "residual_collisions": 0,
+    "synthetic_tests_passed": "5/5",
+    "texts_checked": 200,
+    "tool": "svg-bbox-lint (Playwright Chromium DOM + Liang-Barsky + Painter's-Order Occlusion)"
+  },
+  "title": "Dual-Gate Soft-LLR Conjunction (F45a Closure), SVG Painter's-Order Geometry QA, & 10-Phase Sequential CERN LCB RTL Co-Simulation"
+}

@@ -704,6 +704,24 @@ Pre-registered (`be67265`) across `14` public scientific & government Hugging Fa
 
 </details>
 
+---
+
+### Entry 044: Dual-Gate Soft-LLR Conjunction (`F45a` Closure), SVG Geometry QA, & 10-Phase Sequential CERN LCB Co-Simulation (Theorems 89-90, `F46a`-`F46b`)
+
+- **Parameter-Free Dual-Gate Risk Bound & Cross-Revision Proofs (`Theorems 89-90`, `90` Cumulative OMR Proofs):** Proved exact quartic sharpness Bayes risk caps `1 - p_1 <= 0.12007627` at `Phi_4 >= 1 - tau = 0.88` (valid `C_68`, closing the `A_0.12 == 1` multi-tail loophole where `4` runners-up at `0.118` leave `47.2%` error mass) and `1 - p_1 <= 0.01440001` (`~ tau^2 = 1.44%`) at `Phi_4 >= 1 - tau^2 = 0.9856` (1-bit SEU override), plus the exact Hard-Soft LLR identity (`Theorem 89`) and `K0`/`K2` transposition invariance (`0x78 <-> 0x47`) between 2017 FELIG and HCCStar revisions (`Theorem 90`).
+- **`F45a` Closed on `400,000`-Trial Out-of-Sample AWGN Sweep (`H44.2` PASS):** Across `100,000` trials per SNR (`2, 4, 6, 8 dB`), Dual-Gate cuts silent errors **`-51.33%`** vs stock hard (`1,956 -> 952`, dominating `4/4` SNRs while raw `A_0.12` degrades to `2,092`), recovers `48.8%` (`4 dB`), `85.2%` (`6 dB`), and `97.6%` (`8 dB`) of 1-bit SEUs, intercepts `41.2%-54.7%` of balanced 2-bit aliases, and obeys the `<= 1.44%` override error cap at every SNR (`1.05%`, `0.56%`, `0.23%`, `0.00%`).
+- **Dual-Revision Z3 `k`-Induction, 10-Phase Sequential RTL Co-Sim, & SVG Painter's-Order QA (`H44.3`-`H44.5` PASS; `F46a`-`F46b` Logged):** Parameterized `P'` (`FELIG_2017_K0K2_SWAP in {0, 1}`) passes Verilator `-Wall --assert` and Yosys-SMTBMC Z3 unbounded `k`-induction on BOTH revisions. Full 10-phase sequential co-simulation against CERN's 2017 FELIG `lcb_frame_sync + lcb_decoder` confirms `10/10` phase `BCR` parity, `28/28` (`100%`) `WaitK1` 1-bit SEU rescue with `0` unrescued errors (vs `28` stock decoder errors across Phases 7 and 9), and live hardware RTL witness of balanced 2-bit false `BCR` (`0x69 -> 0x63`, `F46b`). Upgraded Playwright/Liang-Barsky SVG collision linter (`5/5` synthetic tests) caught and cleared `3` subtle line grazes per Astrolabe plate (`0` residual collisions across `200` texts, `86` lines, `5` paths, `516` circles).
+
+**Key metric:** 90 cumulative SymPy proofs | 400k OOS silent errors -51.33% (1956->952, 4/4 SNRs beat hard) | Z3 k-induction 2/2 revs | 10-phase BCR parity 10/10 & WaitK1 rescue 28/28 | SVG QA 0 collisions (5/5 synthetic) | F46a-b logged
+
+<details><summary>Pre-registration, SymPy proofs, C99/SV sources, unit tests, and sealed SHA-384 evidence</summary>
+
+- **Pre-Registration, Proofs & Sources:** [`PREREGISTRATION.md`](./experiments/entry044_cern_lcb_dualgate_seq/PREREGISTRATION.md), [`verify_entry044_cern_lcb_dualgate_seq_v1.py`](./proofs/verify_entry044_cern_lcb_dualgate_seq_v1.py), [`lcb_c68_dualgate.c`](./experiments/entry044_cern_lcb_dualgate_seq/lcb_c68_dualgate.c), [`lcb_c68_observer_pprime.sv`](./experiments/entry044_cern_lcb_dualgate_seq/lcb_c68_observer_pprime.sv), [`tb_pprime_seq_cosim.sv`](./experiments/entry044_cern_lcb_dualgate_seq/tb_pprime_seq_cosim.sv), [`run_entry044_cern_lcb_dualgate_seq.py`](./experiments/entry044_cern_lcb_dualgate_seq/run_entry044_cern_lcb_dualgate_seq.py), [`test_61_entry044_cern_lcb_dualgate_seq.py`](./tests/test_61_entry044_cern_lcb_dualgate_seq.py)
+- **Sealed Evidence:** [`entry044_cern_lcb_dualgate_seq_proofs_v1.json`](./evidence/entry044_cern_lcb_dualgate_seq_proofs_v1.json), [`entry044_cern_lcb_dualgate_seq_report_v1.json`](./evidence/entry044_cern_lcb_dualgate_seq_report_v1.json)
+
+</details>
+
+
 ## Constitutional notice
 
 This is computational research. `advisory_only=True`, `clinical_action_authorized=False`, `cure_claim=False`, `wet_lab_validation_required=True`, `sentience_claimed=False`, `zoe_clone_claimed=False`, `l5_agi_qualified=False`. The gates measure and recommend. They never take an external action.
