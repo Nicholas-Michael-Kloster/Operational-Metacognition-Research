@@ -1,0 +1,100 @@
+{
+  "all_zero_residual": true,
+  "constitutional": {
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "l5_agi_qualified": false,
+    "sentience_claimed": false,
+    "wet_lab_validation_required": true,
+    "zoe_clone_claimed": false
+  },
+  "cumulative_omr_proofs": 88,
+  "entry": "043",
+  "proofs_sha384": "0df5afff2b9e580f1bc6370609e13b7f0e8a4d8a2e24c4e95ac193dd70525b51cf50c6395fef087e5532c182c6bf9073",
+  "theorems": [
+    {
+      "all_zero_residual": true,
+      "counts": {
+        "abstain": 76,
+        "commit": 68,
+        "gather_m4": 16,
+        "gather_m5": 96
+      },
+      "cubic_identity_residual": "0",
+      "cubic_u_poly": "15*u^3 + 87*u^2 + 87*u - 10 = 0 where u = (eps/(1-eps))^2",
+      "eps_crit": 0.2438015376,
+      "id": "Theorem 86",
+      "palindromic_m5_shell": "{1:5, 3:29, 5:29, 7:5}",
+      "r_crit": 0.32240417,
+      "tightest_class": "gather_m5:nearest_drop",
+      "title": "Exact Palindromic Distance-Shell Rate-Invariance Bound eps_crit"
+    },
+    {
+      "all_zero_residual": true,
+      "id": "Theorem 87",
+      "k_band_exact_values": {
+        "1": "1/5",
+        "14": "3/10",
+        "15": "1/4",
+        "16": "1/5",
+        "34": "0",
+        "4": "4/5",
+        "5": "3/4",
+        "68": "0"
+      },
+      "phi4_16_equals_one_eighth_residual": "0",
+      "phi4_hole_curvature_values": {
+        "m14_wt26": 0.138167,
+        "m15_wt26": 0.131199,
+        "m16_0F_F0": 0.125
+      },
+      "phi4_symbolic_residual": "0",
+      "residuals": {
+        "K_band(1)": "0",
+        "K_band(14)": "0",
+        "K_band(15)": "0",
+        "K_band(16)": "0",
+        "K_band(34)": "0",
+        "K_band(4)": "0",
+        "K_band(5)": "0",
+        "K_band(68)": "0"
+      },
+      "title": "Twin-Peak Bandpass Separation & Hole-Boundary Curvature Phi_4",
+      "twin_peak_ratios": {
+        "m4_over_m1": "4",
+        "m5_over_m1": "15/4"
+      }
+    },
+    {
+      "all_zero_residual": true,
+      "balanced_alias_exact": "66/119",
+      "balanced_alias_float": 0.554622,
+      "forced_guess_error_exact": "27/34",
+      "forced_guess_error_float": 0.794118,
+      "id": "Theorem 88",
+      "llr_interception_threshold_exact": "log(22/3)",
+      "llr_interception_threshold_float": 1.99243,
+      "residuals": {
+        "part_a": "0",
+        "part_b": "0",
+        "part_c_margin": "0",
+        "part_c_score": "0",
+        "part_c_tau012": "0"
+      },
+      "title": "Forced-Guess Error Floor, Balanced 2-Bit Aliasing, & Soft-LLR Interception Threshold",
+      "two_bit_partition": {
+        "balanced_aliases": 1056,
+        "holes_0F_F0": 32,
+        "total": 1904,
+        "wt26": 816
+      }
+    }
+  ],
+  "theorems_verified": [
+    "Theorem 86",
+    "Theorem 87",
+    "Theorem 88"
+  ],
+  "title": "Silicon C99 BMI2/LLR Gate & Unbounded Z3 Formal Proof for CERN ATLAS LCB (C_68)"
+}

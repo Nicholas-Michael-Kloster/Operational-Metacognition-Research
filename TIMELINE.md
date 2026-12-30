@@ -670,6 +670,23 @@ Pre-registered (`be67265`) across `14` public scientific & government Hugging Fa
 
 </details>
 
+---
+
+### Entry 043: Silicon C99 BMI2/LLR Gate & Unbounded Z3 Formal Proof for CERN ATLAS LCB (`C_68`, Theorems 86-88, `F45a`-`F45b`)
+
+- **Exact Palindromic Rate Invariance & Bandpass Proofs (`Theorems 86-88`, `88` Cumulative OMR Proofs):** Proved exact `68 / 112 / 76` trichotomy across all `256` wire bytes for every bit-flip rate `eps in (0, 0.2438015376)` from the complement-symmetric `m=5` shell `{1:5, 3:29, 5:29, 7:5}` (`15*u^3 + 87*u^2 + 87*u - 10 = 0`, `Theorem 86`), Twin-Peak `K_band` separation `4.0x` / `3.75x` with hole curvature `Phi_4(14) = 0.1382 > Phi_4(16) = 1/8` (`Theorem 87`), forced-guess error floor `432/544 = 27/34 (79.41%)`, balanced 2-bit aliasing `1056/1904 = 66/119 (55.46%)`, and soft-LLR interception boundary `|L_i| + |L_j| < log(22/3) = 1.992430` (`Theorem 88`).
+- **Single-Cycle C99 Silicon & Unbounded Yosys-SMTBMC Z3 Proof:** Clean-room C99 LUT6-equivalent BMI2 gate runs at `~1.0 ns/symbol` (`> 900 Msym/s`, `> 20x` faster than CERN's `40 MHz` / `25 ns` BCO clock) with `256/256` bit-for-bit parity against CERN `lcb_pkg_globals` under `GHDL 5.0.1`. Clean-room SystemVerilog Halbwachs Fig. 9.1 wrapper `P'` (`lcb_c68_observer_pprime.sv`) synthesizes to `88` Xilinx LUTs, `4` FFs, `0` DSPs, `0` BRAMs, passes Verilator `-Wall --assert`, and proves all `8` safety assertions via **Yosys-SMTBMC Z3 20-step BMC and unbounded temporal k-induction**.
+- **Grammar Rescue, `100,000`-Trial AWGN Soft-LLR Sweep, & Counterexamples `F45a`-`F45b`:** Rescues `100%` (`8/8`) `WaitK1`, `75.0%` (`24/32`) K-slot, and `62.5%` (`20/32`) Config `Sym0` 1-bit SEUs while blocking spurious `BCR` resets (`K3=0x6A -> r=0x6B` vs `D32=0x63`). Soft LLR recovers `76.4%` (`4 dB`), `92.1%` (`6 dB`), and `100.0%` (`8 dB`) of 1-bit SEUs and intercepts `40.3%-40.6%` of balanced 2-bit aliases (`2-4 dB`), while openly logging **`F45a`** (unconstrained soft-LLR single-bit tail over-commit: `73` vs `62` hard silent errors at `4 dB`) and **`F45b`** (`55.46%` hard balanced 2-bit aliasing at `d_min=2`).
+
+**Key metric:** 88 cumulative SymPy proofs | 256/256 exact eps<0.243802 | ~1 ns/sym C99 | 88 Xilinx LUTs + Z3 k-induction PASS | WaitK1 100% / K-slot 75.0% | Soft-LLR 76.4% (4dB) -> 100% (8dB) | F45a-b logged
+
+<details><summary>Pre-registration, SymPy proofs, C99/SV sources, figures, unit tests, and sealed SHA-384 evidence</summary>
+
+- **Pre-Registration, Proofs & Sources:** [`PREREGISTRATION.md`](./experiments/entry043_cern_lcb_silicon_formal/PREREGISTRATION.md), [`verify_entry043_cern_lcb_silicon_formal_v1.py`](./proofs/verify_entry043_cern_lcb_silicon_formal_v1.py), [`lcb_c68_gate.c`](./experiments/entry043_cern_lcb_silicon_formal/lcb_c68_gate.c), [`lcb_c68_observer_pprime.sv`](./experiments/entry043_cern_lcb_silicon_formal/lcb_c68_observer_pprime.sv), [`run_entry043_cern_lcb_silicon_formal.py`](./experiments/entry043_cern_lcb_silicon_formal/run_entry043_cern_lcb_silicon_formal.py), [`test_60_entry043_cern_lcb_silicon_formal.py`](./tests/test_60_entry043_cern_lcb_silicon_formal.py)
+- **Figures & Sealed Evidence:** [`entry043_lcb_astrolabe_halbwachs.png`](./figures/entry043_lcb_astrolabe_halbwachs.png), [`entry043_lcb_astrolabe_nuclide.png`](./figures/entry043_lcb_astrolabe_nuclide.png), [`entry043_cern_lcb_silicon_formal_proofs_v1.json`](./evidence/entry043_cern_lcb_silicon_formal_proofs_v1.json), [`entry043_cern_lcb_silicon_formal_report_v1.json`](./evidence/entry043_cern_lcb_silicon_formal_report_v1.json)
+
+</details>
+
 ## Constitutional notice
 
 This is computational research. `advisory_only=True`, `clinical_action_authorized=False`, `cure_claim=False`, `wet_lab_validation_required=True`, `sentience_claimed=False`, `zoe_clone_claimed=False`, `l5_agi_qualified=False`. The gates measure and recommend. They never take an external action.

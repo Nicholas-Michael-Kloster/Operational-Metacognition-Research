@@ -982,6 +982,45 @@ def verify_entry040_lexeme_complete_chimera_if_present() -> None:
     )
 
 
+def verify_entry043_cern_lcb_silicon_formal_if_present() -> None:
+    print("\n== [19/19] Entry 043 Silicon C99 BMI2/LLR Gate & Unbounded Z3 Formal Proof (CERN LCB C_68, Thms 86-88) ==")
+    prf_p = TELEM_DIR / "entry043_cern_lcb_silicon_formal_proofs_v1.json"
+    rep_p = TELEM_DIR / "entry043_cern_lcb_silicon_formal_report_v1.json"
+    if not rep_p.is_file() or not prf_p.is_file():
+        print("  [INFO] Entry 043 sealed artifacts not yet present; skipping.")
+        return
+
+    for pth in (prf_p, rep_p):
+        raw = pth.read_text(encoding="utf-8")
+        assert "\u2014" not in raw, f"U+2014 em dash found in {pth.name}"
+        assert "/home/" not in raw, f"Private /home/ path leaked in {pth.name}"
+        assert "/media/" not in raw, f"Private /media/ path leaked in {pth.name}"
+
+    pdoc = json.loads(prf_p.read_text(encoding="utf-8"))
+    assert canonical_sha384({k: v for k, v in pdoc.items() if k != "proofs_sha384"}) == pdoc["proofs_sha384"]
+    assert pdoc.get("all_zero_residual") is True
+    assert int(pdoc.get("cumulative_omr_proofs", 0)) == 88
+    assert len(pdoc.get("theorems") or []) == 3 and all(t.get("all_zero_residual") for t in pdoc["theorems"])
+
+    doc = json.loads(rep_p.read_text(encoding="utf-8"))
+    saved_sha = str(doc.get("report_sha384") or "")
+    assert canonical_sha384({k: v for k, v in doc.items() if k != "report_sha384"}) == saved_sha
+    ex256 = doc["c99_benchmark"]["exhaustive_256"]
+    assert (ex256["commit"], ex256["gather_more"], ex256["abstain"]) == (68, 112, 76)
+    hdl = doc["hdl_formal_verification"]
+    assert hdl["yosys_z3_bmc_20step_pass"] is True and hdl["yosys_z3_unbounded_kinduction_pass"] is True
+    assert all(h["passed"] for h in doc["hypotheses"].values())
+    assert [c["id"] for c in doc["counterexamples"]] == ["F45a", "F45b"]
+    tput = doc["c99_benchmark"]["throughput_benchmarks"]
+    syn = hdl["xilinx_synthesis"]
+    print(
+        f"  [PASS] Entry 043 CERN LCB Silicon & Z3 Formal (Thms 86-88 0-res, 88 cum proofs, SHA-384 {saved_sha[:16]}...): "
+        f"68/112/76 exact for eps<{pdoc['theorems'][0]['eps_crit']:.6f} | C99 LUT6 {tput['lut6_equiv_ns_per_symbol']:.3f} ns/sym | "
+        f"Yosys-SMTBMC Z3 k-induction PASS ({syn['total_luts']} LUTs, {syn['total_ffs']} FFs, {syn['total_dsps']} DSPs) | "
+        f"WaitK1 100%, K-slot 75.0%, Soft-LLR 4dB 76.4% / 8dB 100% | F45a-b logged"
+    )
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Independent forensic reproducer for conformal-llm-routing")
     ap.add_argument("--skip-code-sandbox", action="store_true", help="Skip executing the 598 code sandbox assertions")
@@ -1004,6 +1043,7 @@ def main() -> int:
     verify_entry038_f40_mitigation_if_present()
     verify_entry039_chimera_splicing_if_present()
     verify_entry040_lexeme_complete_chimera_if_present()
+    verify_entry043_cern_lcb_silicon_formal_if_present()
     print("\nALL INDEPENDENT FORENSIC REPRODUCTION CHECKS PASSED (EXIT 0).")
     return 0
 

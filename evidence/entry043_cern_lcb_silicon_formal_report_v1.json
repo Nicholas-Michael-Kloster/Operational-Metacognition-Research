@@ -1,0 +1,252 @@
+{
+  "bandpass": [
+    0.05,
+    0.25
+  ],
+  "c99_benchmark": {
+    "awgn_soft_llr_sweep": [
+      {
+        "eb_n0_db": 2.0,
+        "hard_abort": 6152,
+        "hard_balanced_2b_aliases": 434,
+        "hard_correct": 18413,
+        "hard_silent_error": 435,
+        "hard_silent_error_rate": 0.0174,
+        "soft_1bit_exact_recovery_rate": 0.503478,
+        "soft_1bit_seu_exact_recovery": 2895,
+        "soft_1bit_seu_safe_defer": 2670,
+        "soft_1bit_seu_total": 5750,
+        "soft_abstain": 0,
+        "soft_alias_caught_or_fixed": 176,
+        "soft_alias_exact_fixed": 0,
+        "soft_alias_intercept_rate": 0.40553,
+        "soft_alias_still_silent": 258,
+        "soft_commit_err": 467,
+        "soft_commit_ok": 20930,
+        "soft_gather_more": 3603,
+        "soft_silent_error_rate": 0.01868,
+        "trials": 25000
+      },
+      {
+        "eb_n0_db": 4.0,
+        "hard_abort": 2308,
+        "hard_balanced_2b_aliases": 62,
+        "hard_correct": 22630,
+        "hard_silent_error": 62,
+        "hard_silent_error_rate": 0.00248,
+        "soft_1bit_exact_recovery_rate": 0.763748,
+        "soft_1bit_seu_exact_recovery": 1736,
+        "soft_1bit_seu_safe_defer": 502,
+        "soft_1bit_seu_total": 2273,
+        "soft_abstain": 0,
+        "soft_alias_caught_or_fixed": 25,
+        "soft_alias_exact_fixed": 0,
+        "soft_alias_intercept_rate": 0.403226,
+        "soft_alias_still_silent": 37,
+        "soft_commit_err": 73,
+        "soft_commit_ok": 24305,
+        "soft_gather_more": 622,
+        "soft_silent_error_rate": 0.00292,
+        "trials": 25000
+      },
+      {
+        "eb_n0_db": 6.0,
+        "hard_abort": 523,
+        "hard_balanced_2b_aliases": 4,
+        "hard_correct": 24473,
+        "hard_silent_error": 4,
+        "hard_silent_error_rate": 0.00016,
+        "soft_1bit_exact_recovery_rate": 0.921456,
+        "soft_1bit_seu_exact_recovery": 481,
+        "soft_1bit_seu_safe_defer": 36,
+        "soft_1bit_seu_total": 522,
+        "soft_abstain": 0,
+        "soft_alias_caught_or_fixed": 0,
+        "soft_alias_exact_fixed": 0,
+        "soft_alias_intercept_rate": 0.0,
+        "soft_alias_still_silent": 4,
+        "soft_commit_err": 9,
+        "soft_commit_ok": 24952,
+        "soft_gather_more": 39,
+        "soft_silent_error_rate": 0.00036,
+        "trials": 25000
+      },
+      {
+        "eb_n0_db": 8.0,
+        "hard_abort": 42,
+        "hard_balanced_2b_aliases": 0,
+        "hard_correct": 24958,
+        "hard_silent_error": 0,
+        "hard_silent_error_rate": 0.0,
+        "soft_1bit_exact_recovery_rate": 1.0,
+        "soft_1bit_seu_exact_recovery": 42,
+        "soft_1bit_seu_safe_defer": 0,
+        "soft_1bit_seu_total": 42,
+        "soft_abstain": 0,
+        "soft_alias_caught_or_fixed": 0,
+        "soft_alias_exact_fixed": 0,
+        "soft_alias_intercept_rate": 1.0,
+        "soft_alias_still_silent": 0,
+        "soft_commit_err": 0,
+        "soft_commit_ok": 25000,
+        "soft_gather_more": 0,
+        "soft_silent_error_rate": 0.0,
+        "trials": 25000
+      }
+    ],
+    "exhaustive_1bit_seu_544": {
+      "cfg_sym0_grammar_recovered": 20,
+      "cfg_sym0_rate": 0.625,
+      "cfg_sym0_total": 32,
+      "forced_guess_error_rate": 0.794118,
+      "forced_guess_wrong": 432,
+      "k3_1bit_bcr_collision_count": 2,
+      "k_only_grammar_recovered": 24,
+      "k_only_rate": 0.75,
+      "k_only_total": 32,
+      "sym0_illegal_k1_pruned_cases": 32,
+      "wait_k1_grammar_recovered": 8,
+      "wait_k1_rate": 1.0,
+      "wait_k1_total": 8
+    },
+    "exhaustive_256": {
+      "abstain": 76,
+      "commit": 68,
+      "gather_more": 112,
+      "hole_0x0F_blocked": true,
+      "hole_0xF0_blocked": true
+    },
+    "exhaustive_2bit_seu_1904": {
+      "balanced_alias_rate": 0.554622,
+      "balanced_c68_aliases": 1056,
+      "holes_0F_F0_detected": 32,
+      "wt26_detected": 816
+    },
+    "status": "OK",
+    "throughput_benchmarks": {
+      "cern_bco_40mhz_budget_ns": 25.0,
+      "direct_bmi2_msym_per_sec": 12.0,
+      "direct_bmi2_ns_per_symbol": 83.362,
+      "lut6_equiv_msym_per_sec": 1886.6,
+      "lut6_equiv_ns_per_symbol": 0.53,
+      "lut_clears_40mhz": true,
+      "sink_guard": 242496522,
+      "soft_llr_msym_per_sec": 1.28,
+      "soft_llr_ns_per_symbol": 783.998
+    }
+  },
+  "constitutional": {
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "l5_agi_qualified": false,
+    "sentience_claimed": false,
+    "wet_lab_validation_required": true,
+    "zoe_clone_claimed": false
+  },
+  "counterexamples": [
+    {
+      "id": "F45a",
+      "measured_4db_soft_vs_hard_silent_err": [
+        73,
+        62
+      ],
+      "measured_6db_soft_vs_hard_silent_err": [
+        9,
+        4
+      ],
+      "name": "Soft-LLR Single-Bit Tail Over-Commit vs Hard Stock Abort",
+      "summary": "At 4.0 dB (6.0 dB), unconstrained soft-LLR A_0.12 committed 73 (9) silent errors vs 62 (4) for stock hard abort, because extreme Gaussian single-bit outliers create a high-amplitude false LLR that collapses soft posterior mass > 0.88 onto a wrong neighbor. Mitigation: require hard/soft conjunction or elevated Phi_4 gate before overriding a hard weight-3/5 upset."
+    },
+    {
+      "exact_alias_count": 1056,
+      "exact_alias_total": 1904,
+      "id": "F45b",
+      "name": "Information-Theoretic Balanced 2-Bit Aliasing Boundary (d_min = 2)",
+      "soft_alias_intercept_2db": 0.40553,
+      "soft_alias_intercept_4db": 0.403226,
+      "summary": "1056 / 1904 (55.46%, exact 66/119) of 2-bit upsets flip one 1->0 and one 0->1 onto another valid C_68 codeword. Undecidable from any single hard byte; under memoryless AWGN, soft LLR cannot outrank the alias (0 exact MAP fixes, Theorem 88c) and can only intercept close races (|L_i| + |L_j| < log(22/3) = 1.9924, catching 40.3%-40.6% at 2-4 dB into GATHER_MORE)."
+    }
+  ],
+  "cumulative_omr_proofs": 88,
+  "entry": "043",
+  "hdl_formal_verification": {
+    "formal_assertions_proved": 8,
+    "ghdl_cern_cosim": {
+      "executed": true,
+      "parity_exact": true,
+      "verified_bytes": 256
+    },
+    "verilator_lint_pass": true,
+    "xilinx_synthesis": {
+      "cells": {
+        "BUFG": 1,
+        "CARRY4": 5,
+        "FDRE": 4,
+        "IBUF": 12,
+        "INV": 4,
+        "LUT1": 4,
+        "LUT2": 17,
+        "LUT3": 11,
+        "LUT4": 12,
+        "LUT5": 7,
+        "LUT6": 37,
+        "MUXF7": 25,
+        "MUXF8": 11,
+        "OBUF": 20
+      },
+      "total_bram": 0,
+      "total_dsps": 0,
+      "total_ffs": 4,
+      "total_luts": 88
+    },
+    "yosys_z3_bmc_20step_pass": true,
+    "yosys_z3_unbounded_kinduction_pass": true
+  },
+  "hypotheses": {
+    "H43_1_exact_256byte_rate_invariant_trichotomy": {
+      "eps_crit": 0.2438015376,
+      "partition": [
+        68,
+        112,
+        76
+      ],
+      "passed": true
+    },
+    "H43_2_twin_peak_kband_and_hole_curvature": {
+      "passed": true,
+      "phi4_wt26_max": 0.138167,
+      "twin_peak_ratios": [
+        4.0,
+        3.75
+      ]
+    },
+    "H43_3_single_cycle_hardware_and_unbounded_formal_safety": {
+      "lut6_equiv_ns_per_symbol": 0.53,
+      "passed": true,
+      "xilinx_dsps": 0,
+      "xilinx_ffs": 4,
+      "xilinx_luts": 88,
+      "z3_kinduction_pass": true
+    },
+    "H43_4_zero_bandwidth_frame_grammar_rescue": {
+      "cfg_sym0_rate": 0.625,
+      "forced_guess_error_blocked": 0.794118,
+      "k_only_rate": 0.75,
+      "passed": true,
+      "wait_k1_rate": 1.0
+    },
+    "H43_5_analog_lpgbt_soft_llr_recovery_and_alias_interception": {
+      "passed": true,
+      "soft_1bit_recovery_4db": 0.763748,
+      "soft_1bit_recovery_6db": 0.921456,
+      "soft_1bit_recovery_8db": 1.0,
+      "soft_alias_intercept_2db": 0.40553,
+      "soft_alias_intercept_4db": 0.403226
+    }
+  },
+  "proofs_sha384": "0df5afff2b9e580f1bc6370609e13b7f0e8a4d8a2e24c4e95ac193dd70525b51cf50c6395fef087e5532c182c6bf9073",
+  "report_sha384": "3bb41e23c0ab2ae6ad925b43fab31f6dab20380d4a50d7621b6f001779580a98bd1764ba10058533aa89aefcae7c29b0",
+  "tau": 0.12,
+  "title": "Silicon C99 BMI2/LLR Gate & Unbounded Z3 Formal Proof for CERN ATLAS LCB (C_68)"
+}
