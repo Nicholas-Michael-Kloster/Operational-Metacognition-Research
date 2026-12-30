@@ -737,6 +737,22 @@ Pre-registered (`be67265`) across `14` public scientific & government Hugging Fa
 
 </details>
 
+---
+
+### Entry 050: CERN 10.88 GiB Xilinx FPGA Bitstream Fleet, 34-Version FELIX Regmap Phase Transition, Vivado ILA Aperture, CAEN HV IHEX & BCC VHDL Lineage (Theorems 97-99, `F50a`-`F50d`)
+
+- **Three Machine-Checked Silicon & Control-Plane Proofs (`Theorems 97-99`, `96` Committed Cumulative OMR Proofs):** Proved the exact `(R+W)/T = (1-tau)/tau = 22/3` superlevel phase-transition threshold and quartic sharpness minimum (`THM-97`), white-box ILA observability aperture residual & `u >= 1/2` bitstream truncation argmax-inversion bound (`THM-98`), and `1 - N^(-3/4)` default-tag identity monoculture gap alongside mod-256 Intel-HEX duplication invariance (`THM-99`).
+- **Honest `4/5` Strict PASS + `H50.2` Partial Phase Confirmation (`F50a`-`F50d` Logged):** Across `1,387` Xilinx `.bit` bitstreams (`10.88 GiB`, `9` FPGA families, `2008`-`2026`), exact header checks catch `2` real truncated bitstreams (`FLX712` `u = 0.6578`, `Atlys` `u = 0.9890`, both `> 0.50` -> `TRUNCATED_DEFER`) and `1,329/1,329` (`100%`) factory-default `UserID = 0xFFFFFFFF` monoculture (`Delta Phi_4 = 0.995457`, `F50a`); `34` FELIX register maps (`v2.0 -> v5.5`) split `100%` cleanly across `(R+W)/T = 22/3` (`12/12` `A_0.12 = 3` -> `22/22` `A_0.12 = 2`, Fisher `p = 1.82e-09`) while post-v4.0 trigger rebound (`0.1015 -> 0.1141`) yielded `rho = -0.7024`, honestly falsifying strict `-0.80` monotonicity (`F50d`); `37` Vivado `.ltx` files (`1,561` probes, `5,479` bits) expose mean `1.62 ppm` (`FLX712` `0.15 ppm`, `F50b`); `15` CAEN HV Intel-HEX files pass `55,835/55,835` checksums yet hide `3` SHA-256 aliases (`F50c`); `8` BCC VHDL releases confirm `v0.4 -> v0.5` consolidation (`8 -> 5` files, `A_0.12: 1 -> 2 -> 3`, `D_8 = 0.002385`).
+
+**Key metric:** 96 committed SymPy proofs | 4/5 strict PASS (+ H50.2 Fisher p=1.82e-9, F50d) | 1,387 .bit (2 trunc, 1,329/1,329 0xFFFFFFFF gap 0.9955) | 37 .ltx mean 1.62 ppm | 55,835/55,835 IHEX ok (3 aliases) | 8 BCC VHDL
+
+<details><summary>Pre-registration, SymPy proofs, figures, unit tests, and sealed SHA-384 evidence</summary>
+
+- **Pre-Registration, Proofs & Sources:** [`PREREGISTRATION.md`](./experiments/entry050_cern_fpga_bitstream_regmap_metacog/PREREGISTRATION.md), [`verify_entry050_cern_fpga_bitstream_regmap_v1.py`](./proofs/verify_entry050_cern_fpga_bitstream_regmap_v1.py), [`run_entry050_cern_fpga_bitstream_regmap.py`](./experiments/entry050_cern_fpga_bitstream_regmap_metacog/run_entry050_cern_fpga_bitstream_regmap.py), [`analyze_and_render_entry050.py`](./experiments/entry050_cern_fpga_bitstream_regmap_metacog/analyze_and_render_entry050.py), [`test_67_entry050_cern_fpga_bitstream_regmap_metacog.py`](./tests/test_67_entry050_cern_fpga_bitstream_regmap_metacog.py)
+- **Figures & Sealed Evidence:** [`entry050_silicon_aperture_halbwachs.png`](./figures/entry050_silicon_aperture_halbwachs.png), [`entry050_cern_fpga_regmap_scorecard.png`](./figures/entry050_cern_fpga_regmap_scorecard.png), [`entry050_cern_fpga_bitstream_regmap_proofs_v1.json`](./evidence/entry050_cern_fpga_bitstream_regmap_proofs_v1.json), [`entry050_cern_fpga_bitstream_regmap_report_v1.json`](./evidence/entry050_cern_fpga_bitstream_regmap_report_v1.json), [`entry050_cern_fpga_bitstream_regmap_telemetry_v1.jsonl`](./evidence/entry050_cern_fpga_bitstream_regmap_telemetry_v1.jsonl)
+
+</details>
+
 
 ## Constitutional notice
 

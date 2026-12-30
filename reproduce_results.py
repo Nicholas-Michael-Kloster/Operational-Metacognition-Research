@@ -1155,6 +1155,60 @@ def verify_entry045_cern_wave_corpus_and_timing_if_present() -> None:
     )
 
 
+def verify_entry050_cern_fpga_bitstream_regmap_if_present() -> None:
+    """Independently verify Entry 050 (1,387 Xilinx .bit Fleet, 34 FELIX Regmaps,
+    37 Vivado .ltx Aperture, 15 CAEN IHEX, & 8 BCC VHDL Releases, Thms 97-99)."""
+    print("\n== [22/22] Entry 050 CERN 10.88 GiB FPGA Bitstreams, FELIX Regmap Phase Transition & ILA Aperture (Thms 97-99) ==")
+    prf_p = TELEM_DIR / "entry050_cern_fpga_bitstream_regmap_proofs_v1.json"
+    rep_p = TELEM_DIR / "entry050_cern_fpga_bitstream_regmap_report_v1.json"
+    tel_p = TELEM_DIR / "entry050_cern_fpga_bitstream_regmap_telemetry_v1.jsonl"
+    if not (prf_p.is_file() and rep_p.is_file() and tel_p.is_file()):
+        print("  [INFO] Entry 050 sealed artifacts not yet present; skipping.")
+        return
+
+    for pth in (prf_p, rep_p, tel_p):
+        raw = pth.read_text(encoding="utf-8")
+        assert "\u2014" not in raw, f"U+2014 em dash found in {pth.name}"
+        assert "/home/" not in raw, f"Private /home/ path leaked in {pth.name}"
+        assert "/media/" not in raw, f"Private /media/ path leaked in {pth.name}"
+
+    pdoc = json.loads(prf_p.read_text(encoding="utf-8"))
+    assert canonical_sha384({k: v for k, v in pdoc.items() if k != "proofs_sha384"}) == pdoc["proofs_sha384"]
+    assert pdoc.get("all_zero_residual") is True
+    assert [t["id"] for t in pdoc.get("theorems") or []] == ["THM-97", "THM-98", "THM-99"]
+
+    doc = json.loads(rep_p.read_text(encoding="utf-8"))
+    saved_sha = str(doc.get("report_sha384") or "")
+    assert canonical_sha384({k: v for k, v in doc.items() if k != "report_sha384"}) == saved_sha
+    rows = load_jsonl(tel_p)
+    assert len(rows) == int(doc["telemetry_record_count"]) and len(rows) >= 60
+    hyps = doc["hypotheses"]
+    assert hyps["H50_1_bitstream_truncation_and_userid_monoculture"]["passed"] is True
+    assert hyps["H50_2_felix_regmap_superlevel_phase_transition"]["passed"] is False
+    assert hyps["H50_3_vivado_ltx_observability_aperture"]["passed"] is True
+    assert hyps["H50_4_caen_ihex_checksum_vs_alias"]["passed"] is True
+    assert hyps["H50_5_bcc_vhdl_longitudinal_consolidation"]["passed"] is True
+    assert [c["id"] for c in doc["counterexamples"]] == ["F50a", "F50b", "F50c", "F50d"]
+
+    bf = doc["xilinx_bitstream_fleet"]
+    rg = doc["felix_regmap_evolution"]
+    ltx = doc["vivado_ltx_aperture"]
+    caen = doc["caen_ihex_integrity"]
+    bcc = doc["bcc_vhdl_lineage"]
+    assert bf["total_bitstreams"] == 1387 and bf["truncated_count"] == 2 and bf["userid_default_0xffffffff_count"] == 1329
+    assert rg["versions_count"] == 34 and rg["pre_v4_a3_count"] == 12 and rg["v4_plus_a2_count"] == 22
+    assert ltx["ltx_files_count"] == 37 and ltx["total_probes"] == 1561 and ltx["all_below_100ppm"] is True
+    assert caen["total_ihex_records"] == 55835 and caen["total_bad_checksums"] == 0 and len(caen["cross_folder_alias_groups"]) == 3
+    assert bcc["releases_count"] == 8 and bcc["theorem_15_structural_d_8"] > 0.0
+    print(
+        f"  [PASS] Entry 050 CERN FPGA Bitstreams & Regmap (Thms 97-99 0-res, 96 committed cum proofs, SHA-384 {saved_sha[:16]}...): "
+        f"1,387 .bit (10.88 GiB, 2 trunc u>0.5, 1,329/1,329 default UID gap={bf['userid_monoculture_sharpness_gap']:.6f}) | "
+        f"34 FELIX regmaps (12 A=3 -> 22 A=2 Fisher p={rg['fisher_exact_p']:.2e}, rho={rg['spearman_rho_pt_vs_release']:.4f} F50d) | "
+        f"37 .ltx ({ltx['total_probes']} probes, mean {ltx['mean_aperture_ppm']:.2f} ppm) | 15 CAEN IHEX (55,835 recs, 3 aliases) | "
+        f"8 BCC VHDL (D_8={bcc['theorem_15_structural_d_8']:.6f}) | F50a-d logged"
+    )
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Independent forensic reproducer for conformal-llm-routing")
     ap.add_argument("--skip-code-sandbox", action="store_true", help="Skip executing the 598 code sandbox assertions")
@@ -1181,6 +1235,7 @@ def main() -> int:
     verify_entry043_cern_lcb_silicon_formal_if_present()
     verify_entry044_cern_lcb_dualgate_seq_if_present()
     verify_entry045_cern_wave_corpus_and_timing_if_present()
+    verify_entry050_cern_fpga_bitstream_regmap_if_present()
     print("\nALL INDEPENDENT FORENSIC REPRODUCTION CHECKS PASSED (EXIT 0).")
     return 0
 
