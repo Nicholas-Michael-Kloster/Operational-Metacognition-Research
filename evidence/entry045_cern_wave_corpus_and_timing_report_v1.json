@@ -1,0 +1,401 @@
+{
+  "contract": "omr-entry045-cern-wave-corpus-and-timing-report/v1.0",
+  "entry": "045",
+  "seed": 20261245,
+  "tau": 0.12,
+  "bandpass": [
+    0.05,
+    0.25
+  ],
+  "post_hoc_retuning_allowed": false,
+  "source_mode": "live_readonly_cern_boutique",
+  "telemetry_record_count": 27,
+  "proofs": {
+    "theorems": [
+      "THM-91",
+      "THM-92",
+      "THM-93"
+    ],
+    "all_zero_residual": true,
+    "cumulative_omr_proofs": 93,
+    "proofs_sha384": "069982950295904716e797f37cbabbce91fbe52aac948905fc85188d02c285dd2bc768f545c0c60e4b3231196737e142"
+  },
+  "trenz_truncated_stream": {
+    "downloaded_pieces": 3753,
+    "total_pieces": 5852,
+    "recovered_files": 129527,
+    "recovered_uncompressed_bytes": 5579189442,
+    "envelope_top8_exts": {
+      "alpha_observed": 0.641319,
+      "u_unobserved": 0.358681,
+      "a_tau_min": 2,
+      "a_tau_max": 7,
+      "unseen_only_max_new_atoms": 2,
+      "phi4_min": 0.228641,
+      "phi4_max": 0.58077,
+      "phi4_width": 0.352129,
+      "commit_certifiable": false,
+      "gate": "TRUNCATED_DEFER"
+    },
+    "envelope_all_recovered": {
+      "alpha_observed": 0.641319,
+      "u_unobserved": 0.358681,
+      "a_tau_min": 1,
+      "a_tau_max": 6,
+      "unseen_only_max_new_atoms": 2,
+      "phi4_min": 0.314982,
+      "phi4_max": 0.672312,
+      "phi4_width": 0.357331,
+      "commit_certifiable": false,
+      "gate": "TRUNCATED_DEFER"
+    }
+  },
+  "endeavour_timing_tomography": {
+    "total_rtl_timing_cases": 1134,
+    "boundary_cases": 509,
+    "boundary_accepted": 207,
+    "boundary_rejected": 302,
+    "correlated_cases": 625,
+    "reply_contract_checks": 1250,
+    "partial_replies": 0,
+    "unexpected_replies": 0,
+    "focused_checks": 23,
+    "host_exerciser_checks": 114,
+    "max_separability_abs_error": 0.0,
+    "reentrant_a_tau_sequence": [
+      1,
+      2,
+      2,
+      2,
+      1
+    ],
+    "order_profile": [
+      {
+        "k": 0,
+        "family": "nominal",
+        "cases": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "accept_rate_obs": 1.0,
+        "accept_rate_thm92": 1.0,
+        "separability_abs_error": 0.0,
+        "a_tau": 1,
+        "phi4": 1.0,
+        "k_band": 1.0,
+        "dominant_class": "accepted"
+      },
+      {
+        "k": 1,
+        "family": "single",
+        "cases": 16,
+        "accepted": 9,
+        "rejected": 7,
+        "accept_rate_obs": 0.5625,
+        "accept_rate_thm92": 0.5625,
+        "separability_abs_error": 0.0,
+        "a_tau": 2,
+        "phi4": 0.608109,
+        "k_band": 2.0,
+        "dominant_class": "accepted"
+      },
+      {
+        "k": 2,
+        "family": "pair",
+        "cases": 96,
+        "accepted": 30,
+        "rejected": 66,
+        "accept_rate_obs": 0.3125,
+        "accept_rate_thm92": 0.3125,
+        "separability_abs_error": 0.0,
+        "a_tau": 2,
+        "phi4": 0.694722,
+        "k_band": 2.0,
+        "dominant_class": "rejected"
+      },
+      {
+        "k": 3,
+        "family": "triple",
+        "cases": 256,
+        "accepted": 44,
+        "rejected": 212,
+        "accept_rate_obs": 0.171875,
+        "accept_rate_thm92": 0.171875,
+        "separability_abs_error": 0.0,
+        "a_tau": 2,
+        "phi4": 0.828509,
+        "k_band": 1.609375,
+        "dominant_class": "rejected"
+      },
+      {
+        "k": 4,
+        "family": "all_four",
+        "cases": 256,
+        "accepted": 24,
+        "rejected": 232,
+        "accept_rate_obs": 0.09375,
+        "accept_rate_thm92": 0.09375,
+        "separability_abs_error": 0.0,
+        "a_tau": 1,
+        "phi4": 0.906276,
+        "k_band": 1.21875,
+        "dominant_class": "rejected"
+      }
+    ]
+  },
+  "manifest_9965": {
+    "total_entries": 9965,
+    "unaccounted": 0,
+    "dispositions_count": 18,
+    "top_dir_metrics": {
+      "a_tau": 4,
+      "phi4": 0.308263,
+      "m2": 0.182362,
+      "shannon_h": 2.63002,
+      "k_band": 3.075514,
+      "probs": {
+        "01-documentation": 0.153036,
+        "02-firmware": 0.18003,
+        "03-hdl-and-source": 0.279579,
+        "04-software": 0.06864,
+        "05-simulation-and-test": 0.050075,
+        "06-hardware-and-mechanical": 0.074862,
+        "07-analysis-and-findings": 0.18846,
+        "08-data-and-captures": 0.005218,
+        "09-strips-reference": 0.0001
+      }
+    }
+  },
+  "wave_fleets": {
+    "felix_118": {
+      "total": 118,
+      "mcs": 40,
+      "bits": 39,
+      "tarballs": 32,
+      "pdi": 1,
+      "timing_failed": 26,
+      "timing_met": 6,
+      "with_git_diff": 29,
+      "timing_metrics": {
+        "a_tau": 2,
+        "phi4": 0.813075,
+        "m2": 0.695312,
+        "shannon_h": 0.696212,
+        "k_band": 1.6875,
+        "probs": {
+          "timing_failed": 0.8125,
+          "timing_met": 0.1875
+        }
+      }
+    },
+    "lattice_54": {
+      "counts": {
+        "PE32": 15,
+        "WIN16_NE": 36,
+        "DOS_MZ": 3
+      },
+      "metrics": {
+        "a_tau": 2,
+        "phi4": 0.671642,
+        "m2": 0.524691,
+        "shannon_h": 1.13497,
+        "k_band": 2.027778,
+        "probs": {
+          "PE32": 0.277778,
+          "WIN16_NE": 0.666667,
+          "DOS_MZ": 0.055556
+        }
+      }
+    },
+    "wic_12": {
+      "count": 12,
+      "truncated_gzip": 1,
+      "empty_password": 12,
+      "telnet_or_ftp": 12,
+      "tcf_agent": 12
+    },
+    "xsa_8": {
+      "count": 8,
+      "unique_plm": 8,
+      "unique_psm": 1,
+      "total_hwh": 90,
+      "sec_findings": 0,
+      "plm_uniform_phi4": 0.210224,
+      "psm_monoculture_phi4": 1.0,
+      "monoculture_sharpness_gap": 0.789776,
+      "theorem_93_expected_gap": 0.789776
+    },
+    "law_of_total_brier_variance": {
+      "n_total_items": 114,
+      "groups_count": 4,
+      "d_total": 0.37934749,
+      "d_within_weighted": 0.34576023,
+      "d_between": 0.03358726,
+      "decomposition_residual": 1.1102230246251565e-16,
+      "per_group": {
+        "felix_timing_32": {
+          "weight": 0.280702,
+          "n": 32,
+          "d_within": 0.304688
+        },
+        "lattice_54_modern_vs_legacy16": {
+          "weight": 0.473684,
+          "n": 54,
+          "d_within": 0.401235
+        },
+        "wic_12_clean_vs_open_posture": {
+          "weight": 0.105263,
+          "n": 12,
+          "d_within": 0.0
+        },
+        "xsa_8_plm_diverse_vs_psm_mono": {
+          "weight": 0.140351,
+          "n": 16,
+          "d_within": 0.5
+        }
+      }
+    }
+  },
+  "wdb_morphology_vs_provenance": {
+    "events_processed": 10759544,
+    "storage_streams": 363,
+    "physical_morphology_metrics": {
+      "a_tau": 4,
+      "phi4": 0.448266,
+      "m2": 0.278723,
+      "shannon_h": 2.174809,
+      "k_band": 2.688017,
+      "probs": {
+        "clock-like": 0.008264,
+        "complex-or-wide-data": 0.008264,
+        "constant-like": 0.129477,
+        "enumerated-vector-like": 0.151515,
+        "mixed-or-complex-data": 0.013774,
+        "reset-or-sparse-control-like": 0.041322,
+        "serial-or-bursty-control-like": 0.206612,
+        "state-or-enumerated-scalar-like": 0.440771
+      }
+    },
+    "symbolic_provenance_metrics": {
+      "a_tau": 1,
+      "phi4": 0.991736,
+      "m2": 0.983577,
+      "shannon_h": 0.076644,
+      "k_band": 1.0,
+      "probs": {
+        "ambiguous": 0.00551,
+        "corroborated": 0.002755,
+        "unmapped": 0.991736
+      }
+    },
+    "phi4_provenance_gap": 0.54347
+  },
+  "hypotheses": {
+    "H45_1_truncated_tail_envelope_gate": {
+      "passed": true,
+      "trenz_alpha": 0.641319,
+      "trenz_u": 0.358681,
+      "a_tau_interval": [
+        1,
+        6
+      ],
+      "phi4_interval": [
+        0.314982,
+        0.672312
+      ],
+      "phi4_width": 0.357331,
+      "gate": "TRUNCATED_DEFER",
+      "wic_truncated_gzip": 1
+    },
+    "H45_2_endeavour_elementary_symmetric_separability": {
+      "passed": true,
+      "total_rtl_cases": 1134,
+      "correlated_cases": 625,
+      "max_separability_abs_error": 0.0,
+      "reentrant_a_tau_sequence": [
+        1,
+        2,
+        2,
+        2,
+        1
+      ],
+      "spearman_rho": -1.0,
+      "exact_perm_p": 0.008333,
+      "p_holm": 0.008333
+    },
+    "H45_3_xsa_monoculture_sharpness_gap": {
+      "passed": true,
+      "xsa_count": 8,
+      "unique_plm": 8,
+      "unique_psm": 1,
+      "observed_gap": 0.789776,
+      "theorem_93_gap": 0.789776
+    },
+    "H45_4_manifest_and_total_brier_variance": {
+      "passed": true,
+      "manifest_entries": 9965,
+      "manifest_unaccounted": 0,
+      "d_total": 0.37934749,
+      "d_within_weighted": 0.34576023,
+      "d_between": 0.03358726,
+      "decomposition_residual": 1.1102230246251565e-16,
+      "felix_timing_fail_p": 0.00026753,
+      "felix_p_holm": 0.000732,
+      "wic_open_posture_p": 0.00024414,
+      "wic_p_holm": 0.000732
+    },
+    "H45_5_wdb_morphology_vs_provenance": {
+      "passed": true,
+      "events_processed": 10759544,
+      "storage_streams": 363,
+      "physical_a_tau": 4,
+      "physical_phi4": 0.448266,
+      "symbolic_phi4": 0.991736,
+      "phi4_provenance_gap": 0.54347
+    }
+  },
+  "counterexamples": [
+    {
+      "id": "F47a",
+      "title": "Truncation Blindness on Partial Firmware Archives (Trenz 64.13% & WIC 1/12)",
+      "mechanism": "Trenz recovered 129,527 files (5.58 GB) across 3,753/5,852 pieces leaving u=0.358681 unobserved tail mass; Theorem 91 proves A_0.12 in [1, 6] and Phi_4 in [0.3150, 0.6723] (width 0.3573 -> TRUNCATED_DEFER). GEP WIC fleet also contains 1/12 truncated gzip image.",
+      "trenz_u_unobserved": 0.358681,
+      "trenz_a_tau_interval": [
+        1,
+        6
+      ],
+      "trenz_phi4_width": 0.357331,
+      "wic_truncated_count": 1
+    },
+    {
+      "id": "F47b",
+      "title": "Asymmetric Primary-Loader Diversity Masking Co-Processor & OS Monoculture",
+      "mechanism": "All 8 Versal xcvp1802 XSAs carry 8 unique PLM hashes (Phi_4=0.2102) yet share 1 identical PSM firmware (Phi_4=1.0, exact Theorem 93 gap Delta Phi_4=0.7898); all 12/12 GEP PetaLinux images replicate empty-password + telnetd/ftpd + tcf-agent posture (d_within=0.0).",
+      "xsa_unique_plm": 8,
+      "xsa_unique_psm": 1,
+      "xsa_monoculture_gap": 0.789776,
+      "wic_identical_open_posture": 12
+    },
+    {
+      "id": "F47c",
+      "title": "High Physical Waveform Diversity Masked by Unmapped Symbolic Provenance (WDB)",
+      "mechanism": "Across 10,759,544 events and 363 storage streams, WDB exhibits rich 8-class physical morphology (A_0.12=4, Phi_4=0.4483, K_band=1.6625) yet 360/363 (99.17%) streams lack symbolic RTL mappings (Phi_4=0.9917 on unmapped -> sharpness gap +0.5435, ABSTAIN).",
+      "wdb_physical_a_tau": 4,
+      "wdb_physical_phi4": 0.448266,
+      "wdb_symbolic_phi4": 0.991736,
+      "wdb_phi4_provenance_gap": 0.54347
+    }
+  ],
+  "constitutional": {
+    "axiom": "measurement != evidence != belief update != action",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0,
+    "tokens_used": 0
+  },
+  "report_sha384": "e01bdd4759c3b5e37e7d5e61894fa6bb8a75db94ec9769f929008e498d662788dcdecdba72dd1f61b3f021f66234fd3c"
+}
