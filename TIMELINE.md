@@ -721,6 +721,22 @@ Pre-registered (`be67265`) across `14` public scientific & government Hugging Fa
 
 </details>
 
+---
+
+### Entry 045: CERN Wave 2-5 Truncated-Tail Envelopes, Endeavour 625-Case Timing Separability, & 9,965-File Total Brier Variance (Theorems 91-93, `F47a`-`F47c`)
+
+- **Truncated-Stream Envelopes, Separability & Total Brier Proofs (`Theorems 91-93`, `93` Cumulative OMR Proofs):** Proved exact worst-case `A_tau` and `Phi_4` intervals under unobserved tail mass `u = 1 - alpha` (`THM-91`), unifying partially downloaded firmware streams and top-K truncated LLM API logprobs under `TRUNCATED_DEFER`; proved elementary-symmetric separability `e_k(1/2, 1/2, 1/2, 3/4) / C(4, k)` with re-entrant `A_0.12 = [1, 2, 2, 2, 1]` (`THM-92`); and proved monoculture sharpness gap `1 - N^(-3/4)` alongside the exact Law of Total Brier Variance (`THM-93`).
+- **5/5 Pre-Registered Hypotheses PASS (`H45.1`-`H45.5`; `F47a`-`F47c` Logged):** Trenz `4.36 GiB` (`64.13%` observed, `u = 0.3587`) spans `A_0.12 in [1, 6]` and `Phi_4 in [0.3150, 0.6723]` (`TRUNCATED_DEFER`, `F47a`); ATLAS ITk Endeavour AMACv2 (`1,134` live Icarus Verilog cases, `625` 4D correlated) matches `THM-92` to **`0.000000` max error** (`rho = -1.0`, `p_holm = 0.008333`); `8` Versal `xcvp1802` XSAs show `8/8` unique PLM vs `1/1` shared PSM (`Delta Phi_4 = 0.789776`, `F47b`); `9,965`-file manifest reconciles `0` unaccounted and Wave 2-5 Total Brier Variance holds to `1.11e-16` (`118` FELIX `26/32` fail `p_holm = 0.000732`, `54` Lattice, `12/12` open WIC); WDB `10.76M` events (`363` streams) shows `+0.5435` morphology-vs-provenance gap (`360/363` unmapped, `F47c`).
+
+**Key metric:** 93 cumulative SymPy proofs | 5/5 PASS | Trenz u=0.3587 A_0.12 in [1,6] | Endeavour 1,134/625 max_err=0.0 | XSA PLM/PSM gap 0.789776 | 9,965 manifest + Total Brier res 1.11e-16 | WDB 10.76M gap +0.5435 | F47a-c logged
+
+<details><summary>Pre-registration, SymPy proofs, figures, unit tests, and sealed SHA-384 evidence</summary>
+
+- **Pre-Registration, Proofs & Sources:** [`PREREGISTRATION.md`](./experiments/entry045_cern_wave_corpus_and_timing/PREREGISTRATION.md), [`verify_entry045_cern_wave_corpus_and_timing_v1.py`](./proofs/verify_entry045_cern_wave_corpus_and_timing_v1.py), [`run_entry045_cern_wave_corpus_and_timing.py`](./experiments/entry045_cern_wave_corpus_and_timing/run_entry045_cern_wave_corpus_and_timing.py), [`analyze_and_render_entry045.py`](./experiments/entry045_cern_wave_corpus_and_timing/analyze_and_render_entry045.py), [`test_62_entry045_cern_wave_corpus_and_timing.py`](./tests/test_62_entry045_cern_wave_corpus_and_timing.py)
+- **Figures & Sealed Evidence:** [`entry045_truncated_envelope_halbwachs.png`](./figures/entry045_truncated_envelope_halbwachs.png), [`entry045_cern_wave_and_timing_scorecard.png`](./figures/entry045_cern_wave_and_timing_scorecard.png), [`entry045_cern_wave_corpus_and_timing_proofs_v1.json`](./evidence/entry045_cern_wave_corpus_and_timing_proofs_v1.json), [`entry045_cern_wave_corpus_and_timing_report_v1.json`](./evidence/entry045_cern_wave_corpus_and_timing_report_v1.json), [`entry045_cern_wave_corpus_and_timing_telemetry_v1.jsonl`](./evidence/entry045_cern_wave_corpus_and_timing_telemetry_v1.jsonl)
+
+</details>
+
 
 ## Constitutional notice
 

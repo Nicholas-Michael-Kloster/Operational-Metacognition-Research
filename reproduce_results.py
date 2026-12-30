@@ -1104,6 +1104,57 @@ def verify_entry044_cern_lcb_dualgate_seq_if_present() -> None:
     )
 
 
+def verify_entry045_cern_wave_corpus_and_timing_if_present() -> None:
+    """Independently verify Entry 045 (CERN Wave 2-5 Truncated-Tail Envelopes, Endeavour
+    625-Case Separability, 9,965-File Total Brier Variance & WDB F47c, Theorems 91-93)."""
+    print("\n== [21/21] Entry 045 CERN Wave 2-5 Truncated Envelopes, Endeavour Timing & 9,965-File Brier Variance (Thms 91-93) ==")
+    prf_p = TELEM_DIR / "entry045_cern_wave_corpus_and_timing_proofs_v1.json"
+    rep_p = TELEM_DIR / "entry045_cern_wave_corpus_and_timing_report_v1.json"
+    tel_p = TELEM_DIR / "entry045_cern_wave_corpus_and_timing_telemetry_v1.jsonl"
+    if not (prf_p.is_file() and rep_p.is_file() and tel_p.is_file()):
+        print("  [INFO] Entry 045 sealed artifacts not yet present; skipping.")
+        return
+
+    for pth in (prf_p, rep_p, tel_p):
+        raw = pth.read_text(encoding="utf-8")
+        assert "\u2014" not in raw, f"U+2014 em dash found in {pth.name}"
+        assert "/home/" not in raw, f"Private /home/ path leaked in {pth.name}"
+        assert "/media/" not in raw, f"Private /media/ path leaked in {pth.name}"
+
+    pdoc = json.loads(prf_p.read_text(encoding="utf-8"))
+    assert canonical_sha384({k: v for k, v in pdoc.items() if k != "proofs_sha384"}) == pdoc["proofs_sha384"]
+    assert pdoc.get("all_zero_residual") is True
+    assert int(pdoc.get("cumulative_omr_proofs", 0)) == 93
+    assert len(pdoc.get("theorems") or []) == 3 and all(t.get("all_zero_residual") for t in pdoc["theorems"])
+
+    doc = json.loads(rep_p.read_text(encoding="utf-8"))
+    saved_sha = str(doc.get("report_sha384") or "")
+    assert canonical_sha384({k: v for k, v in doc.items() if k != "report_sha384"}) == saved_sha
+    rows = load_jsonl(tel_p)
+    assert len(rows) == 27
+    assert all(h["passed"] for h in doc["hypotheses"].values())
+    assert [c["id"] for c in doc["counterexamples"]] == ["F47a", "F47b", "F47c"]
+
+    trenz = doc["trenz_truncated_stream"]["envelope_all_recovered"]
+    endev = doc["endeavour_timing_tomography"]
+    xsa = doc["wave_fleets"]["xsa_8"]
+    brier = doc["wave_fleets"]["law_of_total_brier_variance"]
+    wdb = doc["wdb_morphology_vs_provenance"]
+    assert trenz["gate"] == "TRUNCATED_DEFER" and trenz["a_tau_min"] == 1 and trenz["a_tau_max"] == 6
+    assert int(endev["total_rtl_timing_cases"]) == 1134 and int(endev["correlated_cases"]) == 625
+    assert float(endev["max_separability_abs_error"]) == 0.0 and endev["reentrant_a_tau_sequence"] == [1, 2, 2, 2, 1]
+    assert int(xsa["unique_plm"]) == 8 and int(xsa["unique_psm"]) == 1 and abs(float(xsa["monoculture_sharpness_gap"]) - 0.789776) < 1e-5
+    assert int(doc["manifest_9965"]["total_entries"]) == 9965 and int(doc["manifest_9965"]["unaccounted"]) == 0
+    assert float(brier["decomposition_residual"]) < 1e-12
+    assert int(wdb["events_processed"]) == 10759544 and int(wdb["storage_streams"]) == 363
+    print(
+        f"  [PASS] Entry 045 CERN Wave 2-5 & Endeavour Timing (Thms 91-93 0-res, 93 cum proofs, SHA-384 {saved_sha[:16]}...): "
+        f"Trenz 64.13% u={trenz['u_unobserved']:.4f} A_0.12 in [1,6] Phi_4 in [{trenz['phi4_min']:.4f},{trenz['phi4_max']:.4f}] | "
+        f"Endeavour 1,134/625 max_err=0.0 A=[1,2,2,2,1] | XSA 8/8 PLM vs 1/1 PSM gap={xsa['monoculture_sharpness_gap']:.6f} | "
+        f"9,965 manifest + Total Brier res={brier['decomposition_residual']:.2e} | WDB 10.76M gap=+{wdb['phi4_provenance_gap']:.4f} | F47a-c logged"
+    )
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Independent forensic reproducer for conformal-llm-routing")
     ap.add_argument("--skip-code-sandbox", action="store_true", help="Skip executing the 598 code sandbox assertions")
@@ -1129,6 +1180,7 @@ def main() -> int:
     verify_entry041_cern_hardware_metacog_if_present()
     verify_entry043_cern_lcb_silicon_formal_if_present()
     verify_entry044_cern_lcb_dualgate_seq_if_present()
+    verify_entry045_cern_wave_corpus_and_timing_if_present()
     print("\nALL INDEPENDENT FORENSIC REPRODUCTION CHECKS PASSED (EXIT 0).")
     return 0
 
