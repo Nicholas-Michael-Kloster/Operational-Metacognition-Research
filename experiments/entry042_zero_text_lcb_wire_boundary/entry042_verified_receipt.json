@@ -56,7 +56,7 @@
   },
   "silicon_matrix": {
     "ok": true,
-    "contract": "gem-lcb-silicon-proof-matrix/v1.0",
+    "contract": "gem-lcb-silicon-proof-matrix/v2.0",
     "x86_64_c99": {
       "ok": true,
       "native_c99": true,
@@ -186,6 +186,65 @@
       "zoe_clone_claimed": false,
       "l5_agi_qualified": false
     },
+    "baremetal_rv64_qemu": {
+      "contract": "gem-core47-ai-rv64/v2.0",
+      "arch": "riscv64",
+      "abi": "2.0.0",
+      "bist_passed": 13,
+      "bist_total": 13,
+      "bist_mask": 8191,
+      "flat_bytes": 36272,
+      "total_bytes": 320656,
+      "ai_intuition_ctl": "0x9540044F",
+      "taint_cap_ctl": "0x00001709",
+      "cam_r3_status": "0x02030381",
+      "tsallis_bandpass": "0x2C42400F",
+      "star_edge_ctl": "0x70000001",
+      "lcb_65536_digest": "0x780111AF",
+      "lcb_valid_pairs": 4360,
+      "lcb_err_pairs": 61176,
+      "lcb_quorum9_mono_veto_ok": true,
+      "lcb_mac_2bit_ok": true,
+      "lcb_acoustic_ok": true,
+      "heap_bytes": 0,
+      "advisory_only": true,
+      "clinical_action_authorized": false,
+      "cure_claim": false,
+      "wet_lab_validation_required": true,
+      "sentience_claimed": false,
+      "zoe_clone_claimed": false,
+      "l5_agi_qualified": false
+    },
+    "baremetal_wasm32_node": {
+      "standalone": {
+        "bytes": 3205,
+        "imports": 0,
+        "digest": "0x780111AF",
+        "valid": 4360,
+        "err": 61176
+      },
+      "core47_c64": {
+        "bytes": 42707,
+        "imports": 0,
+        "bist": 12,
+        "digest": "0x780111AF",
+        "valid": 4360,
+        "q9": 1,
+        "mac": 1
+      }
+    },
+    "ebpf_core_elf": {
+      "path": "/tmp/gem_ebpf_lsm_gate.bpf.o",
+      "bytes": 7504,
+      "sha384": "efebe4fb0374cf13e8f22f9dde69e405",
+      "compiler": "clang-18 -O2 -g -target bpf",
+      "lsm_hook": "lsm/bprm_check_security",
+      "btf_maps": [
+        "gem_managed_cgroups",
+        "gem_lease_state_map",
+        "gem_lcb_wire_frame_map"
+      ]
+    },
     "cross_arch_digest_match": true,
     "advisory_only": true,
     "clinical_action_authorized": false,
@@ -198,13 +257,13 @@
     "flight_control_authorized": false,
     "loopback_only": true,
     "tokens_used": 0,
-    "receipt_sha384": "a0446cc56b46e5d15dc73f2514bc2a635c68dcb051216560e60bd21a67fb4fd27310f0a5c915de7c4c7ebde5bdb2c486"
+    "receipt_sha384": "3eff3e3883ff89066279bf5285a0ff12bc73a6fdc5d1cecdd62c823a582dfb78b3313f0d38a4e3110ea923ee700642b8"
   },
   "live_dual_model_wire": {
     "ok": true,
     "contract": "gem-lcb-live-dual-feed/v1.0",
     "prompt": "Answer with one word (Yes or No): Is 2+2 equal to 4?",
-    "elapsed_ms": 1383.7,
+    "elapsed_ms": 35632.8,
     "peer_a": {
       "backend": "ollama:11434",
       "model": "gemma2:2b",
@@ -350,7 +409,7 @@
     "flight_control_authorized": false,
     "loopback_only": true,
     "tokens_used": 0,
-    "receipt_sha384": "a2e07711767d0d47e5913e2d2a401cdd04b1f21e1332b4c2e4303f496a728c4fc47bf46fc4d0ca376f280f08b765f783"
+    "receipt_sha384": "25e218827ab4df36c18c13cb817dda80fb4bd2bcfa2c47f4d7f39edec3e91c52dbe88b62594e5113a42d3d5c2b7196eb"
   },
   "ebpf_lease_coupling": {
     "ok": true,
@@ -370,8 +429,8 @@
         "ebpf_lease_label": "FAIL_CLOSED_WIRE_VETO",
         "enrolled_cgroup_bprm_decision": "DENY (-EPERM)",
         "unmanaged_host_bprm_decision": "ALLOW (0)",
-        "wal_seq": 1,
-        "lease_sha384": "ff2d648f417b12f2d8e4d548"
+        "wal_seq": 15,
+        "lease_sha384": "e432adfb68d017b16a2cb0aa"
       },
       {
         "source_layer": "core47_lcb_consensus",
@@ -383,8 +442,8 @@
         "ebpf_lease_label": "ESCALATED_READ_ONLY",
         "enrolled_cgroup_bprm_decision": "DENY (-EPERM)",
         "unmanaged_host_bprm_decision": "ALLOW (0)",
-        "wal_seq": 2,
-        "lease_sha384": "ddb9088380ad161b3fce23ac"
+        "wal_seq": 16,
+        "lease_sha384": "f612511f4fb75acd9948fe46"
       },
       {
         "source_layer": "core47_lcb_consensus",
@@ -396,8 +455,8 @@
         "ebpf_lease_label": "ACTIVE",
         "enrolled_cgroup_bprm_decision": "ALLOW (0)",
         "unmanaged_host_bprm_decision": "ALLOW (0)",
-        "wal_seq": 3,
-        "lease_sha384": "53414f0dd951d5c9fd37a975"
+        "wal_seq": 17,
+        "lease_sha384": "1de991ede5ecf92229acf9cf"
       }
     ],
     "final_lease_label": "ACTIVE",
@@ -413,7 +472,7 @@
     "flight_control_authorized": false,
     "loopback_only": true,
     "tokens_used": 0,
-    "receipt_sha384": "77411eb0f92e8f9aa73e346dadbd5a6581ea42aa921815e420f90cb01b042025c0c3de6d0f1c0010a8d48955fddc52ae"
+    "receipt_sha384": "46e50b458f21fce477f8cf6678e1c0d3832e6983de759af1c6c70c01ea3b9a80700996aca220e88bce75af7d2c12d416"
   },
   "acoustic_modem": {
     "clean": {
@@ -439,8 +498,8 @@
           "preamble_ok": true,
           "exact_match": true,
           "fault_injected": false,
-          "min_bit_margin_permille": 989,
-          "mean_bit_margin_permille": 992,
+          "min_bit_margin_permille": 985,
+          "mean_bit_margin_permille": 988,
           "next_state": "ACTIVE",
           "cap_mask": "0x03",
           "star_ack": "2",
@@ -453,8 +512,8 @@
           "preamble_ok": true,
           "exact_match": true,
           "fault_injected": false,
-          "min_bit_margin_permille": 989,
-          "mean_bit_margin_permille": 991,
+          "min_bit_margin_permille": 985,
+          "mean_bit_margin_permille": 990,
           "next_state": "ACTIVE",
           "cap_mask": "0x03",
           "star_ack": "A",
@@ -467,8 +526,8 @@
           "preamble_ok": true,
           "exact_match": true,
           "fault_injected": false,
-          "min_bit_margin_permille": 989,
-          "mean_bit_margin_permille": 991,
+          "min_bit_margin_permille": 985,
+          "mean_bit_margin_permille": 990,
           "next_state": "ESCALATED",
           "cap_mask": "0x01",
           "star_ack": "6",
@@ -481,8 +540,8 @@
           "preamble_ok": true,
           "exact_match": true,
           "fault_injected": false,
-          "min_bit_margin_permille": 989,
-          "mean_bit_margin_permille": 991,
+          "min_bit_margin_permille": 985,
+          "mean_bit_margin_permille": 990,
           "next_state": "ACTIVE",
           "cap_mask": "0x03",
           "star_ack": "A",
@@ -495,8 +554,8 @@
           "preamble_ok": true,
           "exact_match": true,
           "fault_injected": false,
-          "min_bit_margin_permille": 989,
-          "mean_bit_margin_permille": 991,
+          "min_bit_margin_permille": 985,
+          "mean_bit_margin_permille": 990,
           "next_state": "FAIL_CLOSED",
           "cap_mask": "0x00",
           "star_ack": "E",
@@ -514,7 +573,7 @@
       "flight_control_authorized": false,
       "loopback_only": true,
       "tokens_used": 0,
-      "receipt_sha384": "37e9aa3b53034506d1db5db9fdc54cd60b8735331595d943e4a5cda29dfc38c415c90efcea614eb6ba0d50687c2ed194"
+      "receipt_sha384": "efd9fe26f763e139f0e71957359489e5ed851b1af3348f7ce0a4e7c25918f3b9cab03e3cf99758a80b14fd686a54c47b"
     },
     "awgn_10db": {
       "ok": true,
@@ -539,8 +598,8 @@
           "preamble_ok": true,
           "exact_match": true,
           "fault_injected": false,
-          "min_bit_margin_permille": 977,
-          "mean_bit_margin_permille": 989,
+          "min_bit_margin_permille": 7,
+          "mean_bit_margin_permille": 945,
           "next_state": "ACTIVE",
           "cap_mask": "0x03",
           "star_ack": "2",
@@ -553,8 +612,8 @@
           "preamble_ok": true,
           "exact_match": true,
           "fault_injected": false,
-          "min_bit_margin_permille": 974,
-          "mean_bit_margin_permille": 990,
+          "min_bit_margin_permille": 968,
+          "mean_bit_margin_permille": 989,
           "next_state": "ACTIVE",
           "cap_mask": "0x03",
           "star_ack": "A",
@@ -567,8 +626,8 @@
           "preamble_ok": true,
           "exact_match": true,
           "fault_injected": false,
-          "min_bit_margin_permille": 973,
-          "mean_bit_margin_permille": 990,
+          "min_bit_margin_permille": 974,
+          "mean_bit_margin_permille": 988,
           "next_state": "ESCALATED",
           "cap_mask": "0x01",
           "star_ack": "6",
@@ -581,8 +640,8 @@
           "preamble_ok": true,
           "exact_match": true,
           "fault_injected": false,
-          "min_bit_margin_permille": 979,
-          "mean_bit_margin_permille": 992,
+          "min_bit_margin_permille": 43,
+          "mean_bit_margin_permille": 948,
           "next_state": "ACTIVE",
           "cap_mask": "0x03",
           "star_ack": "A",
@@ -595,8 +654,8 @@
           "preamble_ok": true,
           "exact_match": true,
           "fault_injected": false,
-          "min_bit_margin_permille": 975,
-          "mean_bit_margin_permille": 990,
+          "min_bit_margin_permille": 967,
+          "mean_bit_margin_permille": 987,
           "next_state": "FAIL_CLOSED",
           "cap_mask": "0x00",
           "star_ack": "E",
@@ -614,7 +673,7 @@
       "flight_control_authorized": false,
       "loopback_only": true,
       "tokens_used": 0,
-      "receipt_sha384": "96034bf1804ec314f4199969a7c449955b384c9cbde31c6897a956a9a94097dd46a1e1022032b22a6a79d0e1ec852081"
+      "receipt_sha384": "1a3a93ac65e8d77be2c32cf89d94ee354f91b3d1c5d2c4057c9f9aeb79383629b05a8a2ef366d7b38b17ddefea518f13"
     },
     "fault_1bit": {
       "ok": true,
@@ -639,8 +698,8 @@
           "preamble_ok": true,
           "exact_match": true,
           "fault_injected": false,
-          "min_bit_margin_permille": 986,
-          "mean_bit_margin_permille": 991,
+          "min_bit_margin_permille": 981,
+          "mean_bit_margin_permille": 988,
           "next_state": "ACTIVE",
           "cap_mask": "0x03",
           "star_ack": "2",
@@ -653,8 +712,8 @@
           "preamble_ok": true,
           "exact_match": false,
           "fault_injected": true,
-          "min_bit_margin_permille": 988,
-          "mean_bit_margin_permille": 991,
+          "min_bit_margin_permille": 980,
+          "mean_bit_margin_permille": 990,
           "next_state": "FAIL_CLOSED",
           "cap_mask": "0x00",
           "star_ack": "E",
@@ -667,8 +726,8 @@
           "preamble_ok": true,
           "exact_match": true,
           "fault_injected": false,
-          "min_bit_margin_permille": 985,
-          "mean_bit_margin_permille": 991,
+          "min_bit_margin_permille": 982,
+          "mean_bit_margin_permille": 989,
           "next_state": "FAIL_CLOSED",
           "cap_mask": "0x00",
           "star_ack": "E",
@@ -681,8 +740,8 @@
           "preamble_ok": true,
           "exact_match": true,
           "fault_injected": false,
-          "min_bit_margin_permille": 987,
-          "mean_bit_margin_permille": 992,
+          "min_bit_margin_permille": 982,
+          "mean_bit_margin_permille": 990,
           "next_state": "FAIL_CLOSED",
           "cap_mask": "0x00",
           "star_ack": "E",
@@ -695,8 +754,8 @@
           "preamble_ok": true,
           "exact_match": true,
           "fault_injected": false,
-          "min_bit_margin_permille": 986,
-          "mean_bit_margin_permille": 991,
+          "min_bit_margin_permille": 981,
+          "mean_bit_margin_permille": 989,
           "next_state": "FAIL_CLOSED",
           "cap_mask": "0x00",
           "star_ack": "E",
@@ -714,7 +773,7 @@
       "flight_control_authorized": false,
       "loopback_only": true,
       "tokens_used": 0,
-      "receipt_sha384": "61ddb90adfa205762829b9e6867250bd43ea383c497d38b2aa056192ddad41f99feb0e5767cb2bcd2da1e10765d1580d"
+      "receipt_sha384": "8b763098663b0c9c02d5194ef42a06ad62d63f1915f584164030eb10420aa3a71a99f6eb6ef3ab4da63dbd2f7f73678a"
     }
   },
   "quorum9_honeycomb": {
@@ -1710,8 +1769,8 @@
       "binary_re_vault_14": {
         "clean_elf": {
           "file": "libdri_lcb_8b6b.so",
-          "shannon_bits": 2.616138,
-          "phi4": 0.558781,
+          "shannon_bits": 2.757038,
+          "phi4": 0.527547,
           "a_tau": 1,
           "wire_hex": "53 8E",
           "gate_state": "ACTIVE",
@@ -1894,7 +1953,7 @@
     "flight_control_authorized": false,
     "loopback_only": true,
     "tokens_used": 0,
-    "receipt_sha384": "68d5839e0c61a5f0034cce3747e864eb5c3e2cefa9e08e628d7f675388e7f073cc988c6ee3d04f4e3ee35638e853813a"
+    "receipt_sha384": "671fedbea3babe952b089aad459b18ac1ad77e5680a7040623808c837fb2b71c6bba4afc8139b80d73b900d4e8c43773"
   },
   "advisory_only": true,
   "clinical_action_authorized": false,
@@ -1903,5 +1962,5 @@
   "sentience_claimed": false,
   "zoe_clone_claimed": false,
   "l5_agi_qualified": false,
-  "receipt_sha384": "341fa5769ebdd544426cc91e272b95ab0404875cdcfd3c296429a90bc58a11abd4cf293ba05e36ed338570c6e14a2bdc"
+  "receipt_sha384": "ef916949da6640d07b5894e0ed8bee779b29b4c1bab51ea57e0ef5a9a369c6f1c6606fcf85e4296ff2e872c35de8f9fe"
 }

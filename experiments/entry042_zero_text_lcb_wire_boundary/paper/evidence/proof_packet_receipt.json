@@ -1,0 +1,79 @@
+{
+  "ok": true,
+  "contract": "entry042-sympy-proof-packet/v1.0",
+  "sympy_version": "1.14.0",
+  "theorem_count": 5,
+  "checks": [
+    {
+      "id": "T1_constant_weight_distance_and_aliases",
+      "ok": true,
+      "residual": 0,
+      "binomial_8_4": 70,
+      "codebook_size": 68,
+      "min_hamming_distance": 2,
+      "valid_frames": 4360,
+      "error_frames": 61176,
+      "single_bit_symbol_flips_caught": "544/544",
+      "single_bit_frame_flips_guaranteed": 69760,
+      "weight4_2bit_flips": 1088,
+      "silent_weight4_aliases": 1056,
+      "control_2bit_aliases": [
+        [
+          "K0",
+          "K1",
+          "0x12"
+        ],
+        [
+          "K2",
+          "K3",
+          "0x12"
+        ]
+      ]
+    },
+    {
+      "id": "T2_crc8_0x2f_gf2_alias_closure",
+      "ok": true,
+      "residual": 0,
+      "generator_hex": "0x2F",
+      "gf2_irreducible": false,
+      "divides_any_2bit_error_lt_24bits": false,
+      "weight4_2bit_flips_caught": "1088/1088"
+    },
+    {
+      "id": "T3_synchronous_hysteresis_and_monotone_join",
+      "ok": true,
+      "residual": 0,
+      "min_recovery_bcr_steps": 2,
+      "cap_ceiling_mask": "0x03",
+      "dual_peer_fail_closed_dominates": true,
+      "v2_quorum9_lane3_guard_verified": true
+    },
+    {
+      "id": "T4_accessible_volume_and_quartic_dust_immunity",
+      "ok": true,
+      "residual": 0,
+      "max_a_tau_at_0_12": 8,
+      "quartic_tail_term": "eps**4/V**3",
+      "quartic_tail_num_eps001_V151936": 2.8511360027472583e-24,
+      "fubini_m4_residual": 0
+    },
+    {
+      "id": "T5_acoustic_bfsk_orthogonality_and_odd_parity_catch",
+      "ok": true,
+      "residual": 0,
+      "samples_per_bit": 147,
+      "space_cycles_per_bit": "4",
+      "mark_cycles_per_bit": "22/3",
+      "cross_tone_leakage_mag": 0.058376,
+      "odd_weight_byte_errors_caught": "8704/8704"
+    }
+  ],
+  "advisory_only": true,
+  "clinical_action_authorized": false,
+  "cure_claim": false,
+  "wet_lab_validation_required": true,
+  "sentience_claimed": false,
+  "zoe_clone_claimed": false,
+  "l5_agi_qualified": false,
+  "receipt_sha384": "0f2421f3303a41a9b4336ca1583f81977fb06bc584cc23f9e8f43ddab4b12d166714158c310c8d945a5a9e98f101a50c"
+}

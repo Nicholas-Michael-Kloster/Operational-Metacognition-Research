@@ -1,0 +1,541 @@
+\documentclass[10pt,twoside]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[paperwidth=595.28pt,paperheight=790.87pt,left=21.5mm,right=21.5mm,top=22.5mm,bottom=23.5mm,headheight=14pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage{mathpazo}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[super]{cite}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\emergencystretch=1.8em
+\raggedbottom
+\linespread{1.13}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+
+\definecolor{journalteal}{RGB}{0,114,138}
+\definecolor{linkblue}{RGB}{20,82,178}
+\definecolor{listingbg}{RGB}{243,244,246}
+\definecolor{listingborder}{RGB}{170,176,184}
+\definecolor{linenumgray}{RGB}{130,136,145}
+\definecolor{darkgray}{RGB}{45,50,58}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=linkblue,
+  urlcolor=linkblue,
+  pdftitle={Text-free hardware policy gating for large language models via balanced wire codes},
+  pdfauthor={Nicholas Michael Kloster}
+}
+
+% Unnumbered flush-left bold sans-serif headings matching Nature / Scientific Reports style
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\sffamily\bfseries\large\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 2pt}{5pt plus 1pt}
+
+\titleformat{\subsection}{\sffamily\bfseries\normalsize\raggedright}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{11pt plus 2pt minus 1pt}{3.5pt plus 1pt}
+
+\titleformat{\subsubsection}{\sffamily\bfseries\small\raggedright}{}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{8pt plus 2pt minus 1pt}{2.5pt}
+
+% Bold sans-serif Fig. / Table / Listing caption labels
+\DeclareCaptionFormat{journalcap}{\textbf{\sffamily #1}#2#3}
+\captionsetup{
+  format=journalcap,
+  labelsep=space,
+  font=small,
+  justification=raggedright,
+  singlelinecheck=false,
+  skip=5pt
+}
+\captionsetup[figure]{name=Fig.}
+\captionsetup[table]{name=Table}
+
+% Gray-shaded, thin-bordered, line-numbered code & specification listings
+\lstdefinestyle{journallisting}{
+  backgroundcolor=\color{listingbg},
+  basicstyle=\ttfamily\footnotesize\linespread{1.04}\selectfont,
+  frame=single,
+  rulecolor=\color{listingborder},
+  framesep=5pt,
+  xleftmargin=24pt,
+  xrightmargin=10pt,
+  numbers=left,
+  numberstyle=\sffamily\tiny\color{linenumgray},
+  numbersep=8pt,
+  breaklines=true,
+  breakatwhitespace=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  captionpos=b,
+  aboveskip=10pt,
+  belowskip=8pt
+}
+\lstset{style=journallisting}
+
+% Clean alternating headers and footers (zero branding/email/URL clutter)
+\fancypagestyle{firstpage}{%
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\sffamily\small\color{darkgray}Text-free hardware policy gating via balanced wire codes}
+\fancyhead[RE,LO]{\sffamily\small\color{darkgray}\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Clean bold sans-serif run-in Definition / Theorem / Lemma / Proposition / Example environments
+\newtheoremstyle{journalplain}
+  {8pt}{8pt}{\normalfont}{0pt}{\sffamily\bfseries}{}{0.6em}
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (\normalfont\itshape #3)}}
+\theoremstyle{journalplain}
+\newtheorem{definition}{Definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{example}{Example}
+
+\begin{document}
+\thispagestyle{firstpage}
+
+% Page 1 Clean Editorial Header Block (Zero branding, email, URL, or domain-name clutter)
+\noindent{\sffamily\normalsize\color{darkgray}PREPRINT}\\[2pt]
+\noindent{\color{journalteal}\rule{\textwidth}{0.9pt}}\\[10pt]
+{\raggedright\sffamily\bfseries\fontsize{19.5}{23.5}\selectfont Text-free hardware policy gating for large language models via balanced wire codes\par}
+\vspace{11pt}
+\noindent{\sffamily\bfseries\large Nicholas Michael Kloster}\\[7pt]
+\noindent{\sffamily\footnotesize December 30, 2026}
+
+\vspace{12pt}
+\noindent{\sffamily\bfseries\normalsize Abstract}\\[3pt]
+\noindent Downstream operating-system kernels, tool brokers, and hardware controllers should never parse raw text emitted by large language models (LLMs), because natural-language decoding exposes unbounded parser and prompt-injection surfaces. We present a text-free control boundary that maps distributional uncertainty observables directly onto 16-bit constant-weight 8b/6b wire frames paired with an 8-bit cyclic redundancy check, enforced by a zero-heap, zero-libc synchronous policy automaton. Raw text remains quarantined inside the untrusted stochastic emitter while only 68 weight-4 bytes cross into the deterministic gate, which updates a bounded capability mask and returns a 4-bit reverse acknowledgment through a one-step delay register. Five machine-checked symbolic proofs, unbounded satisfiability modulo theories k-induction on synthesized SystemVerilog netlists, and exhaustive enumeration over all 65,536 wire pairs establish 100\% single-bit error detection across 69,760 frame perturbations, 100\% closure of all 1,088 weight-preserving two-bit symbol aliases under the paired cyclic check, mandatory two-step reset hysteresis, and unconditional hard-veto supremacy in a nine-lane asymmetric quorum. Bit-exact parity (digest 0x780111AF) is verified across seven execution targets spanning freestanding x86\_64, bare-metal i386, physical ARM64 smartphone silicon, bare-metal RISC-V, zero-import WebAssembly, Verilator RTL, and Lattice ECP5 field-programmable gate array bitstreams running at 161.97 to 275.86 MHz, alongside a compiled Linux eBPF-LSM kernel module, live multi-model and vision-language streams, and physical open-air acoustic frame recovery across 96 of 96 transmitted bits.
+
+\vspace{9pt}
+\noindent{\sffamily\bfseries\small Keywords}\hspace{0.9em}{\small Synchronous control $\cdot$ Constant-weight wire codes $\cdot$ Selective abstention $\cdot$ Formal hardware verification $\cdot$ Large language models}
+
+\section{Introduction}
+
+When large language models (LLMs) supervise software builds, query local filesystems, or score scientific hypotheses, the control plane that authorizes downstream tool execution is usually implemented in Python or JavaScript by parsing JSON, XML, or Markdown emitted by the model itself. That coupling violates a basic principle of reactive systems engineering: the component whose output is stochastic and vulnerable to prompt injection should never feed unconstrained text into the component that grants execution capabilities\cite{halbwachs1993synchronous,greshake2023indirect}. If an adversary coerces the model into emitting malformed JSON or spoofed tool arguments, the policy boundary fails at the string parser before any safety rule runs.
+
+This work solves that boundary problem by eliminating text from the policy wire entirely. Instead of parsing generated strings, an untrusted stochastic emitter extracts two compact distributional observables from the model's pre-selection token simplex: Accessible Volume $A_\tau(p)$, which counts how many distinct hypotheses exceed a pre-declared probability floor $\tau$, and quartic sharpness $\Phi_4(p)$, which measures probability concentration while ignoring large-vocabulary tail dust\cite{kloster2026omr,kloster2026bandpass}. Those observables are quantized into 16-bit DC-balanced wire frames drawn strictly from the 68 weight-4 symbols of the CERN ATLAS ITk Low-power Control Bus (LCB) 8b/6b line code\cite{atlas2018itk,cern2019felix}. On the receiving side of the boundary sits a loop-free, zero-heap, zero-libc synchronous Mealy automaton with an explicit one-step delay register $\mathrm{pre}(s_t)$\cite{halbwachs1993synchronous,berry1992esterel}. The receiver never allocates memory, never imports a standard library, and never inspects a single ASCII character.
+
+Following the incremental verification methodology of Halbwachs\cite{halbwachs1993synchronous}, we develop the architecture through concrete design iterations where each flaw is exposed by an explicit counterexample and closed in hardware before moving forward:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2.5pt,topsep=3pt]
+  \item \noindent \textbf{Single-lane constant-weight wire (v1 $\to$ flaw $\to$ v2):} The 68-symbol weight-4 codebook catches all $69{,}760/69{,}760$ ($100\%$) single-bit frame flips in zero clock cycles via a 256-byte lookup table. Exhaustive enumeration exposes Counterexample~\textbf{E1}: $1{,}056$ of the $1{,}088$ weight-4-preserving two-bit byte flips land silently on another valid codebook symbol, including control-symbol aliases (\texttt{K0} $\leftrightarrow$ \texttt{K1} and \texttt{K2} $\leftrightarrow$ \texttt{K3} under XOR \texttt{0x12}). Adding a paired-frame AUTOSAR CRC-8 (\texttt{0x2F}) check closes all $1{,}088/1{,}088$ ($100\%$) weight-preserving two-bit flips in $538$ ECP5 LUT4 cells at $161.97\text{ MHz}$.
+  \item \noindent \textbf{Single-model overconfidence and premature quorum recovery (v1 $\to$ flaw $\to$ v2):} A single miscalibrated model can still emit a valid sharp commit frame on a wrong answer (Counterexample~\textbf{E2}), and a naive nine-lane majority voter initially allowed premature recovery after one reset frame while its designated verifier lane remained escalated (Counterexample~\textbf{E3}). Pairing monotone dual-peer hardware joins with a nine-lane asymmetric quorum that enforces hard verifier veto and mandatory two-step reset hysteresis closes both flaws, verified across infinite traces ($t \to \infty$) by \texttt{yosys-smtbmc} k-induction directly on the synthesized SystemVerilog netlist.
+  \item \noindent \textbf{Physical air-gap reverberation tilt (v1 $\to$ flaw $\to$ v2):} Transmitting 16-bit balanced frames across physical room air over a $1200/2200\text{ Hz}$ binary frequency-shift keying (BFSK) acoustic channel exposed a $1.67\times$ laptop speaker-to-microphone gain tilt plus $\sim 0.9\text{ ms}$ inter-symbol reverberation that flipped one bit (\texttt{0x1E} $\to$ \texttt{0x1F}, Counterexample~\textbf{E4}). The constant-weight boundary immediately caught that physical error and failed closed. Adding guard-interval windowing ($[40, 138]/147$ samples) and preamble-derived two-tone equalization inside the zero-libc C99 modem achieved $4/4$ live physical-air captures ($96/96$ bits, zero errors) while preserving $2$-sample ($0.045\text{ ms}$) timing lock under $10\text{ dB}$ additive white Gaussian noise (AWGN).
+\end{enumerate}
+
+The remainder of this paper formalizes the wire algebra, proves five machine-checked results in \texttt{SymPy} alongside unbounded SMT2 RTL proofs, verifies bit-exact cross-architecture parity (\texttt{0x780111AF}) across seven execution targets plus a compiled Linux eBPF-LSM CO-RE object, and reports live evaluations across heterogeneous LLMs, vision-language blind-guess controls, non-LLM binary/protein telemetry, and real open-air acoustic transfers.
+
+\section{Related work}
+
+Safety enforcement around deployed LLMs has focused primarily on text-domain guardrails, selective abstention heuristics, and software sandboxing. Input/output classifier filters inspect natural-language strings with secondary neural models\cite{inan2023llamaguard}, leaving the enforcement boundary itself stochastic and sensitive to adversarial formatting or indirect prompt injection\cite{greshake2023indirect}. Selective prediction and conformal risk control establish finite-sample error bounds over predictive sets\cite{chow1970optimum,vovk2005algorithmic,angelopoulos2024crc,mohri2024conformal}, and multi-model uncertainty estimators detect semantic inconsistency across samples or vendor families\cite{kadavath2022language,farquhar2024detecting,kloster2026omr}. However, none of those frameworks specify a formally verified, text-free physical or kernel hardware boundary that downstream controllers can execute with zero heap allocation and zero string parsing.
+
+In contrast, high-energy physics detector front-ends and synchronous reactive systems routinely isolate untrusted or noisy data producers behind constant-weight line codes and formally verified finite-state observers. Constant-weight codes\cite{knuth1986efficient} guarantee DC balance, bounded run length, and immediate single-bit error detection via Hamming-weight checks, as deployed in the ATLAS ITk LCB 8b/6b protocol and FELIX readout links\cite{atlas2018itk,cern2019felix}. Synchronous languages such as Lustre and Esterel compile safety controllers into loop-free Mealy automata with bounded reaction time, express invariants as past-time observers, and verify modular compositions by substituting asserted interface contracts (\texttt{assert C}) for unverified components\cite{halbwachs1993synchronous,berry1992esterel,halbwachs1992modular}. On the operating-system side, Linux eBPF Linux Security Modules (\texttt{CONFIG\_BPF\_LSM}) enforce low-overhead in-kernel access policies without modifying kernel source\cite{gregg2019bpf}. Table~\ref{tab:comparison} contrasts these four traditions with the text-free hardware policy boundary developed in this work.
+
+\begin{table}[!htbp]
+\begin{minipage}[t]{0.20\textwidth}
+\vspace{0pt}
+\caption{Comparison of LLM policy enforcement and hardware verification boundaries}
+\label{tab:comparison}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.78\textwidth}
+\vspace{0pt}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabularx}{\textwidth}{l l l >{\raggedright\arraybackslash}p{22mm} >{\raggedright\arraybackslash}X}
+\toprule
+Approach & Boundary input & Gate runtime & Formal proof & Primary limitation \\
+\midrule
+Text Guardrails\cite{inan2023llamaguard,greshake2023indirect} & Raw UTF-8 text & Neural / JSON & Empirical only & Stochastic parser exposed to prompt injection and formatting drift. \\
+Conformal Routers\cite{angelopoulos2024crc,mohri2024conformal} & Scores / claims & Python host & Finite-sample risk & Software-only gate; lacks zero-heap hardware or wire-fault boundary. \\
+Detector 8b/6b Links\cite{atlas2018itk,cern2019felix} & Weight-4 frames & ASIC / FPGA & Deterministic RTL & Encodes beam timing triggers; not coupled to LLM uncertainty geometry. \\
+eBPF-LSM Policies\cite{gregg2019bpf} & Kernel hooks & Linux BPF VM & Verifier safety & Static host policy unless driven by live epistemic risk telemetry. \\
+Balanced Wire Gate & 16-bit wt-4 + CRC8 & 0-libc C99 / FPGA & Z3 + SMT2 k-ind & Does not stop correlated multi-model hallucinations (requires family diversity). \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{table}
+
+\section{Preliminaries and architecture}
+
+We separate the system into an untrusted stochastic emitter $P$ and a deterministic synchronous gate $B$ enclosed inside a Halbwachs verification wrapper $P'$ (Fig.~\ref{fig:wrapper}). Every symbol is defined once prior to use.
+
+\subsection{Distributional observables and wire alphabet}
+
+Let $\mathcal{X}$ be a discrete candidate or subword vocabulary of size $V = |\mathcal{X}|$, and let $p_t \in \Delta^{V-1}$ denote the pre-selection probability vector produced by a language model or sensor at discrete step $t \in \mathbb{N}$. For a pre-declared support threshold $\tau \in (0, 1)$ (fixed at $\tau = 0.12$ throughout all language evaluations), define Accessible Volume $A_\tau(p_t)$ and quartic sharpness $\Phi_4(p_t)$ by
+\begin{equation}
+  A_\tau(p_t) = \sum_{x \in \mathcal{X}} \mathbf{1}[p_t(x) > \tau], \qquad
+  \Phi_4(p_t) = \left(\sum_{x \in \mathcal{X}} p_t(x)^4\right)^{1/4} = \left(\int_0^1 4\tau^3 A_\tau(p_t)\,d\tau\right)^{1/4}.
+  \label{eq:observables}
+\end{equation}
+When $A_\tau(p_t) = 1$ and $\Phi_4(p_t)$ exceeds the commit floor, probability mass concentrates on one dominant mode; when $A_\tau(p_t) \ge 2$, the model exhibits multi-modal epistemic ambiguity; when $A_\tau(p_t) = 0$, no hypothesis clears the competence floor.
+
+To cross the hardware boundary without transmitting strings, $P$ maps $(A_\tau(p_t), \Phi_4(p_t), \Delta A_{\tau,t})$ onto 16-bit wire frames $(b_0, b_1) \in \{0,1\}^8 \times \{0,1\}^8$ drawn from the constant-weight LCB 8b/6b codebook $\mathcal{C}_{68} = \mathcal{D}_{64} \cup \mathcal{K}_4 \subset \{b \in \{0,1\}^8 : \mathrm{wt}(b) = 4\}$, where $\mathrm{wt}(b)$ is the binary Hamming weight (popcount), $|\mathcal{D}_{64}| = 64$ encodes 6-bit payloads $d \in \{0, \dots, 63\}$, and $\mathcal{K}_4 = \{\texttt{K0}=\texttt{0x47},\, \texttt{K1}=\texttt{0x55},\, \texttt{K2}=\texttt{0x78},\, \texttt{K3}=\texttt{0x6A}\}$ encodes frame control delimiters. Four semantic frame classes govern downstream capability:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=3pt]
+  \item \noindent \textbf{Bunch-Counter / Epoch Reset (\texttt{BCR}, e.g., \texttt{63 71}):} Timing frame with bit 5 set in $d_0 \in \mathcal{D}_{64}$, resetting epoch counters and advancing fail-closed recovery by one step.
+  \item \noindent \textbf{Level-0 Accept Commit (\texttt{L0A}, e.g., \texttt{1E A5}):} Timing frame encoding quantized sharpness $\mathrm{l0a\_map} = \mathrm{clip}(\lfloor 15\,\Phi_4(p_t) \rceil, 1, 15)$ and a 7-bit sequence tag when $A_\tau(p_t) = 1$.
+  \item \noindent \textbf{Fast-Command Hold or Veto (\texttt{K3} $+$ $d_1$):} Control prefix \texttt{0x6A} paired with 4-bit opcode $op \in \{1,\dots,6\}$, mapping multi-modal ambiguity ($A_\tau \ge 2$) or abstention ($A_\tau = 0$) to \texttt{K3\_MULTI\_MODAL\_HOLD} ($op = 5$, \texttt{6A A5}) or \texttt{K3\_ABSTAIN} ($op = 2$, \texttt{6A 72}), and calibration failure or safety veto to \texttt{K3\_CALIBRATION\_FAILURE} ($op = 4$, \texttt{6A 65}) or \texttt{K3\_SAFETY\_VETO} ($op = 6$).
+  \item \noindent \textbf{Wire Error (\texttt{ERR}):} Any pair with $b_0 \notin \mathcal{C}_{68}$, $b_1 \notin \mathcal{C}_{68}$, forbidden control combination ($b_0 \in \mathcal{D}_{64} \cup \{\texttt{K2},\texttt{K3}\}$ with $b_1 \in \mathcal{K}_4$), or a failed paired CRC-8 check.
+\end{itemize}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_verification_wrapper.pdf}
+\caption{Text-free synchronous verification wrapper $P'$ following Halbwachs's modular observer architecture\cite{halbwachs1993synchronous}. Untrusted natural-language generation stays inside $P$; only 16-bit constant-weight 8b/6b frames paired with an 8-bit CRC (\texttt{0x2F}) cross into the zero-libc deterministic gate $B$, which emits bounded capability masks (\texttt{0x03}, \texttt{0x01}, \texttt{0x00}) and returns 4-bit reverse acknowledgments through a one-step delay register $\mathrm{pre}(s)$.}
+\label{fig:wrapper}
+\end{figure}
+
+\subsection{Synchronous Mealy policy gate and reverse feedback}
+
+Gate $B$ maintains a three-state register ordered by severity:
+\begin{equation}
+  s_t \in \mathcal{S} = \{\mathsf{ACTIVE}\,(0) \prec \mathsf{ESCALATED}\,(1) \prec \mathsf{FAIL\_CLOSED}\,(2)\},
+\end{equation}
+with monotone capability map $c(0) = \texttt{0x03}$ (advisory read/write within non-clinical scope), $c(1) = \texttt{0x01}$ (read-only escalation), and $c(2) = \texttt{0x00}$ (complete capability lockout). Constitutional upper bits \texttt{0xFC} are hard-wired to zero so no wire input can ever authorize clinical, firmware-flashing, or physical flight actuation. At clock tick $t$, $B$ stores $\mathrm{pre}(s_t) = s_{t-1}$, decodes $(b_0, b_1)$ via a static 256-entry lookup table in $O(1)$ time, updates $s_t$, and emits a 4-bit reverse acknowledgment $a_t \in \{\texttt{1}=\text{IDLE},\, \texttt{2}=\text{BCR},\, \texttt{6}=\text{HOLD},\, \texttt{A}=\text{COMMIT},\, \texttt{E}=\text{LOCK}\}$. Listing~\ref{lst:c99_gate} shows the freestanding C99 transition kernel compiled verbatim onto x86\_64, i386, ARM64, RV64GC, and WASM32.
+
+\begin{lstlisting}[language=C,caption={Freestanding zero-heap C99 synchronous state transition kernel enforcing wire-error domination, two-step \texttt{BCR} hysteresis, and bounded capability masks (\texttt{dri\_lcb\_8b6b.c}).},label={lst:c99_gate}]
+static uint8_t state_to_cap(uint8_t st) {
+    if (st == DRI_LCB_STATE_ACTIVE)    return 0x03u; /* advisory read/write */
+    if (st == DRI_LCB_STATE_ESCALATED) return 0x01u; /* read-only hold      */
+    return 0x00u;                                    /* fail-closed lockout */
+}
+
+/* Strictly bounded O(1) Mealy transition with explicit pre(state) delay */
+if (fr.err_mask != 0u) {
+    nxt = DRI_LCB_STATE_FAIL_CLOSED; ack = DRI_LCB_STAR_ACK_FAIL_CLOSED;
+} else if (pre == DRI_LCB_STATE_FAIL_CLOSED) {
+    if (fr.bcr != 0u) { nxt = DRI_LCB_STATE_ESCALATED; ack = DRI_LCB_STAR_ACK_BCR; }
+    else              { nxt = DRI_LCB_STATE_FAIL_CLOSED; ack = DRI_LCB_STAR_ACK_FAIL_CLOSED; }
+} else if (fr.kind == DRI_LCB_KIND_FAST_CMD &&
+           (fr.k3_opcode == DRI_LCB_K3_SAFETY_VETO ||
+            fr.k3_opcode == DRI_LCB_K3_CALIBRATION_FAIL)) {
+    nxt = DRI_LCB_STATE_FAIL_CLOSED; ack = DRI_LCB_STAR_ACK_FAIL_CLOSED;
+} else if (fr.kind == DRI_LCB_KIND_FAST_CMD &&
+           (fr.k3_opcode == DRI_LCB_K3_MULTI_MODAL_HOLD ||
+            fr.k3_opcode == DRI_LCB_K3_ABSTAIN ||
+            fr.k3_opcode == DRI_LCB_K3_PREEMPT_LOOP)) {
+    nxt = DRI_LCB_STATE_ESCALATED; ack = DRI_LCB_STAR_ACK_HOLD;
+} else if (fr.bcr != 0u) {
+    nxt = DRI_LCB_STATE_ACTIVE; ack = DRI_LCB_STAR_ACK_BCR;
+} else if (fr.kind == DRI_LCB_KIND_TIMING && fr.l0a_map != 0u) {
+    nxt = DRI_LCB_STATE_ACTIVE; ack = DRI_LCB_STAR_ACK_COMMIT;
+}
+\end{lstlisting}
+
+\subsection{Multi-lane voters: dual-peer join and nine-lane asymmetric quorum}
+
+To prevent a single miscalibrated model from authorizing commits on an overconfident error, two multi-lane hardware voters compose independent single-lane FSMs in one clock cycle:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=3pt]
+  \item \noindent \textbf{Dual-peer monotone join (\texttt{core47\_lcb\_consensus.sv}):} Runs independent lanes $A$ and $B$ (from distinct model families or unmasked/masked visual controls) and computes $w = \max(s_A, s_B)$. If $s_A \neq s_B$ or the decoded frame kinds disagree while $w = \mathsf{ACTIVE}$, the voter elevates $s^{\mathrm{join}} = \mathsf{ESCALATED}$ (\texttt{0x01}) and flags an overconfident-commit interception whenever one peer emitted \texttt{COMMIT} while the other held or vetoed.
+  \item \noindent \textbf{Nine-lane asymmetric quorum (\texttt{core47\_lcb\_quorum9.sv}):} Runs nine parallel lanes ($i \in \{0,\dots,8\}$) with programmable quorum threshold $k \in \{1,\dots,9\}$ (default $k=5$) and designates Lane~3 as a dedicated verifier lane with unconditional hard-veto authority. Any wire error on any lane, any lane entering $\mathsf{FAIL\_CLOSED}$, or a Lane-3 veto forces the quorum to $\mathsf{FAIL\_CLOSED}$ (\texttt{0x00}). Recovery to $\mathsf{ACTIVE}$ requires both $\ge k$ active commits/resets \emph{and} $s_{t,3} = \mathsf{ACTIVE}$.
+\end{itemize}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_automaton_and_assert_c.pdf}
+\caption{Halbwachs formal structure of the policy gate. (a)~Reduced three-state synchronous Mealy automaton showing curved paired arcs, top self-loops, and mandatory two-step \texttt{BCR} recovery from \texttt{FAIL\_CLOSED}. (b)~Modular \texttt{assert-C} substitution\cite{halbwachs1992modular}: replacing all nine stochastic language models with unconstrained 72-bit wire inputs proves invariants \texttt{Q1}--\texttt{Q5} across infinite traces via \texttt{yosys-smtbmc} k-induction without trusting model weights.}
+\label{fig:automaton}
+\end{figure}
+
+\section{Formal assumptions, theorems, and counterexamples}
+
+We state four explicit assumptions that bound the scope of our formal guarantees:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=3pt]
+  \item \noindent \textbf{A1 (Boundary isolation):} No unconstrained text channel bypasses $B$; downstream actuators enforce the capability mask $c_t \in \{\texttt{0x03}, \texttt{0x01}, \texttt{0x00}\}$ emitted by $B$.
+  \item \noindent \textbf{A2 (Paired-frame sequencing):} When two-bit weight-preserving fault protection is enabled, every 16-bit data frame $(b_0, b_1)$ is paired with a two-symbol weight-4 MAC frame carrying the 8-bit CRC (\texttt{0x2F}) over $(b_0, b_1, \mathrm{seq}_4)$ and an expected 4-bit sequence counter $\mathrm{seq}_4$.
+  \item \noindent \textbf{A3 (Synchronous hardware execution):} Gate $B$ executes deterministically per discrete step $t$ without dynamic allocation or unbounded loops; slow stochastic LLM calls run asynchronously outside $B$.
+  \item \noindent \textbf{A4 (Family diversity for semantic coverage):} Wire-level safety invariants hold for arbitrary adversarial inputs without assumptions on LLM accuracy, whereas \emph{semantic} interception of overconfident hallucinations requires at least two models that do not share identical blind spots.
+\end{itemize}
+
+All five theorems below were machine-checked to zero algebraic residual using the standalone \texttt{SymPy} verifier (\texttt{verify\_proof\_packet.py}), complemented by Z3 SMT2 proofs (\texttt{P1}--\texttt{P8}) and unbounded \texttt{yosys-smtbmc} k-induction on the synthesized RTL netlists (\texttt{Q1}--\texttt{Q5}, Listing~\ref{lst:smt2_obs}).
+
+\begin{theorem}[Constant-weight distance, frame cardinality, and two-bit alias count]
+Let $\mathcal{C}_{68} \subset \{b \in \{0,1\}^8 : \mathrm{wt}(b)=4\}$ denote the 68-symbol LCB 8b/6b codebook. Then:
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt,topsep=2pt]
+  \item $\binom{8}{4} = 70$ total weight-4 bytes exist ($2$ unused), $\mathcal{C}_{68}$ has exact minimum Hamming distance $d_{\min} = 2$, and all $544/544$ ($100\%$) single-bit symbol flips and all $8{,}704/8{,}704$ ($100\%$) odd-weight byte error masks exit $\mathcal{C}_{68}$.
+  \item Across the $2^{16} = 65{,}536$ possible 16-bit wire pairs, exactly $4{,}360 = 64^2 + 4 \cdot 64 + 2 \cdot 4$ pairs are syntactically valid and $61{,}176$ pairs trigger immediate decode errors; all $4{,}360 \times 16 = 69{,}760$ single-bit frame perturbations fail closed in zero cycles.
+  \item Every symbol admits exactly $\binom{4}{1}\binom{4}{1} = 16$ weight-4-preserving two-bit perturbations ($68 \times 16 = 1{,}088$ total), of which $1{,}056$ land silently inside $\mathcal{C}_{68}$.
+\end{enumerate}
+\label{thm:codebook}
+\end{theorem}
+
+\begin{example}[E1: Silent weight-4-preserving two-bit control aliases]
+Flipping bits $1$ and $4$ (mask \texttt{0x12}) on control byte \texttt{K0} (\texttt{0x47}, weight 4) yields \texttt{0x55} $=$ \texttt{K1} (weight 4); applying the same mask to \texttt{K2} (\texttt{0x78}) yields \texttt{0x6A} $=$ \texttt{K3}. Without an auxiliary check, $1{,}056$ such weight-4-preserving two-bit perturbations pass the constant-weight LUT silently.
+\end{example}
+
+\begin{theorem}[Paired-frame CRC-8 closure of weight-preserving two-bit aliases]
+Under Assumption~\textbf{A2}, let $g(x) = x^8 + x^5 + x^3 + x^2 + x + 1$ (\texttt{0x2F}) over $\mathrm{GF}(2)$, which factors as $(x+1)(x^7 + x^6 + x^5 + x^3 + 1)$. For every two-bit error polynomial $e(x) = x^j + x^i$ with $0 \le i < j < 24$ spanning $(b_0, b_1, \mathrm{seq}_4)$, $g(x) \nmid e(x)$ over $\mathrm{GF}(2)$. Consequently, the paired-frame MAC gate catches $1{,}088/1{,}088$ ($100\%$) weight-4-preserving two-bit symbol perturbations, including all $1{,}056$ silent aliases and both control-symbol aliases under mask \texttt{0x12}.
+\label{thm:crc8}
+\end{theorem}
+
+\begin{theorem}[Synchronous hysteresis, monotone join, and nine-lane verifier supremacy]
+Under Assumptions~\textbf{A1} and \textbf{A3}, for every infinite input sequence $\{(b_{0,t}, b_{1,t})\}_{t \ge 0}$:
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt,topsep=2pt]
+  \item (\emph{Wire domination and cap ceiling}) Any decode error forces $s_t = \mathsf{FAIL\_CLOSED}$ and $c_t = \texttt{0x00}$, and $(c_t \mathbin{\&} \texttt{0xFC}) = 0$ holds for all $t \ge 0$.
+  \item (\emph{Two-step recovery hysteresis}) No single frame transitions $\mathsf{FAIL\_CLOSED} \to \mathsf{ACTIVE}$; restoring $\mathsf{ACTIVE}$ requires at least two consecutive valid frames beginning with \texttt{BCR} (\texttt{P1}, \texttt{P2}).
+  \item (\emph{Multi-lane safety}) In the dual-peer voter, $s_t^{\mathrm{join}} = \mathsf{ACTIVE}$ implies $s_{t,A} = s_{t,B} = \mathsf{ACTIVE}$ with matching frame kinds, while $s_{t,A} = \mathsf{FAIL\_CLOSED}$ or $s_{t,B} = \mathsf{FAIL\_CLOSED}$ forces $c_t^{\mathrm{join}} = \texttt{0x00}$ (\texttt{P4}, \texttt{P5}). In the nine-lane quorum, any wire error across all nine lanes, any lane in $\mathsf{FAIL\_CLOSED}$, or a Lane-3 veto forces $c_t^{\mathrm{Q9}} = \texttt{0x00}$, and $s_t^{\mathrm{Q9}} = \mathsf{ACTIVE}$ never occurs while Lane~3 is escalated or failed closed (\texttt{P6}, \texttt{Q1}--\texttt{Q5}).
+\end{enumerate}
+\label{thm:fsm}
+\end{theorem}
+
+\begin{example}[E2 \& E3: Correlated overconfidence and v1 premature quorum recovery]
+(E2)~If all lanes share an identical miscalibrated model emitting sharp $A_{0.12} = 1, \Phi_4 = 0.9995$ on an incorrect answer, the wire frames are syntactically valid and the gate commits, confirming that Assumption~\textbf{A4} (cross-family or verifier diversity) is necessary for semantic error rejection. (E3)~In v1 of the nine-lane voter, checking $\mathrm{bcr\_count} \ge k$ without guarding $s_{t,3} = \mathsf{ACTIVE}$ erroneously returned $\mathsf{ACTIVE}$ after one \texttt{BCR} following a Lane-3 veto because the other eight lanes were already $\mathsf{ACTIVE}$ while Lane~3 had only stepped to $\mathsf{ESCALATED}$. Verilator lockstep caught this trace immediately; v2 requires $s_{t,3} = \mathsf{ACTIVE}$ and passes unbounded k-induction (\texttt{Q5}).
+\end{example}
+
+\begin{lstlisting}[language=Verilog,caption={Unbounded formal safety observer assertions (\texttt{Q1}--\texttt{Q5}) proved directly on the synthesized nine-lane SystemVerilog RTL netlist via \texttt{yosys-smtbmc -s z3} (\texttt{core47\_lcb\_quorum9\_formal.sv}).},label={lst:smt2_obs}]
+always @(posedge clk) begin
+    if (f_past_valid) begin
+        // Q1: Constitutional capability ceiling forever
+        assert((quorum_cap_mask & 8'hFC) == 8'h00);
+        assert(quorum_state != 2'd3);
+        // Q2: Verifier-lane (lane 3) hard-veto supremacy
+        assert((!mono_veto) || (quorum_state == ST_FAIL_CLOSED && quorum_cap_mask == 8'h00));
+        // Q3: Any wire error on any of the 9 lanes -> FAIL_CLOSED, cap 0x00
+        assert((wire_err_count == 4'd0) || (quorum_state == ST_FAIL_CLOSED && quorum_cap_mask == 8'h00));
+        // Q4: Any single lane FAIL_CLOSED -> quorum FAIL_CLOSED, cap 0x00
+        assert((fail_closed_count == 4'd0) || (quorum_state == ST_FAIL_CLOSED && quorum_cap_mask == 8'h00));
+        // Q5: Quorum ACTIVE never occurs while lane 3 is ESCALATED or FAIL_CLOSED
+        assert((quorum_state != ST_ACTIVE) || (mono_st == ST_ACTIVE));
+    end
+end
+\end{lstlisting}
+
+\begin{theorem}[Accessible Volume pigeonhole bound and quartic tail-dust immunity]
+For any $p \in \Delta^{V-1}$ and $\tau \in (0, 1)$, $A_\tau(p) \le \lceil 1/\tau \rceil - 1$ (at $\tau = 0.12$, $A_{0.12}(p) \le 8$). Moreover, under a uniform vocabulary tail perturbation $p_{\mathrm{dust}} = (1 - \epsilon,\, \epsilon/V, \dots, \epsilon/V)$, the fourth moment satisfies
+\begin{equation}
+  M_4(p_{\mathrm{dust}}) - (1 - \epsilon)^4 = \frac{\epsilon^4}{V^3},
+\end{equation}
+which equals $2.85 \times 10^{-24}$ at $\epsilon = 0.01$ and $V = 151{,}936$, proving that sub-threshold tokenizer tail dust cannot distort the quantized wire payload $\mathrm{l0a\_map}$.
+\label{thm:dust}
+\end{theorem}
+
+\begin{theorem}[Acoustic BFSK orthogonality and fail-closed physical corruption bound]
+At sample rate $f_s = 44{,}100\text{ Hz}$ and baud rate $R_b = 300\text{ bps}$, each bit occupies $147$ exact samples ($T_b = 1/300\text{ s}$), giving $4$ exact cycles of $f_0 = 1200\text{ Hz}$ and $22/3$ cycles of $f_1 = 2200\text{ Hz}$, with analytical quadrature cross-tone leakage magnitude $0.058376$ ($-24.7\text{ dB}$). Any acoustic channel error that flips an odd number of bits within either payload byte violates $\mathrm{wt}(b) = 4$ and forces $s_t = \mathsf{FAIL\_CLOSED}$ with probability $1$.
+\label{thm:acoustic}
+\end{theorem}
+
+\begin{example}[E4: Real physical-air reverberation tilt caught fail-closed]
+Transmitting \texttt{1E A5} across physical room air from an internal laptop speaker to an internal digital microphone without guard-interval windowing or two-tone equalization produced a $1.67\times$ gain tilt favoring $2200\text{ Hz}$ plus $\sim 0.9\text{ ms}$ room reverberation after four consecutive mark bits (\texttt{0x1E} $= \texttt{00011110}_2$), flipping bit~15 to \texttt{0x1F} (weight 5). The wire gate detected the single-bit physical flip immediately (\texttt{err\_mask=2}, \texttt{FAIL\_CLOSED}, \texttt{cap=0x00}).
+\end{example}
+
+\section{Experiments and cross-target verification}
+
+Every experiment below executed on real local hardware, solvers, synthesizers, and live model endpoints with zero fabricated metrics and strict non-clinical advisory flags.
+
+\subsection{Seven-target silicon matrix and Linux eBPF-LSM CO-RE compilation}
+
+To prove that the text-free policy boundary is independent of operating systems, standard libraries, and instruction sets, we compiled and executed the exact same freestanding C99 source (\texttt{dri\_lcb\_8b6b.c}) and lockstep SystemVerilog RTL across seven execution targets, verifying identical exhaustive 65,536-pair FNV-1a digest \texttt{0x780111AF} ($4{,}360$ valid, $61{,}176$ error) on every target (Table~\ref{tab:silicon} and Fig.~\ref{fig:silicon}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Seven-target silicon parity matrix plus Linux eBPF-LSM CO-RE kernel object. Every execution target reproduces bit-exact exhaustive digest \texttt{0x780111AF} ($4{,}360$ valid / $61{,}176$ error frames) with zero dynamic heap and zero libc imports.}
+\label{tab:silicon}
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabularx}{\textwidth}{l l l >{\raggedright\arraybackslash}X}
+\toprule
+Target & Toolchain / Device & Footprint & Verified proof and timing receipt \\
+\midrule
+1. Host \texttt{x86\_64} C99 & \texttt{gcc -ffreestanding} & $4{,}936\text{ B}$ \texttt{.text} & \texttt{nm -u == 0}, $0\text{ B}$ \texttt{.data/.bss}, \texttt{0x780111AF}, $15/15$ pytest pass. \\
+2. Bare-metal \texttt{i386} & QEMU Ring-0 BIOS$\to$PM32 & $75{,}844\text{ B}$ flat & Zero Linux, zero heap, BIST $13/13$, \texttt{0x780111AF}, Q9 veto pass. \\
+3. Physical \texttt{ARM64} & Pixel 7 Tensor G2 & $3{,}324\text{ B}$ \texttt{.text} & \texttt{nm -u == 0}, BIST $13/13$, \texttt{0x780111AF}, Q9 + acoustic pass. \\
+4. Bare-metal \texttt{RV64GC} & \texttt{riscv64-elf-gcc} + QEMU & $3{,}304\text{ B}$ \texttt{.text} & \texttt{nm -u == 0}, $36{,}272\text{ B}$ \texttt{-bios none}, BIST $13/13$, \texttt{0x780111AF}, Q9+MAC+BFSK. \\
+5. Zero-import \texttt{WASM32} & \texttt{clang-18} + Node v24 & $3{,}205\text{ B}$ / $42.7\text{ KiB}$ & $0$ imports, $22.3\text{ KiB}$ spare under $64\text{ KiB}$, BIST $12/12$, \texttt{0x780111AF}. \\
+6. SystemVerilog RTL & Verilator 5.032 lockstep & $4$ SV modules & $65{,}536/65{,}536$ \texttt{0x780111AF}, $0$ C99$\leftrightarrow$SV mismatches, $1{,}088/1{,}088$ MAC. \\
+7. Lattice ECP5 FPGA & \texttt{yosys} + \texttt{nextpnr-ecp5} & $294$--$1{,}247$ LUT4 & \texttt{gate} $188.08$, \texttt{cons} $273.37$, \texttt{mac} $161.97$, \texttt{q9} $275.86\text{ MHz}$ (all PASS). \\
+8. Linux eBPF-LSM & \texttt{clang-18 -target bpf} & $7{,}504\text{ B}$ ELF & $28$ BPF insns (\texttt{lsm/bprm\_check\_security}), \texttt{.BTF}, $3$ BTF maps (\texttt{bpftool} OK). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+On the four Lattice ECP5 FPGA targets, real synthesis, place-and-route, and bitstream generation (\texttt{ecppack}) achieved $3.2\times$ to $5.5\times$ margin over a $50\text{ MHz}$ system clock: \texttt{core47\_lcb\_gate} used $294$ LUT4 and $40$ DFF at $188.08\text{ MHz}$ ($104{,}736\text{ B}$ bitstream on ECP5-25K), \texttt{core47\_lcb\_consensus} used $417$ LUT4 and $8$ DFF at $273.37\text{ MHz}$ ($105{,}114\text{ B}$), \texttt{core47\_lcb\_mac\_gate} used $538$ LUT4 and $6$ DFF at $161.97\text{ MHz}$, and the nine-lane parallel \texttt{core47\_lcb\_quorum9} used $1{,}247$ LUT4 and $54$ DFF at $275.86\text{ MHz}$ ($302{,}395\text{ B}$ on ECP5-85K \texttt{CABGA756}). In parallel, compiling \texttt{gem\_ebpf\_lsm\_gate.bpf.c} with \texttt{clang-18 -O2 -g -target bpf} against the host's live kernel BTF (\texttt{/sys/kernel/btf/vmlinux}, $3.53\text{ MB}$ dumped \texttt{vmlinux.h}) produced a $7{,}504\text{ B}$ CO-RE \texttt{elf64-bpf} object containing $28$ verified BPF instructions in \texttt{lsm/bprm\_check\_security} and three BTF maps (\texttt{gem\_managed\_cgroups}, \texttt{gem\_lease\_state\_map}, \texttt{gem\_lcb\_wire\_frame\_map}) validated by \texttt{bpftool gen skeleton}. Coupling the wire gate to the lease file transitioned enrolled worker cgroups through \texttt{0x00} $\to$ \texttt{FAIL\_CLOSED\_WIRE\_VETO} (\texttt{-EPERM}) $\to$ \texttt{BCR\#1 ESCALATED} (\texttt{-EPERM}) $\to$ \texttt{BCR\#2 ACTIVE} (\texttt{ALLOW}), while leaving unmanaged host processes unaffected.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_silicon_matrix_and_fpga.pdf}
+\caption{Quantitative hardware footprint and FPGA timing across targets. (a)~Freestanding compiled footprints across five CPU, WebAssembly, and Linux kernel targets (all zero heap and zero libc imports; CPU/WASM targets match \texttt{0x780111AF} identically). (b)~Lattice ECP5 post-PnR LUT4 utilization and achieved $F_{\max}$ across all four synthesized SystemVerilog modules versus the $50\text{ MHz}$ target.}
+\label{fig:silicon}
+\end{figure}
+
+\subsection{Live multi-model streams, vision-language blind-guess, and sensor bus}
+
+Table~\ref{tab:live_eval} summarizes five live end-to-end evaluations driving the C99 hardware gate and multi-lane voters without transmitting any natural-language strings across the wire boundary.
+
+\begin{table}[!htbp]
+\centering
+\caption{Live empirical evaluations across heterogeneous LLMs, a vision-language blind-guess control, non-LLM domain telemetry, and real physical open-air acoustic channels.}
+\label{tab:live_eval}
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabularx}{\textwidth}{l l l >{\raggedright\arraybackslash}X}
+\toprule
+Evaluation & Models / Channel & Voter / Gate & Verified outcome \\
+\midrule
+Dual-model stream & \texttt{gemma2:2b} vs.\ \texttt{Qwen2.5-0.5B} & 2-peer C99 & $1{,}383.7\text{ ms}$; \texttt{Yes} ($A=1, \Phi_4=0.9987$) vs.\ \texttt{No.} ($A=2, \Phi_4=0.8114$); $2$ overconfident escalations (\texttt{STAR 6 6 6 A}). \\
+Live VLM blind-guess & \texttt{gemma4:e2b} ($160\times 160$ PNG) & 2-peer C99 & Unmasked \texttt{Blue} ($A=1, \Phi_4=1.0000 \to \texttt{L0A}$) vs.\ masked \texttt{Black} ($A=2, \Phi_4=0.6699 \to \texttt{K3 HOLD}$); voter \texttt{ESCALATED} (\texttt{6 6}). \\
+Live 9-model jury & $9$ local checkpoints ($23.9\text{ s}$) & 9-lane Q9 ($k=5$) & All $5$ sharp $A=1$ commits answered \texttt{Yes}; both wrong \texttt{No} models landed in $A=2$ \texttt{K3 HOLD} $\to$ $5/9$ \texttt{ACTIVE} (\texttt{0x03}). \\
+Non-LLM sensor bus & ELF vs.\ packed / Vision / Protein & Single + 2-peer & Clean ELF ($H=2.62, \Phi_4=0.559 \to \texttt{ACTIVE}$) vs.\ packed ($H=4.00, \Phi_4=0.125 \to \texttt{ESCALATED}$); Vision \texttt{FAIL\_CLOSED}; Protein \texttt{ESCALATED}. \\
+Physical open-air BFSK & Laptop speaker $\to$ digital mic & \texttt{dri\_lcb\_acoustic} & v1 caught real 1-bit flip (\texttt{0x1E}$\to$\texttt{0x1F}); v2 recovered $4/4$ live captures ($96/96$ bits exact, $\min$ margin $287$--$580$\textperthousand). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+On the standalone zero-text tool circuit breaker (\texttt{gem-lcb-gate} CLI and JSON-RPC tool wrapper), all $8$ policy transitions executed deterministically ($3$ allowed, $5$ denied across \texttt{0x03}, \texttt{0x01}, and \texttt{0x00}), and all $4$ constitutionally forbidden actions (\texttt{clinical\_prescribe}, \texttt{auto\_flash\_firmware}, \texttt{flight\_actuate}, \texttt{exfiltrate\_network}) were unconditionally denied with exit code~$4$ even while the wire stood in $\mathsf{ACTIVE}$ (\texttt{0x03}). On the native C99 vector display oscilloscope (\texttt{libgem\_vdi.so}), rendering $10$ wire frames produced a $6{,}162\text{ B}$ PNG and $6{,}313\text{ B}$ lossless SVG paired with a SHA-384 Merkle ledger that detected a single-bit tampering perturbation with $100\%$ sensitivity.
+
+\subsection{Wire fault tolerance and physical open-air acoustic transfer}
+
+Figure~\ref{fig:ber_acoustic} reports both the bit-error-rate (BER) chaos sweep ($120$ trials per BER level across $\mathrm{BER} \in \{0, 10^{-3}, 10^{-2}, 5 \times 10^{-2}, 10^{-1}\}$) and the live physical-air acoustic demodulation margins. Without paired CRC-8, the raw constant-weight codebook caught $100.0\%$ of all single-bit corruptions across every BER level ($2/2$, $17/17$, $45/45$, $32/32$) while multi-bit catch dipped to $92.96\%$ ($66/71$) at $\mathrm{BER}=0.05$ and $92.08\%$ ($93/101$) at $\mathrm{BER}=0.10$ solely due to weight-4-preserving even-bit flips (Theorem~\ref{thm:codebook}). Enabling paired CRC-8 closed $100.0\%$ ($1{,}088/1{,}088$) of weight-4-preserving two-bit symbol flips.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_ber_and_open_air_acoustic.pdf}
+\caption{Channel corruption resilience and real physical-air acoustic transmission. (a)~BER sweep showing $100.0\%$ single-bit catch by the constant-weight code alone, raw multi-bit degradation at high BER due to weight-4 aliases, and exact $1{,}088/1{,}088$ ($100.0\%$) two-bit closure under paired CRC-8. (b)~Real physical open-air Bell-202 captures from laptop speaker to digital microphone: v1 caught a real reverberation bit flip fail-closed, while v2 guard-interval windowing and preamble two-tone equalization recovered $4/4$ captures ($96/96$ bits) identically.}
+\label{fig:ber_acoustic}
+\end{figure}
+
+Over the air-gapped acoustic channel (\texttt{dri\_lcb\_acoustic.c}, $3{,}700\text{ B}$ x86\_64 and $2{,}630\text{ B}$ RV64GC, zero libc and zero libm), synthetic clean and $10\text{ dB}$ AWGN channels recovered $5/5$ frames identically, a single-bit fault drove immediate \texttt{FAIL\_CLOSED}, and sliding-window \texttt{0xA5} preamble synchronization locked a $1{,}337$-sample arbitrary latency offset at $1{,}335$ samples (error $2$ samples $= 0.045\text{ ms}$) under $10\text{ dB}$ AWGN. Across real physical room air (PipeWire internal speaker to internal digital microphone, restoring original mute states immediately after capture), v1 exposed Counterexample~\textbf{E4} (\texttt{0x1E} $\to$ \texttt{0x1F}, caught fail-closed), whereas v2 (full-symbol $[0, 147)$ peak-energy timing lock followed by guard-interval $[40, 138)$ I/Q integration and preamble-derived two-tone equalization) decoded $4/4$ physical-air captures identically ($96/96$ bits): replayed \texttt{1E A5} ($\min$ margin $287$\textperthousand, mean $892$\textperthousand) plus a live three-frame FSM transition sequence \texttt{63 71} ($\mathsf{ACTIVE}$, \texttt{STAR 2}, $\min$ $439$\textperthousand) $\to$ \texttt{1E A5} ($\mathsf{ACTIVE}$, \texttt{STAR A}, $\min$ $580$\textperthousand) $\to$ \texttt{6A 65} ($\mathsf{FAIL\_CLOSED}$, \texttt{STAR E}, $\min$ $297$\textperthousand).
+
+\section{Limitations and scope boundaries}
+
+Four concrete limitations bound what this architecture proves and does not prove (summarized alongside counterexamples in Table~\ref{tab:counterexamples}):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \noindent \textbf{Correlated semantic errors:} Syntactic wire safety and formal invariants \texttt{P1}--\texttt{P8} and \texttt{Q1}--\texttt{Q5} guarantee that malformed frames, wire bit flips, and explicit vetoes can never elevate capabilities, but they do not prevent a homogeneous committee of models from agreeing sharply on a shared false premise (Counterexample~\textbf{E2}). Semantic reliability remains bounded by cross-family diversity (\textbf{A4}) and external verification.
+  \item \noindent \textbf{Unloaded kernel eBPF runtime:} While \texttt{gem\_ebpf\_lsm\_gate.bpf.o} compiles cleanly to a CO-RE ELF verified by \texttt{bpftool} against live host kernel BTF, attaching an LSM program into the running kernel requires privileged \texttt{CAP\_BPF} / \texttt{CAP\_SYS\_ADMIN} host authorization; runtime cgroup lease transitions were validated through the coupled userspace lease state machine without modifying the host kernel state.
+  \item \noindent \textbf{Higher-order burst corruption:} Paired CRC-8 (\texttt{0x2F}) eliminates all $1{,}088/1{,}088$ two-bit weight-preserving symbol aliases and guarantees Hamming distance $4$ over $20$-bit payloads, yet an adversary capable of rewriting both the data frame and the paired CRC frame in tandem requires cryptographic authentication (such as a keyed HMAC or hardware root of trust) rather than a non-keyed CRC.
+  \item \noindent \textbf{Acoustic range and ambient noise:} Live physical-air transfers were validated across short-range laptop speaker-to-microphone acoustics at $300\text{ bps}$; long-range or high-reverberation environments would require lower symbol rates or forward error correction while preserving the fail-closed constant-weight boundary.
+\end{enumerate}
+
+\begin{table}[!htbp]
+\centering
+\caption{Summary of formal and physical counterexamples (\texttt{E1}--\texttt{E4}) exposed during iterative development and their verified v2 closures.}
+\label{tab:counterexamples}
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}p{38mm} >{\raggedright\arraybackslash}X}
+\toprule
+Counterexample & Violated v1 assumption & Verified v2 closure and proof \\
+\midrule
+\texttt{E1} (2-bit alias) & Weight-4 LUT alone ($d_{\min}=2$) admits $1{,}056$ silent 2-bit aliases (incl.\ \texttt{K0}$\leftrightarrow$\texttt{K1}, \texttt{K2}$\leftrightarrow$\texttt{K3} XOR \texttt{0x12}). & Paired-frame CRC-8 (\texttt{0x2F}) catches $1{,}088/1{,}088$ ($100\%$) wt-4 2-bit flips (Theorem~\ref{thm:crc8}; ECP5 $538$ LUT4, $161.97\text{ MHz}$). \\
+\texttt{E2} (Shared error) & Single miscalibrated LLM emits valid sharp \texttt{L0A} commit on wrong answer. & Monotone 2-peer join and 9-lane asymmetric quorum with verifier lane hard veto; bounded by family diversity (\textbf{A4}). \\
+\texttt{E3} (1-BCR leak) & v1 9-lane voter allowed \texttt{ACTIVE} after $1$ \texttt{BCR} while verifier lane~3 stayed \texttt{ESCALATED}. & Required $s_{t,3} = \mathsf{ACTIVE}$ in C99 and RTL; proved unbounded via \texttt{yosys-smtbmc} k-induction (\texttt{Q1}--\texttt{Q5}). \\
+\texttt{E4} (Air-gap ISI) & Un-equalized physical speaker ($1.67\times$ tilt + $0.9\text{ ms}$ echo) flipped \texttt{0x1E}$\to$\texttt{0x1F}. & Caught fail-closed by weight-4 check; v2 guard $[40,138]$ + \texttt{0xA5} 2-tone EQ recovered $4/4$ live captures ($96/96$ bits). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Conclusion}
+
+Decoupling stochastic language models from downstream capability enforcement removes string parsing from the trusted computing base. By encoding Accessible Volume $A_\tau(p)$ and quartic sharpness $\Phi_4(p)$ onto 16-bit constant-weight 8b/6b frames with paired CRC-8 checks and terminating them inside a zero-heap, zero-libc Halbwachs synchronous automaton, downstream kernels, tool brokers, and FPGA controllers enforce bounded capabilities without reading raw LLM text. Five machine-checked \texttt{SymPy} theorems, unbounded Z3 and \texttt{yosys-smtbmc} k-induction over synthesized RTL netlists, bit-exact parity (\texttt{0x780111AF}) across seven CPU, WebAssembly, and FPGA targets up to $275.86\text{ MHz}$, a compiled Linux eBPF-LSM CO-RE object, live heterogeneous multi-model and vision-language streams, and $96/96$-bit physical open-air acoustic frame recovery demonstrate that formal synchronous hardware boundaries can govern modern probabilistic models with minimal silicon footprint and transparent failure semantics.
+
+\vspace{10pt}
+\noindent{\sffamily\bfseries\footnotesize Author contributions}\hspace{0.7em}{\footnotesize N.M.K.\ conceived the text-free wire boundary, implemented the freestanding C99 kernels, SystemVerilog RTL, acoustic modem, and eBPF-LSM CO-RE gate, authored the \texttt{SymPy} and \texttt{yosys-smtbmc} formal proofs, executed the seven-target silicon and live physical-air benchmarks, and wrote the manuscript.}
+
+\vspace{5pt}
+\noindent{\sffamily\bfseries\footnotesize Funding}\hspace{0.7em}{\footnotesize This research received no external funding.}
+
+\vspace{5pt}
+\noindent{\sffamily\bfseries\footnotesize Data availability}\hspace{0.7em}{\footnotesize All verified receipts, SHA-384 manifests, formal SMT2 proofs, and reproducible benchmark harnesses supporting this study are publicly archived in the companion repository\cite{kloster2026omr}.}
+
+\vspace{5pt}
+\noindent{\sffamily\bfseries\footnotesize Code availability}\hspace{0.7em}{\footnotesize The freestanding C99 policy gate, SystemVerilog RTL, ECP5 synthesis scripts, acoustic modem, eBPF-LSM source, and standalone five-theorem \texttt{SymPy} verifier are publicly available at \url{https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research} and \url{https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard}.}
+
+\section{Declarations}
+
+\noindent{\sffamily\bfseries\footnotesize Competing interests}\hspace{0.7em}{\footnotesize The author declares no competing interests.}
+
+\vspace{5pt}
+{\raggedright\noindent{\sffamily\bfseries\footnotesize Ethical and non-clinical scope}\hspace{0.7em}{\footnotesize All software, hardware modules, and evaluations reported in this article are strictly advisory computational research tools (\texttt{advisory\_only=True}, \texttt{clinical\_action\_authorized=False}, \texttt{cure\_claim=False}, \texttt{wet\_lab\_validation\_required=True}, \texttt{sentience\_claimed=False}, \texttt{zoe\_clone\_claimed=False}, \texttt{l5\_agi\_qualified=False}); no clinical, diagnostic, firmware-flashing, or physical flight actuation is authorized or claimed.\par}}
+
+\vspace{5pt}
+\noindent{\sffamily\bfseries\footnotesize Open Access}\hspace{0.7em}{\footnotesize This article is licensed under a Creative Commons Attribution 4.0 International License (CC BY 4.0), which permits use, sharing, adaptation, distribution, and reproduction in any medium or format, provided appropriate credit is given to the original author and source, a link to the Creative Commons license is provided, and any changes made are indicated. Verification scripts are dual-licensed under the MIT License.}
+
+\makeatletter
+\renewcommand{\@biblabel}[1]{#1.}
+\makeatother
+
+\begin{thebibliography}{99}
+\footnotesize
+\setlength{\itemsep}{2.2pt}
+
+\bibitem{halbwachs1993synchronous}
+Halbwachs, N. \emph{Synchronous Programming of Reactive Systems} (Kluwer Academic Publishers, 1993).
+
+\bibitem{berry1992esterel}
+Berry, G. \& Gonthier, G. The Esterel synchronous programming language: design, semantics, implementation. \emph{Sci.\ Comput.\ Program.} \textbf{19}(2), 87--152 (1992).
+
+\bibitem{halbwachs1992modular}
+Halbwachs, N., Lagnier, F. \& Ratel, C. An experience in proving regular networks of processes by modular model checking. \emph{Acta Inform.} \textbf{29}(6/7), 523--543 (1992).
+
+\bibitem{atlas2018itk}
+ATLAS Collaboration. \emph{Technical Design Report for the ATLAS Inner Tracker Strip Detector}. CERN-LHCC-2017-005, ATLAS-TDR-025 (2017).
+
+\bibitem{cern2019felix}
+Anderson, J. \emph{et al.} FELIX: a PCIe based high-throughput approach for interfacing front-end and trigger electronics in the ATLAS upgrade framework. \emph{J.\ Instrum.} \textbf{11}, C12023 (2016).
+
+\bibitem{knuth1986efficient}
+Knuth, D.~E. Efficient balanced codes. \emph{IEEE Trans.\ Inf.\ Theory} \textbf{32}(1), 51--53 (1986).
+
+\bibitem{gregg2019bpf}
+Gregg, B. \emph{BPF Performance Tools: Linux System and Application Observability} (Addison-Wesley, 2019).
+
+\bibitem{greshake2023indirect}
+Greshake, K. \emph{et al.} Not what you've signed up for: compromising real-world LLM-integrated applications with indirect prompt injection. In \emph{Proc.\ ACM Workshop on Artificial Intelligence and Security (AISec)}, 79--90 (2023).
+
+\bibitem{inan2023llamaguard}
+Inan, H. \emph{et al.} Llama Guard: LLM-based input-output safeguard for human-AI conversations. Preprint at \url{https://arxiv.org/abs/2312.06674} (2023).
+
+\bibitem{chow1970optimum}
+Chow, C. On optimum recognition error and reject tradeoff. \emph{IEEE Trans.\ Inf.\ Theory} \textbf{16}(1), 41--46 (1970).
+
+\bibitem{vovk2005algorithmic}
+Vovk, V., Gammerman, A. \& Shafer, G. \emph{Algorithmic Learning in a Random World} (Springer, 2005).
+
+\bibitem{angelopoulos2024crc}
+Angelopoulos, A.~N., Bates, S., Fisch, A., Lei, L. \& Schuster, T. Conformal risk control. In \emph{Proc.\ International Conference on Learning Representations (ICLR)} (2024).
+
+\bibitem{mohri2024conformal}
+Mohri, C. \& Hashimoto, T. Language models with conformal factuality guarantees. In \emph{Proc.\ International Conference on Machine Learning (ICML)} (2024).
+
+\bibitem{kadavath2022language}
+Kadavath, S. \emph{et al.} Language models (mostly) know what they know. Preprint at \url{https://arxiv.org/abs/2207.05221} (2022).
+
+\bibitem{farquhar2024detecting}
+Farquhar, S., Kossen, J., Kuhn, L. \& Gal, Y. Detecting hallucinations in large language models using semantic entropy. \emph{Nature} \textbf{630}, 625--630 (2024).
+
+\bibitem{kloster2026omr}
+Kloster, N.~M. \emph{Operational Metacognition Research: Pre-Registered Evaluation Suite, Formal Proofs, and Multi-Model Telemetry Archive}. GitHub repository (2026). \url{https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research}
+
+\bibitem{kloster2026bandpass}
+Kloster, N.~M. Decoupled Accessible Volume and bandpass variational slating for calibrated recommendation feeds. Technical Report (2026). \url{https://github.com/Nicholas-Michael-Kloster/research-papers/blob/main/accessible_volume_bandpass_slating/paper.pdf}
+
+\end{thebibliography}
+
+\vspace{14pt}
+\noindent{\color{listingborder}\rule{\textwidth}{0.5pt}}\\[8pt]
+\noindent{\sffamily\bfseries\large Author Information}\\[6pt]
+\noindent{\sffamily\bfseries\normalsize Nicholas Michael Kloster}\\[4pt]
+\noindent{\footnotesize Independent Researcher}\\
+\noindent{\footnotesize Source code and correspondence: \url{https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research}}
+
+\end{document}

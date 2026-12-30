@@ -40,9 +40,20 @@
 
 ---
 
-## 3. Reproducibility
+## 3. Extended Verification: 7-Target Silicon Matrix, Physical Open-Air Acoustic Jump & LaTeX Manuscript
+
+| Track | Artifact / Target | Verified Result |
+| :--- | :--- | :--- |
+| **Track 1 (Paper)** | `paper/paper.tex` -> `paper/paper.pdf` + `paper/verify_proof_packet.py` | 13-page Nature/NeurIPS Halbwachs manuscript (`0` LaTeX/box warnings, `17/17` citation parity, `0` `U+2014` em dashes, Swellmark strict `clean: true`), 4 monochrome Halbwachs PDF/PNG figures, 5 SymPy theorems (`0` algebraic residual) |
+| **Track 2 (Open-Air)** | `dri_lcb_acoustic.c` (`3,700 B` x86_64, `2,630 B` RV64GC, `0` libc/libm) | Real physical-air Speaker -> Digital Mic jump: v1 caught real reverberation 1-bit flip (`0x1E -> 0x1F` -> `FAIL_CLOSED`); v2 guard `[40:138]/147` + preamble `0xA5` 2-tone EQ recovered **`4/4` captures (`96/96` bits, `0` errors)** across `63 71 -> 1E A5 -> 6A 65` (`min_margin = 287..580` permille, `mean = 868..901` permille) + `2`-sample (`0.045 ms`) lock at `10 dB` AWGN |
+| **Track 3 (7-Target + eBPF)** | `baremetal_riscv64`, `baremetal_wasm`, `gem_ebpf_lsm_gate.bpf.c` | **RV64GC** (`3,304 B` `.text`, `nm -u == 0`, `36,272 B` `-bios none` QEMU boot): `BIST 13/13`, `0x780111AF`, `Q9+MAC+BFSK=true`; **WASM32** (`3,205 B` standalone + `42,707 B` Core-47, `0` imports, `22.3 KiB` spare under `64 KiB`, live Node v24): `0x780111AF`, `q9=1`, `mac=1`; **Linux eBPF-LSM CO-RE** (`clang-18 -O2 -g -target bpf` against live `/sys/kernel/btf/vmlinux` `3.53 MB` `vmlinux.h`): `7,504 B` `elf64-bpf`, `28` insns (`lsm/bprm_check_security`), `.BTF` + `3` maps verified via `bpftool gen skeleton` |
+
+---
+
+## 4. Reproducibility
 
 ```bash
 python3 /home/cowboy/research/Operational-Metacognition-Research/experiments/entry042_zero_text_lcb_wire_boundary/run_entry042_zero_text_lcb_wire_boundary.py
+python3 /home/cowboy/research/Operational-Metacognition-Research/experiments/entry042_zero_text_lcb_wire_boundary/paper/verify_proof_packet.py
 cd /home/cowboy/research/Operational-Metacognition-Research/experiments/entry042_zero_text_lcb_wire_boundary && sha384sum -c SHA384SUMS.entry042
 ```
