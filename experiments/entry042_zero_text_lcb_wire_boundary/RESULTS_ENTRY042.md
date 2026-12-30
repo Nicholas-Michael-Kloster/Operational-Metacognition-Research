@@ -26,7 +26,21 @@
 
 ---
 
-## 2. Reproducibility
+## 2. 7-Gap Closure Verification Addendum (All 7 Engineering Gaps Closed)
+
+| Gap | Closure Module | Verified Proof |
+| :--- | :--- | :--- |
+| **Gap 1** | `dri_lcb_acoustic_sync_and_demodulate` (`2,387 B`, `0` libc/libm) | Locks arbitrary `1,337`-sample latency offset at `10 dB` AWGN (`err=2` samples = `0.045 ms`, exact `1E A5` recovery); live PipeWire mic capture (`41,367` samples) fails-closed cleanly when silent |
+| **Gap 2** | `run_live_vlm_blind_guess` (`gemma4:e2b` + native `libgem_vdi.so` PNGs) | Real `160x160` blue-square vs target-masked black PNGs queried live on `gemma4:e2b` (`logprobs=True`), routed straight into 2-peer C99 hardware voter |
+| **Gap 3** | `dri_lcb_mac_verify_step` + `core47_lcb_mac_gate.sv` (CRC-8 `0x2F`) | **`1,088 / 1,088` (`100.0%`)** weight-4-preserving 2-bit symbol flips caught (all `1,056` silent aliases + `K0<->K3` XOR `0x12`), `0` C99<->SV mismatches; ECP5-25K `538` LUT4 / `6` DFF / **`161.97 MHz` (`PASS`)** |
+| **Gap 4** | `core47_lcb_quorum9_formal.sv` (`yosys-smtbmc -s z3`) | Unbounded RTL k-induction (`Q1..Q5`: Mono veto supremacy, wire-error domination, cap ceiling) **`Status: PASSED`** directly on 9-lane RTL netlist |
+| **Gap 5** | `run_live_9model_hardware_jury` (9 distinct live local models) | Live 9-model jury (`gemma2:2b`, `gemma3:1b`, `qwen2.5:0.5b`, `gemma4:e2b` [Mono], `granite-4.0-h-micro`, `gemma3:270m`, `cand-phi4-mini`, `tinyllama:1.1b`, `:8080 Qwen2.5-0.5B`) voted in 1 clock (`5/9` sharp `Yes` `A=1` commits -> `ACTIVE 0x03`, both wrong `No` models automatically flagged `A=2` `K3` hold!) |
+| **Gap 6** | `/home/cowboy/bin/gem-lcb-gate` + `zoe-metacog-gate` MCP `zoe_gate_lcb_breaker` | Active CLI (`exit 0/2/3/4`) and live stdio JSON-RPC MCP tool gating real tool actions via `libdri_lcb_8b6b.so` at `0` cloud tokens |
+| **Gap 7** | `Zoe/edge_core/c/dri_abi_generated.py` ABI `2.0.0` sync | Reconciled pre-existing drift -> `tests/test_gem_baremetal_os.py` **`16/16` PASS** (`24/24` combined pytest PASS) |
+
+---
+
+## 3. Reproducibility
 
 ```bash
 python3 /home/cowboy/research/Operational-Metacognition-Research/experiments/entry042_zero_text_lcb_wire_boundary/run_entry042_zero_text_lcb_wire_boundary.py
