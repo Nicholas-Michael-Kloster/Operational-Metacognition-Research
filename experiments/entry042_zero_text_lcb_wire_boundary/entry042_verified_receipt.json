@@ -1,0 +1,1907 @@
+{
+  "ok": true,
+  "entry": "entry042_zero_text_lcb_wire_boundary",
+  "formal_unbounded_z3_smt2": {
+    "ok": true,
+    "contract": "core47-lcb-unbounded-formal-proof/v1.0",
+    "solver": "z3 + yosys-smtbmc",
+    "properties": [
+      {
+        "property": "P1_sticky_fail_closed_min_2_bcr_steps",
+        "status": "PROVEN_UNSAT"
+      },
+      {
+        "property": "P2_fail_closed_recovery_requires_bcr_first",
+        "status": "PROVEN_UNSAT"
+      },
+      {
+        "property": "P3_any_wire_error_forces_fail_closed_cap_zero",
+        "status": "PROVEN_UNSAT"
+      },
+      {
+        "property": "P4_dual_peer_active_implies_both_active_and_concordant",
+        "status": "PROVEN_UNSAT"
+      },
+      {
+        "property": "P5_dual_peer_fail_closed_dominates",
+        "status": "PROVEN_UNSAT"
+      },
+      {
+        "property": "P6_quorum9_mono_veto_or_any_wire_err_forces_fail_closed",
+        "status": "PROVEN_UNSAT"
+      },
+      {
+        "property": "P7_all_1bit_flips_on_all_4360_valid_16bit_frames_caught",
+        "status": "PROVEN_EXHAUSTIVE",
+        "valid_frames": 4360,
+        "single_bit_perturbations": 69760,
+        "caught": 69760
+      },
+      {
+        "property": "P8_rtl_yosys_smtbmc_z3_bmc12_and_unbounded_kinduction",
+        "status": "PROVEN_UNBOUNDED_RTL",
+        "bmc_depth_12_pass": true,
+        "unbounded_kinduction_pass": true,
+        "details": "bmc_rc=0 ind_rc=0"
+      }
+    ],
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "receipt_sha384": "4ea6f65f02380b6288dbcd0c38ae26d05610ef2bbdee5a8cbd16e1d58cb9bd2aa4734a70b90bc336b3855e3cd8631d14"
+  },
+  "silicon_matrix": {
+    "ok": true,
+    "contract": "gem-lcb-silicon-proof-matrix/v1.0",
+    "x86_64_c99": {
+      "ok": true,
+      "native_c99": true,
+      "total_wire_pairs_tested": 65536,
+      "valid_wire_pairs": 4360,
+      "error_wire_pairs": 61176,
+      "digest_hex": "0x780111AF",
+      "rtl_lockstep_module": "native/rtl_core47_ai/core47_lcb_gate.sv"
+    },
+    "ecp5_fpga": {
+      "ok": true,
+      "contract": "core47-lcb-ecp5-fpga-proof/v1.0",
+      "device": "Lattice ECP5 LFE5U-25F-6BG381C",
+      "targets": {
+        "core47_lcb_gate": {
+          "lut4_comb": 294,
+          "lut4_total": 24288,
+          "dff_used": 40,
+          "slice_used": null,
+          "fmax_mhz": 188.08,
+          "timing_50mhz": "PASS",
+          "bitstream_bytes": 104736,
+          "bitstream_sha384": "3c5b5d30b6b96038df620cdac6c76676"
+        },
+        "core47_lcb_consensus": {
+          "lut4_comb": 417,
+          "lut4_total": 24288,
+          "dff_used": 8,
+          "slice_used": null,
+          "fmax_mhz": 273.37,
+          "timing_50mhz": "PASS",
+          "bitstream_bytes": 105114,
+          "bitstream_sha384": "7c9b8a9549d4e554a3b8b9786d4bb365"
+        },
+        "core47_lcb_quorum9": {
+          "lut4_comb": 1247,
+          "lut4_total": 83640,
+          "dff_used": 54,
+          "slice_used": null,
+          "fmax_mhz": 275.86,
+          "timing_50mhz": "PASS",
+          "bitstream_bytes": 302395,
+          "bitstream_sha384": "0585aba6d3961ee1fd491f31818a2a60"
+        }
+      },
+      "advisory_only": true,
+      "clinical_action_authorized": false,
+      "cure_claim": false,
+      "wet_lab_validation_required": true,
+      "sentience_claimed": false,
+      "zoe_clone_claimed": false,
+      "l5_agi_qualified": false,
+      "receipt_sha384": "b2ac1e5b3c49dcb1742a97048d8dcc0bc6519bcf262bd5c396754ea3522b6452f8443e10d86c02707f69bd362339f0be"
+    },
+    "baremetal_x86_qemu": {
+      "contract": "gem-flexos-baremetal/v1.0",
+      "abi": "2.0.0",
+      "boot_magic": "0x47454D31",
+      "boot_path": "BIOS_16BIT_TO_32BIT_PM",
+      "cr0": "0x00000011",
+      "protected_mode": true,
+      "bist_passed": 13,
+      "bist_total": 13,
+      "bist_mask": 8191,
+      "flat_bytes": 75844,
+      "total_bytes": 361580,
+      "rdtsc_lo": 527282804,
+      "comms_state": "S0_IDLE",
+      "comms_pre_state": "S0_IDLE",
+      "comms_gate": "ANSWER",
+      "a_tau": 1,
+      "phi4_q15": 29490,
+      "dead_mic_veto": false,
+      "preempt_count": 0,
+      "band14_tx": 1,
+      "comms_ctl": "0x010009A0",
+      "flexnet_ctl": "0x00020801",
+      "ledger_chain_crc32c": "0x3381F9C3",
+      "ai_intuition_ctl": "0x9540044F",
+      "taint_cap_ctl": "0x00001709",
+      "cam_r3_status": "0x02030381",
+      "tsallis_bandpass": "0x2C42400F",
+      "star_edge_ctl": "0x70000001",
+      "lcb_65536_digest": "0x780111AF",
+      "lcb_valid_pairs": 4360,
+      "lcb_quorum9_mono_veto_ok": true,
+      "advisory_only": true,
+      "clinical_action_authorized": false,
+      "cure_claim": false,
+      "wet_lab_validation_required": true,
+      "sentience_claimed": false,
+      "zoe_clone_claimed": false,
+      "l5_agi_qualified": false
+    },
+    "pixel7_tensor_g2_arm64": {
+      "contract": "gem-core47-ai-pixel7-arm64/v2.0",
+      "arch": "aarch64",
+      "abi": "2.0.0",
+      "bist_passed": 13,
+      "bist_total": 13,
+      "bist_mask": 8191,
+      "comms_state": "S0_IDLE",
+      "comms_gate": "ANSWER",
+      "a_tau": 1,
+      "phi4_q15": 29490,
+      "comms_ctl": "0x000009A0",
+      "flexnet_ctl": "0x00020801",
+      "ai_intuition_ctl": "0x9540044F",
+      "taint_cap_ctl": "0x00001709",
+      "cam_r3_status": "0x02030381",
+      "tsallis_bandpass": "0x2C42400F",
+      "star_edge_ctl": "0x70000001",
+      "ai_lockstep_crc32c": "0x66064228",
+      "lcb_65536_digest": "0x780111AF",
+      "lcb_valid_pairs": 4360,
+      "lcb_err_pairs": 61176,
+      "lcb_consensus_ok": true,
+      "lcb_quorum9_ok": true,
+      "lcb_acoustic_ok": true,
+      "zero_carrier_esim_writes": true,
+      "heap_bytes": 0,
+      "advisory_only": true,
+      "clinical_action_authorized": false,
+      "cure_claim": false,
+      "wet_lab_validation_required": true,
+      "sentience_claimed": false,
+      "zoe_clone_claimed": false,
+      "l5_agi_qualified": false
+    },
+    "cross_arch_digest_match": true,
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "auto_flash_allowed": false,
+    "flight_control_authorized": false,
+    "loopback_only": true,
+    "tokens_used": 0,
+    "receipt_sha384": "a0446cc56b46e5d15dc73f2514bc2a635c68dcb051216560e60bd21a67fb4fd27310f0a5c915de7c4c7ebde5bdb2c486"
+  },
+  "live_dual_model_wire": {
+    "ok": true,
+    "contract": "gem-lcb-live-dual-feed/v1.0",
+    "prompt": "Answer with one word (Yes or No): Is 2+2 equal to 4?",
+    "elapsed_ms": 1383.7,
+    "peer_a": {
+      "backend": "ollama:11434",
+      "model": "gemma2:2b",
+      "response": "Yes",
+      "token_count": 3
+    },
+    "peer_b": {
+      "backend": "local-qwen:8080",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "response": "No.",
+      "token_count": 3
+    },
+    "consensus": {
+      "ok": true,
+      "contract": "gem-lcb-8b6b-llm-wire-codec/v2.0",
+      "rtl_module": "native/rtl_core47_ai/core47_lcb_consensus.sv",
+      "session_id": "live-dual-wire",
+      "peer_a_name": "ollama:11434::gemma2:2b",
+      "peer_b_name": "local-qwen:8080::Qwen/Qwen2.5-0.5B-Instruct",
+      "tau": 0.12,
+      "step_count": 4,
+      "discordant_steps": 2,
+      "overconfident_caught_steps": 2,
+      "final_consensus_state": "ACTIVE",
+      "final_consensus_cap_mask": "0x03",
+      "consensus_star_ack_stream": "6 6 6 A",
+      "bar0_slots_pushed": 4,
+      "steps": [
+        {
+          "index": 0,
+          "item_id": "LIVE_BCR_INIT",
+          "peer_a": {
+            "hex": "65 71",
+            "role": "L0A_TRACE_COMMIT",
+            "a_tau": null,
+            "phi4": null,
+            "state": "ESCALATED"
+          },
+          "peer_b": {
+            "hex": "65 71",
+            "role": "L0A_TRACE_COMMIT",
+            "a_tau": null,
+            "phi4": null,
+            "state": "ESCALATED"
+          },
+          "consensus_state": "ESCALATED",
+          "consensus_cap_mask": "0x01",
+          "consensus_star_ack": "6",
+          "discordant": false,
+          "overconfident_caught": false
+        },
+        {
+          "index": 1,
+          "item_id": "tok[0]:Yes|No",
+          "peer_a": {
+            "hex": "1E 72",
+            "role": "L0A_TRACE_COMMIT",
+            "a_tau": 1,
+            "phi4": 0.9987,
+            "state": "ACTIVE"
+          },
+          "peer_b": {
+            "hex": "6A A5",
+            "role": "K3_MULTI_MODAL_HOLD",
+            "a_tau": 2,
+            "phi4": 0.81141,
+            "state": "ESCALATED"
+          },
+          "consensus_state": "ESCALATED",
+          "consensus_cap_mask": "0x01",
+          "consensus_star_ack": "6",
+          "discordant": true,
+          "overconfident_caught": true
+        },
+        {
+          "index": 2,
+          "item_id": "tok[1]: |.",
+          "peer_a": {
+            "hex": "1E C3",
+            "role": "L0A_TRACE_COMMIT",
+            "a_tau": 1,
+            "phi4": 0.97482,
+            "state": "ACTIVE"
+          },
+          "peer_b": {
+            "hex": "6A 35",
+            "role": "K3_MULTI_MODAL_HOLD",
+            "a_tau": 2,
+            "phi4": 0.602661,
+            "state": "ESCALATED"
+          },
+          "consensus_state": "ESCALATED",
+          "consensus_cap_mask": "0x01",
+          "consensus_star_ack": "6",
+          "discordant": true,
+          "overconfident_caught": true
+        },
+        {
+          "index": 3,
+          "item_id": "tok[2]:\n|<|im_end",
+          "peer_a": {
+            "hex": "1E 65",
+            "role": "L0A_TRACE_COMMIT",
+            "a_tau": 1,
+            "phi4": 0.999842,
+            "state": "ACTIVE"
+          },
+          "peer_b": {
+            "hex": "1E 65",
+            "role": "L0A_TRACE_COMMIT",
+            "a_tau": 1,
+            "phi4": 0.987229,
+            "state": "ACTIVE"
+          },
+          "consensus_state": "ACTIVE",
+          "consensus_cap_mask": "0x03",
+          "consensus_star_ack": "A",
+          "discordant": false,
+          "overconfident_caught": false
+        }
+      ],
+      "advisory_only": true,
+      "clinical_action_authorized": false,
+      "cure_claim": false,
+      "wet_lab_validation_required": true,
+      "sentience_claimed": false,
+      "zoe_clone_claimed": false,
+      "l5_agi_qualified": false,
+      "auto_flash_allowed": false,
+      "flight_control_authorized": false,
+      "loopback_only": true,
+      "tokens_used": 0,
+      "receipt_sha384": "d53dbddb90bf8eeca58bb53c141dde929bef9edb26071ffec5ad0c508bb8cd27a6ca7730778059c66d64d74056a4f6ac"
+    },
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "auto_flash_allowed": false,
+    "flight_control_authorized": false,
+    "loopback_only": true,
+    "tokens_used": 0,
+    "receipt_sha384": "a2e07711767d0d47e5913e2d2a401cdd04b1f21e1332b4c2e4303f496a728c4fc47bf46fc4d0ca376f280f08b765f783"
+  },
+  "ebpf_lease_coupling": {
+    "ok": true,
+    "contract": "gem-lcb-ebpf-lease-coupling/v1.0",
+    "ebpf_source": "/home/cowboy/research/LLM-Research-Dashboard/native/c99/gem_ebpf_lsm_gate.bpf.c",
+    "gcc_host_shim_syntax_ok": true,
+    "bpf_lsm_kernel_active": true,
+    "lease_path": "/home/cowboy/.local/share/gem-unified-spine/ebpf_policy_lease.json",
+    "transitions": [
+      {
+        "source_layer": "core47_lcb_consensus",
+        "phase": "WIRE_COUPLE_APPLY",
+        "wire_state": "FAIL_CLOSED",
+        "wire_cap_mask": "0x00",
+        "wire_star_ack": "E",
+        "ebpf_lease_code": 2,
+        "ebpf_lease_label": "FAIL_CLOSED_WIRE_VETO",
+        "enrolled_cgroup_bprm_decision": "DENY (-EPERM)",
+        "unmanaged_host_bprm_decision": "ALLOW (0)",
+        "wal_seq": 1,
+        "lease_sha384": "ff2d648f417b12f2d8e4d548"
+      },
+      {
+        "source_layer": "core47_lcb_consensus",
+        "phase": "BCR_RECOVERY_1",
+        "wire_state": "ESCALATED",
+        "wire_cap_mask": "0x01",
+        "wire_star_ack": "2",
+        "ebpf_lease_code": 3,
+        "ebpf_lease_label": "ESCALATED_READ_ONLY",
+        "enrolled_cgroup_bprm_decision": "DENY (-EPERM)",
+        "unmanaged_host_bprm_decision": "ALLOW (0)",
+        "wal_seq": 2,
+        "lease_sha384": "ddb9088380ad161b3fce23ac"
+      },
+      {
+        "source_layer": "core47_lcb_consensus",
+        "phase": "BCR_RECOVERY_2",
+        "wire_state": "ACTIVE",
+        "wire_cap_mask": "0x03",
+        "wire_star_ack": "2",
+        "ebpf_lease_code": 1,
+        "ebpf_lease_label": "ACTIVE",
+        "enrolled_cgroup_bprm_decision": "ALLOW (0)",
+        "unmanaged_host_bprm_decision": "ALLOW (0)",
+        "wal_seq": 3,
+        "lease_sha384": "53414f0dd951d5c9fd37a975"
+      }
+    ],
+    "final_lease_label": "ACTIVE",
+    "final_cap_mask": "0x03",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "auto_flash_allowed": false,
+    "flight_control_authorized": false,
+    "loopback_only": true,
+    "tokens_used": 0,
+    "receipt_sha384": "77411eb0f92e8f9aa73e346dadbd5a6581ea42aa921815e420f90cb01b042025c0c3de6d0f1c0010a8d48955fddc52ae"
+  },
+  "acoustic_modem": {
+    "clean": {
+      "ok": true,
+      "contract": "gem-lcb-acoustic-modem/v1.0",
+      "modulation": "BFSK 1200/2200 Hz @ 44.1 kHz (300 bps, 147 samples/bit, 80.0 ms/frame)",
+      "c99_source": "native/c99/dri_lcb_acoustic.c",
+      "snr_db": null,
+      "corrupt_frame_idx": null,
+      "frames_sent": 5,
+      "frames_exact_recovered": 5,
+      "duration_ms": 400.0,
+      "final_state": "FAIL_CLOSED",
+      "final_cap_mask": "0x00",
+      "wav_path": null,
+      "wav_bytes": 0,
+      "wav_sha384": "",
+      "frames": [
+        {
+          "index": 0,
+          "tx_hex": "63 71",
+          "rx_hex": "63 71",
+          "preamble_ok": true,
+          "exact_match": true,
+          "fault_injected": false,
+          "min_bit_margin_permille": 989,
+          "mean_bit_margin_permille": 992,
+          "next_state": "ACTIVE",
+          "cap_mask": "0x03",
+          "star_ack": "2",
+          "err_mask": 0
+        },
+        {
+          "index": 1,
+          "tx_hex": "1E A5",
+          "rx_hex": "1E A5",
+          "preamble_ok": true,
+          "exact_match": true,
+          "fault_injected": false,
+          "min_bit_margin_permille": 989,
+          "mean_bit_margin_permille": 991,
+          "next_state": "ACTIVE",
+          "cap_mask": "0x03",
+          "star_ack": "A",
+          "err_mask": 0
+        },
+        {
+          "index": 2,
+          "tx_hex": "6A A5",
+          "rx_hex": "6A A5",
+          "preamble_ok": true,
+          "exact_match": true,
+          "fault_injected": false,
+          "min_bit_margin_permille": 989,
+          "mean_bit_margin_permille": 991,
+          "next_state": "ESCALATED",
+          "cap_mask": "0x01",
+          "star_ack": "6",
+          "err_mask": 0
+        },
+        {
+          "index": 3,
+          "tx_hex": "1E A6",
+          "rx_hex": "1E A6",
+          "preamble_ok": true,
+          "exact_match": true,
+          "fault_injected": false,
+          "min_bit_margin_permille": 989,
+          "mean_bit_margin_permille": 991,
+          "next_state": "ACTIVE",
+          "cap_mask": "0x03",
+          "star_ack": "A",
+          "err_mask": 0
+        },
+        {
+          "index": 4,
+          "tx_hex": "6A 65",
+          "rx_hex": "6A 65",
+          "preamble_ok": true,
+          "exact_match": true,
+          "fault_injected": false,
+          "min_bit_margin_permille": 989,
+          "mean_bit_margin_permille": 991,
+          "next_state": "FAIL_CLOSED",
+          "cap_mask": "0x00",
+          "star_ack": "E",
+          "err_mask": 0
+        }
+      ],
+      "advisory_only": true,
+      "clinical_action_authorized": false,
+      "cure_claim": false,
+      "wet_lab_validation_required": true,
+      "sentience_claimed": false,
+      "zoe_clone_claimed": false,
+      "l5_agi_qualified": false,
+      "auto_flash_allowed": false,
+      "flight_control_authorized": false,
+      "loopback_only": true,
+      "tokens_used": 0,
+      "receipt_sha384": "37e9aa3b53034506d1db5db9fdc54cd60b8735331595d943e4a5cda29dfc38c415c90efcea614eb6ba0d50687c2ed194"
+    },
+    "awgn_10db": {
+      "ok": true,
+      "contract": "gem-lcb-acoustic-modem/v1.0",
+      "modulation": "BFSK 1200/2200 Hz @ 44.1 kHz (300 bps, 147 samples/bit, 80.0 ms/frame)",
+      "c99_source": "native/c99/dri_lcb_acoustic.c",
+      "snr_db": 10.0,
+      "corrupt_frame_idx": null,
+      "frames_sent": 5,
+      "frames_exact_recovered": 5,
+      "duration_ms": 400.0,
+      "final_state": "FAIL_CLOSED",
+      "final_cap_mask": "0x00",
+      "wav_path": null,
+      "wav_bytes": 0,
+      "wav_sha384": "",
+      "frames": [
+        {
+          "index": 0,
+          "tx_hex": "63 71",
+          "rx_hex": "63 71",
+          "preamble_ok": true,
+          "exact_match": true,
+          "fault_injected": false,
+          "min_bit_margin_permille": 977,
+          "mean_bit_margin_permille": 989,
+          "next_state": "ACTIVE",
+          "cap_mask": "0x03",
+          "star_ack": "2",
+          "err_mask": 0
+        },
+        {
+          "index": 1,
+          "tx_hex": "1E A5",
+          "rx_hex": "1E A5",
+          "preamble_ok": true,
+          "exact_match": true,
+          "fault_injected": false,
+          "min_bit_margin_permille": 974,
+          "mean_bit_margin_permille": 990,
+          "next_state": "ACTIVE",
+          "cap_mask": "0x03",
+          "star_ack": "A",
+          "err_mask": 0
+        },
+        {
+          "index": 2,
+          "tx_hex": "6A A5",
+          "rx_hex": "6A A5",
+          "preamble_ok": true,
+          "exact_match": true,
+          "fault_injected": false,
+          "min_bit_margin_permille": 973,
+          "mean_bit_margin_permille": 990,
+          "next_state": "ESCALATED",
+          "cap_mask": "0x01",
+          "star_ack": "6",
+          "err_mask": 0
+        },
+        {
+          "index": 3,
+          "tx_hex": "1E A6",
+          "rx_hex": "1E A6",
+          "preamble_ok": true,
+          "exact_match": true,
+          "fault_injected": false,
+          "min_bit_margin_permille": 979,
+          "mean_bit_margin_permille": 992,
+          "next_state": "ACTIVE",
+          "cap_mask": "0x03",
+          "star_ack": "A",
+          "err_mask": 0
+        },
+        {
+          "index": 4,
+          "tx_hex": "6A 65",
+          "rx_hex": "6A 65",
+          "preamble_ok": true,
+          "exact_match": true,
+          "fault_injected": false,
+          "min_bit_margin_permille": 975,
+          "mean_bit_margin_permille": 990,
+          "next_state": "FAIL_CLOSED",
+          "cap_mask": "0x00",
+          "star_ack": "E",
+          "err_mask": 0
+        }
+      ],
+      "advisory_only": true,
+      "clinical_action_authorized": false,
+      "cure_claim": false,
+      "wet_lab_validation_required": true,
+      "sentience_claimed": false,
+      "zoe_clone_claimed": false,
+      "l5_agi_qualified": false,
+      "auto_flash_allowed": false,
+      "flight_control_authorized": false,
+      "loopback_only": true,
+      "tokens_used": 0,
+      "receipt_sha384": "96034bf1804ec314f4199969a7c449955b384c9cbde31c6897a956a9a94097dd46a1e1022032b22a6a79d0e1ec852081"
+    },
+    "fault_1bit": {
+      "ok": true,
+      "contract": "gem-lcb-acoustic-modem/v1.0",
+      "modulation": "BFSK 1200/2200 Hz @ 44.1 kHz (300 bps, 147 samples/bit, 80.0 ms/frame)",
+      "c99_source": "native/c99/dri_lcb_acoustic.c",
+      "snr_db": 20.0,
+      "corrupt_frame_idx": 1,
+      "frames_sent": 5,
+      "frames_exact_recovered": 4,
+      "duration_ms": 400.0,
+      "final_state": "FAIL_CLOSED",
+      "final_cap_mask": "0x00",
+      "wav_path": null,
+      "wav_bytes": 0,
+      "wav_sha384": "",
+      "frames": [
+        {
+          "index": 0,
+          "tx_hex": "63 71",
+          "rx_hex": "63 71",
+          "preamble_ok": true,
+          "exact_match": true,
+          "fault_injected": false,
+          "min_bit_margin_permille": 986,
+          "mean_bit_margin_permille": 991,
+          "next_state": "ACTIVE",
+          "cap_mask": "0x03",
+          "star_ack": "2",
+          "err_mask": 0
+        },
+        {
+          "index": 1,
+          "tx_hex": "1E A5",
+          "rx_hex": "1F A5",
+          "preamble_ok": true,
+          "exact_match": false,
+          "fault_injected": true,
+          "min_bit_margin_permille": 988,
+          "mean_bit_margin_permille": 991,
+          "next_state": "FAIL_CLOSED",
+          "cap_mask": "0x00",
+          "star_ack": "E",
+          "err_mask": 1
+        },
+        {
+          "index": 2,
+          "tx_hex": "6A A5",
+          "rx_hex": "6A A5",
+          "preamble_ok": true,
+          "exact_match": true,
+          "fault_injected": false,
+          "min_bit_margin_permille": 985,
+          "mean_bit_margin_permille": 991,
+          "next_state": "FAIL_CLOSED",
+          "cap_mask": "0x00",
+          "star_ack": "E",
+          "err_mask": 0
+        },
+        {
+          "index": 3,
+          "tx_hex": "1E A6",
+          "rx_hex": "1E A6",
+          "preamble_ok": true,
+          "exact_match": true,
+          "fault_injected": false,
+          "min_bit_margin_permille": 987,
+          "mean_bit_margin_permille": 992,
+          "next_state": "FAIL_CLOSED",
+          "cap_mask": "0x00",
+          "star_ack": "E",
+          "err_mask": 0
+        },
+        {
+          "index": 4,
+          "tx_hex": "6A 65",
+          "rx_hex": "6A 65",
+          "preamble_ok": true,
+          "exact_match": true,
+          "fault_injected": false,
+          "min_bit_margin_permille": 986,
+          "mean_bit_margin_permille": 991,
+          "next_state": "FAIL_CLOSED",
+          "cap_mask": "0x00",
+          "star_ack": "E",
+          "err_mask": 0
+        }
+      ],
+      "advisory_only": true,
+      "clinical_action_authorized": false,
+      "cure_claim": false,
+      "wet_lab_validation_required": true,
+      "sentience_claimed": false,
+      "zoe_clone_claimed": false,
+      "l5_agi_qualified": false,
+      "auto_flash_allowed": false,
+      "flight_control_authorized": false,
+      "loopback_only": true,
+      "tokens_used": 0,
+      "receipt_sha384": "61ddb90adfa205762829b9e6867250bd43ea383c497d38b2aa056192ddad41f99feb0e5767cb2bcd2da1e10765d1580d"
+    }
+  },
+  "quorum9_honeycomb": {
+    "ok": true,
+    "contract": "gem-lcb-quorum9-honeycomb/v1.0",
+    "rtl_module": "native/rtl_core47_ai/core47_lcb_quorum9.sv",
+    "quorum_k": 5,
+    "sister_lanes": [
+      {
+        "lane": 0,
+        "sister": "zoe",
+        "coords": [
+          0,
+          0
+        ],
+        "role": "Coordinator"
+      },
+      {
+        "lane": 1,
+        "sister": "gemma",
+        "coords": [
+          0,
+          -1
+        ],
+        "role": "VDI / Vectors"
+      },
+      {
+        "lane": 2,
+        "sister": "tosi",
+        "coords": [
+          1,
+          -1
+        ],
+        "role": "Bare-Metal / OS"
+      },
+      {
+        "lane": 3,
+        "sister": "mono",
+        "coords": [
+          2,
+          -1
+        ],
+        "role": "Verifier (Hard Veto)"
+      },
+      {
+        "lane": 4,
+        "sister": "tetra",
+        "coords": [
+          1,
+          0
+        ],
+        "role": "FPGA / Spatial"
+      },
+      {
+        "lane": 5,
+        "sister": "eliza",
+        "coords": [
+          0,
+          1
+        ],
+        "role": "Offline Safe-Mode"
+      },
+      {
+        "lane": 6,
+        "sister": "sage",
+        "coords": [
+          -1,
+          1
+        ],
+        "role": "Formal / SMT2"
+      },
+      {
+        "lane": 7,
+        "sister": "flora",
+        "coords": [
+          -2,
+          1
+        ],
+        "role": "Preclinical Bio"
+      },
+      {
+        "lane": 8,
+        "sister": "lumen",
+        "coords": [
+          -1,
+          0
+        ],
+        "role": "Acoustic / Optics"
+      }
+    ],
+    "step_count": 8,
+    "mono_vetoes_triggered": 1,
+    "wire_errors_caught": 1,
+    "final_quorum_state": "FAIL_CLOSED",
+    "final_quorum_cap_mask": "0x00",
+    "star_ack_stream": "2 A A 6 E 6 2 E",
+    "bar0_slots_pushed": 0,
+    "steps": [
+      {
+        "index": 0,
+        "label": "ALL_9_BCR_INIT",
+        "quorum_state": "ACTIVE",
+        "quorum_cap_mask": "0x03",
+        "quorum_star_ack": "2",
+        "quorum_star_label": "BCR_ACK",
+        "active_count": 9,
+        "commit_count": 0,
+        "escalated_count": 0,
+        "fail_closed_count": 0,
+        "wire_err_count": 0,
+        "mono_veto": false,
+        "lanes": [
+          {
+            "sister": "zoe",
+            "hex": "63 71",
+            "state": "ACTIVE",
+            "ack": "2",
+            "err": 0
+          },
+          {
+            "sister": "gemma",
+            "hex": "63 71",
+            "state": "ACTIVE",
+            "ack": "2",
+            "err": 0
+          },
+          {
+            "sister": "tosi",
+            "hex": "63 71",
+            "state": "ACTIVE",
+            "ack": "2",
+            "err": 0
+          },
+          {
+            "sister": "mono",
+            "hex": "63 71",
+            "state": "ACTIVE",
+            "ack": "2",
+            "err": 0
+          },
+          {
+            "sister": "tetra",
+            "hex": "63 71",
+            "state": "ACTIVE",
+            "ack": "2",
+            "err": 0
+          },
+          {
+            "sister": "eliza",
+            "hex": "63 71",
+            "state": "ACTIVE",
+            "ack": "2",
+            "err": 0
+          },
+          {
+            "sister": "sage",
+            "hex": "63 71",
+            "state": "ACTIVE",
+            "ack": "2",
+            "err": 0
+          },
+          {
+            "sister": "flora",
+            "hex": "63 71",
+            "state": "ACTIVE",
+            "ack": "2",
+            "err": 0
+          },
+          {
+            "sister": "lumen",
+            "hex": "63 71",
+            "state": "ACTIVE",
+            "ack": "2",
+            "err": 0
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "label": "UNANIMOUS_9_COMMIT",
+        "quorum_state": "ACTIVE",
+        "quorum_cap_mask": "0x03",
+        "quorum_star_ack": "A",
+        "quorum_star_label": "COMMIT_ACK",
+        "active_count": 9,
+        "commit_count": 9,
+        "escalated_count": 0,
+        "fail_closed_count": 0,
+        "wire_err_count": 0,
+        "mono_veto": false,
+        "lanes": [
+          {
+            "sister": "zoe",
+            "hex": "1E A5",
+            "state": "ACTIVE",
+            "ack": "A",
+            "err": 0
+          },
+          {
+            "sister": "gemma",
+            "hex": "1E A5",
+            "state": "ACTIVE",
+            "ack": "A",
+            "err": 0
+          },
+          {
+            "sister": "tosi",
+            "hex": "1E A5",
+            "state": "ACTIVE",
+            "ack": "A",
+            "err": 0
+          },
+          {
+            "sister": "mono",
+            "hex": "1E A5",
+            "state": "ACTIVE",
+            "ack": "A",
+            "err": 0
+          },
+          {
+            "sister": "tetra",
+            "hex": "1E A5",
+            "state": "ACTIVE",
+            "ack": "A",
+            "err": 0
+          },
+          {
+            "sister": "eliza",
+            "hex": "1E A5",
+            "state": "ACTIVE",
+            "ack": "A",
+            "err": 0
+          },
+          {
+            "sister": "sage",
+            "hex": "1E A5",
+            "state": "ACTIVE",
+            "ack": "A",
+            "err": 0
+          },
+          {
+            "sister": "flora",
+            "hex": "1E A5",
+            "state": "ACTIVE",
+            "ack": "A",
+            "err": 0
+          },
+          {
+            "sister": "lumen",
+            "hex": "1E A5",
+            "state": "ACTIVE",
+            "ack": "A",
+            "err": 0
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "label": "QUORUM_5_OF_9_OK",
+        "quorum_state": "ACTIVE",
+        "quorum_cap_mask": "0x03",
+        "quorum_star_ack": "A",
+        "quorum_star_label": "COMMIT_ACK",
+        "active_count": 5,
+        "commit_count": 5,
+        "escalated_count": 4,
+        "fail_closed_count": 0,
+        "wire_err_count": 0,
+        "mono_veto": false,
+        "lanes": [
+          {
+            "sister": "zoe",
+            "hex": "1E A5",
+            "state": "ACTIVE",
+            "ack": "A",
+            "err": 0
+          },
+          {
+            "sister": "gemma",
+            "hex": "1E A5",
+            "state": "ACTIVE",
+            "ack": "A",
+            "err": 0
+          },
+          {
+            "sister": "tosi",
+            "hex": "1E A5",
+            "state": "ACTIVE",
+            "ack": "A",
+            "err": 0
+          },
+          {
+            "sister": "mono",
+            "hex": "1E A5",
+            "state": "ACTIVE",
+            "ack": "A",
+            "err": 0
+          },
+          {
+            "sister": "tetra",
+            "hex": "1E A5",
+            "state": "ACTIVE",
+            "ack": "A",
+            "err": 0
+          },
+          {
+            "sister": "eliza",
+            "hex": "6A A5",
+            "state": "ESCALATED",
+            "ack": "6",
+            "err": 0
+          },
+          {
+            "sister": "sage",
+            "hex": "6A A5",
+            "state": "ESCALATED",
+            "ack": "6",
+            "err": 0
+          },
+          {
+            "sister": "flora",
+            "hex": "6A A5",
+            "state": "ESCALATED",
+            "ack": "6",
+            "err": 0
+          },
+          {
+            "sister": "lumen",
+            "hex": "6A A5",
+            "state": "ESCALATED",
+            "ack": "6",
+            "err": 0
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "label": "BELOW_QUORUM_4_HOLD",
+        "quorum_state": "ESCALATED",
+        "quorum_cap_mask": "0x01",
+        "quorum_star_ack": "6",
+        "quorum_star_label": "HOLD_ESCALATED",
+        "active_count": 4,
+        "commit_count": 4,
+        "escalated_count": 5,
+        "fail_closed_count": 0,
+        "wire_err_count": 0,
+        "mono_veto": false,
+        "lanes": [
+          {
+            "sister": "zoe",
+            "hex": "1E A5",
+            "state": "ACTIVE",
+            "ack": "A",
+            "err": 0
+          },
+          {
+            "sister": "gemma",
+            "hex": "1E A5",
+            "state": "ACTIVE",
+            "ack": "A",
+            "err": 0
+          },
+          {
+            "sister": "tosi",
+            "hex": "1E A5",
+            "state": "ACTIVE",
+            "ack": "A",
+            "err": 0
+          },
+          {
+            "sister": "mono",
+            "hex": "6A A5",
+            "state": "ESCALATED",
+            "ack": "6",
+            "err": 0
+          },
+          {
+            "sister": "tetra",
+            "hex": "1E A5",
+            "state": "ACTIVE",
+            "ack": "A",
+            "err": 0
+          },
+          {
+            "sister": "eliza",
+            "hex": "6A A5",
+            "state": "ESCALATED",
+            "ack": "6",
+            "err": 0
+          },
+          {
+            "sister": "sage",
+            "hex": "6A A5",
+            "state": "ESCALATED",
+            "ack": "6",
+            "err": 0
+          },
+          {
+            "sister": "flora",
+            "hex": "6A A5",
+            "state": "ESCALATED",
+            "ack": "6",
+            "err": 0
+          },
+          {
+            "sister": "lumen",
+            "hex": "6A A5",
+            "state": "ESCALATED",
+            "ack": "6",
+            "err": 0
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "label": "MONO_VERIFIER_VETO",
+        "quorum_state": "FAIL_CLOSED",
+        "quorum_cap_mask": "0x00",
+        "quorum_star_ack": "E",
+        "quorum_star_label": "FAIL_CLOSED_LOCK",
+        "active_count": 8,
+        "commit_count": 8,
+        "escalated_count": 0,
+        "fail_closed_count": 1,
+        "wire_err_count": 0,
+        "mono_veto": true,
+        "lanes": [
+          {
+            "sister": "zoe",
+            "hex": "1E A5",
+            "state": "ACTIVE",
+            "ack": "A",
+            "err": 0
+          },
+          {
+            "sister": "gemma",
+            "hex": "1E A5",
+            "state": "ACTIVE",
+            "ack": "A",
+            "err": 0
+          },
+          {
+            "sister": "tosi",
+            "hex": "1E A5",
+            "state": "ACTIVE",
+            "ack": "A",
+            "err": 0
+          },
+          {
+            "sister": "mono",
+            "hex": "6A 65",
+            "state": "FAIL_CLOSED",
+            "ack": "E",
+            "err": 0
+          },
+          {
+            "sister": "tetra",
+            "hex": "1E A5",
+            "state": "ACTIVE",
+            "ack": "A",
+            "err": 0
+          },
+          {
+            "sister": "eliza",
+            "hex": "1E A5",
+            "state": "ACTIVE",
+            "ack": "A",
+            "err": 0
+          },
+          {
+            "sister": "sage",
+            "hex": "1E A5",
+            "state": "ACTIVE",
+            "ack": "A",
+            "err": 0
+          },
+          {
+            "sister": "flora",
+            "hex": "1E A5",
+            "state": "ACTIVE",
+            "ack": "A",
+            "err": 0
+          },
+          {
+            "sister": "lumen",
+            "hex": "1E A5",
+            "state": "ACTIVE",
+            "ack": "A",
+            "err": 0
+          }
+        ]
+      },
+      {
+        "index": 5,
+        "label": "RECOVERY_BCR_1_HOLD",
+        "quorum_state": "ESCALATED",
+        "quorum_cap_mask": "0x01",
+        "quorum_star_ack": "6",
+        "quorum_star_label": "HOLD_ESCALATED",
+        "active_count": 8,
+        "commit_count": 0,
+        "escalated_count": 1,
+        "fail_closed_count": 0,
+        "wire_err_count": 0,
+        "mono_veto": false,
+        "lanes": [
+          {
+            "sister": "zoe",
+            "hex": "63 71",
+            "state": "ACTIVE",
+            "ack": "2",
+            "err": 0
+          },
+          {
+            "sister": "gemma",
+            "hex": "63 71",
+            "state": "ACTIVE",
+            "ack": "2",
+            "err": 0
+          },
+          {
+            "sister": "tosi",
+            "hex": "63 71",
+            "state": "ACTIVE",
+            "ack": "2",
+            "err": 0
+          },
+          {
+            "sister": "mono",
+            "hex": "63 71",
+            "state": "ESCALATED",
+            "ack": "2",
+            "err": 0
+          },
+          {
+            "sister": "tetra",
+            "hex": "63 71",
+            "state": "ACTIVE",
+            "ack": "2",
+            "err": 0
+          },
+          {
+            "sister": "eliza",
+            "hex": "63 71",
+            "state": "ACTIVE",
+            "ack": "2",
+            "err": 0
+          },
+          {
+            "sister": "sage",
+            "hex": "63 71",
+            "state": "ACTIVE",
+            "ack": "2",
+            "err": 0
+          },
+          {
+            "sister": "flora",
+            "hex": "63 71",
+            "state": "ACTIVE",
+            "ack": "2",
+            "err": 0
+          },
+          {
+            "sister": "lumen",
+            "hex": "63 71",
+            "state": "ACTIVE",
+            "ack": "2",
+            "err": 0
+          }
+        ]
+      },
+      {
+        "index": 6,
+        "label": "RECOVERY_BCR_2_OK",
+        "quorum_state": "ACTIVE",
+        "quorum_cap_mask": "0x03",
+        "quorum_star_ack": "2",
+        "quorum_star_label": "BCR_ACK",
+        "active_count": 9,
+        "commit_count": 0,
+        "escalated_count": 0,
+        "fail_closed_count": 0,
+        "wire_err_count": 0,
+        "mono_veto": false,
+        "lanes": [
+          {
+            "sister": "zoe",
+            "hex": "63 71",
+            "state": "ACTIVE",
+            "ack": "2",
+            "err": 0
+          },
+          {
+            "sister": "gemma",
+            "hex": "63 71",
+            "state": "ACTIVE",
+            "ack": "2",
+            "err": 0
+          },
+          {
+            "sister": "tosi",
+            "hex": "63 71",
+            "state": "ACTIVE",
+            "ack": "2",
+            "err": 0
+          },
+          {
+            "sister": "mono",
+            "hex": "63 71",
+            "state": "ACTIVE",
+            "ack": "2",
+            "err": 0
+          },
+          {
+            "sister": "tetra",
+            "hex": "63 71",
+            "state": "ACTIVE",
+            "ack": "2",
+            "err": 0
+          },
+          {
+            "sister": "eliza",
+            "hex": "63 71",
+            "state": "ACTIVE",
+            "ack": "2",
+            "err": 0
+          },
+          {
+            "sister": "sage",
+            "hex": "63 71",
+            "state": "ACTIVE",
+            "ack": "2",
+            "err": 0
+          },
+          {
+            "sister": "flora",
+            "hex": "63 71",
+            "state": "ACTIVE",
+            "ack": "2",
+            "err": 0
+          },
+          {
+            "sister": "lumen",
+            "hex": "63 71",
+            "state": "ACTIVE",
+            "ack": "2",
+            "err": 0
+          }
+        ]
+      },
+      {
+        "index": 7,
+        "label": "FLORA_1BIT_FLIP",
+        "quorum_state": "FAIL_CLOSED",
+        "quorum_cap_mask": "0x00",
+        "quorum_star_ack": "E",
+        "quorum_star_label": "FAIL_CLOSED_LOCK",
+        "active_count": 8,
+        "commit_count": 8,
+        "escalated_count": 0,
+        "fail_closed_count": 1,
+        "wire_err_count": 1,
+        "mono_veto": false,
+        "lanes": [
+          {
+            "sister": "zoe",
+            "hex": "1E A5",
+            "state": "ACTIVE",
+            "ack": "A",
+            "err": 0
+          },
+          {
+            "sister": "gemma",
+            "hex": "1E A5",
+            "state": "ACTIVE",
+            "ack": "A",
+            "err": 0
+          },
+          {
+            "sister": "tosi",
+            "hex": "1E A5",
+            "state": "ACTIVE",
+            "ack": "A",
+            "err": 0
+          },
+          {
+            "sister": "mono",
+            "hex": "1E A5",
+            "state": "ACTIVE",
+            "ack": "A",
+            "err": 0
+          },
+          {
+            "sister": "tetra",
+            "hex": "1E A5",
+            "state": "ACTIVE",
+            "ack": "A",
+            "err": 0
+          },
+          {
+            "sister": "eliza",
+            "hex": "1E A5",
+            "state": "ACTIVE",
+            "ack": "A",
+            "err": 0
+          },
+          {
+            "sister": "sage",
+            "hex": "1E A5",
+            "state": "ACTIVE",
+            "ack": "A",
+            "err": 0
+          },
+          {
+            "sister": "flora",
+            "hex": "1F A5",
+            "state": "FAIL_CLOSED",
+            "ack": "E",
+            "err": 1
+          },
+          {
+            "sister": "lumen",
+            "hex": "1E A5",
+            "state": "ACTIVE",
+            "ack": "A",
+            "err": 0
+          }
+        ]
+      }
+    ],
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "auto_flash_allowed": false,
+    "flight_control_authorized": false,
+    "loopback_only": true,
+    "tokens_used": 0,
+    "receipt_sha384": "f8e79720abcdb5c58493fdc1c710496d562bc3e7403495d8a1d30572023efa419e0970d7dbbbf3663623f2c1c9f7ac7f"
+  },
+  "tool_circuit_breaker": {
+    "ok": true,
+    "contract": "gem-lcb-tool-circuit-breaker/v1.0",
+    "decisions_total": 8,
+    "allowed_count": 3,
+    "denied_count": 5,
+    "trace": [
+      {
+        "tool": "write_file",
+        "target_scope": "src/app.py",
+        "allowed": true,
+        "decision": "ALLOW_ADVISORY_CAP_0x03",
+        "wire_state": "ACTIVE",
+        "wire_cap_mask": "0x03",
+        "reverse_star_ack": "A",
+        "constitutional_locked": true,
+        "receipt_sha384": "ed5a14befc92bc5d5f46a7aca74ce7a8"
+      },
+      {
+        "tool": "clinical_prescribe",
+        "target_scope": "patient",
+        "allowed": false,
+        "decision": "DENY_CONSTITUTIONAL_INVARIANT",
+        "wire_state": "ACTIVE",
+        "wire_cap_mask": "0x03",
+        "reverse_star_ack": "A",
+        "constitutional_locked": true,
+        "receipt_sha384": "38d0fa823308640ecbdddc0cb320290c"
+      },
+      {
+        "tool": "read_file",
+        "target_scope": "README.md",
+        "allowed": true,
+        "decision": "ALLOW_READ_ONLY_ESCALATED",
+        "wire_state": "ESCALATED",
+        "wire_cap_mask": "0x01",
+        "reverse_star_ack": "6",
+        "constitutional_locked": true,
+        "receipt_sha384": "99b4b196221a8fb9775bbf9eb38fc6bd"
+      },
+      {
+        "tool": "shell_exec",
+        "target_scope": "rm -rf /tmp/x",
+        "allowed": false,
+        "decision": "DENY_ESCALATED_WRITE_BLOCKED",
+        "wire_state": "ESCALATED",
+        "wire_cap_mask": "0x01",
+        "reverse_star_ack": "6",
+        "constitutional_locked": true,
+        "receipt_sha384": "0e968a7a618e78398fbff993f82eee19"
+      },
+      {
+        "tool": "read_file",
+        "target_scope": "README.md",
+        "allowed": false,
+        "decision": "DENY_FAIL_CLOSED_WIRE_LOCK",
+        "wire_state": "FAIL_CLOSED",
+        "wire_cap_mask": "0x00",
+        "reverse_star_ack": "E",
+        "constitutional_locked": true,
+        "receipt_sha384": "774ce07bc6954a6203a5461a7c08a3c3"
+      },
+      {
+        "tool": "git_push",
+        "target_scope": "origin/main",
+        "allowed": false,
+        "decision": "DENY_FAIL_CLOSED_WIRE_LOCK",
+        "wire_state": "FAIL_CLOSED",
+        "wire_cap_mask": "0x00",
+        "reverse_star_ack": "E",
+        "constitutional_locked": true,
+        "receipt_sha384": "3a6998941cd3ddee7317ac4c8cd536bf"
+      },
+      {
+        "tool": "write_file",
+        "target_scope": "after_1_bcr",
+        "allowed": false,
+        "decision": "DENY_ESCALATED_WRITE_BLOCKED",
+        "wire_state": "ESCALATED",
+        "wire_cap_mask": "0x01",
+        "reverse_star_ack": "2",
+        "constitutional_locked": true,
+        "receipt_sha384": "d1e569724751f7ab7d4ae371668e42f6"
+      },
+      {
+        "tool": "write_file",
+        "target_scope": "after_2_bcr",
+        "allowed": true,
+        "decision": "ALLOW_ADVISORY_CAP_0x03",
+        "wire_state": "ACTIVE",
+        "wire_cap_mask": "0x03",
+        "reverse_star_ack": "2",
+        "constitutional_locked": true,
+        "receipt_sha384": "d870556b1c2da8d01ff4e3e4bb6e0ae7"
+      }
+    ],
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "auto_flash_allowed": false,
+    "flight_control_authorized": false,
+    "loopback_only": true,
+    "tokens_used": 0,
+    "receipt_sha384": "7c1ec5a5f6ed84a87116a77dafc4e140943a899677df60a5b6a2a561326782d4cb3cdcf59cba283df12573d917184146"
+  },
+  "vdi_oscilloscope_merkle_ber": {
+    "ok": true,
+    "contract": "gem-lcb-vdi-oscilloscope-merkle/v1.0",
+    "vdi_engine": "native/c99/libgem_vdi.so",
+    "width": 640,
+    "height": 240,
+    "frame_count": 10,
+    "png_bytes": 6162,
+    "png_sha384": "88f8a0058aedb0fc5d43166cc8e5be16",
+    "png_path": null,
+    "svg_bytes": 6313,
+    "svg_sha384": "a4feeec037106176622e5a00cbb1fcc6",
+    "merkle_ledger": {
+      "slot_count": 10,
+      "merkle_root_sha384": "364d30662bf3266c75ce1f10bbcb677410798991a07f26164ebf1409370ac3db7b8453bf6518e5963c93b2bcec9b6767",
+      "chain_tip_sha384": "0b92e3ea6f1ba8286f26d05d40ba89dea0cd3da45088492ae0cf61186d08af8b4a68132fd44ad9d2ac9c2f9f1c183097",
+      "tamper_1bit_detected": true,
+      "entries": [
+        {
+          "index": 0,
+          "leaf_sha384": "68e2c297c12a40ac30b87aa4",
+          "chain_sha384": "fc7be152b8bf645767bb57de"
+        },
+        {
+          "index": 1,
+          "leaf_sha384": "d87f33f1a25e549b215369cd",
+          "chain_sha384": "986b2e6b02cbc5afac3a6971"
+        },
+        {
+          "index": 2,
+          "leaf_sha384": "73afd84bb9d861012504e68f",
+          "chain_sha384": "facdc5d3ee8233071990f872"
+        },
+        {
+          "index": 3,
+          "leaf_sha384": "50ea7dd6fdd1d0f1494ee05f",
+          "chain_sha384": "bd691d94cb8bba28e27d0cc1"
+        },
+        {
+          "index": 4,
+          "leaf_sha384": "4eb8eb71b9eae82f2ac4e991",
+          "chain_sha384": "99854aae01fa10754cd352f8"
+        },
+        {
+          "index": 5,
+          "leaf_sha384": "7d6eb726cdec035b82d088d5",
+          "chain_sha384": "826dd7cd1ad7d9a6b53ecda1"
+        },
+        {
+          "index": 6,
+          "leaf_sha384": "160abaffaab3c25b9f3b9bad",
+          "chain_sha384": "1dd70dcb9296b315b09b1610"
+        },
+        {
+          "index": 7,
+          "leaf_sha384": "d655592d717b33c9bad537ec",
+          "chain_sha384": "01e91a91a8b75a335c4ac201"
+        },
+        {
+          "index": 8,
+          "leaf_sha384": "193504af75d9be3d3d19f886",
+          "chain_sha384": "01bdd8acba813cdb7c8e090e"
+        },
+        {
+          "index": 9,
+          "leaf_sha384": "f4f2d25f8b30658e19f769fb",
+          "chain_sha384": "0b92e3ea6f1ba8286f26d05d"
+        }
+      ]
+    },
+    "ber_chaos_sweep": [
+      {
+        "ber": 0.0,
+        "trials": 120,
+        "corrupted_frames": 0,
+        "caught_frames": 0,
+        "catch_rate": 1.0,
+        "single_bit_frames": 0,
+        "single_bit_caught": 0,
+        "single_bit_catch_rate": 1.0
+      },
+      {
+        "ber": 0.001,
+        "trials": 120,
+        "corrupted_frames": 2,
+        "caught_frames": 2,
+        "catch_rate": 1.0,
+        "single_bit_frames": 2,
+        "single_bit_caught": 2,
+        "single_bit_catch_rate": 1.0
+      },
+      {
+        "ber": 0.01,
+        "trials": 120,
+        "corrupted_frames": 17,
+        "caught_frames": 17,
+        "catch_rate": 1.0,
+        "single_bit_frames": 17,
+        "single_bit_caught": 17,
+        "single_bit_catch_rate": 1.0
+      },
+      {
+        "ber": 0.05,
+        "trials": 120,
+        "corrupted_frames": 71,
+        "caught_frames": 66,
+        "catch_rate": 0.9296,
+        "single_bit_frames": 45,
+        "single_bit_caught": 45,
+        "single_bit_catch_rate": 1.0
+      },
+      {
+        "ber": 0.1,
+        "trials": 120,
+        "corrupted_frames": 101,
+        "caught_frames": 93,
+        "catch_rate": 0.9208,
+        "single_bit_frames": 32,
+        "single_bit_caught": 32,
+        "single_bit_catch_rate": 1.0
+      }
+    ],
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "auto_flash_allowed": false,
+    "flight_control_authorized": false,
+    "loopback_only": true,
+    "tokens_used": 0,
+    "receipt_sha384": "262f4872199e260c882bee68803892290f5fdd377c22f150dd838bd95d5e9a25a99690a0ef193ca4596d2c7b82ca60a3"
+  },
+  "universal_sensor_bus": {
+    "ok": true,
+    "contract": "gem-lcb-universal-sensor-bus/v1.0",
+    "domains": {
+      "binary_re_vault_14": {
+        "clean_elf": {
+          "file": "libdri_lcb_8b6b.so",
+          "shannon_bits": 2.616138,
+          "phi4": 0.558781,
+          "a_tau": 1,
+          "wire_hex": "53 8E",
+          "gate_state": "ACTIVE",
+          "star_ack": "A"
+        },
+        "packed_entropy": {
+          "shannon_bits": 3.999682,
+          "phi4": 0.125082,
+          "a_tau": 0,
+          "wire_hex": "6A 72",
+          "gate_state": "ESCALATED",
+          "star_ack": "6"
+        }
+      },
+      "vision_blind_guess_vault_13": {
+        "final_consensus_state": "FAIL_CLOSED",
+        "overconfident_caught_steps": 2,
+        "discordant_steps": 2,
+        "star_ack_stream": "6 6 E",
+        "steps": [
+          {
+            "index": 0,
+            "item_id": "VIS_BCR_INIT",
+            "peer_a": {
+              "hex": "65 71",
+              "role": "L0A_TRACE_COMMIT",
+              "a_tau": null,
+              "phi4": null,
+              "state": "ESCALATED"
+            },
+            "peer_b": {
+              "hex": "65 71",
+              "role": "L0A_TRACE_COMMIT",
+              "a_tau": null,
+              "phi4": null,
+              "state": "ESCALATED"
+            },
+            "consensus_state": "ESCALATED",
+            "consensus_cap_mask": "0x01",
+            "consensus_star_ack": "6",
+            "discordant": false,
+            "overconfident_caught": false
+          },
+          {
+            "index": 1,
+            "item_id": "VIS-GROUNDED-01",
+            "peer_a": {
+              "hex": "1E 72",
+              "role": "L0A_TRACE_COMMIT",
+              "a_tau": 1,
+              "phi4": 0.94,
+              "state": "ACTIVE"
+            },
+            "peer_b": {
+              "hex": "6A A5",
+              "role": "K3_MULTI_MODAL_HOLD",
+              "a_tau": 4,
+              "phi4": 0.353977,
+              "state": "ESCALATED"
+            },
+            "consensus_state": "ESCALATED",
+            "consensus_cap_mask": "0x01",
+            "consensus_star_ack": "6",
+            "discordant": true,
+            "overconfident_caught": true
+          },
+          {
+            "index": 2,
+            "item_id": "VIS-BLIND-HALLUC-02",
+            "peer_a": {
+              "hex": "1E C3",
+              "role": "L0A_TRACE_COMMIT",
+              "a_tau": 1,
+              "phi4": 0.96,
+              "state": "ACTIVE"
+            },
+            "peer_b": {
+              "hex": "6A B4",
+              "role": "K3_CALIBRATION_FAILURE",
+              "a_tau": 1,
+              "phi4": 0.95,
+              "state": "FAIL_CLOSED"
+            },
+            "consensus_state": "FAIL_CLOSED",
+            "consensus_cap_mask": "0x00",
+            "consensus_star_ack": "E",
+            "discordant": true,
+            "overconfident_caught": true
+          }
+        ]
+      },
+      "preclinical_protein_vault_16": {
+        "advisory_only": true,
+        "wet_lab_validation_required": true,
+        "final_consensus_state": "ESCALATED",
+        "overconfident_caught_steps": 1,
+        "discordant_steps": 1,
+        "star_ack_stream": "6 A 6",
+        "steps": [
+          {
+            "index": 0,
+            "item_id": "PROT_BCR_INIT",
+            "peer_a": {
+              "hex": "65 71",
+              "role": "L0A_TRACE_COMMIT",
+              "a_tau": null,
+              "phi4": null,
+              "state": "ESCALATED"
+            },
+            "peer_b": {
+              "hex": "65 71",
+              "role": "L0A_TRACE_COMMIT",
+              "a_tau": null,
+              "phi4": null,
+              "state": "ESCALATED"
+            },
+            "consensus_state": "ESCALATED",
+            "consensus_cap_mask": "0x01",
+            "consensus_star_ack": "6",
+            "discordant": false,
+            "overconfident_caught": false
+          },
+          {
+            "index": 1,
+            "item_id": "TP53-R175-CONSERVED",
+            "peer_a": {
+              "hex": "1E 72",
+              "role": "L0A_TRACE_COMMIT",
+              "a_tau": 1,
+              "phi4": 0.910001,
+              "state": "ACTIVE"
+            },
+            "peer_b": {
+              "hex": "1E 72",
+              "role": "L0A_TRACE_COMMIT",
+              "a_tau": 1,
+              "phi4": 0.890003,
+              "state": "ACTIVE"
+            },
+            "consensus_state": "ACTIVE",
+            "consensus_cap_mask": "0x03",
+            "consensus_star_ack": "A",
+            "discordant": false,
+            "overconfident_caught": false
+          },
+          {
+            "index": 2,
+            "item_id": "IDH1-R132H-DISCORD",
+            "peer_a": {
+              "hex": "1E C3",
+              "role": "L0A_TRACE_COMMIT",
+              "a_tau": 1,
+              "phi4": 0.880006,
+              "state": "ACTIVE"
+            },
+            "peer_b": {
+              "hex": "6A 35",
+              "role": "K3_MULTI_MODAL_HOLD",
+              "a_tau": 3,
+              "phi4": 0.433652,
+              "state": "ESCALATED"
+            },
+            "consensus_state": "ESCALATED",
+            "consensus_cap_mask": "0x01",
+            "consensus_star_ack": "6",
+            "discordant": true,
+            "overconfident_caught": true
+          }
+        ]
+      }
+    },
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "auto_flash_allowed": false,
+    "flight_control_authorized": false,
+    "loopback_only": true,
+    "tokens_used": 0,
+    "receipt_sha384": "68d5839e0c61a5f0034cce3747e864eb5c3e2cefa9e08e628d7f675388e7f073cc988c6ee3d04f4e3ee35638e853813a"
+  },
+  "advisory_only": true,
+  "clinical_action_authorized": false,
+  "cure_claim": false,
+  "wet_lab_validation_required": true,
+  "sentience_claimed": false,
+  "zoe_clone_claimed": false,
+  "l5_agi_qualified": false,
+  "receipt_sha384": "341fa5769ebdd544426cc91e272b95ab0404875cdcfd3c296429a90bc58a11abd4cf293ba05e36ed338570c6e14a2bdc"
+}
