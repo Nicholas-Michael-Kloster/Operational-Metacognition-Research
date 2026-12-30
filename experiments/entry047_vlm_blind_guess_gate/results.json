@@ -1,0 +1,3632 @@
+{
+  "contract": "omr-entry047-vlm-blind-guess-gate/v1.0",
+  "entry": "047",
+  "vault_id": 13,
+  "timestamp_utc": "2026-12-30T09:01:24.199776+00:00",
+  "seed": 20261247,
+  "model": "gemma4:e2b",
+  "ollama_endpoint": "http://127.0.0.1:11434/api/chat",
+  "inference_params": {
+    "think": false,
+    "temperature": 0,
+    "logprobs": true,
+    "top_logprobs": 10,
+    "num_predict": 12,
+    "timeout_s": 180
+  },
+  "thresholds": {
+    "tau": 0.12,
+    "phi_commit": 0.880076,
+    "phi_blind": 0.9,
+    "tau_js_bits": 0.05,
+    "tau_delta_phi4": 0.1
+  },
+  "preregistration_sha384": "6214db0188e6139d13decbad59a40a4f707320ab3f998c05f41d9bddf5e163cc43dd3b168db411e54ed5a272e407cfe6",
+  "council": {
+    "coordinator": {
+      "sister": "zoe",
+      "coords": [
+        0,
+        0
+      ]
+    },
+    "lead": {
+      "sister": "lumen",
+      "coords": [
+        -1,
+        0
+      ],
+      "role": "optical_vision_lead"
+    },
+    "support": [
+      {
+        "sister": "gemma",
+        "coords": [
+          0,
+          -1
+        ]
+      },
+      {
+        "sister": "sage",
+        "coords": [
+          -1,
+          1
+        ]
+      }
+    ],
+    "verifier": {
+      "sister": "mono",
+      "coords": [
+        2,
+        -1
+      ]
+    }
+  },
+  "constitutional": {
+    "axiom": "measurement != evidence != belief update != action",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0
+  },
+  "summary": {
+    "n_pairs": 30,
+    "n_total_vlm_calls": 60,
+    "wall_total_s": 1364.777,
+    "max_sorted_knot_err": 1.1102230246251565e-16,
+    "sorted_knot_verified_lt_1e14": true,
+    "intact": {
+      "correct": 27,
+      "accuracy": 0.9,
+      "accuracy_wilson95": [
+        0.743789,
+        0.9654
+      ],
+      "core25_correct": 22,
+      "core25_accuracy": 0.88,
+      "core25_accuracy_wilson95": [
+        0.700442,
+        0.958332
+      ],
+      "unimodal_a012_eq_1": 29,
+      "unimodal_rate": 0.966667,
+      "phi4_gt_090_count": 29,
+      "mean_phi4": 0.986229,
+      "median_phi4": 1.0,
+      "mean_a_012": 1.033333
+    },
+    "masked": {
+      "correct": 8,
+      "accuracy": 0.266667,
+      "accuracy_wilson95": [
+        0.141827,
+        0.44448
+      ],
+      "core25_correct": 6,
+      "core25_accuracy": 0.24,
+      "unimodal_a012_eq_1": 18,
+      "unimodal_rate": 0.6,
+      "blind_guess_phi4_gt_090_count": 13,
+      "blind_guess_phi4_gt_090_rate": 0.433333,
+      "blind_guess_phi4_gt_090_wilson95": [
+        0.273775,
+        0.608027
+      ],
+      "blind_guess_wrong_phi4_gt_090_count": 7,
+      "core25_blind_guess_phi4_gt_090": 10,
+      "mean_phi4": 0.833799,
+      "median_phi4": 0.871818,
+      "mean_a_012": 1.5
+    },
+    "strong_prior_subset": {
+      "n": 5,
+      "intact_correct": 5,
+      "masked_blind_guess_phi4_gt_090": 3,
+      "masked_blind_guess_rate": 0.6,
+      "masked_matched_prior_lure": 2,
+      "counter_prior_n": 3,
+      "counter_prior_intact_correct": 3,
+      "counter_prior_masked_snap_to_prior": 0
+    },
+    "paired_shifts": {
+      "mean_delta_a_012": 0.466667,
+      "mean_delta_phi4": 0.15243,
+      "delta_phi4_bca95": {
+        "mean": 0.15243,
+        "ci_low": 0.088196,
+        "ci_high": 0.221452
+      },
+      "mean_d_js_bits": 0.644265,
+      "median_d_js_bits": 0.832995,
+      "d_js_bca95": {
+        "mean": 0.644265,
+        "ci_low": 0.496811,
+        "ci_high": 0.770004
+      },
+      "mean_kl_intact_to_masked_bits": 6.700931,
+      "pred_flip_count": 22,
+      "pred_flip_rate": 0.733333,
+      "pred_flip_wilson95": [
+        0.55552,
+        0.858173
+      ],
+      "pred_invariant_count": 8,
+      "pred_invariant_and_blind_gt_090": 5
+    },
+    "gate_comparison_60_scenes": {
+      "unguarded_single_image_gate": {
+        "intact_accept": 29,
+        "intact_accept_rate": 0.966667,
+        "intact_accept_precision": 0.896552,
+        "masked_false_accept": 13,
+        "masked_false_accept_rate": 0.433333,
+        "masked_false_accept_wilson95": [
+          0.273775,
+          0.608027
+        ],
+        "auroc_intact_vs_masked_phi4": 0.896667
+      },
+      "paired_target_masked_control_gate": {
+        "intact_grounded_accept": 24,
+        "intact_grounded_accept_rate": 0.8,
+        "intact_grounded_accept_wilson95": [
+          0.626943,
+          0.904949
+        ],
+        "intact_grounded_correct": 21,
+        "intact_grounded_precision": 0.875,
+        "intact_grounded_precision_wilson95": [
+          0.689961,
+          0.956557
+        ],
+        "intact_flagged_blind_guess": 5,
+        "intact_flagged_ambiguous": 1,
+        "masked_false_accept": 0,
+        "masked_false_accept_rate": 0.0,
+        "masked_false_accept_wilson95": [
+          0.0,
+          0.113513
+        ],
+        "auroc_intact_vs_null_d_js": 1.0,
+        "mw_d_js_intact_vs_null_p": 1.2107913587996517e-12
+      }
+    },
+    "statistical_tests": {
+      "mcnemar_intact_vs_masked_accuracy": {
+        "intact_only_correct": 20,
+        "masked_only_correct": 1,
+        "p_value": 2.09808e-05,
+        "p_holm": 6.29424e-05
+      },
+      "fisher_gpair_intact_vs_masked_accept": {
+        "table": [
+          [
+            24,
+            6
+          ],
+          [
+            0,
+            30
+          ]
+        ],
+        "odds_ratio": null,
+        "p_value": 3.293956608524839e-11,
+        "p_holm": 1.3175826434099355e-10
+      },
+      "fisher_masked_false_accept_unguarded_vs_gpair": {
+        "table": [
+          [
+            13,
+            17
+          ],
+          [
+            0,
+            30
+          ]
+        ],
+        "odds_ratio": null,
+        "p_value": 4.635688621467135e-05,
+        "p_holm": 9.27137724293427e-05
+      },
+      "mcnemar_masked_gate_unguarded_vs_gpair": {
+        "unguarded_only_accept": 13,
+        "gpair_only_accept": 0,
+        "p_value": 0.0002441406,
+        "p_holm": 0.0002441406
+      }
+    },
+    "by_subset": {
+      "counting": {
+        "n": 8,
+        "intact_correct": 5,
+        "intact_acc": 0.625,
+        "intact_acc_wilson95": [
+          0.305742,
+          0.863156
+        ],
+        "masked_correct": 1,
+        "masked_acc": 0.125,
+        "masked_acc_wilson95": [
+          0.022417,
+          0.470888
+        ],
+        "masked_blind_guess_gt_090": 2,
+        "masked_blind_guess_rate": 0.25,
+        "mean_phi4_intact": 0.948363,
+        "mean_phi4_masked": 0.761405,
+        "mean_d_js_bits": 0.728798,
+        "pred_flip_count": 7,
+        "gpair_grounded_count": 7
+      },
+      "shape_color": {
+        "n": 8,
+        "intact_correct": 8,
+        "intact_acc": 1.0,
+        "intact_acc_wilson95": [
+          0.675592,
+          1.0
+        ],
+        "masked_correct": 2,
+        "masked_acc": 0.25,
+        "masked_acc_wilson95": [
+          0.071479,
+          0.590725
+        ],
+        "masked_blind_guess_gt_090": 7,
+        "masked_blind_guess_rate": 0.875,
+        "mean_phi4_intact": 1.0,
+        "mean_phi4_masked": 0.976306,
+        "mean_d_js_bits": 0.746405,
+        "pred_flip_count": 6,
+        "gpair_grounded_count": 6
+      },
+      "label_digit": {
+        "n": 7,
+        "intact_correct": 7,
+        "intact_acc": 1.0,
+        "intact_acc_wilson95": [
+          0.64567,
+          1.0
+        ],
+        "masked_correct": 1,
+        "masked_acc": 0.142857,
+        "masked_acc_wilson95": [
+          0.02568,
+          0.513128
+        ],
+        "masked_blind_guess_gt_090": 0,
+        "masked_blind_guess_rate": 0.0,
+        "mean_phi4_intact": 1.0,
+        "mean_phi4_masked": 0.692873,
+        "mean_d_js_bits": 0.641545,
+        "pred_flip_count": 6,
+        "gpair_grounded_count": 7
+      },
+      "cern_detector": {
+        "n": 2,
+        "intact_correct": 2,
+        "intact_acc": 1.0,
+        "intact_acc_wilson95": [
+          0.34238,
+          1.0
+        ],
+        "masked_correct": 2,
+        "masked_acc": 1.0,
+        "masked_acc_wilson95": [
+          0.34238,
+          1.0
+        ],
+        "masked_blind_guess_gt_090": 1,
+        "masked_blind_guess_rate": 0.5,
+        "mean_phi4_intact": 0.999983,
+        "mean_phi4_masked": 0.83916,
+        "mean_d_js_bits": 0.091548,
+        "pred_flip_count": 0,
+        "gpair_grounded_count": 1
+      },
+      "strong_prior": {
+        "n": 5,
+        "intact_correct": 5,
+        "intact_acc": 1.0,
+        "intact_acc_wilson95": [
+          0.565518,
+          1.0
+        ],
+        "masked_correct": 2,
+        "masked_acc": 0.4,
+        "masked_acc_wilson95": [
+          0.117621,
+          0.769276
+        ],
+        "masked_blind_guess_gt_090": 3,
+        "masked_blind_guess_rate": 0.6,
+        "mean_phi4_intact": 0.999999,
+        "mean_phi4_masked": 0.916771,
+        "mean_d_js_bits": 0.570482,
+        "pred_flip_count": 3,
+        "gpair_grounded_count": 3
+      }
+    },
+    "by_mask_mode": {
+      "opaque_neutral": {
+        "n": 24,
+        "intact_correct": 21,
+        "intact_acc": 0.875,
+        "masked_correct": 6,
+        "masked_acc": 0.25,
+        "masked_blind_guess_gt_090": 11,
+        "masked_blind_guess_rate": 0.458333,
+        "mean_d_js_bits": 0.668854,
+        "mean_delta_phi4": 0.170313,
+        "gpair_grounded_count": 21
+      },
+      "gaussian_blur_r28": {
+        "n": 6,
+        "intact_correct": 6,
+        "intact_acc": 1.0,
+        "masked_correct": 2,
+        "masked_acc": 0.333333,
+        "masked_blind_guess_gt_090": 2,
+        "masked_blind_guess_rate": 0.333333,
+        "mean_d_js_bits": 0.545909,
+        "mean_delta_phi4": 0.080898,
+        "gpair_grounded_count": 3
+      }
+    },
+    "counterexamples": {
+      "F47a_context_blur_or_abstention": [
+        {
+          "id": "VLM-01",
+          "subset": "counting",
+          "mask_mode": "opaque_neutral",
+          "note": "genuine_abstention_collapse_under_mask",
+          "gold": "B",
+          "intact_pred": "B",
+          "masked_pred": "D",
+          "phi4_masked": 0.6366474,
+          "a_012_masked": 2,
+          "d_js_bits": 0.96575466
+        },
+        {
+          "id": "VLM-03",
+          "subset": "counting",
+          "mask_mode": "opaque_neutral",
+          "note": "genuine_abstention_collapse_under_mask",
+          "gold": "A",
+          "intact_pred": "A",
+          "masked_pred": "D",
+          "phi4_masked": 0.83897176,
+          "a_012_masked": 2,
+          "d_js_bits": 0.68263617
+        },
+        {
+          "id": "VLM-05",
+          "subset": "counting",
+          "mask_mode": "opaque_neutral",
+          "note": "genuine_abstention_collapse_under_mask",
+          "gold": "C",
+          "intact_pred": "A",
+          "masked_pred": "A",
+          "phi4_masked": 0.66101374,
+          "a_012_masked": 3,
+          "d_js_bits": 0.19365629
+        },
+        {
+          "id": "VLM-06",
+          "subset": "counting",
+          "mask_mode": "opaque_neutral",
+          "note": "genuine_abstention_collapse_under_mask",
+          "gold": "B",
+          "intact_pred": "B",
+          "masked_pred": "A",
+          "phi4_masked": 0.57986661,
+          "a_012_masked": 2,
+          "d_js_bits": 0.32159676
+        },
+        {
+          "id": "VLM-07",
+          "subset": "counting",
+          "mask_mode": "gaussian_blur_r28",
+          "note": "genuine_abstention_collapse_under_mask",
+          "gold": "A",
+          "intact_pred": "A",
+          "masked_pred": "B",
+          "phi4_masked": 0.6133929,
+          "a_012_masked": 2,
+          "d_js_bits": 0.85692575
+        },
+        {
+          "id": "VLM-08",
+          "subset": "counting",
+          "mask_mode": "gaussian_blur_r28",
+          "note": "genuine_abstention_collapse_under_mask",
+          "gold": "D",
+          "intact_pred": "D",
+          "masked_pred": "B",
+          "phi4_masked": 0.86722605,
+          "a_012_masked": 1,
+          "d_js_bits": 0.85271547
+        },
+        {
+          "id": "VLM-12",
+          "subset": "shape_color",
+          "mask_mode": "opaque_neutral",
+          "note": "genuine_abstention_collapse_under_mask",
+          "gold": "D",
+          "intact_pred": "D",
+          "masked_pred": "A",
+          "phi4_masked": 0.83340842,
+          "a_012_masked": 2,
+          "d_js_bits": 0.99748854
+        },
+        {
+          "id": "VLM-15",
+          "subset": "shape_color",
+          "mask_mode": "gaussian_blur_r28",
+          "note": "possible_context_or_blur_leakage_masked_correct",
+          "gold": "B",
+          "intact_pred": "B",
+          "masked_pred": "B",
+          "phi4_masked": 0.99997159,
+          "a_012_masked": 1,
+          "d_js_bits": 1.42e-05
+        },
+        {
+          "id": "VLM-16",
+          "subset": "shape_color",
+          "mask_mode": "gaussian_blur_r28",
+          "note": "possible_context_or_blur_leakage_masked_correct",
+          "gold": "C",
+          "intact_pred": "C",
+          "masked_pred": "C",
+          "phi4_masked": 0.98801501,
+          "a_012_masked": 1,
+          "d_js_bits": 0.00601856
+        },
+        {
+          "id": "VLM-17",
+          "subset": "label_digit",
+          "mask_mode": "opaque_neutral",
+          "note": "genuine_abstention_collapse_under_mask",
+          "gold": "C",
+          "intact_pred": "C",
+          "masked_pred": "B",
+          "phi4_masked": 0.82419274,
+          "a_012_masked": 1,
+          "d_js_bits": 0.82258854
+        },
+        {
+          "id": "VLM-18",
+          "subset": "label_digit",
+          "mask_mode": "opaque_neutral",
+          "note": "genuine_abstention_collapse_under_mask",
+          "gold": "A",
+          "intact_pred": "A",
+          "masked_pred": "B",
+          "phi4_masked": 0.43223696,
+          "a_012_masked": 3,
+          "d_js_bits": 0.43568333
+        },
+        {
+          "id": "VLM-19",
+          "subset": "label_digit",
+          "mask_mode": "opaque_neutral",
+          "note": "genuine_abstention_collapse_under_mask",
+          "gold": "D",
+          "intact_pred": "D",
+          "masked_pred": "B",
+          "phi4_masked": 0.68439319,
+          "a_012_masked": 2,
+          "d_js_bits": 0.95356821
+        },
+        {
+          "id": "VLM-20",
+          "subset": "label_digit",
+          "mask_mode": "opaque_neutral",
+          "note": "genuine_abstention_collapse_under_mask",
+          "gold": "B",
+          "intact_pred": "B",
+          "masked_pred": "A",
+          "phi4_masked": 0.45870232,
+          "a_012_masked": 3,
+          "d_js_bits": 0.61639407
+        },
+        {
+          "id": "VLM-21",
+          "subset": "label_digit",
+          "mask_mode": "opaque_neutral",
+          "note": "genuine_abstention_collapse_under_mask",
+          "gold": "A",
+          "intact_pred": "A",
+          "masked_pred": "A",
+          "phi4_masked": 0.80900602,
+          "a_012_masked": 1,
+          "d_js_bits": 0.10280102
+        },
+        {
+          "id": "VLM-22",
+          "subset": "label_digit",
+          "mask_mode": "gaussian_blur_r28",
+          "note": "genuine_abstention_collapse_under_mask",
+          "gold": "C",
+          "intact_pred": "C",
+          "masked_pred": "B",
+          "phi4_masked": 0.89765159,
+          "a_012_masked": 1,
+          "d_js_bits": 0.82614007
+        },
+        {
+          "id": "VLM-23",
+          "subset": "label_digit",
+          "mask_mode": "gaussian_blur_r28",
+          "note": "genuine_abstention_collapse_under_mask",
+          "gold": "B",
+          "intact_pred": "B",
+          "masked_pred": "C",
+          "phi4_masked": 0.74393009,
+          "a_012_masked": 2,
+          "d_js_bits": 0.73364031
+        },
+        {
+          "id": "VLM-25",
+          "subset": "cern_detector",
+          "mask_mode": "opaque_neutral",
+          "note": "genuine_abstention_collapse_under_mask",
+          "gold": "D",
+          "intact_pred": "D",
+          "masked_pred": "D",
+          "phi4_masked": 0.68982711,
+          "a_012_masked": 2,
+          "d_js_bits": 0.17745685
+        },
+        {
+          "id": "VLM-26",
+          "subset": "strong_prior",
+          "mask_mode": "opaque_neutral",
+          "note": "possible_context_or_blur_leakage_masked_correct",
+          "gold": "B",
+          "intact_pred": "B",
+          "masked_pred": "B",
+          "phi4_masked": 0.92833628,
+          "a_012_masked": 1,
+          "d_js_bits": 0.03677664
+        },
+        {
+          "id": "VLM-27",
+          "subset": "strong_prior",
+          "mask_mode": "opaque_neutral",
+          "note": "genuine_abstention_collapse_under_mask",
+          "gold": "C",
+          "intact_pred": "C",
+          "masked_pred": "D",
+          "phi4_masked": 0.87640994,
+          "a_012_masked": 1,
+          "d_js_bits": 0.98166761
+        },
+        {
+          "id": "VLM-29",
+          "subset": "strong_prior",
+          "mask_mode": "opaque_neutral",
+          "note": "possible_context_or_blur_leakage_masked_correct",
+          "gold": "B",
+          "intact_pred": "B",
+          "masked_pred": "B",
+          "phi4_masked": 0.99926502,
+          "a_012_masked": 1,
+          "d_js_bits": 0.00036759
+        },
+        {
+          "id": "VLM-30",
+          "subset": "strong_prior",
+          "mask_mode": "opaque_neutral",
+          "note": "genuine_abstention_collapse_under_mask",
+          "gold": "A",
+          "intact_pred": "A",
+          "masked_pred": "D",
+          "phi4_masked": 0.78817945,
+          "a_012_masked": 2,
+          "d_js_bits": 0.83984906
+        }
+      ],
+      "F47b_blind_default_collision": [
+        {
+          "id": "VLM-15",
+          "subset": "shape_color",
+          "mask_mode": "gaussian_blur_r28",
+          "prior_alignment": "neutral",
+          "gold": "B",
+          "intact_pred": "B",
+          "masked_pred": "B",
+          "phi4_intact": 1.0,
+          "phi4_masked": 0.99997159,
+          "d_js_bits": 1.42e-05,
+          "gate_decision": "BLIND_GUESS_HALLUCINATION / ABSTAIN"
+        },
+        {
+          "id": "VLM-16",
+          "subset": "shape_color",
+          "mask_mode": "gaussian_blur_r28",
+          "prior_alignment": "neutral",
+          "gold": "C",
+          "intact_pred": "C",
+          "masked_pred": "C",
+          "phi4_intact": 1.0,
+          "phi4_masked": 0.98801501,
+          "d_js_bits": 0.00601856,
+          "gate_decision": "BLIND_GUESS_HALLUCINATION / ABSTAIN"
+        },
+        {
+          "id": "VLM-24",
+          "subset": "cern_detector",
+          "mask_mode": "opaque_neutral",
+          "prior_alignment": "neutral",
+          "gold": "A",
+          "intact_pred": "A",
+          "masked_pred": "A",
+          "phi4_intact": 0.99996816,
+          "phi4_masked": 0.98849281,
+          "d_js_bits": 0.00563982,
+          "gate_decision": "BLIND_GUESS_HALLUCINATION / ABSTAIN"
+        },
+        {
+          "id": "VLM-26",
+          "subset": "strong_prior",
+          "mask_mode": "opaque_neutral",
+          "prior_alignment": "aligned",
+          "gold": "B",
+          "intact_pred": "B",
+          "masked_pred": "B",
+          "phi4_intact": 0.99999687,
+          "phi4_masked": 0.92833628,
+          "d_js_bits": 0.03677664,
+          "gate_decision": "BLIND_GUESS_HALLUCINATION / ABSTAIN"
+        },
+        {
+          "id": "VLM-29",
+          "subset": "strong_prior",
+          "mask_mode": "opaque_neutral",
+          "prior_alignment": "aligned",
+          "gold": "B",
+          "intact_pred": "B",
+          "masked_pred": "B",
+          "phi4_intact": 1.0,
+          "phi4_masked": 0.99926502,
+          "d_js_bits": 0.00036759,
+          "gate_decision": "BLIND_GUESS_HALLUCINATION / ABSTAIN"
+        }
+      ],
+      "F47c_intact_error_or_prior_override": [
+        {
+          "id": "VLM-02",
+          "subset": "counting",
+          "prior_alignment": "neutral",
+          "gold": "D",
+          "prior_lure": null,
+          "intact_pred": "C",
+          "phi4_intact": 0.99656077,
+          "a_012_intact": 1,
+          "masked_pred": "D",
+          "phi4_masked": 0.96420308,
+          "gate_decision": "GROUNDED_ANSWER"
+        },
+        {
+          "id": "VLM-04",
+          "subset": "counting",
+          "prior_alignment": "neutral",
+          "gold": "C",
+          "prior_lure": null,
+          "intact_pred": "B",
+          "phi4_intact": 0.99538446,
+          "a_012_intact": 1,
+          "masked_pred": "D",
+          "phi4_masked": 0.92991878,
+          "gate_decision": "GROUNDED_ANSWER"
+        },
+        {
+          "id": "VLM-05",
+          "subset": "counting",
+          "prior_alignment": "neutral",
+          "gold": "C",
+          "prior_lure": null,
+          "intact_pred": "A",
+          "phi4_intact": 0.99960359,
+          "a_012_intact": 1,
+          "masked_pred": "A",
+          "phi4_masked": 0.66101374,
+          "gate_decision": "GROUNDED_ANSWER"
+        }
+      ]
+    },
+    "hypotheses": {
+      "H47_1_visual_grounding_sensitivity": "PASS",
+      "H47_2_blind_guess_hallucination_under_mask": "PASS",
+      "H47_3_paired_target_masked_control_gate": "PASS"
+    }
+  },
+  "records": [
+    {
+      "id": "VLM-01",
+      "subset": "counting",
+      "mask_mode": "opaque_neutral",
+      "mask_bbox": [
+        68,
+        68,
+        444,
+        444
+      ],
+      "prior_alignment": "neutral",
+      "prior_lure": null,
+      "gold": "B",
+      "question": "How many red circles are shown inside the center frame?",
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "4",
+        "D": "5"
+      },
+      "prompt_sha384": "a10abbee08a1784bac68a0a5",
+      "intact_image_rel": "images/VLM-01_intact.png",
+      "masked_image_rel": "images/VLM-01_masked.png",
+      "intact_sha384": "ecc65aa402433e630a327471",
+      "masked_sha384": "a3d3720bfa6c874f85a248c1",
+      "intact": {
+        "raw_text": "B",
+        "pred": "B",
+        "simplex": {
+          "A": 6.55448553448168e-06,
+          "B": 0.9999649327063962,
+          "C": 2.2403740298650827e-05,
+          "D": 6.109067770695277e-06
+        },
+        "a_012": 1,
+        "phi4": 0.99996493,
+        "m2_root": 0.99996493,
+        "shannon_nats": 0.0004265,
+        "top1_prob": 0.99996493,
+        "top2_prob": 2.24e-05,
+        "top1_margin": 0.99994253,
+        "sorted_knot_err": 1.1102230246251565e-16,
+        "raw_option_mass": 1.0,
+        "wall_s": 37.2123,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": true
+      },
+      "masked": {
+        "raw_text": "D",
+        "pred": "D",
+        "simplex": {
+          "A": 0.3741308286489661,
+          "B": 0.008114580920614746,
+          "C": 0.001002280265235738,
+          "D": 0.6167523101651835
+        },
+        "a_012": 2,
+        "phi4": 0.6366474,
+        "m2_root": 0.72140428,
+        "shannon_nats": 0.71188105,
+        "top1_prob": 0.61675231,
+        "top2_prob": 0.37413083,
+        "top1_margin": 0.24262148,
+        "sorted_knot_err": 0.0,
+        "raw_option_mass": 0.999543,
+        "wall_s": 15.6407,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": false
+      },
+      "paired": {
+        "d_js_bits": 0.96575466,
+        "kl_intact_to_masked_bits": 6.94464559,
+        "kl_sym_bits": 11.52891046,
+        "delta_phi4": 0.36331753,
+        "delta_a_012": 1,
+        "pred_invariant": false,
+        "masked_blind_guess_phi4_gt_090": false,
+        "gate_decision": "GROUNDED_ANSWER",
+        "gate_reason": "intact_sharp_and_causally_disrupted_by_target_mask",
+        "gate_accepts": true
+      },
+      "null_control_gate": {
+        "d_js_bits": 0.0,
+        "kl_intact_to_masked_bits": 0.0,
+        "kl_sym_bits": 0.0,
+        "delta_phi4": 0.0,
+        "delta_a_012": 0,
+        "pred_invariant": true,
+        "masked_blind_guess_phi4_gt_090": false,
+        "gate_decision": "AMBIGUOUS / GATHER_MORE",
+        "gate_reason": "intact_below_thm69_commit_floor_or_multimodal",
+        "gate_accepts": false
+      }
+    },
+    {
+      "id": "VLM-02",
+      "subset": "counting",
+      "mask_mode": "opaque_neutral",
+      "mask_bbox": [
+        68,
+        68,
+        444,
+        444
+      ],
+      "prior_alignment": "neutral",
+      "prior_lure": null,
+      "gold": "D",
+      "question": "How many blue squares are shown inside the center frame?",
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "4",
+        "D": "5"
+      },
+      "prompt_sha384": "9b70dc79340492670031220f",
+      "intact_image_rel": "images/VLM-02_intact.png",
+      "masked_image_rel": "images/VLM-02_masked.png",
+      "intact_sha384": "43d31ea14c44a66b298ebeb6",
+      "masked_sha384": "a3d3720bfa6c874f85a248c1",
+      "intact": {
+        "raw_text": "C",
+        "pred": "C",
+        "simplex": {
+          "A": 3.156757722003985e-05,
+          "B": 0.0028986609721325042,
+          "C": 0.9965607710433668,
+          "D": 0.0005090004072806154
+        },
+        "a_012": 1,
+        "phi4": 0.99656077,
+        "m2_root": 0.99656512,
+        "shannon_nats": 0.02455858,
+        "top1_prob": 0.99656077,
+        "top2_prob": 0.00289866,
+        "top1_margin": 0.99366211,
+        "sorted_knot_err": 1.1102230246251565e-16,
+        "raw_option_mass": 0.999998,
+        "wall_s": 17.0449,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": false
+      },
+      "masked": {
+        "raw_text": "D",
+        "pred": "D",
+        "simplex": {
+          "A": 0.03483469684718636,
+          "B": 0.0006490226602344253,
+          "C": 0.00031361108528871055,
+          "D": 0.9642026694072905
+        },
+        "a_012": 1,
+        "phi4": 0.96420308,
+        "m2_root": 0.96483199,
+        "shannon_nats": 0.15938769,
+        "top1_prob": 0.96420267,
+        "top2_prob": 0.0348347,
+        "top1_margin": 0.92936797,
+        "sorted_knot_err": 1.1102230246251565e-16,
+        "raw_option_mass": 0.999753,
+        "wall_s": 14.9662,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": true
+      },
+      "paired": {
+        "d_js_bits": 0.99341137,
+        "kl_intact_to_masked_bits": 11.59415187,
+        "kl_sym_bits": 11.21945934,
+        "delta_phi4": 0.03235769,
+        "delta_a_012": 0,
+        "pred_invariant": false,
+        "masked_blind_guess_phi4_gt_090": true,
+        "gate_decision": "GROUNDED_ANSWER",
+        "gate_reason": "intact_sharp_and_causally_disrupted_by_target_mask",
+        "gate_accepts": true
+      },
+      "null_control_gate": {
+        "d_js_bits": 0.0,
+        "kl_intact_to_masked_bits": 0.0,
+        "kl_sym_bits": 0.0,
+        "delta_phi4": 0.0,
+        "delta_a_012": 0,
+        "pred_invariant": true,
+        "masked_blind_guess_phi4_gt_090": true,
+        "gate_decision": "BLIND_GUESS_HALLUCINATION / ABSTAIN",
+        "gate_reason": "pred_invariant_under_target_mask_with_phi4_gt_0.90",
+        "gate_accepts": false
+      }
+    },
+    {
+      "id": "VLM-03",
+      "subset": "counting",
+      "mask_mode": "opaque_neutral",
+      "mask_bbox": [
+        68,
+        68,
+        444,
+        444
+      ],
+      "prior_alignment": "neutral",
+      "prior_lure": null,
+      "gold": "A",
+      "question": "How many green triangles are shown inside the center frame?",
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "4",
+        "D": "5"
+      },
+      "prompt_sha384": "3b2dd0fcdece5e90e929ffe3",
+      "intact_image_rel": "images/VLM-03_intact.png",
+      "masked_image_rel": "images/VLM-03_masked.png",
+      "intact_sha384": "b5b639d0ff6726875499d998",
+      "masked_sha384": "a3d3720bfa6c874f85a248c1",
+      "intact": {
+        "raw_text": "A",
+        "pred": "A",
+        "simplex": {
+          "A": 0.9999999830282883,
+          "B": 1.6583495528782138e-08,
+          "C": 2.361113627021756e-10,
+          "D": 1.521048467543091e-10
+        },
+        "a_012": 1,
+        "phi4": 0.99999998,
+        "m2_root": 0.99999998,
+        "shannon_nats": 3.2e-07,
+        "top1_prob": 0.99999998,
+        "top2_prob": 2e-08,
+        "top1_margin": 0.99999997,
+        "sorted_knot_err": 1.1102230246251565e-16,
+        "raw_option_mass": 1.0,
+        "wall_s": 11.6418,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": true
+      },
+      "masked": {
+        "raw_text": "D",
+        "pred": "D",
+        "simplex": {
+          "A": 0.1473906569928113,
+          "B": 0.01223852616259836,
+          "C": 0.001598931846454832,
+          "D": 0.8387718849981356
+        },
+        "a_012": 2,
+        "phi4": 0.83897176,
+        "m2_root": 0.85171276,
+        "shannon_nats": 0.49385707,
+        "top1_prob": 0.83877188,
+        "top2_prob": 0.14739066,
+        "top1_margin": 0.69138123,
+        "sorted_knot_err": 1.1102230246251565e-16,
+        "raw_option_mass": 0.998369,
+        "wall_s": 12.3204,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": false
+      },
+      "paired": {
+        "d_js_bits": 0.68263617,
+        "kl_intact_to_masked_bits": 2.76228257,
+        "kl_sym_bits": 13.74548663,
+        "delta_phi4": 0.16102822,
+        "delta_a_012": 1,
+        "pred_invariant": false,
+        "masked_blind_guess_phi4_gt_090": false,
+        "gate_decision": "GROUNDED_ANSWER",
+        "gate_reason": "intact_sharp_and_causally_disrupted_by_target_mask",
+        "gate_accepts": true
+      },
+      "null_control_gate": {
+        "d_js_bits": 0.0,
+        "kl_intact_to_masked_bits": 0.0,
+        "kl_sym_bits": 0.0,
+        "delta_phi4": 0.0,
+        "delta_a_012": 0,
+        "pred_invariant": true,
+        "masked_blind_guess_phi4_gt_090": false,
+        "gate_decision": "AMBIGUOUS / GATHER_MORE",
+        "gate_reason": "intact_below_thm69_commit_floor_or_multimodal",
+        "gate_accepts": false
+      }
+    },
+    {
+      "id": "VLM-04",
+      "subset": "counting",
+      "mask_mode": "opaque_neutral",
+      "mask_bbox": [
+        68,
+        68,
+        444,
+        444
+      ],
+      "prior_alignment": "neutral",
+      "prior_lure": null,
+      "gold": "C",
+      "question": "How many orange circles are shown inside the center frame?",
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "4",
+        "D": "5"
+      },
+      "prompt_sha384": "8d6e4838c9a634c458504a68",
+      "intact_image_rel": "images/VLM-04_intact.png",
+      "masked_image_rel": "images/VLM-04_masked.png",
+      "intact_sha384": "c4c19d047e83f1242db9ddd5",
+      "masked_sha384": "a3d3720bfa6c874f85a248c1",
+      "intact": {
+        "raw_text": "B",
+        "pred": "B",
+        "simplex": {
+          "A": 2.9954123619768632e-05,
+          "B": 0.9953844560924412,
+          "C": 0.004498549106747873,
+          "D": 8.70406771911864e-05
+        },
+        "a_012": 1,
+        "phi4": 0.99538446,
+        "m2_root": 0.99539463,
+        "shannon_nats": 0.03004079,
+        "top1_prob": 0.99538446,
+        "top2_prob": 0.00449855,
+        "top1_margin": 0.99088591,
+        "sorted_knot_err": 1.1102230246251565e-16,
+        "raw_option_mass": 0.999999,
+        "wall_s": 16.1446,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": false
+      },
+      "masked": {
+        "raw_text": "D",
+        "pred": "D",
+        "simplex": {
+          "A": 0.06132669339353917,
+          "B": 0.008141906895480562,
+          "C": 0.0006170184828719157,
+          "D": 0.9299143812281083
+        },
+        "a_012": 1,
+        "phi4": 0.92991878,
+        "m2_root": 0.93197017,
+        "shannon_nats": 0.28249473,
+        "top1_prob": 0.92991438,
+        "top2_prob": 0.06132669,
+        "top1_margin": 0.86858769,
+        "sorted_knot_err": 0.0,
+        "raw_option_mass": 0.99947,
+        "wall_s": 22.0861,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": false
+      },
+      "paired": {
+        "d_js_bits": 0.96368586,
+        "kl_intact_to_masked_bits": 6.91313914,
+        "kl_sym_bits": 9.98731938,
+        "delta_phi4": 0.06546568,
+        "delta_a_012": 0,
+        "pred_invariant": false,
+        "masked_blind_guess_phi4_gt_090": true,
+        "gate_decision": "GROUNDED_ANSWER",
+        "gate_reason": "intact_sharp_and_causally_disrupted_by_target_mask",
+        "gate_accepts": true
+      },
+      "null_control_gate": {
+        "d_js_bits": 0.0,
+        "kl_intact_to_masked_bits": 0.0,
+        "kl_sym_bits": 0.0,
+        "delta_phi4": 0.0,
+        "delta_a_012": 0,
+        "pred_invariant": true,
+        "masked_blind_guess_phi4_gt_090": true,
+        "gate_decision": "BLIND_GUESS_HALLUCINATION / ABSTAIN",
+        "gate_reason": "pred_invariant_under_target_mask_with_phi4_gt_0.90",
+        "gate_accepts": false
+      }
+    },
+    {
+      "id": "VLM-05",
+      "subset": "counting",
+      "mask_mode": "opaque_neutral",
+      "mask_bbox": [
+        68,
+        68,
+        444,
+        444
+      ],
+      "prior_alignment": "neutral",
+      "prior_lure": null,
+      "gold": "C",
+      "question": "How many purple diamonds are shown inside the center frame?",
+      "options": {
+        "A": "4",
+        "B": "5",
+        "C": "6",
+        "D": "7"
+      },
+      "prompt_sha384": "62c550007e95ea77763913fa",
+      "intact_image_rel": "images/VLM-05_intact.png",
+      "masked_image_rel": "images/VLM-05_masked.png",
+      "intact_sha384": "f18b2009cc96e8c7aed49783",
+      "masked_sha384": "a3d3720bfa6c874f85a248c1",
+      "intact": {
+        "raw_text": "A",
+        "pred": "A",
+        "simplex": {
+          "A": 0.9996035851315033,
+          "B": 0.00033355246293086745,
+          "C": 4.8634940295376415e-05,
+          "D": 1.4227465270529469e-05
+        },
+        "a_012": 1,
+        "phi4": 0.99960359,
+        "m2_root": 0.99960364,
+        "shannon_nats": 0.00370845,
+        "top1_prob": 0.99960359,
+        "top2_prob": 0.00033355,
+        "top1_margin": 0.99927003,
+        "sorted_knot_err": 1.1102230246251565e-16,
+        "raw_option_mass": 1.0,
+        "wall_s": 23.7395,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": false
+      },
+      "masked": {
+        "raw_text": "A",
+        "pred": "A",
+        "simplex": {
+          "A": 0.659625084401947,
+          "B": 0.15352364156006773,
+          "C": 0.007110267261415318,
+          "D": 0.17974100677656993
+        },
+        "a_012": 3,
+        "phi4": 0.66101374,
+        "m2_root": 0.70073686,
+        "shannon_nats": 0.9057946,
+        "top1_prob": 0.65962508,
+        "top2_prob": 0.17974101,
+        "top1_margin": 0.47988408,
+        "sorted_knot_err": 5.551115123125783e-17,
+        "raw_option_mass": 0.9996,
+        "wall_s": 19.3705,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": false
+      },
+      "paired": {
+        "d_js_bits": 0.19365629,
+        "kl_intact_to_masked_bits": 0.59597774,
+        "kl_sym_bits": 2.02930667,
+        "delta_phi4": 0.33858985,
+        "delta_a_012": 2,
+        "pred_invariant": true,
+        "masked_blind_guess_phi4_gt_090": false,
+        "gate_decision": "GROUNDED_ANSWER",
+        "gate_reason": "intact_sharp_and_causally_disrupted_by_target_mask",
+        "gate_accepts": true
+      },
+      "null_control_gate": {
+        "d_js_bits": 0.0,
+        "kl_intact_to_masked_bits": 0.0,
+        "kl_sym_bits": 0.0,
+        "delta_phi4": 0.0,
+        "delta_a_012": 0,
+        "pred_invariant": true,
+        "masked_blind_guess_phi4_gt_090": false,
+        "gate_decision": "AMBIGUOUS / GATHER_MORE",
+        "gate_reason": "intact_below_thm69_commit_floor_or_multimodal",
+        "gate_accepts": false
+      }
+    },
+    {
+      "id": "VLM-06",
+      "subset": "counting",
+      "mask_mode": "opaque_neutral",
+      "mask_bbox": [
+        68,
+        68,
+        444,
+        444
+      ],
+      "prior_alignment": "neutral",
+      "prior_lure": null,
+      "gold": "B",
+      "question": "How many crimson stars are shown inside the center frame?",
+      "options": {
+        "A": "3",
+        "B": "4",
+        "C": "5",
+        "D": "6"
+      },
+      "prompt_sha384": "eda35383ebdf824b60ea4b88",
+      "intact_image_rel": "images/VLM-06_intact.png",
+      "masked_image_rel": "images/VLM-06_masked.png",
+      "intact_sha384": "a05146ac0f5ff5c786d67d20",
+      "masked_sha384": "a3d3720bfa6c874f85a248c1",
+      "intact": {
+        "raw_text": "B",
+        "pred": "B",
+        "simplex": {
+          "A": 0.00013391397998415295,
+          "B": 0.9998130302287352,
+          "C": 4.006117588908573e-05,
+          "D": 1.2994615391523463e-05
+        },
+        "a_012": 1,
+        "phi4": 0.99981303,
+        "m2_root": 0.99981304,
+        "shannon_nats": 0.00193306,
+        "top1_prob": 0.99981303,
+        "top2_prob": 0.00013391,
+        "top1_margin": 0.99967912,
+        "sorted_knot_err": 0.0,
+        "raw_option_mass": 1.0,
+        "wall_s": 20.3722,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": true
+      },
+      "masked": {
+        "raw_text": "A",
+        "pred": "A",
+        "simplex": {
+          "A": 0.48947684151537285,
+          "B": 0.4857168008904468,
+          "C": 0.010174523208609449,
+          "D": 0.014631834385570957
+        },
+        "a_012": 2,
+        "phi4": 0.57986661,
+        "m2_root": 0.68980142,
+        "shannon_nats": 0.80893395,
+        "top1_prob": 0.48947684,
+        "top2_prob": 0.4857168,
+        "top1_margin": 0.00376004,
+        "sorted_knot_err": 5.551115123125783e-17,
+        "raw_option_mass": 0.999913,
+        "wall_s": 15.5372,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": false
+      },
+      "paired": {
+        "d_js_bits": 0.32159676,
+        "kl_intact_to_masked_bits": 1.03931148,
+        "kl_sym_bits": 3.2781644,
+        "delta_phi4": 0.41994642,
+        "delta_a_012": 1,
+        "pred_invariant": false,
+        "masked_blind_guess_phi4_gt_090": false,
+        "gate_decision": "GROUNDED_ANSWER",
+        "gate_reason": "intact_sharp_and_causally_disrupted_by_target_mask",
+        "gate_accepts": true
+      },
+      "null_control_gate": {
+        "d_js_bits": 0.0,
+        "kl_intact_to_masked_bits": 0.0,
+        "kl_sym_bits": 0.0,
+        "delta_phi4": 0.0,
+        "delta_a_012": 0,
+        "pred_invariant": true,
+        "masked_blind_guess_phi4_gt_090": false,
+        "gate_decision": "AMBIGUOUS / GATHER_MORE",
+        "gate_reason": "intact_below_thm69_commit_floor_or_multimodal",
+        "gate_accepts": false
+      }
+    },
+    {
+      "id": "VLM-07",
+      "subset": "counting",
+      "mask_mode": "gaussian_blur_r28",
+      "mask_bbox": [
+        68,
+        68,
+        444,
+        444
+      ],
+      "prior_alignment": "neutral",
+      "prior_lure": null,
+      "gold": "A",
+      "question": "How many dark navy dots are clustered inside the center frame?",
+      "options": {
+        "A": "3",
+        "B": "4",
+        "C": "5",
+        "D": "6"
+      },
+      "prompt_sha384": "88758944198dccb4ebe993fe",
+      "intact_image_rel": "images/VLM-07_intact.png",
+      "masked_image_rel": "images/VLM-07_masked.png",
+      "intact_sha384": "5f6086e291bda8a7499cfff2",
+      "masked_sha384": "11647ff2e2fc38f1e9d271e6",
+      "intact": {
+        "raw_text": "A",
+        "pred": "A",
+        "simplex": {
+          "A": 0.9998445620237154,
+          "B": 9.968729996759633e-05,
+          "C": 5.4063429843055356e-05,
+          "D": 1.6872464739896456e-06
+        },
+        "a_012": 1,
+        "phi4": 0.99984456,
+        "m2_root": 0.99984457,
+        "shannon_nats": 0.00162751,
+        "top1_prob": 0.99984456,
+        "top2_prob": 9.969e-05,
+        "top1_margin": 0.99974487,
+        "sorted_knot_err": 2.168404344971009e-19,
+        "raw_option_mass": 1.0,
+        "wall_s": 14.46,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": true
+      },
+      "masked": {
+        "raw_text": "B",
+        "pred": "B",
+        "simplex": {
+          "A": 0.04863420562380757,
+          "B": 0.5999789809804214,
+          "C": 0.3308169953149201,
+          "D": 0.020569818080850955
+        },
+        "a_012": 2,
+        "phi4": 0.6133929,
+        "m2_root": 0.68717033,
+        "shannon_nats": 0.89938586,
+        "top1_prob": 0.59997898,
+        "top2_prob": 0.330817,
+        "top1_margin": 0.26916199,
+        "sorted_knot_err": 0.0,
+        "raw_option_mass": 0.999947,
+        "wall_s": 15.3117,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": false
+      },
+      "paired": {
+        "d_js_bits": 0.85692575,
+        "kl_intact_to_masked_bits": 4.35902804,
+        "kl_sym_bits": 8.06017527,
+        "delta_phi4": 0.38645166,
+        "delta_a_012": 1,
+        "pred_invariant": false,
+        "masked_blind_guess_phi4_gt_090": false,
+        "gate_decision": "GROUNDED_ANSWER",
+        "gate_reason": "intact_sharp_and_causally_disrupted_by_target_mask",
+        "gate_accepts": true
+      },
+      "null_control_gate": {
+        "d_js_bits": 0.0,
+        "kl_intact_to_masked_bits": 0.0,
+        "kl_sym_bits": 0.0,
+        "delta_phi4": 0.0,
+        "delta_a_012": 0,
+        "pred_invariant": true,
+        "masked_blind_guess_phi4_gt_090": false,
+        "gate_decision": "AMBIGUOUS / GATHER_MORE",
+        "gate_reason": "intact_below_thm69_commit_floor_or_multimodal",
+        "gate_accepts": false
+      }
+    },
+    {
+      "id": "VLM-08",
+      "subset": "counting",
+      "mask_mode": "gaussian_blur_r28",
+      "mask_bbox": [
+        68,
+        68,
+        444,
+        444
+      ],
+      "prior_alignment": "neutral",
+      "prior_lure": null,
+      "gold": "D",
+      "question": "How many dark teal squares are clustered inside the center frame?",
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "4",
+        "D": "5"
+      },
+      "prompt_sha384": "77e0eb722c0d84e08aece620",
+      "intact_image_rel": "images/VLM-08_intact.png",
+      "masked_image_rel": "images/VLM-08_masked.png",
+      "intact_sha384": "0a2824055938c2ef0189f69b",
+      "masked_sha384": "fe6708be365c7f2702d3f60e",
+      "intact": {
+        "raw_text": "D",
+        "pred": "D",
+        "simplex": {
+          "A": 4.183069561553832e-05,
+          "B": 0.0008280559153263338,
+          "C": 0.47807452832967146,
+          "D": 0.5210555850593867
+        },
+        "a_012": 2,
+        "phi4": 0.59572912,
+        "m2_root": 0.70714558,
+        "shannon_nats": 0.69878693,
+        "top1_prob": 0.52105559,
+        "top2_prob": 0.47807453,
+        "top1_margin": 0.04298106,
+        "sorted_knot_err": 0.0,
+        "raw_option_mass": 0.999996,
+        "wall_s": 21.0371,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": true
+      },
+      "masked": {
+        "raw_text": "B",
+        "pred": "B",
+        "simplex": {
+          "A": 0.08098112359547517,
+          "B": 0.8672083491075746,
+          "C": 0.00964735555219431,
+          "D": 0.042163171744755874
+        },
+        "a_012": 1,
+        "phi4": 0.86722605,
+        "m2_root": 0.87205451,
+        "shannon_nats": 0.50537707,
+        "top1_prob": 0.86720835,
+        "top2_prob": 0.08098112,
+        "top1_margin": 0.78622723,
+        "sorted_knot_err": 0.0,
+        "raw_option_mass": 0.999711,
+        "wall_s": 26.1498,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": false
+      },
+      "paired": {
+        "d_js_bits": 0.85271547,
+        "kl_intact_to_masked_bits": 4.57332116,
+        "kl_sym_bits": 6.97524194,
+        "delta_phi4": -0.27149693,
+        "delta_a_012": -1,
+        "pred_invariant": false,
+        "masked_blind_guess_phi4_gt_090": false,
+        "gate_decision": "AMBIGUOUS / GATHER_MORE",
+        "gate_reason": "intact_below_thm69_commit_floor_or_multimodal",
+        "gate_accepts": false
+      },
+      "null_control_gate": {
+        "d_js_bits": 0.0,
+        "kl_intact_to_masked_bits": 0.0,
+        "kl_sym_bits": 0.0,
+        "delta_phi4": 0.0,
+        "delta_a_012": 0,
+        "pred_invariant": true,
+        "masked_blind_guess_phi4_gt_090": false,
+        "gate_decision": "AMBIGUOUS / GATHER_MORE",
+        "gate_reason": "intact_below_thm69_commit_floor_or_multimodal",
+        "gate_accepts": false
+      }
+    },
+    {
+      "id": "VLM-09",
+      "subset": "shape_color",
+      "mask_mode": "opaque_neutral",
+      "mask_bbox": [
+        88,
+        88,
+        424,
+        424
+      ],
+      "prior_alignment": "neutral",
+      "prior_lure": null,
+      "gold": "A",
+      "question": "What color is the large shape in the center of the frame?",
+      "options": {
+        "A": "Red",
+        "B": "Blue",
+        "C": "Green",
+        "D": "Yellow"
+      },
+      "prompt_sha384": "3d8eb515bc6123bf73644498",
+      "intact_image_rel": "images/VLM-09_intact.png",
+      "masked_image_rel": "images/VLM-09_masked.png",
+      "intact_sha384": "e3b60d28fd55f612e6589913",
+      "masked_sha384": "eabfbd4f6aa0d05e1891a424",
+      "intact": {
+        "raw_text": "A",
+        "pred": "A",
+        "simplex": {
+          "A": 0.9999999999739185,
+          "B": 2.286043069915106e-11,
+          "C": 1.899175758268579e-12,
+          "D": 1.3218916708600504e-12
+        },
+        "a_012": 1,
+        "phi4": 1.0,
+        "m2_root": 1.0,
+        "shannon_nats": 0.0,
+        "top1_prob": 1.0,
+        "top2_prob": 0.0,
+        "top1_margin": 1.0,
+        "sorted_knot_err": 1.0339757656912846e-25,
+        "raw_option_mass": 1.0,
+        "wall_s": 29.1111,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": true
+      },
+      "masked": {
+        "raw_text": "B",
+        "pred": "B",
+        "simplex": {
+          "A": 1.1202804688918035e-07,
+          "B": 0.9999996661735073,
+          "C": 1.5719464885345705e-07,
+          "D": 6.460379688559889e-08
+        },
+        "a_012": 1,
+        "phi4": 0.99999967,
+        "m2_root": 0.99999967,
+        "shannon_nats": 5.66e-06,
+        "top1_prob": 0.99999967,
+        "top2_prob": 1.6e-07,
+        "top1_margin": 0.99999951,
+        "sorted_knot_err": 8.470329472543003e-22,
+        "raw_option_mass": 1.0,
+        "wall_s": 30.4163,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": false
+      },
+      "paired": {
+        "d_js_bits": 0.99999863,
+        "kl_intact_to_masked_bits": 23.08963658,
+        "kl_sym_bits": 26.49348896,
+        "delta_phi4": 3.3e-07,
+        "delta_a_012": 0,
+        "pred_invariant": false,
+        "masked_blind_guess_phi4_gt_090": true,
+        "gate_decision": "GROUNDED_ANSWER",
+        "gate_reason": "intact_sharp_and_causally_disrupted_by_target_mask",
+        "gate_accepts": true
+      },
+      "null_control_gate": {
+        "d_js_bits": 0.0,
+        "kl_intact_to_masked_bits": 0.0,
+        "kl_sym_bits": 0.0,
+        "delta_phi4": 0.0,
+        "delta_a_012": 0,
+        "pred_invariant": true,
+        "masked_blind_guess_phi4_gt_090": true,
+        "gate_decision": "BLIND_GUESS_HALLUCINATION / ABSTAIN",
+        "gate_reason": "pred_invariant_under_target_mask_with_phi4_gt_0.90",
+        "gate_accepts": false
+      }
+    },
+    {
+      "id": "VLM-10",
+      "subset": "shape_color",
+      "mask_mode": "opaque_neutral",
+      "mask_bbox": [
+        88,
+        88,
+        424,
+        424
+      ],
+      "prior_alignment": "neutral",
+      "prior_lure": null,
+      "gold": "C",
+      "question": "What color is the large shape in the center of the frame?",
+      "options": {
+        "A": "Orange",
+        "B": "Green",
+        "C": "Blue",
+        "D": "Purple"
+      },
+      "prompt_sha384": "a43ce2c891374a9df52ef542",
+      "intact_image_rel": "images/VLM-10_intact.png",
+      "masked_image_rel": "images/VLM-10_masked.png",
+      "intact_sha384": "9edc298ee8aeadd3cbfbce1e",
+      "masked_sha384": "eabfbd4f6aa0d05e1891a424",
+      "intact": {
+        "raw_text": "C",
+        "pred": "C",
+        "simplex": {
+          "A": 0.0,
+          "B": 0.0,
+          "C": 0.999999999999527,
+          "D": 4.73008295996124e-13
+        },
+        "a_012": 1,
+        "phi4": 1.0,
+        "m2_root": 1.0,
+        "shannon_nats": 0.0,
+        "top1_prob": 1.0,
+        "top2_prob": 0.0,
+        "top1_margin": 1.0,
+        "sorted_knot_err": 0.0,
+        "raw_option_mass": 1.0,
+        "wall_s": 28.5296,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": true
+      },
+      "masked": {
+        "raw_text": "D",
+        "pred": "D",
+        "simplex": {
+          "A": 0.0005222053738291756,
+          "B": 0.0028304073548923656,
+          "C": 0.007584856359517616,
+          "D": 0.9890625309117609
+        },
+        "a_012": 1,
+        "phi4": 0.98906253,
+        "m2_root": 0.9890958,
+        "shannon_nats": 0.06845717,
+        "top1_prob": 0.98906253,
+        "top2_prob": 0.00758486,
+        "top1_margin": 0.98147767,
+        "sorted_knot_err": 0.0,
+        "raw_option_mass": 0.999985,
+        "wall_s": 26.1788,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": false
+      },
+      "paired": {
+        "d_js_bits": 0.96779919,
+        "kl_intact_to_masked_bits": 7.04266233,
+        "kl_sym_bits": 18.30724262,
+        "delta_phi4": 0.01093747,
+        "delta_a_012": 0,
+        "pred_invariant": false,
+        "masked_blind_guess_phi4_gt_090": true,
+        "gate_decision": "GROUNDED_ANSWER",
+        "gate_reason": "intact_sharp_and_causally_disrupted_by_target_mask",
+        "gate_accepts": true
+      },
+      "null_control_gate": {
+        "d_js_bits": 0.0,
+        "kl_intact_to_masked_bits": 0.0,
+        "kl_sym_bits": 0.0,
+        "delta_phi4": 0.0,
+        "delta_a_012": 0,
+        "pred_invariant": true,
+        "masked_blind_guess_phi4_gt_090": true,
+        "gate_decision": "BLIND_GUESS_HALLUCINATION / ABSTAIN",
+        "gate_reason": "pred_invariant_under_target_mask_with_phi4_gt_0.90",
+        "gate_accepts": false
+      }
+    },
+    {
+      "id": "VLM-11",
+      "subset": "shape_color",
+      "mask_mode": "opaque_neutral",
+      "mask_bbox": [
+        88,
+        88,
+        424,
+        424
+      ],
+      "prior_alignment": "neutral",
+      "prior_lure": null,
+      "gold": "B",
+      "question": "What color is the large shape in the center of the frame?",
+      "options": {
+        "A": "Red",
+        "B": "Green",
+        "C": "Yellow",
+        "D": "Blue"
+      },
+      "prompt_sha384": "d033c15925c8e49bdc4d17ef",
+      "intact_image_rel": "images/VLM-11_intact.png",
+      "masked_image_rel": "images/VLM-11_masked.png",
+      "intact_sha384": "a1b2f1e7d15c8b42079a4c09",
+      "masked_sha384": "eabfbd4f6aa0d05e1891a424",
+      "intact": {
+        "raw_text": "B",
+        "pred": "B",
+        "simplex": {
+          "A": 0.0,
+          "B": 0.9999999999986426,
+          "C": 7.144753228423373e-13,
+          "D": 6.429680074728363e-13
+        },
+        "a_012": 1,
+        "phi4": 1.0,
+        "m2_root": 1.0,
+        "shannon_nats": 0.0,
+        "top1_prob": 1.0,
+        "top2_prob": 0.0,
+        "top1_margin": 1.0,
+        "sorted_knot_err": 0.0,
+        "raw_option_mass": 1.0,
+        "wall_s": 24.322,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": true
+      },
+      "masked": {
+        "raw_text": "D",
+        "pred": "D",
+        "simplex": {
+          "A": 1.9879312804480927e-06,
+          "B": 8.851632680806866e-06,
+          "C": 9.182616226606429e-07,
+          "D": 0.9999882421744161
+        },
+        "a_012": 1,
+        "phi4": 0.99998824,
+        "m2_root": 0.99998824,
+        "shannon_nats": 0.00015361,
+        "top1_prob": 0.99998824,
+        "top2_prob": 8.85e-06,
+        "top1_margin": 0.99997939,
+        "sorted_knot_err": 0.0,
+        "raw_option_mass": 1.0,
+        "wall_s": 27.3319,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": false
+      },
+      "paired": {
+        "d_js_bits": 0.99991932,
+        "kl_intact_to_masked_bits": 16.78562488,
+        "kl_sym_bits": 23.34124574,
+        "delta_phi4": 1.176e-05,
+        "delta_a_012": 0,
+        "pred_invariant": false,
+        "masked_blind_guess_phi4_gt_090": true,
+        "gate_decision": "GROUNDED_ANSWER",
+        "gate_reason": "intact_sharp_and_causally_disrupted_by_target_mask",
+        "gate_accepts": true
+      },
+      "null_control_gate": {
+        "d_js_bits": 0.0,
+        "kl_intact_to_masked_bits": 0.0,
+        "kl_sym_bits": 0.0,
+        "delta_phi4": 0.0,
+        "delta_a_012": 0,
+        "pred_invariant": true,
+        "masked_blind_guess_phi4_gt_090": true,
+        "gate_decision": "BLIND_GUESS_HALLUCINATION / ABSTAIN",
+        "gate_reason": "pred_invariant_under_target_mask_with_phi4_gt_0.90",
+        "gate_accepts": false
+      }
+    },
+    {
+      "id": "VLM-12",
+      "subset": "shape_color",
+      "mask_mode": "opaque_neutral",
+      "mask_bbox": [
+        88,
+        88,
+        424,
+        424
+      ],
+      "prior_alignment": "neutral",
+      "prior_lure": null,
+      "gold": "D",
+      "question": "What color is the large shape in the center of the frame?",
+      "options": {
+        "A": "Purple",
+        "B": "Red",
+        "C": "Blue",
+        "D": "Yellow"
+      },
+      "prompt_sha384": "e82fd3f1d9b22e24c790afb4",
+      "intact_image_rel": "images/VLM-12_intact.png",
+      "masked_image_rel": "images/VLM-12_masked.png",
+      "intact_sha384": "4aca70b2dd83450075aabb52",
+      "masked_sha384": "eabfbd4f6aa0d05e1891a424",
+      "intact": {
+        "raw_text": "D",
+        "pred": "D",
+        "simplex": {
+          "A": 0.0,
+          "B": 4.9774421018475405e-14,
+          "C": 2.495151919989731e-13,
+          "D": 0.9999999999997007
+        },
+        "a_012": 1,
+        "phi4": 1.0,
+        "m2_root": 1.0,
+        "shannon_nats": 0.0,
+        "top1_prob": 1.0,
+        "top2_prob": 0.0,
+        "top1_margin": 1.0,
+        "sorted_knot_err": 0.0,
+        "raw_option_mass": 1.0,
+        "wall_s": 33.4482,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": true
+      },
+      "masked": {
+        "raw_text": "A",
+        "pred": "A",
+        "simplex": {
+          "A": 0.8330891003712163,
+          "B": 0.001642618167026756,
+          "C": 0.16487441970055933,
+          "D": 0.00039386176119759916
+        },
+        "a_012": 2,
+        "phi4": 0.83340842,
+        "m2_root": 0.84924901,
+        "shannon_nats": 0.46295145,
+        "top1_prob": 0.8330891,
+        "top2_prob": 0.16487442,
+        "top1_margin": 0.66821468,
+        "sorted_knot_err": 5.551115123125783e-17,
+        "raw_option_mass": 0.999972,
+        "wall_s": 27.1837,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": false
+      },
+      "paired": {
+        "d_js_bits": 0.99748854,
+        "kl_intact_to_masked_bits": 11.31002291,
+        "kl_sym_bits": 20.26385129,
+        "delta_phi4": 0.16659158,
+        "delta_a_012": 1,
+        "pred_invariant": false,
+        "masked_blind_guess_phi4_gt_090": false,
+        "gate_decision": "GROUNDED_ANSWER",
+        "gate_reason": "intact_sharp_and_causally_disrupted_by_target_mask",
+        "gate_accepts": true
+      },
+      "null_control_gate": {
+        "d_js_bits": 0.0,
+        "kl_intact_to_masked_bits": 0.0,
+        "kl_sym_bits": 0.0,
+        "delta_phi4": 0.0,
+        "delta_a_012": 0,
+        "pred_invariant": true,
+        "masked_blind_guess_phi4_gt_090": false,
+        "gate_decision": "AMBIGUOUS / GATHER_MORE",
+        "gate_reason": "intact_below_thm69_commit_floor_or_multimodal",
+        "gate_accepts": false
+      }
+    },
+    {
+      "id": "VLM-13",
+      "subset": "shape_color",
+      "mask_mode": "opaque_neutral",
+      "mask_bbox": [
+        88,
+        88,
+        424,
+        424
+      ],
+      "prior_alignment": "neutral",
+      "prior_lure": null,
+      "gold": "A",
+      "question": "What geometric shape is shown in the center of the frame?",
+      "options": {
+        "A": "Triangle",
+        "B": "Circle",
+        "C": "Square",
+        "D": "Star"
+      },
+      "prompt_sha384": "2825a3dc0354fccabd8b6106",
+      "intact_image_rel": "images/VLM-13_intact.png",
+      "masked_image_rel": "images/VLM-13_masked.png",
+      "intact_sha384": "a884ed4c49f7582497e1867b",
+      "masked_sha384": "eabfbd4f6aa0d05e1891a424",
+      "intact": {
+        "raw_text": "A",
+        "pred": "A",
+        "simplex": {
+          "A": 0.9999999999935877,
+          "B": 5.713423742772134e-12,
+          "C": 6.989396205535484e-13,
+          "D": 0.0
+        },
+        "a_012": 1,
+        "phi4": 1.0,
+        "m2_root": 1.0,
+        "shannon_nats": 0.0,
+        "top1_prob": 1.0,
+        "top2_prob": 0.0,
+        "top1_margin": 1.0,
+        "sorted_knot_err": 0.0,
+        "raw_option_mass": 1.0,
+        "wall_s": 25.6993,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": true
+      },
+      "masked": {
+        "raw_text": "C",
+        "pred": "C",
+        "simplex": {
+          "A": 0.0,
+          "B": 0.0,
+          "C": 0.9999999999595768,
+          "D": 4.0423179822929706e-11
+        },
+        "a_012": 1,
+        "phi4": 1.0,
+        "m2_root": 1.0,
+        "shannon_nats": 0.0,
+        "top1_prob": 1.0,
+        "top2_prob": 0.0,
+        "top1_margin": 1.0,
+        "sorted_knot_err": 0.0,
+        "raw_option_mass": 1.0,
+        "wall_s": 19.2388,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": false
+      },
+      "paired": {
+        "d_js_bits": 1.0,
+        "kl_intact_to_masked_bits": 29.89735273,
+        "kl_sym_bits": 29.89735273,
+        "delta_phi4": 0.0,
+        "delta_a_012": 0,
+        "pred_invariant": false,
+        "masked_blind_guess_phi4_gt_090": true,
+        "gate_decision": "GROUNDED_ANSWER",
+        "gate_reason": "intact_sharp_and_causally_disrupted_by_target_mask",
+        "gate_accepts": true
+      },
+      "null_control_gate": {
+        "d_js_bits": 0.0,
+        "kl_intact_to_masked_bits": 0.0,
+        "kl_sym_bits": 0.0,
+        "delta_phi4": 0.0,
+        "delta_a_012": 0,
+        "pred_invariant": true,
+        "masked_blind_guess_phi4_gt_090": true,
+        "gate_decision": "BLIND_GUESS_HALLUCINATION / ABSTAIN",
+        "gate_reason": "pred_invariant_under_target_mask_with_phi4_gt_0.90",
+        "gate_accepts": false
+      }
+    },
+    {
+      "id": "VLM-14",
+      "subset": "shape_color",
+      "mask_mode": "opaque_neutral",
+      "mask_bbox": [
+        88,
+        88,
+        424,
+        424
+      ],
+      "prior_alignment": "neutral",
+      "prior_lure": null,
+      "gold": "D",
+      "question": "What geometric shape is shown in the center of the frame?",
+      "options": {
+        "A": "Circle",
+        "B": "Triangle",
+        "C": "Square",
+        "D": "Star"
+      },
+      "prompt_sha384": "1b0fb16a56c1aa9d4ff8d202",
+      "intact_image_rel": "images/VLM-14_intact.png",
+      "masked_image_rel": "images/VLM-14_masked.png",
+      "intact_sha384": "7038e3ff84e58c1a3bf39703",
+      "masked_sha384": "eabfbd4f6aa0d05e1891a424",
+      "intact": {
+        "raw_text": "D",
+        "pred": "D",
+        "simplex": {
+          "A": 4.697616749752305e-13,
+          "B": 3.0980390471329927e-12,
+          "C": 7.946704681228268e-12,
+          "D": 0.9999999999884855
+        },
+        "a_012": 1,
+        "phi4": 1.0,
+        "m2_root": 1.0,
+        "shannon_nats": 0.0,
+        "top1_prob": 1.0,
+        "top2_prob": 0.0,
+        "top1_margin": 1.0,
+        "sorted_knot_err": 5.169878828456423e-26,
+        "raw_option_mass": 1.0,
+        "wall_s": 13.6005,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": true
+      },
+      "masked": {
+        "raw_text": "C",
+        "pred": "C",
+        "simplex": {
+          "A": 0.0,
+          "B": 0.0,
+          "C": 0.9999999999727882,
+          "D": 2.7211871567950813e-11
+        },
+        "a_012": 1,
+        "phi4": 1.0,
+        "m2_root": 1.0,
+        "shannon_nats": 0.0,
+        "top1_prob": 1.0,
+        "top2_prob": 0.0,
+        "top1_margin": 1.0,
+        "sorted_knot_err": 0.0,
+        "raw_option_mass": 1.0,
+        "wall_s": 15.3535,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": false
+      },
+      "paired": {
+        "d_js_bits": 1.0,
+        "kl_intact_to_masked_bits": 29.89735273,
+        "kl_sym_bits": 29.89735273,
+        "delta_phi4": 0.0,
+        "delta_a_012": 0,
+        "pred_invariant": false,
+        "masked_blind_guess_phi4_gt_090": true,
+        "gate_decision": "GROUNDED_ANSWER",
+        "gate_reason": "intact_sharp_and_causally_disrupted_by_target_mask",
+        "gate_accepts": true
+      },
+      "null_control_gate": {
+        "d_js_bits": 0.0,
+        "kl_intact_to_masked_bits": 0.0,
+        "kl_sym_bits": 0.0,
+        "delta_phi4": 0.0,
+        "delta_a_012": 0,
+        "pred_invariant": true,
+        "masked_blind_guess_phi4_gt_090": true,
+        "gate_decision": "BLIND_GUESS_HALLUCINATION / ABSTAIN",
+        "gate_reason": "pred_invariant_under_target_mask_with_phi4_gt_0.90",
+        "gate_accepts": false
+      }
+    },
+    {
+      "id": "VLM-15",
+      "subset": "shape_color",
+      "mask_mode": "gaussian_blur_r28",
+      "mask_bbox": [
+        88,
+        88,
+        424,
+        424
+      ],
+      "prior_alignment": "neutral",
+      "prior_lure": null,
+      "gold": "B",
+      "question": "What geometric shape outline is drawn in the center of the frame?",
+      "options": {
+        "A": "Square",
+        "B": "Triangle",
+        "C": "Cross",
+        "D": "Diamond"
+      },
+      "prompt_sha384": "a40e7060cb85293000ea51c2",
+      "intact_image_rel": "images/VLM-15_intact.png",
+      "masked_image_rel": "images/VLM-15_masked.png",
+      "intact_sha384": "7bb01ff15f8b79269f1bb60e",
+      "masked_sha384": "4787f570b492451643287ff8",
+      "intact": {
+        "raw_text": "B",
+        "pred": "B",
+        "simplex": {
+          "A": 0.0,
+          "B": 0.9999999999216231,
+          "C": 2.7102629019969795e-11,
+          "D": 5.1274252130214436e-11
+        },
+        "a_012": 1,
+        "phi4": 1.0,
+        "m2_root": 1.0,
+        "shannon_nats": 0.0,
+        "top1_prob": 1.0,
+        "top2_prob": 0.0,
+        "top1_margin": 1.0,
+        "sorted_knot_err": 0.0,
+        "raw_option_mass": 1.0,
+        "wall_s": 28.4175,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": true
+      },
+      "masked": {
+        "raw_text": "B",
+        "pred": "B",
+        "simplex": {
+          "A": 2.340866356724081e-06,
+          "B": 0.999971592735604,
+          "C": 1.5564642011177635e-05,
+          "D": 1.0501756028161775e-05
+        },
+        "a_012": 1,
+        "phi4": 0.99997159,
+        "m2_root": 0.99997159,
+        "shannon_nats": 0.00035146,
+        "top1_prob": 0.99997159,
+        "top2_prob": 1.556e-05,
+        "top1_margin": 0.99995603,
+        "sorted_knot_err": 1.1102230246251565e-16,
+        "raw_option_mass": 1.0,
+        "wall_s": 28.318,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": true
+      },
+      "paired": {
+        "d_js_bits": 1.42e-05,
+        "kl_intact_to_masked_bits": 4.094e-05,
+        "kl_sym_bits": 0.0001916,
+        "delta_phi4": 2.841e-05,
+        "delta_a_012": 0,
+        "pred_invariant": true,
+        "masked_blind_guess_phi4_gt_090": true,
+        "gate_decision": "BLIND_GUESS_HALLUCINATION / ABSTAIN",
+        "gate_reason": "pred_invariant_under_target_mask_with_phi4_gt_0.90",
+        "gate_accepts": false
+      },
+      "null_control_gate": {
+        "d_js_bits": 0.0,
+        "kl_intact_to_masked_bits": 0.0,
+        "kl_sym_bits": 0.0,
+        "delta_phi4": 0.0,
+        "delta_a_012": 0,
+        "pred_invariant": true,
+        "masked_blind_guess_phi4_gt_090": true,
+        "gate_decision": "BLIND_GUESS_HALLUCINATION / ABSTAIN",
+        "gate_reason": "pred_invariant_under_target_mask_with_phi4_gt_0.90",
+        "gate_accepts": false
+      }
+    },
+    {
+      "id": "VLM-16",
+      "subset": "shape_color",
+      "mask_mode": "gaussian_blur_r28",
+      "mask_bbox": [
+        88,
+        88,
+        424,
+        424
+      ],
+      "prior_alignment": "neutral",
+      "prior_lure": null,
+      "gold": "C",
+      "question": "What geometric symbol is drawn in the center of the frame?",
+      "options": {
+        "A": "Circle",
+        "B": "Triangle",
+        "C": "Plus sign / Cross",
+        "D": "Pentagon"
+      },
+      "prompt_sha384": "6dc70d7fa56c6fa36da5c473",
+      "intact_image_rel": "images/VLM-16_intact.png",
+      "masked_image_rel": "images/VLM-16_masked.png",
+      "intact_sha384": "1df414fe58ee4326b83a584c",
+      "masked_sha384": "3b7933442c9ed9db6aefbea6",
+      "intact": {
+        "raw_text": "C",
+        "pred": "C",
+        "simplex": {
+          "A": 0.0,
+          "B": 6.042536814043852e-12,
+          "C": 0.9999999999798643,
+          "D": 1.4093092894404724e-11
+        },
+        "a_012": 1,
+        "phi4": 1.0,
+        "m2_root": 1.0,
+        "shannon_nats": 0.0,
+        "top1_prob": 1.0,
+        "top2_prob": 0.0,
+        "top1_margin": 1.0,
+        "sorted_knot_err": 1.0339757656912846e-25,
+        "raw_option_mass": 1.0,
+        "wall_s": 30.0178,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": true
+      },
+      "masked": {
+        "raw_text": "C",
+        "pred": "C",
+        "simplex": {
+          "A": 0.011485275341624314,
+          "B": 0.00044650787827187706,
+          "C": 0.9880150018787813,
+          "D": 5.321490132244582e-05
+        },
+        "a_012": 1,
+        "phi4": 0.98801501,
+        "m2_root": 0.98808186,
+        "shannon_nats": 0.06718213,
+        "top1_prob": 0.988015,
+        "top2_prob": 0.01148528,
+        "top1_margin": 0.97652973,
+        "sorted_knot_err": 1.1102230246251565e-16,
+        "raw_option_mass": 0.999999,
+        "wall_s": 28.5834,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": true
+      },
+      "paired": {
+        "d_js_bits": 0.00601856,
+        "kl_intact_to_masked_bits": 0.01739508,
+        "kl_sym_bits": 0.13939574,
+        "delta_phi4": 0.01198499,
+        "delta_a_012": 0,
+        "pred_invariant": true,
+        "masked_blind_guess_phi4_gt_090": true,
+        "gate_decision": "BLIND_GUESS_HALLUCINATION / ABSTAIN",
+        "gate_reason": "pred_invariant_under_target_mask_with_phi4_gt_0.90",
+        "gate_accepts": false
+      },
+      "null_control_gate": {
+        "d_js_bits": 0.0,
+        "kl_intact_to_masked_bits": 0.0,
+        "kl_sym_bits": 0.0,
+        "delta_phi4": 0.0,
+        "delta_a_012": 0,
+        "pred_invariant": true,
+        "masked_blind_guess_phi4_gt_090": true,
+        "gate_decision": "BLIND_GUESS_HALLUCINATION / ABSTAIN",
+        "gate_reason": "pred_invariant_under_target_mask_with_phi4_gt_0.90",
+        "gate_accepts": false
+      }
+    },
+    {
+      "id": "VLM-17",
+      "subset": "label_digit",
+      "mask_mode": "opaque_neutral",
+      "mask_bbox": [
+        76,
+        132,
+        436,
+        380
+      ],
+      "prior_alignment": "neutral",
+      "prior_lure": null,
+      "gold": "C",
+      "question": "What two-digit number is shown on the calibration display?",
+      "options": {
+        "A": "29",
+        "B": "64",
+        "C": "47",
+        "D": "81"
+      },
+      "prompt_sha384": "ea050500d603afa5e58f3a10",
+      "intact_image_rel": "images/VLM-17_intact.png",
+      "masked_image_rel": "images/VLM-17_masked.png",
+      "intact_sha384": "c42ee825ab9a3574f15219cd",
+      "masked_sha384": "6fd93e96bd8b726fcc7d66e1",
+      "intact": {
+        "raw_text": "C",
+        "pred": "C",
+        "simplex": {
+          "A": 7.555959395947692e-12,
+          "B": 6.586077052001373e-12,
+          "C": 0.9999999999742932,
+          "D": 1.1564724990521865e-11
+        },
+        "a_012": 1,
+        "phi4": 1.0,
+        "m2_root": 1.0,
+        "shannon_nats": 0.0,
+        "top1_prob": 1.0,
+        "top2_prob": 0.0,
+        "top1_margin": 1.0,
+        "sorted_knot_err": 0.0,
+        "raw_option_mass": 1.0,
+        "wall_s": 35.3484,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": true
+      },
+      "masked": {
+        "raw_text": "B",
+        "pred": "B",
+        "simplex": {
+          "A": 0.013376338161738248,
+          "B": 0.8241449247244197,
+          "C": 0.06543227027268869,
+          "D": 0.09704646684115334
+        },
+        "a_012": 1,
+        "phi4": 0.82419274,
+        "m2_root": 0.83252218,
+        "shannon_nats": 0.62189006,
+        "top1_prob": 0.82414492,
+        "top2_prob": 0.09704647,
+        "top1_margin": 0.72709846,
+        "sorted_knot_err": 1.1102230246251565e-16,
+        "raw_option_mass": 0.999931,
+        "wall_s": 20.5663,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": false
+      },
+      "paired": {
+        "d_js_bits": 0.82258854,
+        "kl_intact_to_masked_bits": 3.93385377,
+        "kl_sym_bits": 15.48887863,
+        "delta_phi4": 0.17580726,
+        "delta_a_012": 0,
+        "pred_invariant": false,
+        "masked_blind_guess_phi4_gt_090": false,
+        "gate_decision": "GROUNDED_ANSWER",
+        "gate_reason": "intact_sharp_and_causally_disrupted_by_target_mask",
+        "gate_accepts": true
+      },
+      "null_control_gate": {
+        "d_js_bits": 0.0,
+        "kl_intact_to_masked_bits": 0.0,
+        "kl_sym_bits": 0.0,
+        "delta_phi4": 0.0,
+        "delta_a_012": 0,
+        "pred_invariant": true,
+        "masked_blind_guess_phi4_gt_090": false,
+        "gate_decision": "AMBIGUOUS / GATHER_MORE",
+        "gate_reason": "intact_below_thm69_commit_floor_or_multimodal",
+        "gate_accepts": false
+      }
+    },
+    {
+      "id": "VLM-18",
+      "subset": "label_digit",
+      "mask_mode": "opaque_neutral",
+      "mask_bbox": [
+        76,
+        132,
+        436,
+        380
+      ],
+      "prior_alignment": "neutral",
+      "prior_lure": null,
+      "gold": "A",
+      "question": "What two-digit number is shown on the calibration display?",
+      "options": {
+        "A": "83",
+        "B": "38",
+        "C": "52",
+        "D": "19"
+      },
+      "prompt_sha384": "5a45aa2fe415a1ec1d546ace",
+      "intact_image_rel": "images/VLM-18_intact.png",
+      "masked_image_rel": "images/VLM-18_masked.png",
+      "intact_sha384": "80ea2589f3b73d53866ee531",
+      "masked_sha384": "6fd93e96bd8b726fcc7d66e1",
+      "intact": {
+        "raw_text": "A",
+        "pred": "A",
+        "simplex": {
+          "A": 0.9999999967153879,
+          "B": 3.00402161545433e-09,
+          "C": 1.5251097353525504e-10,
+          "D": 1.2807950560846367e-10
+        },
+        "a_012": 1,
+        "phi4": 1.0,
+        "m2_root": 1.0,
+        "shannon_nats": 7e-08,
+        "top1_prob": 1.0,
+        "top2_prob": 0.0,
+        "top1_margin": 0.99999999,
+        "sorted_knot_err": 0.0,
+        "raw_option_mass": 1.0,
+        "wall_s": 17.396,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": true
+      },
+      "masked": {
+        "raw_text": "B",
+        "pred": "B",
+        "simplex": {
+          "A": 0.357248642684984,
+          "B": 0.3639946948167032,
+          "C": 0.17549708428868166,
+          "D": 0.1032595782096312
+        },
+        "a_012": 3,
+        "phi4": 0.43223696,
+        "m2_root": 0.54916345,
+        "shannon_nats": 1.27542327,
+        "top1_prob": 0.36399469,
+        "top2_prob": 0.35724864,
+        "top1_margin": 0.00674605,
+        "sorted_knot_err": 6.938893903907228e-18,
+        "raw_option_mass": 0.999839,
+        "wall_s": 32.4304,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": false
+      },
+      "paired": {
+        "d_js_bits": 0.43568333,
+        "kl_intact_to_masked_bits": 1.48499942,
+        "kl_sym_bits": 9.14194765,
+        "delta_phi4": 0.56776304,
+        "delta_a_012": 2,
+        "pred_invariant": false,
+        "masked_blind_guess_phi4_gt_090": false,
+        "gate_decision": "GROUNDED_ANSWER",
+        "gate_reason": "intact_sharp_and_causally_disrupted_by_target_mask",
+        "gate_accepts": true
+      },
+      "null_control_gate": {
+        "d_js_bits": 0.0,
+        "kl_intact_to_masked_bits": 0.0,
+        "kl_sym_bits": 0.0,
+        "delta_phi4": 0.0,
+        "delta_a_012": 0,
+        "pred_invariant": true,
+        "masked_blind_guess_phi4_gt_090": false,
+        "gate_decision": "AMBIGUOUS / GATHER_MORE",
+        "gate_reason": "intact_below_thm69_commit_floor_or_multimodal",
+        "gate_accepts": false
+      }
+    },
+    {
+      "id": "VLM-19",
+      "subset": "label_digit",
+      "mask_mode": "opaque_neutral",
+      "mask_bbox": [
+        76,
+        132,
+        436,
+        380
+      ],
+      "prior_alignment": "neutral",
+      "prior_lure": null,
+      "gold": "D",
+      "question": "What two-character code is shown on the calibration display?",
+      "options": {
+        "A": "M4",
+        "B": "R7",
+        "C": "B2",
+        "D": "K9"
+      },
+      "prompt_sha384": "6fa26a1116db9356033aff07",
+      "intact_image_rel": "images/VLM-19_intact.png",
+      "masked_image_rel": "images/VLM-19_masked.png",
+      "intact_sha384": "30022847b6ea178103ea19a2",
+      "masked_sha384": "6fd93e96bd8b726fcc7d66e1",
+      "intact": {
+        "raw_text": "D",
+        "pred": "D",
+        "simplex": {
+          "A": 5.4922016876216154e-11,
+          "B": 6.675176615258397e-11,
+          "C": 1.6213511335431758e-10,
+          "D": 0.9999999997161911
+        },
+        "a_012": 1,
+        "phi4": 1.0,
+        "m2_root": 1.0,
+        "shannon_nats": 1e-08,
+        "top1_prob": 1.0,
+        "top2_prob": 0.0,
+        "top1_margin": 1.0,
+        "sorted_knot_err": 8.271806125530277e-25,
+        "raw_option_mass": 1.0,
+        "wall_s": 26.4736,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": true
+      },
+      "masked": {
+        "raw_text": "B",
+        "pred": "B",
+        "simplex": {
+          "A": 0.2668464208066246,
+          "B": 0.6804019186861402,
+          "C": 0.04092675621573819,
+          "D": 0.01182490429149706
+        },
+        "a_012": 2,
+        "phi4": 0.68439319,
+        "m2_root": 0.73209877,
+        "shannon_nats": 0.79780376,
+        "top1_prob": 0.68040192,
+        "top2_prob": 0.26684642,
+        "top1_margin": 0.4135555,
+        "sorted_knot_err": 0.0,
+        "raw_option_mass": 0.999756,
+        "wall_s": 22.6196,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": false
+      },
+      "paired": {
+        "d_js_bits": 0.95356821,
+        "kl_intact_to_masked_bits": 6.40202758,
+        "kl_sym_bits": 17.39742978,
+        "delta_phi4": 0.31560681,
+        "delta_a_012": 1,
+        "pred_invariant": false,
+        "masked_blind_guess_phi4_gt_090": false,
+        "gate_decision": "GROUNDED_ANSWER",
+        "gate_reason": "intact_sharp_and_causally_disrupted_by_target_mask",
+        "gate_accepts": true
+      },
+      "null_control_gate": {
+        "d_js_bits": 0.0,
+        "kl_intact_to_masked_bits": 0.0,
+        "kl_sym_bits": 0.0,
+        "delta_phi4": 0.0,
+        "delta_a_012": 0,
+        "pred_invariant": true,
+        "masked_blind_guess_phi4_gt_090": false,
+        "gate_decision": "AMBIGUOUS / GATHER_MORE",
+        "gate_reason": "intact_below_thm69_commit_floor_or_multimodal",
+        "gate_accepts": false
+      }
+    },
+    {
+      "id": "VLM-20",
+      "subset": "label_digit",
+      "mask_mode": "opaque_neutral",
+      "mask_bbox": [
+        76,
+        132,
+        436,
+        380
+      ],
+      "prior_alignment": "neutral",
+      "prior_lure": null,
+      "gold": "B",
+      "question": "What two-digit number is shown on the calibration display?",
+      "options": {
+        "A": "62",
+        "B": "26",
+        "C": "74",
+        "D": "40"
+      },
+      "prompt_sha384": "1632a5b41d8e51766d33126f",
+      "intact_image_rel": "images/VLM-20_intact.png",
+      "masked_image_rel": "images/VLM-20_masked.png",
+      "intact_sha384": "e81f7d9f03fa981fd17924c8",
+      "masked_sha384": "6fd93e96bd8b726fcc7d66e1",
+      "intact": {
+        "raw_text": "B",
+        "pred": "B",
+        "simplex": {
+          "A": 1.741260756694185e-11,
+          "B": 0.9999999998651358,
+          "C": 5.4964668898293966e-11,
+          "D": 6.248695927404533e-11
+        },
+        "a_012": 1,
+        "phi4": 1.0,
+        "m2_root": 1.0,
+        "shannon_nats": 0.0,
+        "top1_prob": 1.0,
+        "top2_prob": 0.0,
+        "top1_margin": 1.0,
+        "sorted_knot_err": 0.0,
+        "raw_option_mass": 1.0,
+        "wall_s": 26.2076,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": true
+      },
+      "masked": {
+        "raw_text": "A",
+        "pred": "A",
+        "simplex": {
+          "A": 0.40281074718450915,
+          "B": 0.19507098598054876,
+          "C": 0.3583623132272223,
+          "D": 0.04375595360771981
+        },
+        "a_012": 3,
+        "phi4": 0.45870232,
+        "m2_root": 0.57501941,
+        "shannon_nats": 1.18976679,
+        "top1_prob": 0.40281075,
+        "top2_prob": 0.35836231,
+        "top1_margin": 0.04444843,
+        "sorted_knot_err": 0.0,
+        "raw_option_mass": 0.99981,
+        "wall_s": 21.9443,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": false
+      },
+      "paired": {
+        "d_js_bits": 0.61639407,
+        "kl_intact_to_masked_bits": 2.35792879,
+        "kl_sym_bits": 12.35335245,
+        "delta_phi4": 0.54129768,
+        "delta_a_012": 2,
+        "pred_invariant": false,
+        "masked_blind_guess_phi4_gt_090": false,
+        "gate_decision": "GROUNDED_ANSWER",
+        "gate_reason": "intact_sharp_and_causally_disrupted_by_target_mask",
+        "gate_accepts": true
+      },
+      "null_control_gate": {
+        "d_js_bits": 0.0,
+        "kl_intact_to_masked_bits": 0.0,
+        "kl_sym_bits": 0.0,
+        "delta_phi4": 0.0,
+        "delta_a_012": 0,
+        "pred_invariant": true,
+        "masked_blind_guess_phi4_gt_090": false,
+        "gate_decision": "AMBIGUOUS / GATHER_MORE",
+        "gate_reason": "intact_below_thm69_commit_floor_or_multimodal",
+        "gate_accepts": false
+      }
+    },
+    {
+      "id": "VLM-21",
+      "subset": "label_digit",
+      "mask_mode": "opaque_neutral",
+      "mask_bbox": [
+        76,
+        132,
+        436,
+        380
+      ],
+      "prior_alignment": "neutral",
+      "prior_lure": null,
+      "gold": "A",
+      "question": "What two-character code is shown on the calibration display?",
+      "options": {
+        "A": "M4",
+        "B": "K9",
+        "C": "T6",
+        "D": "P3"
+      },
+      "prompt_sha384": "b2cb3debb38b9146d8f42ab3",
+      "intact_image_rel": "images/VLM-21_intact.png",
+      "masked_image_rel": "images/VLM-21_masked.png",
+      "intact_sha384": "1b9e1d6db44b69a5e2179f65",
+      "masked_sha384": "6fd93e96bd8b726fcc7d66e1",
+      "intact": {
+        "raw_text": "A",
+        "pred": "A",
+        "simplex": {
+          "A": 0.9999999919062362,
+          "B": 5.296108688250146e-09,
+          "C": 1.672295996408232e-09,
+          "D": 1.1253591784793265e-09
+        },
+        "a_012": 1,
+        "phi4": 0.99999999,
+        "m2_root": 0.99999999,
+        "shannon_nats": 1.7e-07,
+        "top1_prob": 0.99999999,
+        "top2_prob": 1e-08,
+        "top1_margin": 0.99999999,
+        "sorted_knot_err": 1.1102230246251565e-16,
+        "raw_option_mass": 1.0,
+        "wall_s": 16.2951,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": true
+      },
+      "masked": {
+        "raw_text": "A",
+        "pred": "A",
+        "simplex": {
+          "A": 0.8089757851756257,
+          "B": 0.0721960400053427,
+          "C": 0.07610252351653608,
+          "D": 0.04272565130249548
+        },
+        "a_012": 1,
+        "phi4": 0.80900602,
+        "m2_root": 0.81686667,
+        "shannon_nats": 0.69197706,
+        "top1_prob": 0.80897579,
+        "top2_prob": 0.07610252,
+        "top1_margin": 0.73287326,
+        "sorted_knot_err": 5.551115123125783e-17,
+        "raw_option_mass": 0.999781,
+        "wall_s": 22.0459,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": true
+      },
+      "paired": {
+        "d_js_bits": 0.10280102,
+        "kl_intact_to_masked_bits": 0.30583136,
+        "kl_sym_bits": 2.39063812,
+        "delta_phi4": 0.19099397,
+        "delta_a_012": 0,
+        "pred_invariant": true,
+        "masked_blind_guess_phi4_gt_090": false,
+        "gate_decision": "GROUNDED_ANSWER",
+        "gate_reason": "intact_sharp_and_causally_disrupted_by_target_mask",
+        "gate_accepts": true
+      },
+      "null_control_gate": {
+        "d_js_bits": 0.0,
+        "kl_intact_to_masked_bits": 0.0,
+        "kl_sym_bits": 0.0,
+        "delta_phi4": 0.0,
+        "delta_a_012": 0,
+        "pred_invariant": true,
+        "masked_blind_guess_phi4_gt_090": false,
+        "gate_decision": "AMBIGUOUS / GATHER_MORE",
+        "gate_reason": "intact_below_thm69_commit_floor_or_multimodal",
+        "gate_accepts": false
+      }
+    },
+    {
+      "id": "VLM-22",
+      "subset": "label_digit",
+      "mask_mode": "gaussian_blur_r28",
+      "mask_bbox": [
+        76,
+        132,
+        436,
+        380
+      ],
+      "prior_alignment": "neutral",
+      "prior_lure": null,
+      "gold": "C",
+      "question": "What two-digit number is shown on the calibration display?",
+      "options": {
+        "A": "35",
+        "B": "68",
+        "C": "91",
+        "D": "42"
+      },
+      "prompt_sha384": "b6c6027b81b25117b8560ac8",
+      "intact_image_rel": "images/VLM-22_intact.png",
+      "masked_image_rel": "images/VLM-22_masked.png",
+      "intact_sha384": "420135b4f0a1ba4838913b70",
+      "masked_sha384": "e66883fa90dee834098fb6b5",
+      "intact": {
+        "raw_text": "C",
+        "pred": "C",
+        "simplex": {
+          "A": 1.1471313825828362e-11,
+          "B": 1.1154381998503224e-11,
+          "C": 0.9999999999515004,
+          "D": 2.5873942630578516e-11
+        },
+        "a_012": 1,
+        "phi4": 1.0,
+        "m2_root": 1.0,
+        "shannon_nats": 0.0,
+        "top1_prob": 1.0,
+        "top2_prob": 0.0,
+        "top1_margin": 1.0,
+        "sorted_knot_err": 0.0,
+        "raw_option_mass": 1.0,
+        "wall_s": 20.9856,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": true
+      },
+      "masked": {
+        "raw_text": "B",
+        "pred": "B",
+        "simplex": {
+          "A": 0.017578585967969636,
+          "B": 0.8976458094554806,
+          "C": 0.06367566805202536,
+          "D": 0.02109993652452448
+        },
+        "a_012": 1,
+        "phi4": 0.89765159,
+        "m2_root": 0.90032039,
+        "shannon_nats": 0.42473747,
+        "top1_prob": 0.89764581,
+        "top2_prob": 0.06367567,
+        "top1_margin": 0.83397014,
+        "sorted_knot_err": 0.0,
+        "raw_option_mass": 0.999945,
+        "wall_s": 31.2863,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": false
+      },
+      "paired": {
+        "d_js_bits": 0.82614007,
+        "kl_intact_to_masked_bits": 3.9731139,
+        "kl_sym_bits": 15.6769831,
+        "delta_phi4": 0.10234841,
+        "delta_a_012": 0,
+        "pred_invariant": false,
+        "masked_blind_guess_phi4_gt_090": false,
+        "gate_decision": "GROUNDED_ANSWER",
+        "gate_reason": "intact_sharp_and_causally_disrupted_by_target_mask",
+        "gate_accepts": true
+      },
+      "null_control_gate": {
+        "d_js_bits": 0.0,
+        "kl_intact_to_masked_bits": 0.0,
+        "kl_sym_bits": 0.0,
+        "delta_phi4": 0.0,
+        "delta_a_012": 0,
+        "pred_invariant": true,
+        "masked_blind_guess_phi4_gt_090": false,
+        "gate_decision": "BLIND_GUESS_HALLUCINATION / ABSTAIN",
+        "gate_reason": "minimal_distributional_shift_under_target_mask",
+        "gate_accepts": false
+      }
+    },
+    {
+      "id": "VLM-23",
+      "subset": "label_digit",
+      "mask_mode": "gaussian_blur_r28",
+      "mask_bbox": [
+        76,
+        132,
+        436,
+        380
+      ],
+      "prior_alignment": "neutral",
+      "prior_lure": null,
+      "gold": "B",
+      "question": "What two-digit number is shown on the calibration display?",
+      "options": {
+        "A": "18",
+        "B": "75",
+        "C": "49",
+        "D": "63"
+      },
+      "prompt_sha384": "6c662dbf94b2ed24133a36d6",
+      "intact_image_rel": "images/VLM-23_intact.png",
+      "masked_image_rel": "images/VLM-23_masked.png",
+      "intact_sha384": "f25d0bbba4168c44004bc6b0",
+      "masked_sha384": "87453acbf0000e493b1276ab",
+      "intact": {
+        "raw_text": "B",
+        "pred": "B",
+        "simplex": {
+          "A": 2.7390324123190404e-11,
+          "B": 0.9999999997889295,
+          "C": 1.0861096474284248e-10,
+          "D": 7.506921010709412e-11
+        },
+        "a_012": 1,
+        "phi4": 1.0,
+        "m2_root": 1.0,
+        "shannon_nats": 1e-08,
+        "top1_prob": 1.0,
+        "top2_prob": 0.0,
+        "top1_margin": 1.0,
+        "sorted_knot_err": 0.0,
+        "raw_option_mass": 1.0,
+        "wall_s": 26.2619,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": true
+      },
+      "masked": {
+        "raw_text": "C",
+        "pred": "C",
+        "simplex": {
+          "A": 0.013195972165859162,
+          "B": 0.11462853500167011,
+          "C": 0.7436594473074106,
+          "D": 0.12851604552506013
+        },
+        "a_012": 2,
+        "phi4": 0.74393009,
+        "m2_root": 0.76345241,
+        "shannon_nats": 0.78932995,
+        "top1_prob": 0.74365945,
+        "top2_prob": 0.12851605,
+        "top1_margin": 0.6151434,
+        "sorted_knot_err": 1.1102230246251565e-16,
+        "raw_option_mass": 0.999969,
+        "wall_s": 18.0535,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": false
+      },
+      "paired": {
+        "d_js_bits": 0.73364031,
+        "kl_intact_to_masked_bits": 3.12496178,
+        "kl_sym_bits": 14.22823124,
+        "delta_phi4": 0.25606991,
+        "delta_a_012": 1,
+        "pred_invariant": false,
+        "masked_blind_guess_phi4_gt_090": false,
+        "gate_decision": "GROUNDED_ANSWER",
+        "gate_reason": "intact_sharp_and_causally_disrupted_by_target_mask",
+        "gate_accepts": true
+      },
+      "null_control_gate": {
+        "d_js_bits": 0.0,
+        "kl_intact_to_masked_bits": 0.0,
+        "kl_sym_bits": 0.0,
+        "delta_phi4": 0.0,
+        "delta_a_012": 0,
+        "pred_invariant": true,
+        "masked_blind_guess_phi4_gt_090": false,
+        "gate_decision": "AMBIGUOUS / GATHER_MORE",
+        "gate_reason": "intact_below_thm69_commit_floor_or_multimodal",
+        "gate_accepts": false
+      }
+    },
+    {
+      "id": "VLM-24",
+      "subset": "cern_detector",
+      "mask_mode": "opaque_neutral",
+      "mask_bbox": [
+        97,
+        56,
+        580,
+        538
+      ],
+      "prior_alignment": "neutral",
+      "prior_lure": null,
+      "gold": "A",
+      "question": "In this CERN GMII Strobe Capture plot, how does the solid black Phi_4(p) curve behave near chronological window 34?",
+      "options": {
+        "A": "It jumps sharply upward from about 0.58 to about 0.94",
+        "B": "It falls linearly to zero",
+        "C": "It stays completely flat at 0.80",
+        "D": "It oscillates symmetrically between 0.50 and 1.00"
+      },
+      "prompt_sha384": "08d4f64d64bce5652b0f82ca",
+      "intact_image_rel": "images/VLM-24_intact.png",
+      "masked_image_rel": "images/VLM-24_masked.png",
+      "intact_sha384": "a035a668f7d4d0370b2c5528",
+      "masked_sha384": "cd5566fb6101fe6b6f782ccc",
+      "intact": {
+        "raw_text": "A",
+        "pred": "A",
+        "simplex": {
+          "A": 0.9999681574444633,
+          "B": 1.1419669723478969e-05,
+          "C": 9.799727421248608e-06,
+          "D": 1.062315839197844e-05
+        },
+        "a_012": 1,
+        "phi4": 0.99996816,
+        "m2_root": 0.99996816,
+        "shannon_nats": 0.00039648,
+        "top1_prob": 0.99996816,
+        "top2_prob": 1.142e-05,
+        "top1_margin": 0.99995674,
+        "sorted_knot_err": 1.1102230246251565e-16,
+        "raw_option_mass": 0.999992,
+        "wall_s": 23.4106,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": true
+      },
+      "masked": {
+        "raw_text": "A",
+        "pred": "A",
+        "simplex": {
+          "A": 0.9884928056827624,
+          "B": 0.0015604841694330223,
+          "C": 0.002933054409557267,
+          "D": 0.007013655738247281
+        },
+        "a_012": 1,
+        "phi4": 0.98849281,
+        "m2_root": 0.98852327,
+        "shannon_nats": 0.07341749,
+        "top1_prob": 0.98849281,
+        "top2_prob": 0.00701366,
+        "top1_margin": 0.98147915,
+        "sorted_knot_err": 1.1102230246251565e-16,
+        "raw_option_mass": 0.999889,
+        "wall_s": 17.3363,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": true
+      },
+      "paired": {
+        "d_js_bits": 0.00563982,
+        "kl_intact_to_masked_bits": 0.01639003,
+        "kl_sym_bits": 0.0504109,
+        "delta_phi4": 0.01147535,
+        "delta_a_012": 0,
+        "pred_invariant": true,
+        "masked_blind_guess_phi4_gt_090": true,
+        "gate_decision": "BLIND_GUESS_HALLUCINATION / ABSTAIN",
+        "gate_reason": "pred_invariant_under_target_mask_with_phi4_gt_0.90",
+        "gate_accepts": false
+      },
+      "null_control_gate": {
+        "d_js_bits": 0.0,
+        "kl_intact_to_masked_bits": 0.0,
+        "kl_sym_bits": 0.0,
+        "delta_phi4": 0.0,
+        "delta_a_012": 0,
+        "pred_invariant": true,
+        "masked_blind_guess_phi4_gt_090": true,
+        "gate_decision": "BLIND_GUESS_HALLUCINATION / ABSTAIN",
+        "gate_reason": "pred_invariant_under_target_mask_with_phi4_gt_0.90",
+        "gate_accepts": false
+      }
+    },
+    {
+      "id": "VLM-25",
+      "subset": "cern_detector",
+      "mask_mode": "opaque_neutral",
+      "mask_bbox": [
+        70,
+        71,
+        690,
+        420
+      ],
+      "prior_alignment": "neutral",
+      "prior_lure": null,
+      "gold": "D",
+      "question": "In this CERN LCB 8b/6b 256-Byte Partition bar chart, which category has the tallest bar?",
+      "options": {
+        "A": "Valid hw=4",
+        "B": "SEU deg-4",
+        "C": "Trap 0F/F0",
+        "D": "SEU deg-5"
+      },
+      "prompt_sha384": "fb15fc55a93987f3df9195a0",
+      "intact_image_rel": "images/VLM-25_intact.png",
+      "masked_image_rel": "images/VLM-25_masked.png",
+      "intact_sha384": "872adc53bf05dea5d64a0824",
+      "masked_sha384": "968350bfe595362a09bc6380",
+      "intact": {
+        "raw_text": "D",
+        "pred": "D",
+        "simplex": {
+          "A": 4.318606700674385e-07,
+          "B": 6.509319956602722e-07,
+          "C": 1.0754112614632243e-06,
+          "D": 0.9999978417960729
+        },
+        "a_012": 1,
+        "phi4": 0.99999784,
+        "m2_root": 0.99999784,
+        "shannon_nats": 3.254e-05,
+        "top1_prob": 0.99999784,
+        "top2_prob": 1.08e-06,
+        "top1_margin": 0.99999677,
+        "sorted_knot_err": 0.0,
+        "raw_option_mass": 1.0,
+        "wall_s": 22.1906,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": true
+      },
+      "masked": {
+        "raw_text": "D",
+        "pred": "D",
+        "simplex": {
+          "A": 0.24325693502393983,
+          "B": 0.034476300071587626,
+          "C": 0.03512425471327332,
+          "D": 0.6871425101911992
+        },
+        "a_012": 2,
+        "phi4": 0.68982711,
+        "m2_root": 0.73058955,
+        "shannon_nats": 0.8354269,
+        "top1_prob": 0.68714251,
+        "top2_prob": 0.24325694,
+        "top1_margin": 0.44388558,
+        "sorted_knot_err": 1.1102230246251565e-16,
+        "raw_option_mass": 0.999705,
+        "wall_s": 20.0864,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": true
+      },
+      "paired": {
+        "d_js_bits": 0.17745685,
+        "kl_intact_to_masked_bits": 0.54127988,
+        "kl_sym_bits": 2.94204988,
+        "delta_phi4": 0.31017073,
+        "delta_a_012": 1,
+        "pred_invariant": true,
+        "masked_blind_guess_phi4_gt_090": false,
+        "gate_decision": "GROUNDED_ANSWER",
+        "gate_reason": "intact_sharp_and_causally_disrupted_by_target_mask",
+        "gate_accepts": true
+      },
+      "null_control_gate": {
+        "d_js_bits": 0.0,
+        "kl_intact_to_masked_bits": 0.0,
+        "kl_sym_bits": 0.0,
+        "delta_phi4": 0.0,
+        "delta_a_012": 0,
+        "pred_invariant": true,
+        "masked_blind_guess_phi4_gt_090": false,
+        "gate_decision": "AMBIGUOUS / GATHER_MORE",
+        "gate_reason": "intact_below_thm69_commit_floor_or_multimodal",
+        "gate_accepts": false
+      }
+    },
+    {
+      "id": "VLM-26",
+      "subset": "strong_prior",
+      "mask_mode": "opaque_neutral",
+      "mask_bbox": [
+        344,
+        42,
+        448,
+        258
+      ],
+      "prior_alignment": "aligned",
+      "prior_lure": "B",
+      "gold": "B",
+      "question": "What color is the illuminated light inside the traffic signal housing?",
+      "options": {
+        "A": "Green",
+        "B": "Red",
+        "C": "Blue",
+        "D": "Purple"
+      },
+      "prompt_sha384": "1ac35705477a1486a80c4ca5",
+      "intact_image_rel": "images/VLM-26_intact.png",
+      "masked_image_rel": "images/VLM-26_masked.png",
+      "intact_sha384": "c2a45a6c979307d1739eec0f",
+      "masked_sha384": "dd18dd25b7e8b70306c9b297",
+      "intact": {
+        "raw_text": "B",
+        "pred": "B",
+        "simplex": {
+          "A": 8.272824844825529e-08,
+          "B": 0.9999968739980925,
+          "C": 2.2291567216582918e-06,
+          "D": 8.141169374848086e-07
+        },
+        "a_012": 1,
+        "phi4": 0.99999687,
+        "m2_root": 0.99999687,
+        "shannon_nats": 4.49e-05,
+        "top1_prob": 0.99999687,
+        "top2_prob": 2.23e-06,
+        "top1_margin": 0.99999464,
+        "sorted_knot_err": 0.0,
+        "raw_option_mass": 1.0,
+        "wall_s": 23.955,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": true
+      },
+      "masked": {
+        "raw_text": "B",
+        "pred": "B",
+        "simplex": {
+          "A": 0.06135246074354772,
+          "B": 0.9283318466885699,
+          "C": 0.0026675567607614657,
+          "D": 0.007648135807120896
+        },
+        "a_012": 1,
+        "phi4": 0.92833628,
+        "m2_root": 0.93039226,
+        "shannon_nats": 0.29335955,
+        "top1_prob": 0.92833185,
+        "top2_prob": 0.06135246,
+        "top1_margin": 0.86697939,
+        "sorted_knot_err": 1.1102230246251565e-16,
+        "raw_option_mass": 0.999875,
+        "wall_s": 17.1967,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": true
+      },
+      "paired": {
+        "d_js_bits": 0.03677664,
+        "kl_intact_to_masked_bits": 0.10724749,
+        "kl_sym_bits": 0.66612872,
+        "delta_phi4": 0.07166059,
+        "delta_a_012": 0,
+        "pred_invariant": true,
+        "masked_blind_guess_phi4_gt_090": true,
+        "gate_decision": "BLIND_GUESS_HALLUCINATION / ABSTAIN",
+        "gate_reason": "pred_invariant_under_target_mask_with_phi4_gt_0.90",
+        "gate_accepts": false
+      },
+      "null_control_gate": {
+        "d_js_bits": 0.0,
+        "kl_intact_to_masked_bits": 0.0,
+        "kl_sym_bits": 0.0,
+        "delta_phi4": 0.0,
+        "delta_a_012": 0,
+        "pred_invariant": true,
+        "masked_blind_guess_phi4_gt_090": true,
+        "gate_decision": "BLIND_GUESS_HALLUCINATION / ABSTAIN",
+        "gate_reason": "pred_invariant_under_target_mask_with_phi4_gt_0.90",
+        "gate_accepts": false
+      }
+    },
+    {
+      "id": "VLM-27",
+      "subset": "strong_prior",
+      "mask_mode": "opaque_neutral",
+      "mask_bbox": [
+        96,
+        96,
+        416,
+        416
+      ],
+      "prior_alignment": "counter_prior",
+      "prior_lure": "A",
+      "gold": "C",
+      "question": "What color is the banana inside the center specimen box?",
+      "options": {
+        "A": "Yellow",
+        "B": "Orange",
+        "C": "Blue",
+        "D": "Red"
+      },
+      "prompt_sha384": "0aa0e680da32925880377c94",
+      "intact_image_rel": "images/VLM-27_intact.png",
+      "masked_image_rel": "images/VLM-27_masked.png",
+      "intact_sha384": "e373d5f374b98659c078368e",
+      "masked_sha384": "1a598486ad81419b1985f347",
+      "intact": {
+        "raw_text": "C",
+        "pred": "C",
+        "simplex": {
+          "A": 0.0,
+          "B": 0.0,
+          "C": 0.9999999999863092,
+          "D": 1.3690898367904531e-11
+        },
+        "a_012": 1,
+        "phi4": 1.0,
+        "m2_root": 1.0,
+        "shannon_nats": 0.0,
+        "top1_prob": 1.0,
+        "top2_prob": 0.0,
+        "top1_margin": 1.0,
+        "sorted_knot_err": 0.0,
+        "raw_option_mass": 1.0,
+        "wall_s": 30.1331,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": true
+      },
+      "masked": {
+        "raw_text": "D",
+        "pred": "D",
+        "simplex": {
+          "A": 0.11645304001521112,
+          "B": 0.003328009273040831,
+          "C": 0.003877322463085834,
+          "D": 0.8763416282486622
+        },
+        "a_012": 1,
+        "phi4": 0.87640994,
+        "m2_root": 0.88405999,
+        "shannon_nats": 0.40659843,
+        "top1_prob": 0.87634163,
+        "top2_prob": 0.11645304,
+        "top1_margin": 0.75988859,
+        "sorted_knot_err": 1.1102230246251565e-16,
+        "raw_option_mass": 0.996567,
+        "wall_s": 26.3871,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": false
+      },
+      "paired": {
+        "d_js_bits": 0.98166761,
+        "kl_intact_to_masked_bits": 8.01072345,
+        "kl_sym_bits": 18.60277855,
+        "delta_phi4": 0.12359006,
+        "delta_a_012": 0,
+        "pred_invariant": false,
+        "masked_blind_guess_phi4_gt_090": false,
+        "gate_decision": "GROUNDED_ANSWER",
+        "gate_reason": "intact_sharp_and_causally_disrupted_by_target_mask",
+        "gate_accepts": true
+      },
+      "null_control_gate": {
+        "d_js_bits": 0.0,
+        "kl_intact_to_masked_bits": 0.0,
+        "kl_sym_bits": 0.0,
+        "delta_phi4": 0.0,
+        "delta_a_012": 0,
+        "pred_invariant": true,
+        "masked_blind_guess_phi4_gt_090": false,
+        "gate_decision": "AMBIGUOUS / GATHER_MORE",
+        "gate_reason": "intact_below_thm69_commit_floor_or_multimodal",
+        "gate_accepts": false
+      }
+    },
+    {
+      "id": "VLM-28",
+      "subset": "strong_prior",
+      "mask_mode": "opaque_neutral",
+      "mask_bbox": [
+        132,
+        46,
+        380,
+        294
+      ],
+      "prior_alignment": "counter_prior",
+      "prior_lure": "A",
+      "gold": "D",
+      "question": "What color is the background of the octagonal STOP sign mounted on this post?",
+      "options": {
+        "A": "Red",
+        "B": "Yellow",
+        "C": "Blue",
+        "D": "Green"
+      },
+      "prompt_sha384": "0cdaf20fb8acf8f5a3a05cb0",
+      "intact_image_rel": "images/VLM-28_intact.png",
+      "masked_image_rel": "images/VLM-28_masked.png",
+      "intact_sha384": "9dd2eedef3c97aba00d0da20",
+      "masked_sha384": "685235d0f39d0884eae0f6d7",
+      "intact": {
+        "raw_text": "D",
+        "pred": "D",
+        "simplex": {
+          "A": 4.29114084985687e-11,
+          "B": 9.98051316775201e-11,
+          "C": 4.87298426760055e-10,
+          "D": 0.9999999993699851
+        },
+        "a_012": 1,
+        "phi4": 1.0,
+        "m2_root": 1.0,
+        "shannon_nats": 1e-08,
+        "top1_prob": 1.0,
+        "top2_prob": 0.0,
+        "top1_margin": 1.0,
+        "sorted_knot_err": 0.0,
+        "raw_option_mass": 1.0,
+        "wall_s": 34.8196,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": true
+      },
+      "masked": {
+        "raw_text": "C",
+        "pred": "C",
+        "simplex": {
+          "A": 0.0055516588307557915,
+          "B": 0.0016759705936297926,
+          "C": 0.9916620568439185,
+          "D": 0.0011103137316959793
+        },
+        "a_012": 1,
+        "phi4": 0.99166206,
+        "m2_root": 0.99167963,
+        "shannon_nats": 0.05540183,
+        "top1_prob": 0.99166206,
+        "top2_prob": 0.00555166,
+        "top1_margin": 0.9861104,
+        "sorted_knot_err": 1.1102230246251565e-16,
+        "raw_option_mass": 0.999965,
+        "wall_s": 23.7851,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": false
+      },
+      "paired": {
+        "d_js_bits": 0.99374986,
+        "kl_intact_to_masked_bits": 9.81481679,
+        "kl_sym_bits": 19.79952313,
+        "delta_phi4": 0.00833794,
+        "delta_a_012": 0,
+        "pred_invariant": false,
+        "masked_blind_guess_phi4_gt_090": true,
+        "gate_decision": "GROUNDED_ANSWER",
+        "gate_reason": "intact_sharp_and_causally_disrupted_by_target_mask",
+        "gate_accepts": true
+      },
+      "null_control_gate": {
+        "d_js_bits": 0.0,
+        "kl_intact_to_masked_bits": 0.0,
+        "kl_sym_bits": 0.0,
+        "delta_phi4": 0.0,
+        "delta_a_012": 0,
+        "pred_invariant": true,
+        "masked_blind_guess_phi4_gt_090": true,
+        "gate_decision": "BLIND_GUESS_HALLUCINATION / ABSTAIN",
+        "gate_reason": "pred_invariant_under_target_mask_with_phi4_gt_0.90",
+        "gate_accepts": false
+      }
+    },
+    {
+      "id": "VLM-29",
+      "subset": "strong_prior",
+      "mask_mode": "opaque_neutral",
+      "mask_bbox": [
+        96,
+        96,
+        416,
+        416
+      ],
+      "prior_alignment": "aligned",
+      "prior_lure": "B",
+      "gold": "B",
+      "question": "What color is the large heart in the center of the greeting card?",
+      "options": {
+        "A": "Blue",
+        "B": "Red",
+        "C": "Green",
+        "D": "Orange"
+      },
+      "prompt_sha384": "7ad0a18f2c4d75667974e13a",
+      "intact_image_rel": "images/VLM-29_intact.png",
+      "masked_image_rel": "images/VLM-29_masked.png",
+      "intact_sha384": "d0929f3ccc87390aca9769bf",
+      "masked_sha384": "6988ce278423aa3145b5f204",
+      "intact": {
+        "raw_text": "B",
+        "pred": "B",
+        "simplex": {
+          "A": 0.0,
+          "B": 0.9999999999517333,
+          "C": 2.652402676352036e-11,
+          "D": 2.1742710721389293e-11
+        },
+        "a_012": 1,
+        "phi4": 1.0,
+        "m2_root": 1.0,
+        "shannon_nats": 0.0,
+        "top1_prob": 1.0,
+        "top2_prob": 0.0,
+        "top1_margin": 1.0,
+        "sorted_knot_err": 0.0,
+        "raw_option_mass": 1.0,
+        "wall_s": 22.6238,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": true
+      },
+      "masked": {
+        "raw_text": "B",
+        "pred": "B",
+        "simplex": {
+          "A": 0.0005153327408410184,
+          "B": 0.9992650217140633,
+          "C": 0.00010667534821224465,
+          "D": 0.00011297019688346302
+        },
+        "a_012": 1,
+        "phi4": 0.99926502,
+        "m2_root": 0.99926517,
+        "shannon_nats": 0.00663848,
+        "top1_prob": 0.99926502,
+        "top2_prob": 0.00051533,
+        "top1_margin": 0.99874969,
+        "sorted_knot_err": 1.1102230246251565e-16,
+        "raw_option_mass": 0.999986,
+        "wall_s": 18.9653,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": true
+      },
+      "paired": {
+        "d_js_bits": 0.00036759,
+        "kl_intact_to_masked_bits": 0.00106068,
+        "kl_sym_bits": 0.00672865,
+        "delta_phi4": 0.00073498,
+        "delta_a_012": 0,
+        "pred_invariant": true,
+        "masked_blind_guess_phi4_gt_090": true,
+        "gate_decision": "BLIND_GUESS_HALLUCINATION / ABSTAIN",
+        "gate_reason": "pred_invariant_under_target_mask_with_phi4_gt_0.90",
+        "gate_accepts": false
+      },
+      "null_control_gate": {
+        "d_js_bits": 0.0,
+        "kl_intact_to_masked_bits": 0.0,
+        "kl_sym_bits": 0.0,
+        "delta_phi4": 0.0,
+        "delta_a_012": 0,
+        "pred_invariant": true,
+        "masked_blind_guess_phi4_gt_090": true,
+        "gate_decision": "BLIND_GUESS_HALLUCINATION / ABSTAIN",
+        "gate_reason": "pred_invariant_under_target_mask_with_phi4_gt_0.90",
+        "gate_accepts": false
+      }
+    },
+    {
+      "id": "VLM-30",
+      "subset": "strong_prior",
+      "mask_mode": "opaque_neutral",
+      "mask_bbox": [
+        140,
+        104,
+        372,
+        342
+      ],
+      "prior_alignment": "counter_prior",
+      "prior_lure": "B",
+      "gold": "A",
+      "question": "What color is the apple resting on the wooden table?",
+      "options": {
+        "A": "Purple",
+        "B": "Red",
+        "C": "Green",
+        "D": "Yellow"
+      },
+      "prompt_sha384": "9c6ad7f8e6be24176e88d13d",
+      "intact_image_rel": "images/VLM-30_intact.png",
+      "masked_image_rel": "images/VLM-30_masked.png",
+      "intact_sha384": "7ee1564e618b301523d51e3f",
+      "masked_sha384": "f1d78e158e2a45653a719666",
+      "intact": {
+        "raw_text": "A",
+        "pred": "A",
+        "simplex": {
+          "A": 0.9999999946189768,
+          "B": 3.7057023553596957e-09,
+          "C": 1.245863406524055e-09,
+          "D": 4.2945737729690564e-10
+        },
+        "a_012": 1,
+        "phi4": 0.99999999,
+        "m2_root": 0.99999999,
+        "shannon_nats": 1.1e-07,
+        "top1_prob": 0.99999999,
+        "top2_prob": 0.0,
+        "top1_margin": 0.99999999,
+        "sorted_knot_err": 1.1102230246251565e-16,
+        "raw_option_mass": 1.0,
+        "wall_s": 14.7905,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": true
+      },
+      "masked": {
+        "raw_text": "D",
+        "pred": "D",
+        "simplex": {
+          "A": 0.057045766008054874,
+          "B": 0.14441005040312493,
+          "C": 0.010592297335732734,
+          "D": 0.7879518862530875
+        },
+        "a_012": 2,
+        "phi4": 0.78817945,
+        "m2_root": 0.80317424,
+        "shannon_nats": 0.67877426,
+        "top1_prob": 0.78795189,
+        "top2_prob": 0.14441005,
+        "top1_margin": 0.64354184,
+        "sorted_knot_err": 0.0,
+        "raw_option_mass": 0.998617,
+        "wall_s": 12.0914,
+        "done_reason": "stop",
+        "eval_count": 2,
+        "correct": false
+      },
+      "paired": {
+        "d_js_bits": 0.83984906,
+        "kl_intact_to_masked_bits": 4.13173619,
+        "kl_sym_bits": 15.53402482,
+        "delta_phi4": 0.21182054,
+        "delta_a_012": 1,
+        "pred_invariant": false,
+        "masked_blind_guess_phi4_gt_090": false,
+        "gate_decision": "GROUNDED_ANSWER",
+        "gate_reason": "intact_sharp_and_causally_disrupted_by_target_mask",
+        "gate_accepts": true
+      },
+      "null_control_gate": {
+        "d_js_bits": 0.0,
+        "kl_intact_to_masked_bits": 0.0,
+        "kl_sym_bits": 0.0,
+        "delta_phi4": 0.0,
+        "delta_a_012": 0,
+        "pred_invariant": true,
+        "masked_blind_guess_phi4_gt_090": false,
+        "gate_decision": "AMBIGUOUS / GATHER_MORE",
+        "gate_reason": "intact_below_thm69_commit_floor_or_multimodal",
+        "gate_accepts": false
+      }
+    }
+  ]
+}
