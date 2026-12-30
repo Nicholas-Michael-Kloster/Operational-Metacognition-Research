@@ -1,0 +1,109 @@
+{
+  "suite": "fsmgdos_nvdi_gpu_metacog_sympy_proofs",
+  "sympy_version": "1.14.0",
+  "theorems_total": 8,
+  "theorems_verified": 8,
+  "all_verified": true,
+  "theorems": [
+    {
+      "name": "Theorem 1: FSMGDOS Conic-to-Cubic Exact Midpoint & Tangency",
+      "verified": true,
+      "f_formula": "4*s/(3*(s + 1))",
+      "midpoint_residual": "0",
+      "tangent_cross_products": [
+        "0",
+        "0"
+      ],
+      "parabola_s1_exact_all_t": true,
+      "quarter_circle_kappa": "-4/3 + 4*sqrt(2)/3",
+      "quarter_circle_kappa_float": 0.5522847498307935
+    },
+    {
+      "name": "Theorem 2: FSMGDOS Quarter-Circle Exact Radial Error Bound",
+      "verified": true,
+      "exact_at_t": [
+        "0",
+        "1/2",
+        "1"
+      ],
+      "critical_points_open_0_1": [
+        [
+          "1/2",
+          0.0
+        ],
+        [
+          "1/2 - sqrt(3)/6",
+          0.00027253000742777367
+        ],
+        [
+          "sqrt(3)/6 + 1/2",
+          0.00027253000742777367
+        ]
+      ],
+      "max_radial_error_unit_circle": 0.00027253,
+      "sub_half_pixel_max_radius_px": 1834.66
+    },
+    {
+      "name": "Theorem 3: Q14 Rounding, Word Packing & 16-Op ROP2 Bijection",
+      "verified": true,
+      "fsm_rounding_verified_cases": 6,
+      "packing_verified_range": "0..1024",
+      "rop2_distinct_truth_tables": 16
+    },
+    {
+      "name": "Theorem 4: Loop-Blinn Implicitization, Typo Correction & Chain-Rule AA",
+      "verified": true,
+      "quadratic_residual": "0",
+      "det_Cp_Cpp_plus_6_I": "0",
+      "cubic_classes_verified": [
+        "serpentine",
+        "loop",
+        "cusp_infinity",
+        "quadratic"
+      ],
+      "orientation_reversal_exact": true,
+      "chain_rule_partials_exact": true
+    },
+    {
+      "name": "Theorem 5: Slug Quadratic Ray-Intersection & Linear Limit",
+      "verified": true,
+      "polynomial_identity_residual": "0",
+      "linear_limit_a_to_0": "cv/(2*bp)"
+    },
+    {
+      "name": "Theorem 6: Stencil-Coverage-Lebesgue Identity & Aliasing Envelope Bound",
+      "verified": true,
+      "fubini_layer_cake_residual": "0",
+      "bound_formula": "|A_0.5(c) - K_id(c)| <= (1/2)*(A_eps(c) - A_{1-eps}(c)) + eps*(N - (A_eps(c) - A_{1-eps}(c)))",
+      "stress_trials_passed": 800,
+      "max_observed_lhs_over_rhs": 0.329882
+    },
+    {
+      "name": "Theorem 7: Bandpass Kernel K_band Fubini Duality & Edge Decomposition",
+      "verified": true,
+      "fubini_residual": "0",
+      "edge_decomposition_residual": "0",
+      "identity": "int_{lo}^{hi} A_tau(c) dtau == (hi - lo)*A_hi(c) + sum_{lo < c_i <= hi} (c_i - lo)"
+    },
+    {
+      "name": "Theorem 8: Q14/Q15 Exact Sorted-Knot Fubini (M2, M4) & Strict Markov Bound",
+      "verified": true,
+      "m2_fubini_residual": "0",
+      "m4_fubini_residual": "0",
+      "scales_verified": [
+        16384,
+        32768
+      ],
+      "quantized_simplex_trials": 200
+    }
+  ],
+  "constitutional_invariants": {
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false
+  }
+}
