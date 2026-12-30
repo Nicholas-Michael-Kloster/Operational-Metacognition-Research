@@ -1,0 +1,81 @@
+{
+  "contract": "omr-entry050-cern-fpga-bitstream-regmap-proofs/v1.0",
+  "entry": "050",
+  "prior_committed_omr_proofs": 93,
+  "new_theorems_verified": 3,
+  "committed_cumulative_omr_proofs": 96,
+  "theorem_id_range": [
+    "THM-97",
+    "THM-98",
+    "THM-99"
+  ],
+  "all_zero_residual": true,
+  "theorems": [
+    {
+      "id": "THM-97",
+      "name": "Action-Space Dilution and Superlevel Phase-Transition Law",
+      "symbolic_residuals": {
+        "phase_boundary_ratio_equivalence": "0",
+        "quartic_stationary_point_derivative": "0",
+        "balanced_min_phi4_equals_3_pow_neg_3_quarters": "0",
+        "strict_convexity_second_deriv_identity": "0",
+        "trigger_dilution_limit_equals_2_pow_neg_3_quarters": "0"
+      },
+      "verified_identities": {
+        "critical_rw_to_t_ratio_at_tau_012": "22/3",
+        "critical_rw_to_t_ratio_float": 7.333333,
+        "balanced_stationary_p_t_star": "1/3",
+        "balanced_min_phi4": 0.438691,
+        "balanced_diluted_limit_phi4": 0.594604
+      },
+      "all_zero_residual": true
+    },
+    {
+      "id": "THM-98",
+      "name": "White-Box Observability Aperture and Bitstream Truncation Instability",
+      "symbolic_residuals": {
+        "unobserved_entropy_fraction_identity": "0",
+        "truncated_bitstream_mass_conservation": "0",
+        "argmax_inversion_boundary_at_u_half": "0",
+        "adversarial_margin_slope_equals_2": "0"
+      },
+      "verified_identities": {
+        "argmax_inversion_threshold_u": 0.5,
+        "flx712_truncated_u": 0.657751,
+        "atlys_truncated_u": 0.989039,
+        "both_exceed_argmax_inversion_bound": true
+      },
+      "all_zero_residual": true
+    },
+    {
+      "id": "THM-99",
+      "name": "Identity-Binding Monoculture Collapse and Checksum-vs-Deduplication Invariance",
+      "symbolic_residuals": {
+        "identity_monoculture_gap_formula": "0",
+        "identity_monoculture_monotone_derivative": "0",
+        "identity_monoculture_asymptotic_limit_1": "0",
+        "ihex_checksum_duplication_mod256_invariance": "0",
+        "alias_redundancy_complement_identity": "0"
+      },
+      "verified_identities": {
+        "n_1329_uniform_phi4": 0.004543,
+        "n_1329_monoculture_phi4": 1.0,
+        "n_1329_identity_monoculture_gap": 0.995457
+      },
+      "all_zero_residual": true
+    }
+  ],
+  "constitutional": {
+    "axiom": "measurement != evidence != belief update != action",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0,
+    "tokens_used": 0
+  },
+  "proofs_sha384": "0adbd7acedc17d973c5b6efe383c95ccf1fc331f03c3af9f8f10e644e31305ac52b9902f3f9eb8065a32ec1159ea9dca"
+}
