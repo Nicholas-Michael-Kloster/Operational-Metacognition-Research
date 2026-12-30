@@ -636,6 +636,23 @@ Pre-registered (`be67265`) across `14` public scientific & government Hugging Fa
 
 </details>
 
+---
+
+### Entry 039: Mid-Sentence Chimera Splicing (Two-Species Corpus Callosum, `200` Runs, Theorems 77-79, `F42a`-`F42d` Mid-Integer Guillotine)
+
+- **Pre-Registration & SymPy Proofs:** Commit `b26e9e5` (`SEED = 20261239`, `tau = 0.12`, `Phi_crit = 0.62`, `k = 3`, `B_max = 4`, `cooldown = 12`); Theorems 77-79 verified at exact `0` symbolic residual (`79` cumulative OMR proofs).
+- **Results (`H39.1` FALSIFIED, `H39.2` Tied `6:6`, `H39.3` & `H39.4` PASS):** Across `N = 50` untouched `openai/gsm8k` problems (`4` matched arms = `200` trajectories) pairing Hybrid Mamba-2 SSM (`granite-4.0-h-micro:Q4_K_M`, `38/50 = 76.0%`) with Dense Transformer (`ministral-3:8b`, `48/50 = 96.0%`), `Active Chimera` (`rho = 9.77%` donor tokens) dropped accuracy to **`34/50 (68.0%)`** (`1:5` vs SSM, `p = 0.2188`, tying `Matched Random Control` `34/50`, `6:6`) despite cutting wall-clock latency `41.8%` vs Dense (`10.28s` vs `17.65s`, `kappa_wall = 0.582x`, `rho = 9.77% << rho* = 32.27%`). Foreign 3-token injection triggered decisive Split-Brain Continuation Shock across `212` re-entries (`Delta Phi_4 = +0.1315`, `Delta H = +0.5661 bits`, `p = 0.0001`).
+- **Root-Cause Discovery (`F42a`-`F42d`):** Non-clean BPE entry seams amplified shock `2.17x` (`p = 0.0014`), `88.2%` (`97/110`) of active triggers fired on lexical prose rather than arithmetic (`F42d`), and post-hoc transcript forensics exposed the **Mid-Integer Guillotine (`F42b`)**: fixed `k = 3` slices on Mistral's 1-digit Tekken tokenizer truncated multi-digit integers mid-number (`50 -> 5`, `20 -> 2`, `$720 -> $72`), driving **`10/11 (90.9%)`** of all collateral breakages (**`10/38 = 26.3%`** broken with digit-exit vs **`1/38 = 2.6%`** without, Fisher exact **`p = 0.0067`**).
+
+**Key metric:** 79 cumulative SymPy proofs | 200 GSM8K runs (SSM 76%, Dense 96%, Active/Rand 68% FALSIFIED) | Shock dPhi4=+0.1315 (p=0.0001) | kappa_wall=0.582x | F42b Mid-Integer Guillotine 10/38 vs 1/38 (Fisher p=0.0067)
+
+<details><summary>Pre-registration, SymPy proofs, figures, unit tests, and sealed SHA-384 evidence</summary>
+
+- **Pre-Registration, Proofs & Runner:** [`PREREGISTRATION.md`](./experiments/entry039_chimera_splicing/PREREGISTRATION.md), [`verify_entry039_chimera_splicing_v1.py`](./proofs/verify_entry039_chimera_splicing_v1.py), [`run_entry039_chimera_splicing.py`](./experiments/entry039_chimera_splicing/run_entry039_chimera_splicing.py), [`analyze_and_render_entry039.py`](./experiments/entry039_chimera_splicing/analyze_and_render_entry039.py), [`test_57_entry039_chimera_splicing.py`](./tests/test_57_entry039_chimera_splicing.py)
+- **Figures & Sealed Evidence:** [`entry039_architecture_halbwachs.png`](./figures/entry039_architecture_halbwachs.png), [`entry039_chimera_scorecard.png`](./figures/entry039_chimera_scorecard.png), [`entry039_chimera_splicing_proofs_v1.json`](./evidence/entry039_chimera_splicing_proofs_v1.json), [`entry039_chimera_splicing_report_v1.json`](./evidence/entry039_chimera_splicing_report_v1.json), [`entry039_chimera_splicing_telemetry_v1.jsonl`](./evidence/entry039_chimera_splicing_telemetry_v1.jsonl)
+
+</details>
+
 ## Constitutional notice
 
 This is computational research. `advisory_only=True`, `clinical_action_authorized=False`, `cure_claim=False`, `wet_lab_validation_required=True`, `sentience_claimed=False`, `zoe_clone_claimed=False`, `l5_agi_qualified=False`. The gates measure and recommend. They never take an external action.

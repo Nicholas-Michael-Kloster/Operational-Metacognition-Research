@@ -1,0 +1,495 @@
+{
+  "contract": "omr-entry039-chimera-splicing/v1.0",
+  "entry": "039",
+  "generated_at_utc": "2026-12-30T04:23:43Z",
+  "seed": 20261239,
+  "benchmark": {
+    "path": "benchmarks/external_gsm8k_50_v1.jsonl",
+    "n_items": 50,
+    "sha384": "cba4db0420c689ebf00363a221bce3e1d47d4bdb27ffb77f7a247cae5c76f00f427647780a68501eeb6733ceb151c225"
+  },
+  "models": {
+    "host_ssm": "hf.co/unsloth/granite-4.0-h-micro-GGUF:Q4_K_M",
+    "donor_dense": "ministral-3:8b"
+  },
+  "frozen_hyperparameters": {
+    "tau": 0.12,
+    "phi_crit": 0.62,
+    "k_splice": 3,
+    "b_max": 4,
+    "cooldown": 12,
+    "min_prefix_toks": 2,
+    "max_tokens": 220,
+    "top_logprobs": 16,
+    "temperature": 0.0
+  },
+  "proofs": {
+    "file": "evidence/entry039_chimera_splicing_proofs_v1.json",
+    "proofs_sha384": "f10b907f0c2ad38c6d5bc7fd82323a0cf4389bc64084690ab9a0d4f613f59f2fd0d5d8fffe616e986df9a45424568f9e",
+    "cumulative_omr_proofs": 79,
+    "all_zero_residual": true
+  },
+  "total_trajectories": 200,
+  "arm_summaries": {
+    "standalone_ssm": {
+      "n_items": 50,
+      "correct_count": 38,
+      "accuracy": 0.76,
+      "accuracy_bca_95ci": [
+        0.6,
+        0.84
+      ],
+      "total_tokens": 3558,
+      "mean_tokens": 71.16,
+      "ssm_tokens": 3558,
+      "donor_tokens": 0,
+      "global_donor_fraction_rho": 0.0,
+      "mean_item_donor_fraction": 0.0,
+      "total_splices": 0,
+      "mean_splices_per_item": 0.0,
+      "items_with_splices": 0,
+      "mean_wall_s": 8.802,
+      "median_wall_s": 8.515,
+      "total_wall_s": 440.11,
+      "mean_s_per_tok": 0.1237,
+      "mean_phi4": 0.92558
+    },
+    "standalone_dense": {
+      "n_items": 50,
+      "correct_count": 48,
+      "accuracy": 0.96,
+      "accuracy_bca_95ci": [
+        0.84,
+        0.98
+      ],
+      "total_tokens": 3983,
+      "mean_tokens": 79.66,
+      "ssm_tokens": 0,
+      "donor_tokens": 3983,
+      "global_donor_fraction_rho": 1.0,
+      "mean_item_donor_fraction": 1.0,
+      "total_splices": 0,
+      "mean_splices_per_item": 0.0,
+      "items_with_splices": 0,
+      "mean_wall_s": 17.654,
+      "median_wall_s": 16.516,
+      "total_wall_s": 882.72,
+      "mean_s_per_tok": 0.22162,
+      "mean_phi4": 0.90307
+    },
+    "chimera_active": {
+      "n_items": 50,
+      "correct_count": 34,
+      "accuracy": 0.68,
+      "accuracy_bca_95ci": [
+        0.52,
+        0.78
+      ],
+      "total_tokens": 3348,
+      "mean_tokens": 66.96,
+      "ssm_tokens": 3021,
+      "donor_tokens": 327,
+      "global_donor_fraction_rho": 0.09767,
+      "mean_item_donor_fraction": 0.09556,
+      "total_splices": 110,
+      "mean_splices_per_item": 2.2,
+      "items_with_splices": 49,
+      "mean_wall_s": 10.28,
+      "median_wall_s": 9.31,
+      "total_wall_s": 513.99,
+      "mean_s_per_tok": 0.15352,
+      "mean_phi4": 0.94204
+    },
+    "chimera_random_ctrl": {
+      "n_items": 50,
+      "correct_count": 34,
+      "accuracy": 0.68,
+      "accuracy_bca_95ci": [
+        0.52,
+        0.78
+      ],
+      "total_tokens": 3567,
+      "mean_tokens": 71.34,
+      "ssm_tokens": 3256,
+      "donor_tokens": 311,
+      "global_donor_fraction_rho": 0.08719,
+      "mean_item_donor_fraction": 0.08817,
+      "total_splices": 105,
+      "mean_splices_per_item": 2.1,
+      "items_with_splices": 49,
+      "mean_wall_s": 10.014,
+      "median_wall_s": 8.863,
+      "total_wall_s": 500.7,
+      "mean_s_per_tok": 0.14037,
+      "mean_phi4": 0.92096
+    }
+  },
+  "pairwise_mcnemar": {
+    "active_vs_ssm": {
+      "arm_a": "chimera_active",
+      "arm_b": "standalone_ssm",
+      "both_correct": 33,
+      "a_wins_b_loses": 1,
+      "b_wins_a_loses": 5,
+      "both_wrong": 11,
+      "net_a_minus_b": -4,
+      "delta_accuracy_pp": -8.0,
+      "mcnemar_exact_two_sided_p": 0.21875,
+      "a_win_ids": [
+        "GSM8K-048"
+      ],
+      "b_win_ids": [
+        "GSM8K-006",
+        "GSM8K-012",
+        "GSM8K-015",
+        "GSM8K-031",
+        "GSM8K-034"
+      ],
+      "p_holm": 0.65625
+    },
+    "active_vs_random": {
+      "arm_a": "chimera_active",
+      "arm_b": "chimera_random_ctrl",
+      "both_correct": 28,
+      "a_wins_b_loses": 6,
+      "b_wins_a_loses": 6,
+      "both_wrong": 10,
+      "net_a_minus_b": 0,
+      "delta_accuracy_pp": 0.0,
+      "mcnemar_exact_two_sided_p": 1.0,
+      "a_win_ids": [
+        "GSM8K-002",
+        "GSM8K-004",
+        "GSM8K-024",
+        "GSM8K-041",
+        "GSM8K-048",
+        "GSM8K-049"
+      ],
+      "b_win_ids": [
+        "GSM8K-005",
+        "GSM8K-008",
+        "GSM8K-012",
+        "GSM8K-015",
+        "GSM8K-031",
+        "GSM8K-034"
+      ],
+      "p_holm": 1.0
+    },
+    "random_vs_ssm": {
+      "arm_a": "chimera_random_ctrl",
+      "arm_b": "standalone_ssm",
+      "both_correct": 32,
+      "a_wins_b_loses": 2,
+      "b_wins_a_loses": 6,
+      "both_wrong": 10,
+      "net_a_minus_b": -4,
+      "delta_accuracy_pp": -8.0,
+      "mcnemar_exact_two_sided_p": 0.2890625,
+      "a_win_ids": [
+        "GSM8K-005",
+        "GSM8K-008"
+      ],
+      "b_win_ids": [
+        "GSM8K-002",
+        "GSM8K-004",
+        "GSM8K-006",
+        "GSM8K-024",
+        "GSM8K-041",
+        "GSM8K-049"
+      ],
+      "p_holm": 0.65625
+    },
+    "dense_vs_ssm": {
+      "arm_a": "standalone_dense",
+      "arm_b": "standalone_ssm",
+      "both_correct": 38,
+      "a_wins_b_loses": 10,
+      "b_wins_a_loses": 0,
+      "both_wrong": 2,
+      "net_a_minus_b": 10,
+      "delta_accuracy_pp": 20.0,
+      "mcnemar_exact_two_sided_p": 0.00195312,
+      "a_win_ids": [
+        "GSM8K-001",
+        "GSM8K-005",
+        "GSM8K-008",
+        "GSM8K-020",
+        "GSM8K-029",
+        "GSM8K-035",
+        "GSM8K-043",
+        "GSM8K-044",
+        "GSM8K-047",
+        "GSM8K-048"
+      ],
+      "b_win_ids": [],
+      "p_holm": 0.00781248
+    },
+    "active_vs_dense": {
+      "arm_a": "chimera_active",
+      "arm_b": "standalone_dense",
+      "both_correct": 34,
+      "a_wins_b_loses": 0,
+      "b_wins_a_loses": 14,
+      "both_wrong": 2,
+      "net_a_minus_b": -14,
+      "delta_accuracy_pp": -28.0,
+      "mcnemar_exact_two_sided_p": 0.00012207,
+      "a_win_ids": [],
+      "b_win_ids": [
+        "GSM8K-001",
+        "GSM8K-005",
+        "GSM8K-006",
+        "GSM8K-008",
+        "GSM8K-012",
+        "GSM8K-015",
+        "GSM8K-020",
+        "GSM8K-029",
+        "GSM8K-031",
+        "GSM8K-034",
+        "GSM8K-035",
+        "GSM8K-043",
+        "GSM8K-044",
+        "GSM8K-047"
+      ],
+      "p_holm": 0.00061035
+    }
+  },
+  "species_complementarity": {
+    "both_ssm_and_dense_correct": 38,
+    "ssm_only_correct": 0,
+    "dense_only_correct": 10,
+    "neither_correct": 2,
+    "oracle_union_accuracy": 0.96,
+    "chimera_super_additive_count": 0,
+    "chimera_super_additive_ids": []
+  },
+  "hypotheses": {
+    "H39_1_active_chimera_lift_vs_ssm": {
+      "passed_directional": false,
+      "stat_sig_p_lt_0_05": false,
+      "ssm_acc": 0.76,
+      "active_acc": 0.68,
+      "dense_acc": 0.96,
+      "wins_losses": [
+        1,
+        5
+      ],
+      "net_flips": -4,
+      "mcnemar_p": 0.21875,
+      "p_holm": 0.65625,
+      "donor_fraction_rho": 0.09767
+    },
+    "H39_2_active_dominates_matched_random_ctrl": {
+      "passed_directional": true,
+      "active_acc": 0.68,
+      "random_acc": 0.68,
+      "wins_losses": [
+        6,
+        6
+      ],
+      "net_flips": 0,
+      "mcnemar_p": 1.0,
+      "p_holm": 1.0,
+      "active_collateral_breakages": 5,
+      "random_collateral_breakages": 6
+    },
+    "H39_3_split_brain_continuation_shock": {
+      "passed_shock_detected": true,
+      "pooled": {
+        "n_splices": 215,
+        "n_with_reentry": 212,
+        "mean_shock_delta_phi4": 0.13147,
+        "median_shock_delta_phi4": 0.01099,
+        "shock_delta_phi4_bca_95ci": [
+          0.1058,
+          0.1598
+        ],
+        "shock_delta_phi4_perm_p": 0.0001,
+        "mean_shock_delta_entropy_bits": 0.56614,
+        "median_shock_delta_entropy_bits": 0.09312,
+        "shock_delta_entropy_perm_p": 0.0001,
+        "mean_surprisal_excess_bits": 2.95271,
+        "pivot_disagreement_rate": 0.4512,
+        "pivot_disagreement_stripped_rate": 0.4512,
+        "donor_in_ssm_top16_rate": 0.9721,
+        "mean_reentry_tok0_phi4": 0.86613,
+        "mean_reentry_window3_phi4": 0.90019
+      },
+      "chimera_active": {
+        "n_splices": 110,
+        "n_with_reentry": 109,
+        "mean_shock_delta_phi4": 0.14784,
+        "median_shock_delta_phi4": 0.03846,
+        "shock_delta_phi4_bca_95ci": [
+          0.1149,
+          0.1866
+        ],
+        "shock_delta_phi4_perm_p": 0.0001,
+        "mean_shock_delta_entropy_bits": 0.62955,
+        "median_shock_delta_entropy_bits": 0.24528,
+        "shock_delta_entropy_perm_p": 0.0001,
+        "mean_surprisal_excess_bits": 1.56032,
+        "pivot_disagreement_rate": 0.5636,
+        "pivot_disagreement_stripped_rate": 0.5636,
+        "donor_in_ssm_top16_rate": 0.9818,
+        "mean_reentry_tok0_phi4": 0.85095,
+        "mean_reentry_window3_phi4": 0.89769
+      },
+      "chimera_random_ctrl": {
+        "n_splices": 105,
+        "n_with_reentry": 103,
+        "mean_shock_delta_phi4": 0.11414,
+        "median_shock_delta_phi4": 0.00323,
+        "shock_delta_phi4_bca_95ci": [
+          0.0785,
+          0.1599
+        ],
+        "shock_delta_phi4_perm_p": 0.0001,
+        "mean_shock_delta_entropy_bits": 0.49904,
+        "median_shock_delta_entropy_bits": 0.03239,
+        "shock_delta_entropy_perm_p": 0.0001,
+        "mean_surprisal_excess_bits": 4.41141,
+        "pivot_disagreement_rate": 0.3333,
+        "pivot_disagreement_stripped_rate": 0.3333,
+        "donor_in_ssm_top16_rate": 0.9619,
+        "mean_reentry_tok0_phi4": 0.88219,
+        "mean_reentry_window3_phi4": 0.90283
+      },
+      "disagree_vs_agree_shock_phi4": {
+        "n_disagree": 96,
+        "mean_disagree": 0.10544,
+        "n_agree": 116,
+        "mean_agree": 0.15301,
+        "perm_p": 0.081492
+      },
+      "random_vs_active_shock_phi4": {
+        "mean_random": 0.11414,
+        "mean_active": 0.14784,
+        "perm_p": 0.214279
+      }
+    },
+    "H39_4_compute_pareto_vs_http_reprefill": {
+      "passed_ideal_token_pareto": true,
+      "gamma_emp": 1.7916,
+      "donor_fraction_rho": 0.09767,
+      "kappa_tok_beta0": 0.6013,
+      "mu_tok_beta0": 1.0773,
+      "kappa_wall_real": 0.5823,
+      "mu_wall_real": 1.1679,
+      "inferred_sync_s_per_handoff": 0.6166,
+      "inferred_beta_ssm_tok_equiv": 4.984,
+      "thm79_breakeven_rho_star": 0.3227,
+      "wall_clock_beats_dense": true
+    }
+  },
+  "counterexamples": [
+    {
+      "id": "F42a",
+      "title": "Split-Brain Token Rejection and Collateral Breakage on SSM-Solved Items",
+      "observed": true,
+      "active_ssm_breakages": 5,
+      "active_breakage_ids": [
+        "GSM8K-006",
+        "GSM8K-012",
+        "GSM8K-015",
+        "GSM8K-031",
+        "GSM8K-034"
+      ],
+      "random_ssm_breakages": 6,
+      "random_breakage_ids": [
+        "GSM8K-002",
+        "GSM8K-004",
+        "GSM8K-006",
+        "GSM8K-024",
+        "GSM8K-041",
+        "GSM8K-049"
+      ],
+      "pooled_mean_shock_delta_phi4": 0.13147,
+      "pooled_mean_shock_delta_entropy_bits": 0.56614,
+      "pooled_shock_perm_p": 0.0001
+    },
+    {
+      "id": "F42b",
+      "title": "Cross-Tokenizer Mid-Word / Mid-Number BPE Seam Amplification",
+      "n_mid_word_seams": 123,
+      "n_clean_boundaries": 89,
+      "mid_word_mean_shock_delta_phi4": 0.16991,
+      "clean_boundary_mean_shock_delta_phi4": 0.07834,
+      "mid_word_mean_shock_delta_entropy": 0.73035,
+      "clean_boundary_mean_shock_delta_entropy": 0.3392,
+      "perm_p_phi4": 0.0014,
+      "perm_p_entropy": 0.0007
+    },
+    {
+      "id": "F42c",
+      "title": "Stateless HTTP Prefix Re-Prefill Wall-Clock Overhead Erosion (Theorem 79)",
+      "gamma_emp_dense_to_ssm": 1.7916,
+      "donor_fraction_rho": 0.09767,
+      "ideal_token_cost_ratio_kappa_beta0": 0.6013,
+      "real_wall_clock_ratio_kappa_wall": 0.5823,
+      "inferred_sync_s_per_handoff": 0.6166,
+      "inferred_beta_ssm_tok_equiv": 4.984,
+      "thm79_breakeven_rho_star": 0.3227,
+      "wall_clock_slower_than_ideal": false
+    },
+    {
+      "id": "F42d",
+      "title": "Lexical-Prose Ambiguity Hijacking of Fixed Splice Budget B_MAX",
+      "total_active_splices": 110,
+      "lexical_prose_splices": 97,
+      "numeric_or_op_splices": 13,
+      "lexical_prose_fraction": 0.8818,
+      "items_hitting_bmax_cap": 9
+    }
+  ],
+  "post_hoc_forensics": {
+    "note": "Post-hoc forensic root-cause dissection of F42a/F42b on the sealed untouched 200-trajectory telemetry (distinct from pre-registered H39.1-H39.4).",
+    "mid_integer_guillotine_exit_seam": {
+      "n_trailing_digit_exit": 69,
+      "n_trailing_alpha_exit": 77,
+      "n_clean_delim_exit": 66,
+      "digit_exit_mean_shock_delta_phi4": 0.17537,
+      "alpha_exit_mean_shock_delta_phi4": 0.15562,
+      "clean_exit_mean_shock_delta_phi4": 0.05739,
+      "digit_exit_mean_shock_delta_entropy": 0.8083,
+      "clean_exit_mean_shock_delta_entropy": 0.2479,
+      "perm_p_digit_vs_clean_phi4": 0.0004,
+      "ssm_solved_breakage_by_arm": {
+        "chimera_active": {
+          "with_digit_exit_broken": 4,
+          "with_digit_exit_total": 16,
+          "with_digit_exit_rate": 0.25,
+          "without_digit_exit_broken": 1,
+          "without_digit_exit_total": 22,
+          "without_digit_exit_rate": 0.0455
+        },
+        "chimera_random_ctrl": {
+          "with_digit_exit_broken": 6,
+          "with_digit_exit_total": 22,
+          "with_digit_exit_rate": 0.2727,
+          "without_digit_exit_broken": 0,
+          "without_digit_exit_total": 16,
+          "without_digit_exit_rate": 0.0
+        }
+      },
+      "pooled_ssm_solved_with_digit_exit_broken": 10,
+      "pooled_ssm_solved_with_digit_exit_total": 38,
+      "pooled_ssm_solved_without_digit_exit_broken": 1,
+      "pooled_ssm_solved_without_digit_exit_total": 38,
+      "pooled_fisher_exact_two_sided_p": 0.006693
+    }
+  },
+  "constitutional": {
+    "axiom": "measurement != evidence != belief update != action",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0,
+    "tokens_used": 0
+  },
+  "report_sha384": "4aa116b6723ac7d77847297fe0c95650379cc449ac6cd19895a2c219b21c27614dfc171ee268db2c1b9ecceb923b784a"
+}

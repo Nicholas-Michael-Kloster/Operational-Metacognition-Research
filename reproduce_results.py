@@ -819,7 +819,7 @@ def verify_entry037_ptq_calibration_if_present() -> None:
 
 
 def verify_entry038_f40_mitigation_if_present() -> None:
-    print("\n== [16/16] Entry 038 F40a/F40b Mitigation, Live Willow Cove Silicon Audit, & RRR Sleep (Thms 74-76) ==")
+    print("\n== [16/17] Entry 038 F40a/F40b Mitigation, Live Willow Cove Silicon Audit, & RRR Sleep (Thms 74-76) ==")
     prf_p = TELEM_DIR / "entry038_f40_mitigation_proofs_v1.json"
     rep_p = TELEM_DIR / "entry038_f40_mitigation_report_v1.json"
     tel_p = TELEM_DIR / "entry038_f40_mitigation_telemetry_v1.jsonl"
@@ -873,6 +873,61 @@ def verify_entry038_f40_mitigation_if_present() -> None:
     )
 
 
+def verify_entry039_chimera_splicing_if_present() -> None:
+    print("\n== [17/17] Entry 039 Mid-Sentence Chimera Splicing (Hybrid Mamba-2 SSM <-> Dense Transformer, 200 Runs, Thms 77-79) ==")
+    prf_p = TELEM_DIR / "entry039_chimera_splicing_proofs_v1.json"
+    rep_p = TELEM_DIR / "entry039_chimera_splicing_report_v1.json"
+    tel_p = TELEM_DIR / "entry039_chimera_splicing_telemetry_v1.jsonl"
+    if not rep_p.is_file() or not tel_p.is_file() or not prf_p.is_file():
+        print("  [INFO] Entry 039 sealed artifacts not yet present; skipping.")
+        return
+
+    for pth in (prf_p, rep_p, tel_p):
+        raw = pth.read_text(encoding="utf-8")
+        assert "\u2014" not in raw, f"U+2014 em dash found in {pth.name}"
+        assert "/home/" not in raw, f"Private /home/ path leaked in {pth.name}"
+        assert "/media/" not in raw, f"Private /media/ path leaked in {pth.name}"
+
+    pdoc = json.loads(prf_p.read_text(encoding="utf-8"))
+    assert canonical_sha384({k: v for k, v in pdoc.items() if k != "proofs_sha384"}) == pdoc["proofs_sha384"]
+    assert pdoc.get("all_zero_residual") is True
+    assert int(pdoc.get("cumulative_omr_proofs", 0)) == 79
+    assert len(pdoc.get("theorems") or []) == 3 and all(t.get("all_zero_residual") for t in pdoc["theorems"])
+
+    doc = json.loads(rep_p.read_text(encoding="utf-8"))
+    saved_sha = str(doc.get("report_sha384") or "")
+    assert canonical_sha384({k: v for k, v in doc.items() if k != "report_sha384"}) == saved_sha
+    assert int(doc.get("total_trajectories", 0)) == 200
+
+    rows = load_jsonl(tel_p)
+    assert len(rows) == 200
+    arms = doc["arm_summaries"]
+    assert int(arms["standalone_ssm"]["correct_count"]) == 38
+    assert int(arms["standalone_dense"]["correct_count"]) == 48
+    assert int(arms["chimera_active"]["correct_count"]) == 34
+    assert int(arms["chimera_random_ctrl"]["correct_count"]) == 34
+
+    hyps = doc["hypotheses"]
+    h1 = hyps["H39_1_active_chimera_lift_vs_ssm"]
+    h3 = hyps["H39_3_split_brain_continuation_shock"]
+    h4 = hyps["H39_4_compute_pareto_vs_http_reprefill"]
+    assert h1["passed_directional"] is False and h1["wins_losses"] == [1, 5]
+    assert h3["passed_shock_detected"] is True and float(h3["pooled"]["shock_delta_phi4_perm_p"]) < 0.001
+    assert h4["passed_ideal_token_pareto"] is True and h4["wall_clock_beats_dense"] is True
+    ce_ids = [c["id"] for c in doc["counterexamples"]]
+    assert ce_ids == ["F42a", "F42b", "F42c", "F42d"]
+    ph = doc["post_hoc_forensics"]["mid_integer_guillotine_exit_seam"]
+    assert int(ph["pooled_ssm_solved_with_digit_exit_broken"]) == 10
+    assert int(ph["pooled_ssm_solved_without_digit_exit_broken"]) == 1
+    print(
+        f"  [PASS] Entry 039 Mid-Sentence Chimera Splicing (200 runs, Thm 77-79 0-res, 79 cum proofs, SHA-384 {saved_sha[:16]}...): "
+        f"SSM 38/50 (76%), Dense 48/50 (96%), Active 34/50 (68%, 1:5 vs SSM, FALSIFIED), Random 34/50 (68%, 6:6) | "
+        f"H39.3 Split-Brain Shock dPhi4=+{h3['pooled']['mean_shock_delta_phi4']:.4f} / dH=+{h3['pooled']['mean_shock_delta_entropy_bits']:.3f}b (p={h3['pooled']['shock_delta_phi4_perm_p']:.4f}) | "
+        f"H39.4 kappa_tok={h4['kappa_tok_beta0']:.3f}x / kappa_wall={h4['kappa_wall_real']:.3f}x @ rho={h4['donor_fraction_rho']*100:.1f}% | "
+        f"F42b Mid-Integer Guillotine 10/38 vs 1/38 broken (Fisher p={ph['pooled_fisher_exact_two_sided_p']:.4f})"
+    )
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Independent forensic reproducer for conformal-llm-routing")
     ap.add_argument("--skip-code-sandbox", action="store_true", help="Skip executing the 598 code sandbox assertions")
@@ -893,6 +948,7 @@ def main() -> int:
     verify_entry036_hf_safety_attestation_if_present()
     verify_entry037_ptq_calibration_if_present()
     verify_entry038_f40_mitigation_if_present()
+    verify_entry039_chimera_splicing_if_present()
     print("\nALL INDEPENDENT FORENSIC REPRODUCTION CHECKS PASSED (EXIT 0).")
     return 0
 
