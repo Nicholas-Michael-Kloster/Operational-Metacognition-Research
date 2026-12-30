@@ -1,0 +1,70 @@
+{
+  "contract": "omr-entry040-lexeme-complete-chimera-proofs/v1.0",
+  "entry": "040",
+  "prior_cumulative_omr_proofs": 79,
+  "new_theorems_verified": 3,
+  "cumulative_omr_proofs": 82,
+  "all_zero_residual": true,
+  "theorems": [
+    {
+      "id": "THM-80",
+      "name": "Cross-Tokenizer Mid-Integer Guillotine Distortion and Zero-Guillotine Lexeme Completion",
+      "symbolic_residuals": {
+        "base10_truncation_relative_error": "0",
+        "single_trailing_digit_loss_equals_9_tenths": "0",
+        "guillotine_prob_monotone_derivative": "0",
+        "asymptotic_guillotine_limit_minus_1": "0",
+        "lexeme_complete_zero_truncation_error": "0"
+      },
+      "verified_identities": {
+        "min_truncation_relative_error_1_digit": 0.9,
+        "p_guillotine_2digit": 0.5,
+        "p_guillotine_3digit": 0.666667,
+        "p_guillotine_lexeme_complete": 0.0
+      },
+      "all_zero_residual": true
+    },
+    {
+      "id": "THM-81",
+      "name": "Lexical-Prose Dilution of Selective Pivot Odds and Calculation-Purity Threshold",
+      "symbolic_residuals": {
+        "critical_calc_purity_threshold": "0",
+        "diluted_lift_purity_factorization": "0",
+        "prose_filter_net_lift_gain": "0"
+      },
+      "verified_identities": {
+        "entry039_observed_calc_purity_w_c": 0.118182,
+        "purity_boost_factor_removing_prose_f42d": 8.4615
+      },
+      "all_zero_residual": true
+    },
+    {
+      "id": "THM-82",
+      "name": "Clause-Complete Sync Amortization and Break-Even Pareto Expansion",
+      "symbolic_residuals": {
+        "breakeven_rho_star_positive_k_derivative": "0",
+        "breakeven_expansion_margin_k2_minus_k1": "0",
+        "fixed_rho_sync_overhead_ratio_k1_over_k2": "0"
+      },
+      "verified_identities": {
+        "rho_star_entry039_hw_k3": 0.322716,
+        "rho_star_entry039_hw_k12": 0.655877,
+        "sync_cost_reduction_k3_to_k12": 0.25
+      },
+      "all_zero_residual": true
+    }
+  ],
+  "constitutional": {
+    "axiom": "measurement != evidence != belief update != action",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0,
+    "tokens_used": 0
+  },
+  "proofs_sha384": "9b3daffd04e75777a17a082b3288e355aaee6e23548537a26921ab44aa2ed00a40de9c25a0ca84760e25c0c5647ccd58"
+}
