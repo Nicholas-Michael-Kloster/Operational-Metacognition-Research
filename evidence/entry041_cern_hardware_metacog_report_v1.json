@@ -1,0 +1,980 @@
+{
+  "contract": "omr-entry041-cern-hardware-metacog-report/v1.0",
+  "entry": "041",
+  "seed": 20261241,
+  "tau": 0.12,
+  "bandpass": [
+    0.05,
+    0.25
+  ],
+  "bsc_eps": 0.001,
+  "post_hoc_retuning_allowed": false,
+  "pillars_evaluated": 9,
+  "telemetry_record_count": 78,
+  "proofs": {
+    "theorems": [
+      "THM-83",
+      "THM-84",
+      "THM-85"
+    ],
+    "all_zero_residual": true,
+    "cumulative_omr_proofs": 85,
+    "proofs_sha384": "76401f37ba183c9afafd618b2dfa4eb59a741951e4fdc742a0ee0ef263c64b2c5b093208cf04daa357c91f106beacc23"
+  },
+  "pillars_summary": {
+    "pillar_1_lcb_8b6b": {
+      "revisions": [
+        "2016",
+        "felix"
+      ],
+      "total_bytes_verified": 256,
+      "valid_hw4_commit": 68,
+      "single_bit_seu_total": 112,
+      "single_bit_seu_deg4": 16,
+      "single_bit_seu_deg5": 96,
+      "parity_trap_abstain": 2,
+      "multi_bit_abstain": 74,
+      "silent_seu_commit_masquerades": 0,
+      "tmr_d3_single_seu": 0.444444
+    },
+    "pillar_2_star_flink": {
+      "cycle_count": 13,
+      "invalid_nibble_0x0_a_tau": 4,
+      "invalid_nibble_0x0_phi4": 0.353023,
+      "invalid_nibble_0xF_a_tau": 4,
+      "l0id_contraction": [
+        256,
+        64,
+        8,
+        1
+      ]
+    },
+    "pillar_3_ila_8b10b": {
+      "source_mode": "live_readonly_ods",
+      "sample_count": 134,
+      "aligned_count": 134,
+      "disparity_error_count": 2,
+      "unique_gearbox_words": 33,
+      "a_tau": 2,
+      "phi4": 0.586534,
+      "k_band": 0.4
+    },
+    "pillar_4_abcn_silicon": {
+      "source_mode": "live_readonly_abcn",
+      "rc_log_count": 21,
+      "dated_drift_log_count": 23,
+      "total_abcn_logs": 44,
+      "total_channels": 53760,
+      "active_channels": 38974,
+      "stuck_or_dead_channels": 9245,
+      "anomalous_channels": 1637,
+      "max_module_d20": 0.499615,
+      "min_module_d20": 0.0,
+      "highest_discordance_module": "ABCNx10_side0_RC_419_3.txt",
+      "lowest_discordance_module": "ABCNx20_01_RC_290_3.txt",
+      "longitudinal_three_point_gain_rows": 320,
+      "longitudinal_strobe_values": 980,
+      "longitudinal_defect_blocks": 4553,
+      "longitudinal_max_abs_delta_a_tau": 2,
+      "longitudinal_d23": 0.18217
+    },
+    "pillar_5_hsio_pcap": {
+      "source_mode": "live_readonly_pcap",
+      "pcap_packets": 2001,
+      "pcap_seq_gaps": 300,
+      "pcap_a_tau": 2,
+      "pcap_phi4": 0.774902,
+      "strobe_full_scan": true,
+      "strobe_frames_total": 212412,
+      "strobe_host_tx_frames": 96490,
+      "strobe_hsio_rx_frames": 115922,
+      "strobe_duration_sec": 214.509,
+      "strobe_active_windows": 11,
+      "strobe_sweep_d11": 0.041541,
+      "mac_addresses_redacted": true
+    },
+    "pillar_6_slhc_root": {
+      "source_mode": "live_readonly_root_stdlib_zlib",
+      "root_version": 53412,
+      "tkey_count": 103,
+      "th2f_bins_parsed": 84,
+      "total_bin_entries": 161188097.0,
+      "cross_layer_spatial_d6": 0.024928,
+      "radial_monotonic_phi4": true,
+      "radial_spearman_rho": 1.0,
+      "radial_exact_perm_p": 0.001389,
+      "barrel_layers": [
+        {
+          "layer_index": 0,
+          "layer": "Layer 0",
+          "th2f_count": 14,
+          "mean_phi4": 0.489574,
+          "mean_a_tau": 2,
+          "mean_k_band": 0.4,
+          "total_bins": 50706,
+          "nonzero_bins": 18021,
+          "total_entries": 27928513.0
+        },
+        {
+          "layer_index": 1,
+          "layer": "Layer 1",
+          "th2f_count": 14,
+          "mean_phi4": 0.548329,
+          "mean_a_tau": 2,
+          "mean_k_band": 0.4,
+          "total_bins": 50706,
+          "nonzero_bins": 16661,
+          "total_entries": 33461027.0
+        },
+        {
+          "layer_index": 2,
+          "layer": "Layer 2",
+          "th2f_count": 14,
+          "mean_phi4": 0.614532,
+          "mean_a_tau": 2,
+          "mean_k_band": 0.4,
+          "total_bins": 50706,
+          "nonzero_bins": 15941,
+          "total_entries": 39074397.0
+        },
+        {
+          "layer_index": 3,
+          "layer": "Layer 3",
+          "th2f_count": 14,
+          "mean_phi4": 0.64276,
+          "mean_a_tau": 2,
+          "mean_k_band": 0.4,
+          "total_bins": 50706,
+          "nonzero_bins": 8998,
+          "total_entries": 25692615.0
+        },
+        {
+          "layer_index": 4,
+          "layer": "Layer 4",
+          "th2f_count": 14,
+          "mean_phi4": 0.751547,
+          "mean_a_tau": 2,
+          "mean_k_band": 0.32603,
+          "total_bins": 50706,
+          "nonzero_bins": 1386,
+          "total_entries": 4295382.0
+        },
+        {
+          "layer_index": 5,
+          "layer": "Layer 5",
+          "th2f_count": 14,
+          "mean_phi4": 0.796409,
+          "mean_a_tau": 2,
+          "mean_k_band": 0.294795,
+          "total_bins": 50706,
+          "nonzero_bins": 7810,
+          "total_entries": 30736163.0
+        }
+      ]
+    },
+    "pillar_7_boutique_and_helios": {
+      "catalog_sections_count": 9,
+      "catalog_findings_count": 15,
+      "catalog_classified_docs_count": 226,
+      "helios_clean_hits": 51,
+      "helios_itk_fault_hits": 43,
+      "helios_unconverted_photon_tracker_hits": 0,
+      "helios_delta_a_tau": -1
+    },
+    "pillar_8_daq_logs": {
+      "pillar": "pillar_8_daq_logs_and_termhist",
+      "source_mode": "live_readonly_cern_boutique",
+      "stlog880": {
+        "lines": 90,
+        "events_count": 3,
+        "lifecycle_counts": {
+          "Startup": 2,
+          "Restart": 1
+        },
+        "scans_count": 7,
+        "scan_type_counts": {
+          "threshold_type_1": 5,
+          "strobe_delay_type_3": 2
+        },
+        "nonzero_tsent_scans": 0,
+        "nonzero_evcnt_scans": 0,
+        "nonzero_ercnt_scans": 0,
+        "nonzero_tocnt_scans": 0
+      },
+      "root_termhist": {
+        "total_lines": 776012,
+        "pii_lines_redacted_never_emitted": 29,
+        "burst_total_count": 1432,
+        "burst_types": {
+          "type_5_raw": 38,
+          "type_8_decode_1280": 1394
+        },
+        "totals_lines": 1432,
+        "nonzero_tsent_bursts": 0,
+        "nonzero_evcnt_bursts": 0,
+        "nonzero_ercnt_bursts": 0,
+        "nonzero_tocnt_bursts": 0,
+        "nonzero_xecnt_bursts": 0,
+        "rawburst_hsio_frames": 6878,
+        "abcdecode_buffer_calls": 1394,
+        "hex_dump_rows": 237754,
+        "coerce_variable_calls": 2563,
+        "coerce_unique_params": 22
+      },
+      "combined_summary_rows": 1439,
+      "combined_nonzero_counter_rows": 0,
+      "zero_telemetry_illusion_detected": true,
+      "theorem_84b_bayes_factor_10": 1.0,
+      "theorem_84b_kl_bits": 0.0,
+      "schedule_metrics": {
+        "a_tau": 2,
+        "phi4": 0.718814,
+        "m2": 0.591837,
+        "shannon_h": 0.863121,
+        "k_band": 2.0,
+        "top_label": "threshold_type_1",
+        "top_prob": 0.714286,
+        "decision": "GATHER_MORE",
+        "provenance": "stlog880_scan_schedule_counts",
+        "probs": {
+          "threshold_type_1": 0.714286,
+          "strobe_delay_type_3": 0.285714
+        }
+      },
+      "health_gate": {
+        "a_tau": 2,
+        "phi4": 0.594604,
+        "m2": 0.5,
+        "shannon_h": 1.0,
+        "k_band": 2.0,
+        "top_label": "live_healthy",
+        "top_prob": 0.5,
+        "decision": "ABSTAIN",
+        "provenance": "theorem_84b_zero_counter_non_identifiable_posterior",
+        "probs": {
+          "live_healthy": 0.5,
+          "disconnected_or_idle": 0.5
+        }
+      },
+      "counterexample_id": "F44a"
+    },
+    "pillar_9_multidetector": {
+      "pillar": "pillar_9_multidetector_fleet",
+      "source_mode": "live_readonly_cern_boutique",
+      "subsystems_count": 19,
+      "experiments_count": 12,
+      "theorem_15_fleet_d_19": 0.225494,
+      "theorem_85_ceiling_3_state": 0.666667,
+      "centroid_metrics": {
+        "a_tau": 3,
+        "phi4": 0.581827,
+        "m2": 0.434375,
+        "shannon_h": 1.356581,
+        "k_band": 2.362131,
+        "top_label": "verified_ok",
+        "top_prob": 0.569781,
+        "decision": "GATHER_MORE",
+        "provenance": "fleet_centroid_19_subsystems",
+        "probs": {
+          "verified_ok": 0.569781,
+          "ambiguous_or_partial": 0.122426,
+          "fault_or_unverified": 0.307793
+        }
+      },
+      "decision_counts": {
+        "ABSTAIN": 4,
+        "GATHER_MORE": 11,
+        "COMMIT": 4
+      },
+      "experiments_summary": {
+        "ALICE": {
+          "subsystems_count": 3,
+          "d_k": 0.064329
+        },
+        "ATLAS-DAQ": {
+          "subsystems_count": 2,
+          "d_k": 0.002677
+        },
+        "ATLAS-FELIX": {
+          "subsystems_count": 2,
+          "d_k": 0.000675
+        },
+        "ATLAS-GEP": {
+          "subsystems_count": 1,
+          "d_k": 0.0
+        },
+        "ATLAS-ITk": {
+          "subsystems_count": 2,
+          "d_k": 0.113218
+        },
+        "ATLAS-SCT": {
+          "subsystems_count": 1,
+          "d_k": 0.0
+        },
+        "ATLAS-Versal": {
+          "subsystems_count": 1,
+          "d_k": 0.0
+        },
+        "ATLAS-WDB": {
+          "subsystems_count": 1,
+          "d_k": 0.0
+        },
+        "CAEN": {
+          "subsystems_count": 1,
+          "d_k": 0.0
+        },
+        "EMP": {
+          "subsystems_count": 3,
+          "d_k": 0.342319
+        },
+        "ISOLDE": {
+          "subsystems_count": 1,
+          "d_k": 0.0
+        },
+        "LHCb-SPECS": {
+          "subsystems_count": 1,
+          "d_k": 0.0
+        }
+      },
+      "subsystems": [
+        {
+          "subsystem": "ALICE-Control",
+          "experiment": "ALICE",
+          "raw_counts": {
+            "verified_ok": 3,
+            "ambiguous_or_partial": 1,
+            "fault_or_unverified": 19
+          },
+          "total_items": 23,
+          "evidence_tag": "static_unguarded_decoder_19cmds",
+          "fault_dominated": true,
+          "metrics": {
+            "a_tau": 2,
+            "phi4": 0.826217,
+            "m2": 0.701323,
+            "shannon_h": 0.80767,
+            "k_band": 1.402174,
+            "top_label": "fault_or_unverified",
+            "top_prob": 0.826087,
+            "decision": "ABSTAIN",
+            "provenance": "empirical_subsystem_artifact_counts",
+            "probs": {
+              "verified_ok": 0.130435,
+              "ambiguous_or_partial": 0.043478,
+              "fault_or_unverified": 0.826087
+            }
+          }
+        },
+        {
+          "subsystem": "ALICE-OptIn",
+          "experiment": "ALICE",
+          "raw_counts": {
+            "verified_ok": 3,
+            "ambiguous_or_partial": 0,
+            "fault_or_unverified": 28
+          },
+          "total_items": 31,
+          "evidence_tag": "ghdl_verified_unguarded_28cmds",
+          "fault_dominated": true,
+          "metrics": {
+            "a_tau": 1,
+            "phi4": 0.903256,
+            "m2": 0.825182,
+            "shannon_h": 0.458686,
+            "k_band": 1.233871,
+            "top_label": "fault_or_unverified",
+            "top_prob": 0.903226,
+            "decision": "ABSTAIN",
+            "provenance": "empirical_subsystem_artifact_counts",
+            "probs": {
+              "verified_ok": 0.096774,
+              "ambiguous_or_partial": 0.0,
+              "fault_or_unverified": 0.903226
+            }
+          }
+        },
+        {
+          "subsystem": "ALICE-Proc",
+          "experiment": "ALICE",
+          "raw_counts": {
+            "verified_ok": 3,
+            "ambiguous_or_partial": 0,
+            "fault_or_unverified": 3
+          },
+          "total_items": 6,
+          "evidence_tag": "ghdl_verified_unguarded_3cmds",
+          "fault_dominated": false,
+          "metrics": {
+            "a_tau": 2,
+            "phi4": 0.594604,
+            "m2": 0.5,
+            "shannon_h": 1.0,
+            "k_band": 2.0,
+            "top_label": "verified_ok",
+            "top_prob": 0.5,
+            "decision": "GATHER_MORE",
+            "provenance": "empirical_subsystem_artifact_counts",
+            "probs": {
+              "verified_ok": 0.5,
+              "ambiguous_or_partial": 0.0,
+              "fault_or_unverified": 0.5
+            }
+          }
+        },
+        {
+          "subsystem": "CAEN-HV-FW",
+          "experiment": "CAEN",
+          "raw_counts": {
+            "verified_ok": 12,
+            "ambiguous_or_partial": 2,
+            "fault_or_unverified": 1
+          },
+          "total_items": 15,
+          "evidence_tag": "c166_12img_a1676_state_guard",
+          "fault_dominated": false,
+          "metrics": {
+            "a_tau": 2,
+            "phi4": 0.800164,
+            "m2": 0.662222,
+            "shannon_h": 0.905587,
+            "k_band": 1.5,
+            "top_label": "verified_ok",
+            "top_prob": 0.8,
+            "decision": "GATHER_MORE",
+            "provenance": "empirical_subsystem_artifact_counts",
+            "probs": {
+              "verified_ok": 0.8,
+              "ambiguous_or_partial": 0.133333,
+              "fault_or_unverified": 0.066667
+            }
+          }
+        },
+        {
+          "subsystem": "DAQ-Wupper",
+          "experiment": "ATLAS-DAQ",
+          "raw_counts": {
+            "verified_ok": 37,
+            "ambiguous_or_partial": 4,
+            "fault_or_unverified": 0
+          },
+          "total_items": 41,
+          "evidence_tag": "wupper_37_regmaps_sctdaq",
+          "fault_dominated": false,
+          "metrics": {
+            "a_tau": 1,
+            "phi4": 0.90247,
+            "m2": 0.823914,
+            "shannon_h": 0.461216,
+            "k_band": 1.237805,
+            "top_label": "verified_ok",
+            "top_prob": 0.902439,
+            "decision": "COMMIT",
+            "provenance": "empirical_subsystem_artifact_counts",
+            "probs": {
+              "verified_ok": 0.902439,
+              "ambiguous_or_partial": 0.097561,
+              "fault_or_unverified": 0.0
+            }
+          }
+        },
+        {
+          "subsystem": "EMP-Boot",
+          "experiment": "EMP",
+          "raw_counts": {
+            "verified_ok": 0,
+            "ambiguous_or_partial": 1,
+            "fault_or_unverified": 5
+          },
+          "total_items": 6,
+          "evidence_tag": "5_unauth_unenc_partitions_fuses_unread",
+          "fault_dominated": true,
+          "metrics": {
+            "a_tau": 2,
+            "phi4": 0.833666,
+            "m2": 0.722222,
+            "shannon_h": 0.650022,
+            "k_band": 1.583333,
+            "top_label": "fault_or_unverified",
+            "top_prob": 0.833333,
+            "decision": "ABSTAIN",
+            "provenance": "empirical_subsystem_artifact_counts",
+            "probs": {
+              "verified_ok": 0.0,
+              "ambiguous_or_partial": 0.166667,
+              "fault_or_unverified": 0.833333
+            }
+          }
+        },
+        {
+          "subsystem": "EMP-Rootfs",
+          "experiment": "EMP",
+          "raw_counts": {
+            "verified_ok": 57,
+            "ambiguous_or_partial": 3,
+            "fault_or_unverified": 1
+          },
+          "total_items": 61,
+          "evidence_tag": "61_rootfs_findings_1high_57info",
+          "fault_dominated": false,
+          "metrics": {
+            "a_tau": 1,
+            "phi4": 0.934428,
+            "m2": 0.87584,
+            "shannon_h": 0.402383,
+            "k_band": 1.0,
+            "top_label": "verified_ok",
+            "top_prob": 0.934426,
+            "decision": "COMMIT",
+            "provenance": "empirical_subsystem_artifact_counts",
+            "probs": {
+              "verified_ok": 0.934426,
+              "ambiguous_or_partial": 0.04918,
+              "fault_or_unverified": 0.016393
+            }
+          }
+        },
+        {
+          "subsystem": "EMP-UIO-AXI",
+          "experiment": "EMP",
+          "raw_counts": {
+            "verified_ok": 383,
+            "ambiguous_or_partial": 39,
+            "fault_or_unverified": 0
+          },
+          "total_items": 422,
+          "evidence_tag": "422_scoped_elfs_383std_39custom",
+          "fault_dominated": false,
+          "metrics": {
+            "a_tau": 1,
+            "phi4": 0.907607,
+            "m2": 0.832248,
+            "shannon_h": 0.444487,
+            "k_band": 1.212085,
+            "top_label": "verified_ok",
+            "top_prob": 0.907583,
+            "decision": "COMMIT",
+            "provenance": "empirical_subsystem_artifact_counts",
+            "probs": {
+              "verified_ok": 0.907583,
+              "ambiguous_or_partial": 0.092417,
+              "fault_or_unverified": 0.0
+            }
+          }
+        },
+        {
+          "subsystem": "Endeavour",
+          "experiment": "ATLAS-ITk",
+          "raw_counts": {
+            "verified_ok": 10,
+            "ambiguous_or_partial": 1,
+            "fault_or_unverified": 6
+          },
+          "total_items": 17,
+          "evidence_tag": "amacv2_10writes_0of6_reads_id_mismatch",
+          "fault_dominated": false,
+          "metrics": {
+            "a_tau": 2,
+            "phi4": 0.606446,
+            "m2": 0.474048,
+            "shannon_h": 1.221048,
+            "k_band": 2.044118,
+            "top_label": "verified_ok",
+            "top_prob": 0.588235,
+            "decision": "GATHER_MORE",
+            "provenance": "empirical_subsystem_artifact_counts",
+            "probs": {
+              "verified_ok": 0.588235,
+              "ambiguous_or_partial": 0.058824,
+              "fault_or_unverified": 0.352941
+            }
+          }
+        },
+        {
+          "subsystem": "FELIX-FLX155",
+          "experiment": "ATLAS-FELIX",
+          "raw_counts": {
+            "verified_ok": 5,
+            "ambiguous_or_partial": 1,
+            "fault_or_unverified": 2
+          },
+          "total_items": 8,
+          "evidence_tag": "bif_no_auth_enc_fuses_unread",
+          "fault_dominated": false,
+          "metrics": {
+            "a_tau": 3,
+            "phi4": 0.629207,
+            "m2": 0.46875,
+            "shannon_h": 1.298795,
+            "k_band": 2.375,
+            "top_label": "verified_ok",
+            "top_prob": 0.625,
+            "decision": "GATHER_MORE",
+            "provenance": "empirical_subsystem_artifact_counts",
+            "probs": {
+              "verified_ok": 0.625,
+              "ambiguous_or_partial": 0.125,
+              "fault_or_unverified": 0.25
+            }
+          }
+        },
+        {
+          "subsystem": "FELIX-FLX182",
+          "experiment": "ATLAS-FELIX",
+          "raw_counts": {
+            "verified_ok": 6,
+            "ambiguous_or_partial": 1,
+            "fault_or_unverified": 2
+          },
+          "total_items": 9,
+          "evidence_tag": "bif_no_auth_enc_fuses_unread",
+          "fault_dominated": false,
+          "metrics": {
+            "a_tau": 2,
+            "phi4": 0.668842,
+            "m2": 0.506173,
+            "shannon_h": 1.224394,
+            "k_band": 2.166667,
+            "top_label": "verified_ok",
+            "top_prob": 0.666667,
+            "decision": "GATHER_MORE",
+            "provenance": "empirical_subsystem_artifact_counts",
+            "probs": {
+              "verified_ok": 0.666667,
+              "ambiguous_or_partial": 0.111111,
+              "fault_or_unverified": 0.222222
+            }
+          }
+        },
+        {
+          "subsystem": "FPGA-LTX",
+          "experiment": "ATLAS-DAQ",
+          "raw_counts": {
+            "verified_ok": 34,
+            "ambiguous_or_partial": 7,
+            "fault_or_unverified": 0
+          },
+          "total_items": 41,
+          "evidence_tag": "41_manifests_0_parse_err_34_paired",
+          "fault_dominated": false,
+          "metrics": {
+            "a_tau": 2,
+            "phi4": 0.829641,
+            "m2": 0.716835,
+            "shannon_h": 0.659376,
+            "k_band": 1.603659,
+            "top_label": "verified_ok",
+            "top_prob": 0.829268,
+            "decision": "GATHER_MORE",
+            "provenance": "empirical_subsystem_artifact_counts",
+            "probs": {
+              "verified_ok": 0.829268,
+              "ambiguous_or_partial": 0.170732,
+              "fault_or_unverified": 0.0
+            }
+          }
+        },
+        {
+          "subsystem": "GEP-Framework",
+          "experiment": "ATLAS-GEP",
+          "raw_counts": {
+            "verified_ok": 3,
+            "ambiguous_or_partial": 1,
+            "fault_or_unverified": 2
+          },
+          "total_items": 6,
+          "evidence_tag": "3_boot_imgs_no_auth_enc_fuses_unread",
+          "fault_dominated": false,
+          "metrics": {
+            "a_tau": 3,
+            "phi4": 0.524391,
+            "m2": 0.388889,
+            "shannon_h": 1.459148,
+            "k_band": 2.583333,
+            "top_label": "verified_ok",
+            "top_prob": 0.5,
+            "decision": "GATHER_MORE",
+            "provenance": "empirical_subsystem_artifact_counts",
+            "probs": {
+              "verified_ok": 0.5,
+              "ambiguous_or_partial": 0.166667,
+              "fault_or_unverified": 0.333333
+            }
+          }
+        },
+        {
+          "subsystem": "ISOLDE-Ctrl",
+          "experiment": "ISOLDE",
+          "raw_counts": {
+            "verified_ok": 12,
+            "ambiguous_or_partial": 4,
+            "fault_or_unverified": 2
+          },
+          "total_items": 18,
+          "evidence_tag": "rfc1006_s5_fetch_write_12_hrs_slits",
+          "fault_dominated": false,
+          "metrics": {
+            "a_tau": 2,
+            "phi4": 0.668842,
+            "m2": 0.506173,
+            "shannon_h": 1.224394,
+            "k_band": 2.166667,
+            "top_label": "verified_ok",
+            "top_prob": 0.666667,
+            "decision": "GATHER_MORE",
+            "provenance": "empirical_subsystem_artifact_counts",
+            "probs": {
+              "verified_ok": 0.666667,
+              "ambiguous_or_partial": 0.222222,
+              "fault_or_unverified": 0.111111
+            }
+          }
+        },
+        {
+          "subsystem": "ITSDAQ-S3ESK",
+          "experiment": "ATLAS-ITk",
+          "raw_counts": {
+            "verified_ok": 4,
+            "ambiguous_or_partial": 6,
+            "fault_or_unverified": 0
+          },
+          "total_items": 10,
+          "evidence_tag": "4_imgs_6_diffs_identical_final_regs",
+          "fault_dominated": false,
+          "metrics": {
+            "a_tau": 2,
+            "phi4": 0.627658,
+            "m2": 0.52,
+            "shannon_h": 0.970951,
+            "k_band": 2.0,
+            "top_label": "ambiguous_or_partial",
+            "top_prob": 0.6,
+            "decision": "GATHER_MORE",
+            "provenance": "empirical_subsystem_artifact_counts",
+            "probs": {
+              "verified_ok": 0.4,
+              "ambiguous_or_partial": 0.6,
+              "fault_or_unverified": 0.0
+            }
+          }
+        },
+        {
+          "subsystem": "SPECS-Master",
+          "experiment": "LHCb-SPECS",
+          "raw_counts": {
+            "verified_ok": 13,
+            "ambiguous_or_partial": 0,
+            "fault_or_unverified": 2
+          },
+          "total_items": 15,
+          "evidence_tag": "13_rtl_checks_pass_2_proto_findings",
+          "fault_dominated": false,
+          "metrics": {
+            "a_tau": 2,
+            "phi4": 0.866788,
+            "m2": 0.768889,
+            "shannon_h": 0.56651,
+            "k_band": 1.416667,
+            "top_label": "verified_ok",
+            "top_prob": 0.866667,
+            "decision": "GATHER_MORE",
+            "provenance": "empirical_subsystem_artifact_counts",
+            "probs": {
+              "verified_ok": 0.866667,
+              "ambiguous_or_partial": 0.0,
+              "fault_or_unverified": 0.133333
+            }
+          }
+        },
+        {
+          "subsystem": "TIM-FPGA",
+          "experiment": "ATLAS-SCT",
+          "raw_counts": {
+            "verified_ok": 54,
+            "ambiguous_or_partial": 3,
+            "fault_or_unverified": 0
+          },
+          "total_items": 57,
+          "evidence_tag": "54_unique_spartan2e_bitstreams_2012_2024",
+          "fault_dominated": false,
+          "metrics": {
+            "a_tau": 1,
+            "phi4": 0.947371,
+            "m2": 0.900277,
+            "shannon_h": 0.297472,
+            "k_band": 1.013158,
+            "top_label": "verified_ok",
+            "top_prob": 0.947368,
+            "decision": "COMMIT",
+            "provenance": "empirical_subsystem_artifact_counts",
+            "probs": {
+              "verified_ok": 0.947368,
+              "ambiguous_or_partial": 0.052632,
+              "fault_or_unverified": 0.0
+            }
+          }
+        },
+        {
+          "subsystem": "Versal-VPK180",
+          "experiment": "ATLAS-Versal",
+          "raw_counts": {
+            "verified_ok": 6,
+            "ambiguous_or_partial": 3,
+            "fault_or_unverified": 4
+          },
+          "total_items": 13,
+          "evidence_tag": "6_sec_findings_1crit_3high_fuses_unread",
+          "fault_dominated": false,
+          "metrics": {
+            "a_tau": 3,
+            "phi4": 0.488994,
+            "m2": 0.360947,
+            "shannon_h": 1.526235,
+            "k_band": 2.903846,
+            "top_label": "verified_ok",
+            "top_prob": 0.461538,
+            "decision": "GATHER_MORE",
+            "provenance": "empirical_subsystem_artifact_counts",
+            "probs": {
+              "verified_ok": 0.461538,
+              "ambiguous_or_partial": 0.230769,
+              "fault_or_unverified": 0.307692
+            }
+          }
+        },
+        {
+          "subsystem": "WDB-Waveforms",
+          "experiment": "ATLAS-WDB",
+          "raw_counts": {
+            "verified_ok": 1,
+            "ambiguous_or_partial": 2,
+            "fault_or_unverified": 360
+          },
+          "total_items": 363,
+          "evidence_tag": "363_streams_10_76M_ev_360_unmapped",
+          "fault_dominated": true,
+          "metrics": {
+            "a_tau": 1,
+            "phi4": 0.991736,
+            "m2": 0.983577,
+            "shannon_h": 0.076644,
+            "k_band": 1.0,
+            "top_label": "fault_or_unverified",
+            "top_prob": 0.991736,
+            "decision": "ABSTAIN",
+            "provenance": "empirical_subsystem_artifact_counts",
+            "probs": {
+              "verified_ok": 0.002755,
+              "ambiguous_or_partial": 0.00551,
+              "fault_or_unverified": 0.991736
+            }
+          }
+        }
+      ],
+      "counterexample_ids": [
+        "F44b",
+        "F44c"
+      ]
+    }
+  },
+  "hypotheses": {
+    "H41_1_lcb_zero_silent_seu": {
+      "passed": true,
+      "valid_commit_count": 68,
+      "odd_weight_seu_count": 112,
+      "silent_seu_commit_masquerades": 0,
+      "parity_trap_abstain_count": 2,
+      "exact_binom_p": 9.611761868281817e-16,
+      "p_holm": 2.883528560484545e-15
+    },
+    "H41_2_root_radial_monotonicity": {
+      "passed": true,
+      "th2f_bins_parsed": 84,
+      "layer_0_phi4": 0.489574,
+      "layer_5_phi4": 0.796409,
+      "spearman_rho": 1.0,
+      "exact_perm_p": 0.001389,
+      "p_holm": 0.001389,
+      "cross_layer_d6": 0.024928
+    },
+    "H41_3_zero_telemetry_daq_illusion": {
+      "passed": true,
+      "combined_summary_rows": 1439,
+      "combined_nonzero_counter_rows": 0,
+      "rawburst_hsio_frames": 6878,
+      "health_gate": "ABSTAIN",
+      "theorem_84b_kl_bits": 0.0,
+      "exact_binom_p": 0.0,
+      "p_holm": 0.0
+    },
+    "H41_4_silicon_drift_and_full_strobe": {
+      "passed": true,
+      "total_abcn_logs": 44,
+      "max_module_d20": 0.499615,
+      "longitudinal_d23": 0.18217,
+      "strobe_frames_total": 212412,
+      "strobe_sweep_d11": 0.041541,
+      "mac_addresses_redacted": true
+    },
+    "H41_5_multidetector_fleet_d19": {
+      "passed": true,
+      "subsystems_count": 19,
+      "experiments_count": 12,
+      "theorem_15_d19": 0.225494,
+      "theorem_85_ceiling": 0.666667,
+      "decision_counts": {
+        "ABSTAIN": 4,
+        "GATHER_MORE": 11,
+        "COMMIT": 4
+      },
+      "perm_p_5000": 0.0002,
+      "p_holm": 0.0004
+    }
+  },
+  "counterexamples": [
+    {
+      "id": "F44a",
+      "title": "Zero-Telemetry DAQ Illusion (stlog880 + root_termhist)",
+      "mechanism": "1,439/1,439 high-level software summary rows report tsent=evcnt=ercnt=tocnt=0 while 6,878 HSIO rawburst frames and 237,754 hex dump rows actively execute; Theorem 84B proves BF_10=1.0 and D_KL=0.0 bits, forcing ABSTAIN.",
+      "summary_rows_total": 1439,
+      "summary_rows_nonzero": 0,
+      "rawburst_hsio_frames": 6878,
+      "pii_lines_redacted_never_emitted": 29
+    },
+    {
+      "id": "F44b",
+      "title": "Silent Hardware Command Drop & Unmapped Waveform Dominance",
+      "mechanism": "Endeavour AMACv2 silently drops 6/6 read requests before RDCMD due to comm_id mismatch (21 vs 1); WDB waveform mapping leaves 360/363 (99.17%) streams unmapped (Phi_4=0.9917 on unmapped class -> ABSTAIN); ITSDAQ-S3ESK has 6 pairwise bitstream diffs converging to identical final register summaries.",
+      "endeavour_reads_dropped": 6,
+      "wdb_unmapped_streams": 360,
+      "wdb_total_streams": 363,
+      "itsdaq_pairwise_diffs_identical_regs": 6
+    },
+    {
+      "id": "F44c",
+      "title": "Static Container vs. On-Chip eFUSE Epistemic Non-Identifiability",
+      "mechanism": "FELIX FLX155, FELIX FLX182, EMP-Boot (5/5 partitions), GEP-Framework, and Versal VPK180 show unauthenticated/unencrypted static BIF/PDI headers, yet on-chip device fuses were never read and no modified image was booted (measurement != evidence != action).",
+      "subsystems_flagged": [
+        "EMP-Boot",
+        "FELIX-FLX155",
+        "FELIX-FLX182",
+        "GEP-Framework",
+        "Versal-VPK180"
+      ],
+      "emp_unauth_partitions": 5,
+      "versal_critical_high_findings": 4
+    }
+  ],
+  "constitutional": {
+    "axiom": "measurement != evidence != belief update != action",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0,
+    "tokens_used": 0
+  },
+  "report_sha384": "4851bc10bcdbb76d67a407e23c93f14a5b2776ae3eee4b92f11ac57c0ce913c94549bb9185d71bdcb7830321a072ea9d"
+}

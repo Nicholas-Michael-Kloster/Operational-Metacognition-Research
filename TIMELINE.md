@@ -672,6 +672,23 @@ Pre-registered (`be67265`) across `14` public scientific & government Hugging Fa
 
 ---
 
+### Entry 041: 9-Pillar CERN Hardware, ROOT Geometry, DAQ Logs, & 19-Subsystem Multi-Detector Fleet (Theorems 83-85, `F44a`-`F44c`)
+
+- **Pre-Registration & SymPy Proofs (`Theorems 83-85`, `85` Cumulative OMR Proofs at Entry 041):** Commit `0f937a9` (`SEED = 20261241`, `tau = 0.12`, bandpass `[0.05, 0.25]`, `BSC(1e-3)`); verified to exact `0` symbolic residual (`SHA-384: 76401f37...`), proving the `C_68` `68/112/2/74` byte partition & odd-weight SEU bandpass law (`THM-83`), radial concentration derivative `dPhi_4/d(delta) > 0` + zero-telemetry `D_KL = 0` non-identifiability (`THM-84`), and exact 3-lane TMR `D_3 = 4/9` + `C`-state fleet ceiling `1 - 1/C` (`THM-85`).
+- **9-Pillar Live Hardware & Geometry Audit (`H41.1`-`H41.5` `5/5` PASS, Holm FWER Verified):** `LCB 8b/6b` (`2016` & `FELIX`) shows `0/112` silent single-bit SEU `COMMIT` masquerades (`p_holm = 2.88e-15`); pure-stdlib parse of `84/84` CERN ROOT `TH2F` `TArrayF` bin arrays (`161.2M` entries) proves strictly monotonic radial sharpening `L0(0.4896) -> L5(0.7964)` (`Spearman rho = +1.0000`, exact 6-perm `p_holm = 0.001389`, `D_6 = 0.024928`); `44/44` STFC RAL `ABCNx*` logs (`53,760` strips, `max D_20 = 0.499615`, longitudinal `D_23 = 0.182170`) and full `212,412`-frame `wireshark_strobe_delay.txt.gz` stream (`D_11 = 0.041541`, `0` MACs/IPs) quantify real silicon and DAQ link heterogeneity.
+- **Pillar 8 Zero-Telemetry DAQ Illusion & Pillar 9 `19`-Subsystem Multi-Detector Fleet (`F44a`-`F44c`):** `stlog880.txt` (`7` scans) + redacted `root_termhist.txt.gz` (`776,012` lines, `29` PII lines scrubbed) show `1,439/1,439` zero software summary counters while `6,878` HSIO `rawburst` frames stream (`BF_10 = 1.0`, `D_KL = 0.0` bits -> `ABSTAIN`, `F44a`). Across `19` CERN subsystems (`ALICE`, `FELIX`, `CAEN`, `EMP`, `Endeavour`, `GEP`, `ISOLDE`, `ITSDAQ`, `SPECS`, `TIM`, `Versal VPK180`, `WDB`, `FPGA-LTX`, `DAQ-Wupper`), Theorem 15 fleet disagreement hits **`D_19 = 0.225494`** (`5,000`-perm `p_holm = 0.0004`, `4 COMMIT / 11 GATHER_MORE / 4 ABSTAIN`), honestly logging silent Endeavour read drops (`0/6`), WDB `360/363` unmapped streams (`F44b`), and static-container vs. eFUSE limits (`F44c`).
+
+**Key metric:** 85 cum proofs (Thms 83-85) | 9/9 CERN pillars | 5/5 Hyps PASS | ROOT 84 TH2F L0(0.4896)->L5(0.7964) p=0.0014 | P8 1439/1439 zero-counter ABSTAIN | P9 19 subsystems D_19=0.2255 (p_holm=0.0004) | F44a-c logged
+
+<details><summary>Pre-registration, SymPy proofs, figures, unit tests, and sealed SHA-384 evidence</summary>
+
+- **Pre-Registration, Proofs & Runner:** [`PREREGISTRATION.md`](./experiments/entry041_cern_hardware_metacog/PREREGISTRATION.md), [`verify_entry041_cern_hardware_metacog_v1.py`](./proofs/verify_entry041_cern_hardware_metacog_v1.py), [`run_entry041_cern_hardware_metacog.py`](./experiments/entry041_cern_hardware_metacog/run_entry041_cern_hardware_metacog.py), [`analyze_and_render_entry041.py`](./experiments/entry041_cern_hardware_metacog/analyze_and_render_entry041.py), [`test_59_entry041_cern_hardware_metacog.py`](./tests/test_59_entry041_cern_hardware_metacog.py)
+- **Figures & Sealed Evidence:** [`entry041_architecture_halbwachs.png`](./figures/entry041_architecture_halbwachs.png), [`entry041_cern_9pillar_scorecard.png`](./figures/entry041_cern_9pillar_scorecard.png), [`entry041_cern_hardware_metacog_proofs_v1.json`](./evidence/entry041_cern_hardware_metacog_proofs_v1.json), [`entry041_cern_hardware_metacog_report_v1.json`](./evidence/entry041_cern_hardware_metacog_report_v1.json), [`entry041_cern_hardware_metacog_telemetry_v1.jsonl`](./evidence/entry041_cern_hardware_metacog_telemetry_v1.jsonl)
+
+</details>
+
+---
+
 ### Entry 043: Silicon C99 BMI2/LLR Gate & Unbounded Z3 Formal Proof for CERN ATLAS LCB (`C_68`, Theorems 86-88, `F45a`-`F45b`)
 
 - **Exact Palindromic Rate Invariance & Bandpass Proofs (`Theorems 86-88`, `88` Cumulative OMR Proofs):** Proved exact `68 / 112 / 76` trichotomy across all `256` wire bytes for every bit-flip rate `eps in (0, 0.2438015376)` from the complement-symmetric `m=5` shell `{1:5, 3:29, 5:29, 7:5}` (`15*u^3 + 87*u^2 + 87*u - 10 = 0`, `Theorem 86`), Twin-Peak `K_band` separation `4.0x` / `3.75x` with hole curvature `Phi_4(14) = 0.1382 > Phi_4(16) = 1/8` (`Theorem 87`), forced-guess error floor `432/544 = 27/34 (79.41%)`, balanced 2-bit aliasing `1056/1904 = 66/119 (55.46%)`, and soft-LLR interception boundary `|L_i| + |L_j| < log(22/3) = 1.992430` (`Theorem 88`).

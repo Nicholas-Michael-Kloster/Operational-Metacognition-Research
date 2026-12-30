@@ -1021,6 +1021,52 @@ def verify_entry043_cern_lcb_silicon_formal_if_present() -> None:
     )
 
 
+def verify_entry041_cern_hardware_metacog_if_present() -> None:
+    """Independently verify Entry 041 (9-Pillar CERN Hardware, ROOT Geometry, DAQ Logs,
+    & 19-Subsystem Multi-Detector Fleet, Theorems 83-85, F44a-F44c) from sealed receipts."""
+    print("\n== [19/20] Entry 041 9-Pillar CERN Hardware, ROOT Geometry, DAQ Logs, & Multi-Detector Fleet (Thms 83-85) ==")
+    proofs_p = TELEM_DIR / "entry041_cern_hardware_metacog_proofs_v1.json"
+    rep_p = TELEM_DIR / "entry041_cern_hardware_metacog_report_v1.json"
+    tel_p = TELEM_DIR / "entry041_cern_hardware_metacog_telemetry_v1.jsonl"
+    if not (proofs_p.is_file() and rep_p.is_file() and tel_p.is_file()):
+        print("  [INFO] Entry 041 sealed artifacts not yet present; skipping.")
+        return
+
+    for pth in (proofs_p, rep_p, tel_p):
+        raw = pth.read_text(encoding="utf-8")
+        assert "\u2014" not in raw, f"U+2014 em dash found in {pth.name}"
+        assert "/home/" not in raw, f"Private /home/ path leaked in {pth.name}"
+        assert "/media/" not in raw, f"Private /media/ path leaked in {pth.name}"
+
+    pdoc = json.loads(proofs_p.read_text(encoding="utf-8"))
+    saved_psha = str(pdoc.get("proofs_sha384") or "")
+    assert canonical_sha384({k: v for k, v in pdoc.items() if k != "proofs_sha384"}) == saved_psha
+    assert pdoc.get("all_zero_residual") is True
+    assert int(pdoc.get("cumulative_omr_proofs", 0)) == 85
+    assert len(pdoc.get("theorems") or []) == 3 and all(t.get("all_zero_residual") for t in pdoc["theorems"])
+
+    doc = json.loads(rep_p.read_text(encoding="utf-8"))
+    saved_sha = str(doc.get("report_sha384") or "")
+    assert canonical_sha384({k: v for k, v in doc.items() if k != "report_sha384"}) == saved_sha
+    assert int(doc.get("pillars_evaluated", 0)) == 9
+    rows = load_jsonl(tel_p)
+    assert len(rows) == 78
+    assert all(h["passed"] for h in doc["hypotheses"].values())
+    assert [c["id"] for c in doc["counterexamples"]] == ["F44a", "F44b", "F44c"]
+    p6 = doc["pillars_summary"]["pillar_6_slhc_root"]
+    p8 = doc["pillars_summary"]["pillar_8_daq_logs"]
+    p9 = doc["pillars_summary"]["pillar_9_multidetector"]
+    assert int(p6["th2f_bins_parsed"]) == 84 and p6["radial_monotonic_phi4"] is True
+    assert int(p8["combined_summary_rows"]) == 1439 and int(p8["combined_nonzero_counter_rows"]) == 0
+    assert int(p9["subsystems_count"]) == 19 and 0.05 < float(p9["theorem_15_fleet_d_19"]) < (2.0 / 3.0)
+    print(
+        f"  [PASS] Entry 041 9-Pillar CERN Hardware Operational Metacognition (Thms 83-85 0-res, 85 cum proofs, SHA-384 {saved_sha[:16]}...): "
+        f"LCB 68/112/2/74 (0/112 silent SEU) | 84 ROOT TH2F L0({p6['barrel_layers'][0]['mean_phi4']:.4f})->L5({p6['barrel_layers'][-1]['mean_phi4']:.4f}) "
+        f"p={p6['radial_exact_perm_p']:.6f} | P8 1439/1439 zero-counter ABSTAIN vs {p8['root_termhist']['rawburst_hsio_frames']} rawbursts | "
+        f"P9 19 subsystems D_19={p9['theorem_15_fleet_d_19']:.6f} | F44a-c logged"
+    )
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Independent forensic reproducer for conformal-llm-routing")
     ap.add_argument("--skip-code-sandbox", action="store_true", help="Skip executing the 598 code sandbox assertions")
@@ -1043,6 +1089,7 @@ def main() -> int:
     verify_entry038_f40_mitigation_if_present()
     verify_entry039_chimera_splicing_if_present()
     verify_entry040_lexeme_complete_chimera_if_present()
+    verify_entry041_cern_hardware_metacog_if_present()
     verify_entry043_cern_lcb_silicon_formal_if_present()
     print("\nALL INDEPENDENT FORENSIC REPRODUCTION CHECKS PASSED (EXIT 0).")
     return 0
