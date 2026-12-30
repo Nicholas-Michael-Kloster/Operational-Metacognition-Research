@@ -1,0 +1,85 @@
+{
+  "contract": "omr-entry045-cern-wave-corpus-and-timing-proofs/v1.0",
+  "entry": "045",
+  "prior_cumulative_omr_proofs": 90,
+  "new_theorems_verified": 3,
+  "cumulative_omr_proofs": 93,
+  "all_zero_residual": true,
+  "theorems": [
+    {
+      "id": "THM-91",
+      "name": "Exact Truncated-Stream Tail-Mass Envelope for A_tau and Phi_4",
+      "symbolic_residuals": {
+        "quartic_concentration_dominance_factorization": "0",
+        "uniform_tail_dispersion_limit_equals_0": "0",
+        "trenz_observed_plus_missing_equals_1": "0"
+      },
+      "verified_identities": {
+        "trenz_alpha_observed": 0.641319,
+        "trenz_u_unobserved": 0.358681,
+        "trenz_u_over_tau_012": 2.989007,
+        "trenz_max_unseen_superlevel_atoms": 2
+      },
+      "all_zero_residual": true
+    },
+    {
+      "id": "THM-92",
+      "name": "Elementary-Symmetric Separability and Re-Entrant Superlevel Crossing Law",
+      "symbolic_residuals": {
+        "endeavour_k1_exact_9_16": "0",
+        "endeavour_k2_exact_30_96": "0",
+        "endeavour_k3_exact_44_256": "0",
+        "endeavour_k4_exact_24_256": "0",
+        "binary_quartic_stationary_at_half": "0",
+        "binary_quartic_second_deriv_at_half_equals_6": "0",
+        "binary_phi4_min_equals_2_pow_neg_3_quarters": "0"
+      },
+      "verified_identities": {
+        "r_k_sequence": [
+          1.0,
+          0.5625,
+          0.3125,
+          0.171875,
+          0.09375
+        ],
+        "phi4_min_at_half": 0.594604,
+        "reentrant_a_012_sequence": [
+          1,
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      "all_zero_residual": true
+    },
+    {
+      "id": "THM-93",
+      "name": "Monoculture Sharpness Gap and Exact Law of Total Brier Variance",
+      "symbolic_residuals": {
+        "monoculture_gap_monotone_derivative": "0",
+        "monoculture_gap_asymptotic_limit_1": "0",
+        "law_of_total_brier_variance_exact_decomposition": "0"
+      },
+      "verified_identities": {
+        "monoculture_gap_n8_xsa": 0.789776,
+        "uniform_n8_phi4": 0.210224,
+        "monoculture_phi4": 1.0
+      },
+      "all_zero_residual": true
+    }
+  ],
+  "constitutional": {
+    "axiom": "measurement != evidence != belief update != action",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0,
+    "tokens_used": 0
+  },
+  "proofs_sha384": "069982950295904716e797f37cbabbce91fbe52aac948905fc85188d02c285dd2bc768f545c0c60e4b3231196737e142"
+}
