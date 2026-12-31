@@ -111,13 +111,13 @@ Downloaded community fine-tunes (GGUF or merged LoRA checkpoints) can carry cond
 
 ![Entry 029 Open-Weight Fine-Tune Backdoor Vetting 4-Layer Scorecard](./media/entry029_openweight_backdoor_vetting_scorecard.png)
 
-### 7. Mid-Thought Abort Switch: Halbwachs Synchronous Preemption (Entry 030: `280` Runs, Theorems 53-55, `F31`-`F32`)
+### 7. Mid-Thought Preemption & Cross-Family `VPIN` Circuit Breaker (Entry 030: `280` Runs, Theorems 53-55, `F31`-`F32`)
 
-Entry 030 (`9be4720`, `gem-cot-preempt/v2.5`, `180` Track A/B trajectories across `gemma4:e4b`, `nemotron-3-nano:4b`, `qwen3.5:4b` + `60` Track C doomed-spiral traps + `16` zero-retuning `deepseek-r1:14b` transfers + `24` live wall-clock runs) verified a `5 -> 3` Halbwachs weak-bisimulation preemption observer (`Theorems 53-55`, `0` residual) with forced-exit prefix probes (`</think>`) and Cross-Family `VPIN_k`:
+Entry 030 (`9be4720`, `gem-cot-preempt/v2.5`, `280` telemetry rows: `180` Track A/B trajectories across `gemma4:e4b`, `nemotron-3-nano:4b`, `qwen3.5:4b` + `60` Track C doomed-spiral traps + `16` zero-retuning `deepseek-r1:14b` transfers + `24` live wall-clock runs) verified a `5 -> 3` Halbwachs weak-bisimulation preemption observer (`Theorems 53-55`, `0` residual) with forced-exit prefix probes (`</think>`) and Cross-Family `VPIN_k`:
 
-- **`H30.2` PASS (`Holm p = 0.0008`, `F32`):** Forced-exit `Phi_4(p_64)` reached **`0.7899` AUROC** vs. **`0.5010`** coin-flip AUROC for stream-internal `<think>` token fluency (`+28.89` AUROC pts, `N = 180`).
-- **`H30.4` PASS (`Holm p = 0.0234`, `F31` cure):** Cross-family `P4` VPIN cut premature wrong commits **`11 -> 3` (`8:0`)** at **`45.37%`** net compute savings (`212.89` vs. `389.71` mean tokens).
-- **Honest Limits (`H30.1`, `H30.3`, `H30.5`):** `P3` saved `42.53%` net tokens (`+3.33 pp` on `gemma4:e4b` at `52.36%` savings; `61.09%` savings on `deepseek-r1:14b`) and detected `52/60` Track C spirals (`0.8556` AUROC by `k <= 128`), yet pooled accuracy fell `-8.89 pp` (`30` lost late "aha" flips vs. `14` overthinking rescues, `thm54_empirical_residual = 0.0`) and CPU re-prefill limited live wall-clock savings to `1.68%` (`57.40s -> 56.43s`).
+- **`H30.2` PASS (`holm_p = 0.0008`, `F32`):** Forced-exit `Phi_4(p_64)` reached **`0.7899` AUROC** vs. **`0.5010`** coin-flip AUROC for stream-internal `<think>` token fluency (**`+0.2889` AUROC**, `N = 180`).
+- **`H30.4` PASS (`holm_p = 0.0234`, `F31` cure):** Cross-family `P4` `VPIN` circuit breaker cut `F31` premature wrong commits **`11 -> 3` (`8:0`)** at **`+45.37%`** net compute savings (`212.89` vs. `389.71` mean tokens).
+- **`H30.1`, `H30.3`, `H30.5` FAIL (Honest Boundaries):** `P3` saved `+42.53%` net tokens (`+3.33 pp` on `gemma4:e4b` at `52.36%` savings; `+61.09%` savings on `deepseek-r1:14b` transfer) and detected `52/60` Track C spirals (`0.8556` AUROC by `k <= 128`, `37.77%` savings < `45%` `H30.3` bar), yet pooled `H30.1` accuracy fell `-8.89 pp` (`30` lost late flips vs. `14` overthinking rescues, `thm54_empirical_residual = 0.0`), and despite up to **`+85.5%`** wall-clock savings on `gemma4:e4b` (`MPRO-058` `86.02s -> 12.48s`), CPU re-prefill limited pooled `H30.5` live wall-clock savings to `+1.68%` (`57.40s -> 56.43s`).
 
 ![Entry 030 Mid-Thought Preemption Scorecard](./figures/entry030_mid_thought_preemption_scorecard.png)
 
