@@ -1,0 +1,119 @@
+{
+  "contract": "omr-entry049-tricorder-bug-radar-proofs/v1.0",
+  "entry": "Entry 049",
+  "cumulative_sympy_theorems": 96,
+  "theorems": [
+    {
+      "theorem_id": "Theorem 94",
+      "title": "Boilerplate Dilution Bound & Critical-Span AST Invariance",
+      "symbolic_residuals": {
+        "dilution_identity": "0",
+        "boilerplate_derivative": "0",
+        "asymptotic_dilution_limit": "0",
+        "critical_mask_invariance_deriv": "0",
+        "amplification_ratio_identity": "0",
+        "dilution_gap_positivity_identity": "0"
+      },
+      "exact_formulas": {
+        "delta_unif": "L_c*(-c + s_scaf)/(L_c + L_s)",
+        "d_delta_unif_d_L_scaf": "-L_c*(-c + s_scaf)/(L_c + L_s)**2",
+        "amplification_factor": "1 + L_s/L_c",
+        "concrete_8_of_80_amplification": 10
+      },
+      "verified": true
+    },
+    {
+      "theorem_id": "Theorem 95",
+      "title": "Tricorder Selective-Execution Risk & Mondrian Conformal Validity Law",
+      "symbolic_residuals": {
+        "compute_savings_identity": "0",
+        "tricorder_precision_lower_bound": "0",
+        "tricorder_risk_slack_identity": "0"
+      },
+      "mondrian_exact_grid_checks": 18,
+      "mondrian_all_valid": true,
+      "mondrian_sample": [
+        {
+          "n_y": 10,
+          "alpha": 0.05,
+          "exact_finite_sample_bound": 0.0,
+          "conservatism_gap": 0.05,
+          "strictly_below_inv_n1": true
+        },
+        {
+          "n_y": 10,
+          "alpha": 0.1,
+          "exact_finite_sample_bound": 0.09090909090909091,
+          "conservatism_gap": 0.00909090909090909,
+          "strictly_below_inv_n1": true
+        },
+        {
+          "n_y": 10,
+          "alpha": 0.2,
+          "exact_finite_sample_bound": 0.18181818181818182,
+          "conservatism_gap": 0.01818181818181818,
+          "strictly_below_inv_n1": true
+        },
+        {
+          "n_y": 20,
+          "alpha": 0.05,
+          "exact_finite_sample_bound": 0.047619047619047616,
+          "conservatism_gap": 0.002380952380952381,
+          "strictly_below_inv_n1": true
+        },
+        {
+          "n_y": 20,
+          "alpha": 0.1,
+          "exact_finite_sample_bound": 0.09523809523809523,
+          "conservatism_gap": 0.004761904761904762,
+          "strictly_below_inv_n1": true
+        },
+        {
+          "n_y": 20,
+          "alpha": 0.2,
+          "exact_finite_sample_bound": 0.19047619047619047,
+          "conservatism_gap": 0.009523809523809525,
+          "strictly_below_inv_n1": true
+        }
+      ],
+      "verified": true
+    },
+    {
+      "theorem_id": "Theorem 96",
+      "title": "Shared-Misconception Blind-Spot Impossibility & 1-Flip LLR Separation",
+      "symbolic_residuals": {
+        "p_bar_collapse": [
+          "0",
+          "0",
+          "0"
+        ],
+        "theorem15_dk_collapse": "0",
+        "l2_divergence_collapse": "0",
+        "m4_sharpness_excess_identity": "0",
+        "one_flip_llr_identity": "0",
+        "one_flip_llr_monotonicity_deriv": "0"
+      },
+      "exact_formulas": {
+        "d_k_shared_misconception": "0",
+        "m4_excess_above_top1_fourth": "delta**4/8",
+        "llr_bug_vs_mutant": "-log(r_odds)",
+        "witness_llr_at_4x_odds": -1.386294
+      },
+      "verified": true
+    }
+  ],
+  "all_verified": true,
+  "constitutional": {
+    "axiom": "measurement != evidence != belief update != action",
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0,
+    "tokens_used": 0
+  },
+  "receipt_sha384": "62cfeaefc9d7f88acba58d85eb1db3d8bb83ebfc7c1085c954d6ba7d13a8b46ca0cb743c17b8d59b4707395e0fe255ce"
+}

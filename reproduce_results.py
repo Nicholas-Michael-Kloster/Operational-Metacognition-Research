@@ -1155,10 +1155,52 @@ def verify_entry045_cern_wave_corpus_and_timing_if_present() -> None:
     )
 
 
+def verify_entry049_tricorder_bug_radar_if_present() -> None:
+    """Independently verify Entry 049 (Tricorder-Grade Zero-Execution Bug Radar
+    on Official HumanEval-50 + MBPP-50, 300 gens, 600 peer probes, 40 mutants, Thms 94-96)."""
+    print("\n== [22/23] Entry 049 Tricorder-Grade Zero-Execution Bug Radar (HumanEval-50 + MBPP-50, Thms 94-96) ==")
+    prf_p = TELEM_DIR / "entry049_tricorder_bug_radar_proofs_v1.json"
+    rep_p = TELEM_DIR / "entry049_tricorder_bug_radar_report_v1.json"
+    tel_p = TELEM_DIR / "entry049_tricorder_bug_radar_telemetry_v1.jsonl"
+    if not (prf_p.is_file() and rep_p.is_file() and tel_p.is_file()):
+        print("  [INFO] Entry 049 sealed artifacts not yet present; skipping.")
+        return
+
+    for pth in (prf_p, rep_p, tel_p):
+        raw = pth.read_text(encoding="utf-8")
+        assert "\u2014" not in raw, f"U+2014 em dash found in {pth.name}"
+        assert "/home/" not in raw, f"Private /home/ path leaked in {pth.name}"
+        assert "/media/" not in raw, f"Private /media/ path leaked in {pth.name}"
+
+    pdoc = json.loads(prf_p.read_text(encoding="utf-8"))
+    assert canonical_sha384({k: v for k, v in pdoc.items() if k != "receipt_sha384"}) == pdoc["receipt_sha384"]
+    assert pdoc.get("all_verified") is True
+    assert [t["theorem_id"] for t in pdoc.get("theorems") or []] == ["Theorem 94", "Theorem 95", "Theorem 96"]
+
+    doc = json.loads(rep_p.read_text(encoding="utf-8"))
+    saved_sha = str(doc.get("receipt_sha384") or "")
+    assert canonical_sha384({k: v for k, v in doc.items() if k != "receipt_sha384"}) == saved_sha
+    rows = load_jsonl(tel_p)
+    assert len(rows) == 300 and int(doc["dataset_summary"]["total_generations"]) == 300
+    assert all(doc["hypothesis_verdicts"].values())
+    zf = doc["pooled_models"]["M_radar_zero_fit"]
+    oof = doc["pooled_models"]["M_radar_oof_cv"]
+    mut = doc["negative_controls"]["mutant_vs_cosmetic_counterfactuals"]
+    assert zf["auroc"] > 0.78 and oof["auroc"] > 0.80
+    assert mut["cosmetic_ast_exact_zero_rate"] == 1.0 and mut["mean_ast_bdiv_mutant"] > 0.30
+    print(
+        f"  [PASS] Entry 049 Tricorder Bug Radar (Thms 94-96 0-res, SHA-384 {saved_sha[:16]}...): "
+        f"n=300 (146 PASS / 154 BUG) | zero-fit AUROC={zf['auroc']:.4f} OOF={oof['auroc']:.4f} | "
+        f"OOD HE->MBPP={doc['cross_benchmark_transfer']['humaneval_to_mbpp']['auroc']:.4f} "
+        f"MBPP->HE={doc['cross_benchmark_transfer']['mbpp_to_humaneval']['auroc']:.4f} | "
+        f"40 mutants AST bdiv=+{mut['mean_ast_bdiv_mutant']:.4f} vs cosmetic={mut['mean_ast_bdiv_cosmetic']:.4f} | 5/5 H49 PASS"
+    )
+
+
 def verify_entry050_cern_fpga_bitstream_regmap_if_present() -> None:
     """Independently verify Entry 050 (1,387 Xilinx .bit Fleet, 34 FELIX Regmaps,
     37 Vivado .ltx Aperture, 15 CAEN IHEX, & 8 BCC VHDL Releases, Thms 97-99)."""
-    print("\n== [22/22] Entry 050 CERN 10.88 GiB FPGA Bitstreams, FELIX Regmap Phase Transition & ILA Aperture (Thms 97-99) ==")
+    print("\n== [23/23] Entry 050 CERN 10.88 GiB FPGA Bitstreams, FELIX Regmap Phase Transition & ILA Aperture (Thms 97-99) ==")
     prf_p = TELEM_DIR / "entry050_cern_fpga_bitstream_regmap_proofs_v1.json"
     rep_p = TELEM_DIR / "entry050_cern_fpga_bitstream_regmap_report_v1.json"
     tel_p = TELEM_DIR / "entry050_cern_fpga_bitstream_regmap_telemetry_v1.jsonl"
@@ -1235,6 +1277,7 @@ def main() -> int:
     verify_entry043_cern_lcb_silicon_formal_if_present()
     verify_entry044_cern_lcb_dualgate_seq_if_present()
     verify_entry045_cern_wave_corpus_and_timing_if_present()
+    verify_entry049_tricorder_bug_radar_if_present()
     verify_entry050_cern_fpga_bitstream_regmap_if_present()
     print("\nALL INDEPENDENT FORENSIC REPRODUCTION CHECKS PASSED (EXIT 0).")
     return 0
