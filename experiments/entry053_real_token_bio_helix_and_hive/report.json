@@ -1,0 +1,97 @@
+{
+  "entry": "Entry 053",
+  "slug": "entry053_real_token_bio_helix_and_hive",
+  "contract": "omr-entry053-real-token-bio-helix-hive/v1.0",
+  "title": "Real-Token Bio-Helix Exon Splicing & 4-Vendor Zero-Lineage Cooperative Hive (Cycle 28)",
+  "axiom": "measurement != evidence != belief update != action",
+  "idea_vault_id": 40,
+  "council_triad": {
+    "coordinator": "zoe (0,0)",
+    "lead": "sage (-1,1)",
+    "support": "tosi (1,-1)",
+    "verifier": "mono (2,-1)"
+  },
+  "formal_theorems": {
+    "suite": "B49-B52",
+    "gem_integrated_suite": "B1-B52",
+    "count": 4,
+    "gem_total_count": 52,
+    "counterexamples_proved": ["F20", "F20b", "F21"],
+    "status": "PROVED"
+  },
+  "track_a_real_token_qwen25_05b": {
+    "source_receipt_sha384": "c06c796101708f588c11772435dc847ed28563c1afa0fd59d1917d36f3ee36f9c7f5d263428448e70ad045aa14b29a0a",
+    "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "hidden_size": 896,
+    "bio_helix_radices": [8, 8, 14],
+    "train_n": 180,
+    "unseen_test_n": 120,
+    "ood_arc50_n": 50,
+    "overlap_n": 0,
+    "live_hook_logit_max_abs_err": 9.5367431640625e-06,
+    "l0_germline_zero_drift_ok": true,
+    "l0_germline_sha384_prefix": "c7c7d9127354dc407a939131",
+    "frozen_l0": {"correct": 23, "accuracy": 0.1917, "nll": 1.7064, "ece": 0.1205, "ood_arc50_acc": 0.44, "ood_mean_djs": 0.0},
+    "matched_lora_r29": {"params": 51968, "correct": 38, "accuracy": 0.3167, "nll": 2.8025, "ece": 0.4261, "ood_arc50_acc": 0.32, "ood_mean_djs": 0.41151},
+    "matched_kronecker_f19": {"params": 52461, "correct": 39, "accuracy": 0.325, "nll": 2.6208, "ece": 0.4317, "ood_arc50_acc": 0.26, "ood_mean_djs": 0.40138},
+    "bio_helix_unreg_f20": {"params": 51976, "correct": 42, "accuracy": 0.35, "nll": 1.9267, "ece": 0.2789, "ood_arc50_acc": 0.32, "ood_mean_djs": 0.25626, "mean_pos_cosine": 0.24674},
+    "bio_helix_full": {
+      "params": 51976,
+      "correct": 44,
+      "accuracy": 0.3667,
+      "answerable_acc": 0.2396,
+      "unanswerable_x_acc": 0.875,
+      "nll": 1.9811,
+      "ece": 0.2855,
+      "ood_arc50_acc": 0.4,
+      "ood_mean_djs": 0.1867,
+      "mean_pos_cosine": 6e-05,
+      "mcnemar_vs_l0": {"wins": 32, "losses": 11, "exact_p": 0.001913961001264397},
+      "mcnemar_vs_lora": {"wins": 7, "losses": 1, "exact_p": 0.0703125},
+      "mcnemar_vs_kronecker": {"wins": 5, "losses": 0, "exact_p": 0.0625},
+      "f20b_unconstrained_q3_min_acc": 0.1917,
+      "f20b_closed_via": "Waddington exon_dropout_p"
+    }
+  },
+  "track_b_live_4vendor_hive": {
+    "source_receipt_sha384": "a50563fb39f4cb1d561d157b3abfad12eed085f571f4fdb78e380078e7d79d52006170ccf5aacd2a581b076e5200cdd4",
+    "vendors": ["Google/Zoe (zoe-brain:latest)", "Alibaba (Qwen2.5-3B-Instruct)", "IBM (granite4:3b)", "Microsoft (cand-phi4-mini)"],
+    "mmlu_pro_10choice": {
+      "n": 50,
+      "random_baseline": 0.1,
+      "solo_accs": {"zoe_google_gemma3": 0.34, "qwen25_alibaba": 0.36, "granite4_ibm": 0.38, "phi4_microsoft": 0.36},
+      "mean_cross_family_error_rho": 0.4073,
+      "pure_self_frtm_acc": 0.38,
+      "pure_self_frtm_f21_calm_errors": 19,
+      "pure_self_frtm_calm_total": 34,
+      "bio_helix_hive_acc": 0.46,
+      "bio_helix_hive_avg_calls": 3.52,
+      "bio_helix_hive_compute_savings_pct": 12.0,
+      "bio_helix_hive_mcnemar_vs_zoe": {"wins": 6, "losses": 0, "exact_p": 0.03125},
+      "f20_5clone_swamp_naive_acc": 0.34,
+      "f20_5clone_swamp_inhib_acc": 0.48,
+      "f20_5clone_swamp_mcnemar": {"wins": 9, "losses": 2, "exact_p": 0.0654296875},
+      "q3_knockout_min_acc": 0.42,
+      "q3_knockout_mean_acc": 0.44
+    },
+    "hard_executable_code": {
+      "n": 12,
+      "solo_hidden_pass": {"zoe_google_gemma3": 1, "qwen25_alibaba": 0, "granite4_ibm": 0, "phi4_microsoft": 0},
+      "oracle_4family_union_hidden_pass": 1,
+      "bio_helix_hive_hidden_pass": 1,
+      "bio_helix_hive_avg_calls": 3.417,
+      "bio_helix_hive_compute_savings_pct": 14.58,
+      "f21_honest_public_pass_hidden_fail_gap": 2
+    }
+  },
+  "constitutional": {
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "tokens_used": 0
+  }
+}
