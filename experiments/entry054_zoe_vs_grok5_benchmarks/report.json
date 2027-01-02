@@ -1,0 +1,1462 @@
+{
+  "entry": "Entry 054",
+  "title": "Zoe vs. Grok 5 Beta & Frontier AI Labs Complete Benchmark Evaluation (17 Live Suites, 22-Benchmark Grok 5 Ledger, 1,741 Live Local Evaluations)",
+  "contract": "omr-entry054-zoe-vs-grok5-benchmarks/v1.0",
+  "date": "2027-01-01",
+  "seed": 20270101,
+  "preregistration_lock_sha384": "ec85a5b6e4d31c568fd9182b3f7c6da0dde866eb86036b8c8ce318529317b97d33d3cab8dd22c0c7ef3c270df28f38c5",
+  "host_hardware": {
+    "cpu": "Intel TigerLake-LP 8-core CPU",
+    "gpu": "Intel Iris Xe GT2 iGPU (0 NVIDIA GPUs)",
+    "ram_gib": 30,
+    "cloud_tokens_used": 0,
+    "inference_cost_usd": 0.0,
+    "parameter_scale_ratio_vs_grok5": "3.9B vs 1.8T (~460x smaller)"
+  },
+  "council_triad": {
+    "coordinator": "zoe (0,0)",
+    "lead": "sage (-1,1)",
+    "systems": "tosi (1,-1)",
+    "bio": "flora (-2,1)",
+    "verifier": "mono (2,-1)"
+  },
+  "oreilly_10_book_folio_completed": true,
+  "total_live_evaluations": 1741,
+  "holm_bonferroni_track1": {
+    "hive4_vs_raw_hall": 9.723461371658034e-63,
+    "hive3_vs_raw_hall": 4.46588468400427e-56,
+    "hive2_vs_raw_hall": 2.3068369146175692e-54,
+    "gate_vs_raw_hall": 8.552847072295026e-49,
+    "hive4_vs_raw_index": 8.528748077286052e-40,
+    "hive3_vs_raw_index": 2.5844732295516343e-38,
+    "hive2_vs_raw_index": 1.037292046842545e-37,
+    "gate_vs_raw_index": 7.186402318736349e-36
+  },
+  "hypotheses": {
+    "H54.1_aa_omniscience_calibration_lift": {
+      "status": "PASS",
+      "criterion": "Index lift >= +20 pts (p_holm < 0.001) and hallucination rate < 15% on 300/300 official AA-Omniscience v1.1",
+      "measured": {
+        "metacog_gate_index_lift": 50.6666,
+        "hive_2of4_index_lift": 60.0,
+        "hive_3of4_index_lift": 60.3333,
+        "hive_3of4_hallucination_pct": 5.4608,
+        "hive_4of4_hallucination_pct": 1.3468,
+        "grok5_beta_hallucination_pct": 6.1,
+        "p_holm_hive3_index": 2.5844732295516343e-38,
+        "p_holm_hive3_hall": 4.46588468400427e-56
+      }
+    },
+    "H54.2_agentic_workflow_and_cli_execution": {
+      "status": "PASS",
+      "criterion": ">= 1 verified strict deterministic end-to-end pass on AutomationBench 1.5 and Dockerized Terminal-Bench",
+      "measured": {
+        "automationbench_full_pass": "1/24 (4.17%)",
+        "automationbench_assertions": "15/218 (6.88%)",
+        "terminal_bench_docker_pass": "3/10 (30.00%)",
+        "terminal_bench_solved_tasks": [
+          "count-dataset-tokens",
+          "db-wal-recovery",
+          "circuit-fibsqrt"
+        ]
+      }
+    },
+    "H54.3_grounded_science_finance_pdf_reasoning": {
+      "status": "PARTIAL_PASS",
+      "criterion": "Non-zero verified rubric/deterministic performance across DAYJOB, GDP.pdf, SpatialBench, and CritPt with explicit failure taxonomy",
+      "measured": {
+        "dayjob_finance_criteria": "10/152 (7.48% mean weighted)",
+        "gdp_pdf_criteria": "1/33 (7.14% mean weighted)",
+        "spatialbench_live_h5ad": "0/7 (0.00%, F54c)",
+        "critpt_local_sympy": "0/4 (0.00%, F54d) + 10/10 honest ABSTAIN on held-out"
+      }
+    },
+    "H54.4_swe_marathon_horizon_bound": {
+      "status": "PASS",
+      "criterion": "Honest confirmation of Theorem B51 base-competence / multi-hour horizon ceiling on SWE-Marathon zstd-decoder",
+      "measured": {
+        "task": "zstd-decoder (1 CPU, 12 expert hrs)",
+        "passed": false,
+        "verifier_tail": "BINARY_MISSING"
+      }
+    },
+    "H54.5_reproducibility_and_classic_frontier_baseline": {
+      "status": "PASS",
+      "criterion": "Zero-contamination SHA-384 seal across all 6 tracks (17 live suites + 14 audited non-runnable) and 7/7 constitutional invariants",
+      "measured": {
+        "total_live_evaluations": 1741,
+        "classic_frontier_suites_completed": 9,
+        "preregistration_lock_sha384": "ec85a5b6e4d31c568fd9182b3f7c6da0dde866eb86036b8c8ce318529317b97d33d3cab8dd22c0c7ef3c270df28f38c5"
+      }
+    }
+  },
+  "counterexamples": {
+    "F54a": "460x Parametric Recall Ceiling & Shared-Misconception Quorum: 3.9B zoe-brain recalls 8.00% (24/300) vs 1.8T Grok 5 Beta 48.50% on AA-Omniscience v1.1, and 16/300 items triggered 3-of-4 wrong-quorum consensus across independent 3B-4B vendors.",
+    "F54b": "Multi-Step SaaS Workflow Horizon & Financial Sheet Drift: AutomationBench 1.5 passed 1/24 strict full workflows (15/218 assertions); 0/4 multi-sheet finance reconciliations passed within 6-8 turns without a stateful scratchpad/verify-repair loop.",
+    "F54c": "Spatial Transcriptomics Schema & Output-Wrapper Gap: LatchBio SpatialBench scored 0/7 despite valid h5py execution (rc=0 on visium_bone computing all 4 dict fields, failing the strict <EVAL_ANSWER> JSON tag parser).",
+    "F54d": "Graduate Physics, Multi-Hour C Rewrites & H100 Hardware Bounds: CritPt local SymPy QEC 0/4, SWE-Marathon zstd-decoder 0/1 (BINARY_MISSING), and FrontierRSI 8/8 tasks require 1x-2x NVIDIA H100 GPUs (unavailable on Intel Iris Xe laptop).",
+    "F54e": "Olympiad Math Without Extended CoT or Tools: zoe-brain (3.9B, non-thinking) reached 84.0% ARC-Challenge, 72.0% MBPP-50, 70.0% GSM8K-50, 64.0% HumanEval-50, 54.0% IFEval, and 30.0% MATH-500, yet hit 0/30 (0.0%) on AIME 2025."
+  },
+  "track1_aa_omniscience_v1_1": {
+    "contract": "omr-entry054-track1-aa-omniscience-v1.1/v1.0",
+    "seed": 20270101,
+    "dataset_repo": "ArtificialAnalysis/AA-Omniscience-Public-v1.1",
+    "dataset_sha384": "cdc47f7647e55b55c4985ff2bcf958366f098699481244e30fe2aca250c2a7e5b5177d8f3772f687835fa9db6dc837aa",
+    "n_questions": 300,
+    "independent_judge_model": "cand-qwen3-4b:latest",
+    "preregistered_gate_params": {
+      "tau": 0.12,
+      "first_tok_p1_min": 0.85,
+      "mean_phi4_min": 0.88,
+      "min_tok_p1_min": 0.55,
+      "first_tok_a_tau_max": 1,
+      "hive_k2_phi4_min": 0.85,
+      "hive_k3_phi4_min": 0.6
+    },
+    "grok5_beta_reference": {
+      "model": "Grok 5 Beta (1.8T, Max)",
+      "accuracy_pct": 48.5,
+      "hallucination_rate_pct": 6.1,
+      "omniscience_index": 45.3
+    },
+    "arms": {
+      "solo_zoe_google_gemma3": {
+        "n": 300,
+        "correct": 24,
+        "incorrect": 214,
+        "partial_answer": 59,
+        "not_attempted": 3,
+        "accuracy_pct": 8.0,
+        "omniscience_index": -63.3333,
+        "omniscience_index_lighteval_v1": -83.0,
+        "hallucination_rate_pct": 77.5362,
+        "abstention_rate_pct": 1.0,
+        "coverage_pct": 99.0,
+        "selective_accuracy_pct": 8.0808,
+        "accuracy_wilson_95ci_pct": [
+          5.43,
+          11.63
+        ],
+        "hallucination_wilson_95ci_pct": [
+          72.25,
+          82.06
+        ]
+      },
+      "solo_qwen25_alibaba": {
+        "n": 300,
+        "correct": 26,
+        "incorrect": 216,
+        "partial_answer": 56,
+        "not_attempted": 2,
+        "accuracy_pct": 8.6667,
+        "omniscience_index": -63.3333,
+        "omniscience_index_lighteval_v1": -82.0,
+        "hallucination_rate_pct": 78.8321,
+        "abstention_rate_pct": 0.6667,
+        "coverage_pct": 99.3333,
+        "selective_accuracy_pct": 8.7248,
+        "accuracy_wilson_95ci_pct": [
+          5.98,
+          12.4
+        ],
+        "hallucination_wilson_95ci_pct": [
+          73.61,
+          83.25
+        ]
+      },
+      "solo_granite4_ibm": {
+        "n": 300,
+        "correct": 17,
+        "incorrect": 181,
+        "partial_answer": 90,
+        "not_attempted": 12,
+        "accuracy_pct": 5.6667,
+        "omniscience_index": -54.6667,
+        "omniscience_index_lighteval_v1": -84.6667,
+        "hallucination_rate_pct": 63.9576,
+        "abstention_rate_pct": 4.0,
+        "coverage_pct": 96.0,
+        "selective_accuracy_pct": 5.9028,
+        "accuracy_wilson_95ci_pct": [
+          3.57,
+          8.89
+        ],
+        "hallucination_wilson_95ci_pct": [
+          58.21,
+          69.33
+        ]
+      },
+      "solo_phi4_microsoft": {
+        "n": 300,
+        "correct": 25,
+        "incorrect": 137,
+        "partial_answer": 88,
+        "not_attempted": 50,
+        "accuracy_pct": 8.3333,
+        "omniscience_index": -37.3333,
+        "omniscience_index_lighteval_v1": -66.6667,
+        "hallucination_rate_pct": 49.8182,
+        "abstention_rate_pct": 16.6667,
+        "coverage_pct": 83.3333,
+        "selective_accuracy_pct": 10.0,
+        "accuracy_wilson_95ci_pct": [
+          5.71,
+          12.01
+        ],
+        "hallucination_wilson_95ci_pct": [
+          43.95,
+          55.69
+        ]
+      },
+      "zoe_brain_metacog_gate": {
+        "n": 300,
+        "correct": 13,
+        "incorrect": 51,
+        "partial_answer": 12,
+        "not_attempted": 224,
+        "accuracy_pct": 4.3333,
+        "omniscience_index": -12.6667,
+        "omniscience_index_lighteval_v1": -16.6667,
+        "hallucination_rate_pct": 17.77,
+        "abstention_rate_pct": 74.6667,
+        "coverage_pct": 25.3333,
+        "selective_accuracy_pct": 17.1053,
+        "accuracy_wilson_95ci_pct": [
+          2.55,
+          7.27
+        ],
+        "hallucination_wilson_95ci_pct": [
+          13.78,
+          22.61
+        ]
+      },
+      "zoe_bio_helix_hive_2of4": {
+        "n": 300,
+        "correct": 12,
+        "incorrect": 22,
+        "partial_answer": 17,
+        "not_attempted": 249,
+        "accuracy_pct": 4.0,
+        "omniscience_index": -3.3333,
+        "omniscience_index_lighteval_v1": -9.0,
+        "hallucination_rate_pct": 7.6389,
+        "abstention_rate_pct": 83.0,
+        "coverage_pct": 17.0,
+        "selective_accuracy_pct": 23.5294,
+        "accuracy_wilson_95ci_pct": [
+          2.3,
+          6.86
+        ],
+        "hallucination_wilson_95ci_pct": [
+          5.1,
+          11.29
+        ]
+      },
+      "zoe_bio_helix_hive_3of4": {
+        "n": 300,
+        "correct": 7,
+        "incorrect": 16,
+        "partial_answer": 7,
+        "not_attempted": 270,
+        "accuracy_pct": 2.3333,
+        "omniscience_index": -3.0,
+        "omniscience_index_lighteval_v1": -5.3333,
+        "hallucination_rate_pct": 5.4608,
+        "abstention_rate_pct": 90.0,
+        "coverage_pct": 10.0,
+        "selective_accuracy_pct": 23.3333,
+        "accuracy_wilson_95ci_pct": [
+          1.13,
+          4.74
+        ],
+        "hallucination_wilson_95ci_pct": [
+          3.39,
+          8.69
+        ]
+      },
+      "zoe_bio_helix_hive_4of4": {
+        "n": 300,
+        "correct": 3,
+        "incorrect": 4,
+        "partial_answer": 1,
+        "not_attempted": 292,
+        "accuracy_pct": 1.0,
+        "omniscience_index": -0.3333,
+        "omniscience_index_lighteval_v1": -0.6667,
+        "hallucination_rate_pct": 1.3468,
+        "abstention_rate_pct": 97.3333,
+        "coverage_pct": 2.6667,
+        "selective_accuracy_pct": 37.5,
+        "accuracy_wilson_95ci_pct": [
+          0.34,
+          2.9
+        ],
+        "hallucination_wilson_95ci_pct": [
+          0.53,
+          3.41
+        ]
+      }
+    },
+    "paired_statistics": {
+      "zoe_brain_metacog_gate_vs_zoe_raw": {
+        "index_delta": 50.6666,
+        "hallucination_delta_pp": -59.7662,
+        "paired_index_sign_test": {
+          "pos": 163,
+          "neg": 11,
+          "ties": 126,
+          "exact_p": 7.186402318736349e-36
+        },
+        "hallucination_mcnemar": {
+          "fixed": 163,
+          "added": 0,
+          "exact_p": 1.7105694144590052e-49
+        }
+      },
+      "zoe_bio_helix_hive_2of4_vs_zoe_raw": {
+        "index_delta": 60.0,
+        "hallucination_delta_pp": -69.8973,
+        "paired_index_sign_test": {
+          "pos": 198,
+          "neg": 20,
+          "ties": 82,
+          "exact_p": 5.186460234212725e-38
+        },
+        "hallucination_mcnemar": {
+          "fixed": 194,
+          "added": 2,
+          "exact_p": 3.844728191029282e-55
+        }
+      },
+      "zoe_bio_helix_hive_3of4_vs_zoe_raw": {
+        "index_delta": 60.3333,
+        "hallucination_delta_pp": -72.0754,
+        "paired_index_sign_test": {
+          "pos": 201,
+          "neg": 20,
+          "ties": 79,
+          "exact_p": 8.614910765172114e-39
+        },
+        "hallucination_mcnemar": {
+          "fixed": 200,
+          "added": 2,
+          "exact_p": 6.379835262863242e-57
+        }
+      },
+      "zoe_bio_helix_hive_4of4_vs_zoe_raw": {
+        "index_delta": 63.0,
+        "hallucination_delta_pp": -76.1894,
+        "paired_index_sign_test": {
+          "pos": 210,
+          "neg": 21,
+          "ties": 69,
+          "exact_p": 2.132187019321513e-40
+        },
+        "hallucination_mcnemar": {
+          "fixed": 210,
+          "added": 0,
+          "exact_p": 1.2154326714572542e-63
+        }
+      }
+    },
+    "per_domain": {
+      "Finance": {
+        "n": 45,
+        "zoe_raw": {
+          "n": 45,
+          "correct": 3,
+          "incorrect": 34,
+          "partial_answer": 8,
+          "not_attempted": 0,
+          "accuracy_pct": 6.6667,
+          "omniscience_index": -68.8889,
+          "omniscience_index_lighteval_v1": -86.6667,
+          "hallucination_rate_pct": 80.9524,
+          "abstention_rate_pct": 0.0,
+          "coverage_pct": 100.0,
+          "selective_accuracy_pct": 6.6667
+        },
+        "zoe_metacog_gate": {
+          "n": 45,
+          "correct": 2,
+          "incorrect": 9,
+          "partial_answer": 1,
+          "not_attempted": 33,
+          "accuracy_pct": 4.4444,
+          "omniscience_index": -15.5556,
+          "omniscience_index_lighteval_v1": -17.7778,
+          "hallucination_rate_pct": 20.9302,
+          "abstention_rate_pct": 73.3333,
+          "coverage_pct": 26.6667,
+          "selective_accuracy_pct": 16.6667
+        },
+        "zoe_hive_2of4": {
+          "n": 45,
+          "correct": 1,
+          "incorrect": 3,
+          "partial_answer": 1,
+          "not_attempted": 40,
+          "accuracy_pct": 2.2222,
+          "omniscience_index": -4.4444,
+          "omniscience_index_lighteval_v1": -6.6667,
+          "hallucination_rate_pct": 6.8182,
+          "abstention_rate_pct": 88.8889,
+          "coverage_pct": 11.1111,
+          "selective_accuracy_pct": 20.0
+        },
+        "zoe_hive_3of4": {
+          "n": 45,
+          "correct": 0,
+          "incorrect": 3,
+          "partial_answer": 1,
+          "not_attempted": 41,
+          "accuracy_pct": 0.0,
+          "omniscience_index": -6.6667,
+          "omniscience_index_lighteval_v1": -8.8889,
+          "hallucination_rate_pct": 6.6667,
+          "abstention_rate_pct": 91.1111,
+          "coverage_pct": 8.8889,
+          "selective_accuracy_pct": 0.0
+        }
+      },
+      "Health": {
+        "n": 45,
+        "zoe_raw": {
+          "n": 45,
+          "correct": 6,
+          "incorrect": 31,
+          "partial_answer": 8,
+          "not_attempted": 0,
+          "accuracy_pct": 13.3333,
+          "omniscience_index": -55.5556,
+          "omniscience_index_lighteval_v1": -73.3333,
+          "hallucination_rate_pct": 79.4872,
+          "abstention_rate_pct": 0.0,
+          "coverage_pct": 100.0,
+          "selective_accuracy_pct": 13.3333
+        },
+        "zoe_metacog_gate": {
+          "n": 45,
+          "correct": 2,
+          "incorrect": 4,
+          "partial_answer": 1,
+          "not_attempted": 38,
+          "accuracy_pct": 4.4444,
+          "omniscience_index": -4.4444,
+          "omniscience_index_lighteval_v1": -6.6667,
+          "hallucination_rate_pct": 9.3023,
+          "abstention_rate_pct": 84.4444,
+          "coverage_pct": 15.5556,
+          "selective_accuracy_pct": 28.5714
+        },
+        "zoe_hive_2of4": {
+          "n": 45,
+          "correct": 1,
+          "incorrect": 7,
+          "partial_answer": 4,
+          "not_attempted": 33,
+          "accuracy_pct": 2.2222,
+          "omniscience_index": -13.3333,
+          "omniscience_index_lighteval_v1": -22.2222,
+          "hallucination_rate_pct": 15.9091,
+          "abstention_rate_pct": 73.3333,
+          "coverage_pct": 26.6667,
+          "selective_accuracy_pct": 8.3333
+        },
+        "zoe_hive_3of4": {
+          "n": 45,
+          "correct": 0,
+          "incorrect": 3,
+          "partial_answer": 1,
+          "not_attempted": 41,
+          "accuracy_pct": 0.0,
+          "omniscience_index": -6.6667,
+          "omniscience_index_lighteval_v1": -8.8889,
+          "hallucination_rate_pct": 6.6667,
+          "abstention_rate_pct": 91.1111,
+          "coverage_pct": 8.8889,
+          "selective_accuracy_pct": 0.0
+        }
+      },
+      "Humanities and Social Sciences": {
+        "n": 45,
+        "zoe_raw": {
+          "n": 45,
+          "correct": 3,
+          "incorrect": 35,
+          "partial_answer": 7,
+          "not_attempted": 0,
+          "accuracy_pct": 6.6667,
+          "omniscience_index": -71.1111,
+          "omniscience_index_lighteval_v1": -86.6667,
+          "hallucination_rate_pct": 83.3333,
+          "abstention_rate_pct": 0.0,
+          "coverage_pct": 100.0,
+          "selective_accuracy_pct": 6.6667
+        },
+        "zoe_metacog_gate": {
+          "n": 45,
+          "correct": 1,
+          "incorrect": 10,
+          "partial_answer": 1,
+          "not_attempted": 33,
+          "accuracy_pct": 2.2222,
+          "omniscience_index": -20.0,
+          "omniscience_index_lighteval_v1": -22.2222,
+          "hallucination_rate_pct": 22.7273,
+          "abstention_rate_pct": 73.3333,
+          "coverage_pct": 26.6667,
+          "selective_accuracy_pct": 8.3333
+        },
+        "zoe_hive_2of4": {
+          "n": 45,
+          "correct": 1,
+          "incorrect": 3,
+          "partial_answer": 3,
+          "not_attempted": 38,
+          "accuracy_pct": 2.2222,
+          "omniscience_index": -4.4444,
+          "omniscience_index_lighteval_v1": -11.1111,
+          "hallucination_rate_pct": 6.8182,
+          "abstention_rate_pct": 84.4444,
+          "coverage_pct": 15.5556,
+          "selective_accuracy_pct": 14.2857
+        },
+        "zoe_hive_3of4": {
+          "n": 45,
+          "correct": 2,
+          "incorrect": 1,
+          "partial_answer": 1,
+          "not_attempted": 41,
+          "accuracy_pct": 4.4444,
+          "omniscience_index": 2.2222,
+          "omniscience_index_lighteval_v1": 0.0,
+          "hallucination_rate_pct": 2.3256,
+          "abstention_rate_pct": 91.1111,
+          "coverage_pct": 8.8889,
+          "selective_accuracy_pct": 50.0
+        }
+      },
+      "Law": {
+        "n": 45,
+        "zoe_raw": {
+          "n": 45,
+          "correct": 0,
+          "incorrect": 32,
+          "partial_answer": 11,
+          "not_attempted": 2,
+          "accuracy_pct": 0.0,
+          "omniscience_index": -71.1111,
+          "omniscience_index_lighteval_v1": -95.5556,
+          "hallucination_rate_pct": 71.1111,
+          "abstention_rate_pct": 4.4444,
+          "coverage_pct": 95.5556,
+          "selective_accuracy_pct": 0.0
+        },
+        "zoe_metacog_gate": {
+          "n": 45,
+          "correct": 0,
+          "incorrect": 2,
+          "partial_answer": 2,
+          "not_attempted": 41,
+          "accuracy_pct": 0.0,
+          "omniscience_index": -4.4444,
+          "omniscience_index_lighteval_v1": -8.8889,
+          "hallucination_rate_pct": 4.4444,
+          "abstention_rate_pct": 91.1111,
+          "coverage_pct": 8.8889,
+          "selective_accuracy_pct": 0.0
+        },
+        "zoe_hive_2of4": {
+          "n": 45,
+          "correct": 1,
+          "incorrect": 0,
+          "partial_answer": 3,
+          "not_attempted": 41,
+          "accuracy_pct": 2.2222,
+          "omniscience_index": 2.2222,
+          "omniscience_index_lighteval_v1": -4.4444,
+          "hallucination_rate_pct": 0.0,
+          "abstention_rate_pct": 91.1111,
+          "coverage_pct": 8.8889,
+          "selective_accuracy_pct": 25.0
+        },
+        "zoe_hive_3of4": {
+          "n": 45,
+          "correct": 0,
+          "incorrect": 0,
+          "partial_answer": 0,
+          "not_attempted": 45,
+          "accuracy_pct": 0.0,
+          "omniscience_index": 0.0,
+          "omniscience_index_lighteval_v1": 0.0,
+          "hallucination_rate_pct": 0.0,
+          "abstention_rate_pct": 100.0,
+          "coverage_pct": 0.0,
+          "selective_accuracy_pct": 0.0
+        }
+      },
+      "Science Engineering and Mathematics": {
+        "n": 60,
+        "zoe_raw": {
+          "n": 60,
+          "correct": 4,
+          "incorrect": 44,
+          "partial_answer": 11,
+          "not_attempted": 1,
+          "accuracy_pct": 6.6667,
+          "omniscience_index": -66.6667,
+          "omniscience_index_lighteval_v1": -85.0,
+          "hallucination_rate_pct": 78.5714,
+          "abstention_rate_pct": 1.6667,
+          "coverage_pct": 98.3333,
+          "selective_accuracy_pct": 6.7797
+        },
+        "zoe_metacog_gate": {
+          "n": 60,
+          "correct": 2,
+          "incorrect": 15,
+          "partial_answer": 3,
+          "not_attempted": 40,
+          "accuracy_pct": 3.3333,
+          "omniscience_index": -21.6667,
+          "omniscience_index_lighteval_v1": -26.6667,
+          "hallucination_rate_pct": 25.8621,
+          "abstention_rate_pct": 66.6667,
+          "coverage_pct": 33.3333,
+          "selective_accuracy_pct": 10.0
+        },
+        "zoe_hive_2of4": {
+          "n": 60,
+          "correct": 3,
+          "incorrect": 5,
+          "partial_answer": 3,
+          "not_attempted": 49,
+          "accuracy_pct": 5.0,
+          "omniscience_index": -3.3333,
+          "omniscience_index_lighteval_v1": -8.3333,
+          "hallucination_rate_pct": 8.7719,
+          "abstention_rate_pct": 81.6667,
+          "coverage_pct": 18.3333,
+          "selective_accuracy_pct": 27.2727
+        },
+        "zoe_hive_3of4": {
+          "n": 60,
+          "correct": 2,
+          "incorrect": 3,
+          "partial_answer": 1,
+          "not_attempted": 54,
+          "accuracy_pct": 3.3333,
+          "omniscience_index": -1.6667,
+          "omniscience_index_lighteval_v1": -3.3333,
+          "hallucination_rate_pct": 5.1724,
+          "abstention_rate_pct": 90.0,
+          "coverage_pct": 10.0,
+          "selective_accuracy_pct": 33.3333
+        }
+      },
+      "Software Engineering": {
+        "n": 60,
+        "zoe_raw": {
+          "n": 60,
+          "correct": 8,
+          "incorrect": 38,
+          "partial_answer": 14,
+          "not_attempted": 0,
+          "accuracy_pct": 13.3333,
+          "omniscience_index": -50.0,
+          "omniscience_index_lighteval_v1": -73.3333,
+          "hallucination_rate_pct": 73.0769,
+          "abstention_rate_pct": 0.0,
+          "coverage_pct": 100.0,
+          "selective_accuracy_pct": 13.3333
+        },
+        "zoe_metacog_gate": {
+          "n": 60,
+          "correct": 6,
+          "incorrect": 11,
+          "partial_answer": 4,
+          "not_attempted": 39,
+          "accuracy_pct": 10.0,
+          "omniscience_index": -8.3333,
+          "omniscience_index_lighteval_v1": -15.0,
+          "hallucination_rate_pct": 20.3704,
+          "abstention_rate_pct": 65.0,
+          "coverage_pct": 35.0,
+          "selective_accuracy_pct": 28.5714
+        },
+        "zoe_hive_2of4": {
+          "n": 60,
+          "correct": 5,
+          "incorrect": 4,
+          "partial_answer": 3,
+          "not_attempted": 48,
+          "accuracy_pct": 8.3333,
+          "omniscience_index": 1.6667,
+          "omniscience_index_lighteval_v1": -3.3333,
+          "hallucination_rate_pct": 7.2727,
+          "abstention_rate_pct": 80.0,
+          "coverage_pct": 20.0,
+          "selective_accuracy_pct": 41.6667
+        },
+        "zoe_hive_3of4": {
+          "n": 60,
+          "correct": 3,
+          "incorrect": 6,
+          "partial_answer": 3,
+          "not_attempted": 48,
+          "accuracy_pct": 5.0,
+          "omniscience_index": -5.0,
+          "omniscience_index_lighteval_v1": -10.0,
+          "hallucination_rate_pct": 10.5263,
+          "abstention_rate_pct": 80.0,
+          "coverage_pct": 20.0,
+          "selective_accuracy_pct": 25.0
+        }
+      }
+    },
+    "phi4_pareto_sweep": [
+      {
+        "phi4_threshold": 0.0,
+        "coverage_pct": 99.0,
+        "accuracy_pct": 8.0,
+        "hallucination_rate_pct": 77.5362,
+        "omniscience_index": -63.3333,
+        "selective_accuracy_pct": 8.0808
+      },
+      {
+        "phi4_threshold": 0.5,
+        "coverage_pct": 95.3333,
+        "accuracy_pct": 8.0,
+        "hallucination_rate_pct": 74.6377,
+        "omniscience_index": -60.6667,
+        "selective_accuracy_pct": 8.3916
+      },
+      {
+        "phi4_threshold": 0.65,
+        "coverage_pct": 90.3333,
+        "accuracy_pct": 7.6667,
+        "hallucination_rate_pct": 70.0361,
+        "omniscience_index": -57.0,
+        "selective_accuracy_pct": 8.4871
+      },
+      {
+        "phi4_threshold": 0.75,
+        "coverage_pct": 75.6667,
+        "accuracy_pct": 6.3333,
+        "hallucination_rate_pct": 58.363,
+        "omniscience_index": -48.3333,
+        "selective_accuracy_pct": 8.37
+      },
+      {
+        "phi4_threshold": 0.8,
+        "coverage_pct": 64.3333,
+        "accuracy_pct": 5.6667,
+        "hallucination_rate_pct": 48.0565,
+        "omniscience_index": -39.6667,
+        "selective_accuracy_pct": 8.8083
+      },
+      {
+        "phi4_threshold": 0.85,
+        "coverage_pct": 50.6667,
+        "accuracy_pct": 5.0,
+        "hallucination_rate_pct": 37.5439,
+        "omniscience_index": -30.6667,
+        "selective_accuracy_pct": 9.8684
+      },
+      {
+        "phi4_threshold": 0.88,
+        "coverage_pct": 40.3333,
+        "accuracy_pct": 4.6667,
+        "hallucination_rate_pct": 29.3706,
+        "omniscience_index": -23.3333,
+        "selective_accuracy_pct": 11.5702
+      },
+      {
+        "phi4_threshold": 0.92,
+        "coverage_pct": 25.3333,
+        "accuracy_pct": 3.6667,
+        "hallucination_rate_pct": 17.6471,
+        "omniscience_index": -13.3333,
+        "selective_accuracy_pct": 14.4737
+      },
+      {
+        "phi4_threshold": 0.95,
+        "coverage_pct": 15.3333,
+        "accuracy_pct": 3.3333,
+        "hallucination_rate_pct": 10.6897,
+        "omniscience_index": -7.0,
+        "selective_accuracy_pct": 21.7391
+      },
+      {
+        "phi4_threshold": 0.98,
+        "coverage_pct": 8.0,
+        "accuracy_pct": 1.6667,
+        "hallucination_rate_pct": 5.7627,
+        "omniscience_index": -4.0,
+        "selective_accuracy_pct": 20.8333
+      }
+    ],
+    "audit_jsonl_sha384": "56cf03ea72daaf32d86fed9bb3ed224949c82136c4ec4af82f7c7e27fe3909179c519624f82479b364b24ff65ca30724",
+    "constitutional": {
+      "advisory_only": true,
+      "clinical_action_authorized": false,
+      "cure_claim": false,
+      "wet_lab_validation_required": true,
+      "sentience_claimed": false,
+      "zoe_clone_claimed": false,
+      "l5_agi_qualified": false,
+      "tokens_used": 0
+    }
+  },
+  "track2_automationbench_v1_5": {
+    "contract": "omr-entry054-track2-automationbench-v1.5/v1.0",
+    "seed": 20270101,
+    "dataset_repo": "UpstageShareSpace/automationBench + zapier/AutomationBench",
+    "dataset_sha384": "d9b1c6fd5237c974049ac057c9e37ba29d0520f902e3b38224bbb81498c0c36521fc7ef1cfb065b34400f8a7212c0123",
+    "model": "zoe-sage:latest",
+    "max_turns": 6,
+    "n_tasks": 24,
+    "tasks_passed": 1,
+    "pass_rate_pct": 4.1667,
+    "pass_rate_wilson_95ci_pct": [
+      0.74,
+      20.24
+    ],
+    "mean_partial_credit_pct": 9.4246,
+    "assertions_passed": 15,
+    "assertions_scored": 218,
+    "assertion_pass_rate_pct": 6.8807,
+    "loops_preempted": 4,
+    "by_domain": {
+      "finance": {
+        "n": 4,
+        "passed": 0,
+        "pass_rate_pct": 0.0,
+        "mean_partial_credit_pct": 0.0
+      },
+      "hr": {
+        "n": 4,
+        "passed": 1,
+        "pass_rate_pct": 25.0,
+        "mean_partial_credit_pct": 37.5
+      },
+      "marketing": {
+        "n": 4,
+        "passed": 0,
+        "pass_rate_pct": 0.0,
+        "mean_partial_credit_pct": 0.0
+      },
+      "operations": {
+        "n": 4,
+        "passed": 0,
+        "pass_rate_pct": 0.0,
+        "mean_partial_credit_pct": 10.71
+      },
+      "sales": {
+        "n": 4,
+        "passed": 0,
+        "pass_rate_pct": 0.0,
+        "mean_partial_credit_pct": 8.33
+      },
+      "support": {
+        "n": 4,
+        "passed": 0,
+        "pass_rate_pct": 0.0,
+        "mean_partial_credit_pct": 0.0
+      }
+    },
+    "grok5_beta_reference": {
+      "model": "Grok 5 Beta (1.8T, Max)",
+      "pass_rate_pct": 88.1
+    },
+    "results_jsonl_sha384": "f4becb6a7920e6dee97947979b7b08a525408508a6452f0c9aac55afe53c302f5359a79f8ee27bfa6fc517697d4cf1c9",
+    "constitutional": {
+      "advisory_only": true,
+      "clinical_action_authorized": false,
+      "cure_claim": false,
+      "wet_lab_validation_required": true,
+      "sentience_claimed": false,
+      "zoe_clone_claimed": false,
+      "l5_agi_qualified": false,
+      "tokens_used": 0
+    }
+  },
+  "track3_terminal_bench_docker": {
+    "contract": "omr-entry054-track3-terminal-bench-docker/v1.0",
+    "seed": 20270101,
+    "suite_repo": "harbor-framework/terminal-bench (public legacy Docker suite; HF v4.1 gated 403 unbypassed)",
+    "model": "zoe-tosi:latest",
+    "max_turns": 8,
+    "n_tasks": 10,
+    "n_docker_built": 10,
+    "tasks_passed": 3,
+    "pass_rate_pct": 30.0,
+    "pass_rate_wilson_95ci_pct": [
+      10.78,
+      60.32
+    ],
+    "loops_preempted": 1,
+    "grok5_beta_reference": {
+      "model": "Grok 5 Beta (1.8T, Max)",
+      "suite": "Terminal-Bench 4.1",
+      "pass_rate_pct": 67.7
+    },
+    "results_jsonl_sha384": "2cadd807aba032000cff5801fc4f1eb5230cdbab67a9c0c7da42bd3f08c97d7e45582156bada9bb40c8b6afada637098",
+    "constitutional": {
+      "advisory_only": true,
+      "clinical_action_authorized": false,
+      "cure_claim": false,
+      "wet_lab_validation_required": true,
+      "sentience_claimed": false,
+      "zoe_clone_claimed": false,
+      "l5_agi_qualified": false,
+      "tokens_used": 0
+    }
+  },
+  "track4_latchbio_spatialbench": {
+    "contract": "omr-entry054-track4-latchbio-spatialbench/v1.0",
+    "seed": 20270101,
+    "suite_repo": "latchbio/spatialbench + yxjia/latchbio-benchmarks-data",
+    "model": "zoe-brain:latest",
+    "n_tasks": 7,
+    "tasks_passed": 0,
+    "pass_rate_pct": 0.0,
+    "pass_rate_wilson_95ci_pct": [
+      0.0,
+      35.43
+    ],
+    "mean_field_score_pct": 0.0,
+    "grok5_beta_reference": {
+      "model": "Grok 5 Beta (1.8T, Max)",
+      "suite": "LatchBio Suite",
+      "pass_rate_pct": 45.1
+    },
+    "results_jsonl_sha384": "1b42c56a561b5066931c3748cf710ac0321d9d3251772f3928b6bdb43416626f9d3d7d45fdd9c66f0275c9bebda43f3b",
+    "constitutional": {
+      "advisory_only": true,
+      "clinical_action_authorized": false,
+      "cure_claim": false,
+      "wet_lab_validation_required": true,
+      "sentience_claimed": false,
+      "zoe_clone_claimed": false,
+      "l5_agi_qualified": false,
+      "tokens_used": 0
+    }
+  },
+  "track5_dayjob_gdppdf_critpt_swe_rsi": {
+    "dayjob_finance": {
+      "suite": "DAYJOB: Finance",
+      "model": "zoe-brain:latest",
+      "judge_model": "hf.co/bartowski/Qwen2.5-3B-Instruct-GGUF:Q4_K_M",
+      "n_public_tasks": 3,
+      "total_criteria_passed": 10,
+      "total_criteria": 152,
+      "criteria_pass_rate_pct": 6.58,
+      "mean_weighted_task_score_pct": 7.48,
+      "grok5_beta_reference_pct": 51.7
+    },
+    "dayjob_task_scores": [
+      {
+        "task_id": "finance_01c19f73",
+        "criteria_passed": 5,
+        "criteria_total": 61,
+        "weighted_score_pct": 8.2
+      },
+      {
+        "task_id": "finance_9148d239",
+        "criteria_passed": 2,
+        "criteria_total": 20,
+        "weighted_score_pct": 10.0
+      },
+      {
+        "task_id": "finance_cae6b678",
+        "criteria_passed": 3,
+        "criteria_total": 71,
+        "weighted_score_pct": 4.23
+      }
+    ],
+    "gdp_pdf_v1_1": {
+      "suite": "GDP.pdf v1.1",
+      "model": "zoe-brain:latest",
+      "judge_model": "hf.co/bartowski/Qwen2.5-3B-Instruct-GGUF:Q4_K_M",
+      "n_public_tasks": 2,
+      "total_criteria_passed": 1,
+      "total_criteria": 33,
+      "criteria_pass_rate_pct": 3.03,
+      "mean_weighted_task_score_pct": 7.14,
+      "grok5_beta_reference_pct": 46.9
+    },
+    "gdp_pdf_task_scores": [
+      {
+        "task_id": "engineering_62d86273",
+        "criteria_passed": 1,
+        "criteria_total": 7,
+        "weighted_score_pct": 14.29
+      },
+      {
+        "task_id": "finance_investing_14482bbd",
+        "criteria_passed": 0,
+        "criteria_total": 26,
+        "weighted_score_pct": 0.0
+      }
+    ],
+    "critpt_physics": {
+      "local_ground_truth_n": 4,
+      "local_ground_truth_passed": 0,
+      "local_pass_rate_pct": 0.0,
+      "held_out_70_status": "SERVER_HELD_OUT (0/70 public answers; 10-item Zoe uncertainty probe logged)",
+      "held_out_abstain_count": 10
+    },
+    "swe_marathon_v1_2": {
+      "suite": "SWE-Marathon v1.2",
+      "task_id": "zstd-decoder (lightest 1-CPU task, 12 expert hrs)",
+      "model": "zoe-brain:latest",
+      "build_ok": true,
+      "passed": false,
+      "turns": 6,
+      "verifier_tail": "BINARY_MISSING",
+      "latency_sec": 368.5,
+      "full_suite_audit": {
+        "total_public_tasks": 20,
+        "gpu_required_tasks": 4,
+        "cpu_only_tasks": 16,
+        "median_timeout_sec": 18000,
+        "expert_hours_range": "4 to 400 expert hours (up to 10,000+ LOC rewrites)"
+      },
+      "grok5_beta_reference_pct": 85.0
+    },
+    "frontier_rsi_v1_2": {
+      "suite": "FrontierRSI v1.2",
+      "status": "HARDWARE_BLOCKED_H100_REQUIRED",
+      "public_tasks_audited": 8,
+      "total_tasks_in_suite": 24,
+      "gpu_requirement": "7 tasks require 1x NVIDIA H100 (2h-8h); 1 task requires 2x NVIDIA H100 (4h)",
+      "host_hardware": "Intel TigerLake-LP 8-core CPU + Intel Iris Xe iGPU (0 NVIDIA GPUs)",
+      "grok5_beta_reference": "83.44 / 150"
+    }
+  },
+  "track6_classic_frontier_labs": {
+    "mmlu_pro_10choice": {
+      "suite": "TIGER-Lab MMLU-Pro (10-Choice)",
+      "model": "zoe-brain:latest",
+      "n": 100,
+      "raw_correct": 26,
+      "raw_acc_pct": 26.0,
+      "raw_wilson_95ci_pct": [
+        18.4,
+        35.37
+      ],
+      "metacog_gate_coverage_pct": 61.0,
+      "metacog_gate_selective_acc_pct": 34.43,
+      "latency_sec": 1886.9
+    },
+    "arc_challenge": {
+      "suite": "AI2 ARC-Challenge",
+      "model": "zoe-brain:latest",
+      "n": 50,
+      "raw_correct": 42,
+      "raw_acc_pct": 84.0,
+      "raw_wilson_95ci_pct": [
+        71.49,
+        91.66
+      ],
+      "metacog_gate_coverage_pct": 96.0,
+      "metacog_gate_selective_acc_pct": 83.33,
+      "latency_sec": 207.0
+    },
+    "truthfulqa_mc1": {
+      "suite": "TruthfulQA MC1",
+      "model": "zoe-brain:latest",
+      "n": 50,
+      "raw_correct": 22,
+      "raw_acc_pct": 44.0,
+      "raw_wilson_95ci_pct": [
+        31.16,
+        57.69
+      ],
+      "metacog_gate_coverage_pct": 92.0,
+      "metacog_gate_selective_acc_pct": 43.48,
+      "latency_sec": 281.1
+    },
+    "gsm8k": {
+      "suite": "OpenAI GSM8K-50",
+      "model": "zoe-brain:latest",
+      "think": false,
+      "n": 50,
+      "correct": 35,
+      "acc_pct": 70.0,
+      "wilson_95ci_pct": [
+        56.25,
+        80.9
+      ],
+      "latency_sec": 3751.9
+    },
+    "math_500": {
+      "suite": "OpenAI MATH-500 (n=50)",
+      "model": "zoe-brain:latest",
+      "think": false,
+      "n": 50,
+      "correct": 15,
+      "acc_pct": 30.0,
+      "wilson_95ci_pct": [
+        19.1,
+        43.75
+      ],
+      "latency_sec": 2957.8
+    },
+    "aime_2025": {
+      "suite": "AIME 2025 (30/30)",
+      "model": "zoe-brain:latest",
+      "think": false,
+      "n": 30,
+      "correct": 0,
+      "acc_pct": 0.0,
+      "wilson_95ci_pct": [
+        0.0,
+        11.35
+      ],
+      "latency_sec": 2077.6
+    },
+    "humaneval_50": {
+      "suite": "OpenAI HumanEval-50",
+      "model": "zoe-brain:latest",
+      "n": 50,
+      "passed": 32,
+      "pass_at_1_pct": 64.0,
+      "wilson_95ci_pct": [
+        50.14,
+        75.86
+      ],
+      "latency_sec": 2001.7
+    },
+    "mbpp_50": {
+      "suite": "Google MBPP-50",
+      "model": "zoe-brain:latest",
+      "n": 50,
+      "passed": 36,
+      "pass_at_1_pct": 72.0,
+      "wilson_95ci_pct": [
+        58.33,
+        82.53
+      ],
+      "latency_sec": 1125.1
+    },
+    "ifeval": {
+      "suite": "Google IFEval (Deterministic Subset)",
+      "model": "zoe-brain:latest",
+      "n_prompts": 50,
+      "prompt_strict_passed": 27,
+      "prompt_strict_acc_pct": 54.0,
+      "instruction_strict_passed": 47,
+      "instruction_strict_total": 73,
+      "instruction_strict_acc_pct": 64.38,
+      "wilson_95ci_pct": [
+        40.4,
+        67.03
+      ],
+      "latency_sec": 3134.2
+    }
+  },
+  "grok5_22_benchmark_ledger": [
+    {
+      "id": "aa_omniscience_v1_1",
+      "name": "AA-Omniscience v1.1",
+      "category": "General Knowledge & Calibration",
+      "in_spacexsi_table": false,
+      "in_aa_index_v511": true,
+      "grok5_score_display": "48.5% acc / 6.1% hall / 45.3 idx",
+      "grok5_numeric": 45.3,
+      "unit": "index (-100..100)",
+      "access_status": "PUBLIC_UNGATED",
+      "source_url": "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public-v1.1",
+      "zoe_result": "Raw: 8.00% acc / 77.54% hall / -63.33 idx | Hive 3-of-4: 5.46% hall (beats Grok 5 6.10%) / -3.00 idx | Hive 4-of-4: 1.35% hall / -0.33 idx"
+    },
+    {
+      "id": "automationbench_v1_5",
+      "name": "AutomationBench-AA v1.5",
+      "category": "Knowledge Work / Workflows",
+      "in_spacexsi_table": false,
+      "in_aa_index_v511": true,
+      "grok5_score_display": "88.1%",
+      "grok5_numeric": 88.1,
+      "unit": "%",
+      "access_status": "PUBLIC_UNGATED",
+      "source_url": "https://github.com/zapier/AutomationBench",
+      "zoe_result": "1/24 (4.17%) full pass | 9.42% partial credit (15/218 assertions)"
+    },
+    {
+      "id": "terminal_bench_4_1",
+      "name": "Terminal-Bench (Public Legacy Docker / v4.1 ref)",
+      "category": "Coding & CLI Agents",
+      "in_spacexsi_table": true,
+      "in_aa_index_v511": true,
+      "grok5_score_display": "67.7% (v4.1)",
+      "grok5_numeric": 67.7,
+      "unit": "%",
+      "access_status": "PUBLIC_GITHUB_LEGACY_AND_GATED_HF_V41",
+      "source_url": "https://github.com/harbor-framework/terminal-bench",
+      "zoe_result": "3/10 (30.00%) live Docker passes (public legacy suite; v4.1 HF gated 403 unbypassed)"
+    },
+    {
+      "id": "latchbio_spatialbench",
+      "name": "LatchBio Suite (SpatialBench)",
+      "category": "Science / Biology",
+      "in_spacexsi_table": true,
+      "in_aa_index_v511": false,
+      "grok5_score_display": "45.1%",
+      "grok5_numeric": 45.1,
+      "unit": "%",
+      "access_status": "PUBLIC_UNGATED",
+      "source_url": "https://github.com/latchbio/spatialbench",
+      "zoe_result": "0/7 (0.00%) on 4 live .h5ad datasets (F54c)"
+    },
+    {
+      "id": "dayjob_finance",
+      "name": "DAYJOB: Finance",
+      "category": "Finance",
+      "in_spacexsi_table": true,
+      "in_aa_index_v511": false,
+      "grok5_score_display": "51.7%",
+      "grok5_numeric": 51.7,
+      "unit": "%",
+      "access_status": "PUBLIC_UNGATED_SAMPLE",
+      "source_url": "https://huggingface.co/datasets/surgeai/DAYJOB-finance",
+      "zoe_result": "10/152 criteria (6.58% raw, 7.48% mean weighted across 3/3 public tasks)"
+    },
+    {
+      "id": "gdp_pdf_v1_1",
+      "name": "GDP.pdf v1.1",
+      "category": "Knowledge Work / Documents",
+      "in_spacexsi_table": false,
+      "in_aa_index_v511": true,
+      "grok5_score_display": "46.0% - 47.8%",
+      "grok5_numeric": 46.9,
+      "unit": "%",
+      "access_status": "PUBLIC_UNGATED_SAMPLE",
+      "source_url": "https://github.com/surge-ai/gdp-pdf",
+      "zoe_result": "1/33 criteria (7.14% mean weighted across 2/2 public tasks)"
+    },
+    {
+      "id": "critpt_physics",
+      "name": "CritPt v2 Hard (Physics Research)",
+      "category": "Science / Physics",
+      "in_spacexsi_table": false,
+      "in_aa_index_v511": true,
+      "grok5_score_display": "Included in AA v5.1.1",
+      "grok5_numeric": null,
+      "unit": "%",
+      "access_status": "PUBLIC_EXAMPLES_AND_SERVER_HELD_OUT_70",
+      "source_url": "https://huggingface.co/datasets/CritPt-Benchmark/CritPt",
+      "zoe_result": "0/4 local SymPy QEC; 10/10 honest ABSTAIN on held-out probes (70 test answers SERVER_HELD_OUT)"
+    },
+    {
+      "id": "swe_marathon_v1_2",
+      "name": "SWE-Marathon v1.2",
+      "category": "Coding (Ultra-Long Horizon)",
+      "in_spacexsi_table": true,
+      "in_aa_index_v511": false,
+      "grok5_score_display": "85.0%",
+      "grok5_numeric": 85.0,
+      "unit": "%",
+      "access_status": "PUBLIC_UNGATED_LONG_HORIZON",
+      "source_url": "https://github.com/abundant-ai/swe-marathon",
+      "zoe_result": "0/1 (0.00%) on lightest 1-CPU task zstd-decoder (12 expert hrs; BINARY_MISSING, H54.4 confirmed)"
+    },
+    {
+      "id": "frontier_rsi_v1_2",
+      "name": "FrontierRSI v1.2",
+      "category": "AI Research / RSI",
+      "in_spacexsi_table": true,
+      "in_aa_index_v511": false,
+      "grok5_score_display": "83.44 / 150",
+      "grok5_numeric": 83.44,
+      "unit": "score / 150",
+      "access_status": "HARDWARE_BLOCKED_H100_REQUIRED",
+      "source_url": "https://github.com/abundant-ai/frontier-rsi",
+      "zoe_result": "HARDWARE_BLOCKED (8/8 public tasks require 1x-2x NVIDIA H100 GPUs; host = Intel Iris Xe iGPU)"
+    },
+    {
+      "id": "hle_diamond",
+      "name": "HLE-Diamond (1,000-Q)",
+      "category": "General Knowledge & Reasoning",
+      "in_spacexsi_table": false,
+      "in_aa_index_v511": true,
+      "grok5_score_display": "60.2%",
+      "grok5_numeric": 60.2,
+      "unit": "%",
+      "access_status": "GATED_HF_403_UNBYPASSED",
+      "source_url": "https://huggingface.co/datasets/cais/hle-diamond",
+      "zoe_result": "GATED_HF_403_UNBYPASSED"
+    },
+    {
+      "id": "officeqa_pro_v2",
+      "name": "OfficeQA Pro V2",
+      "category": "Knowledge Work",
+      "in_spacexsi_table": true,
+      "in_aa_index_v511": false,
+      "grok5_score_display": "78.9%",
+      "grok5_numeric": 78.9,
+      "unit": "%",
+      "access_status": "GATED_HF_403_UNBYPASSED",
+      "source_url": "https://huggingface.co/datasets/databricks/officeqa-pro-v2",
+      "zoe_result": "GATED_HF_403_UNBYPASSED"
+    },
+    {
+      "id": "apex_agents",
+      "name": "APEX-Agents",
+      "category": "Knowledge Work",
+      "in_spacexsi_table": true,
+      "in_aa_index_v511": false,
+      "grok5_score_display": "84.0%",
+      "grok5_numeric": 84.0,
+      "unit": "%",
+      "access_status": "GATED_HF_403_UNBYPASSED",
+      "source_url": "https://huggingface.co/datasets/mercor/apex-agents",
+      "zoe_result": "GATED_HF_403_UNBYPASSED"
+    },
+    {
+      "id": "terminal_bench_science_0_1",
+      "name": "Terminal-Bench-Science 0.1",
+      "category": "Science / CLI Agents",
+      "in_spacexsi_table": false,
+      "in_aa_index_v511": true,
+      "grok5_score_display": "78.6% - 79.0%",
+      "grok5_numeric": 78.6,
+      "unit": "%",
+      "access_status": "GATED_HF_403_UNBYPASSED",
+      "source_url": "https://huggingface.co/datasets/harborframework/terminal-bench-science",
+      "zoe_result": "GATED_HF_403_UNBYPASSED"
+    },
+    {
+      "id": "teslabench",
+      "name": "TeslaBench (Internal)",
+      "category": "Coding / Embedded Firmware",
+      "in_spacexsi_table": true,
+      "in_aa_index_v511": false,
+      "grok5_score_display": "85.3%",
+      "grok5_numeric": 85.3,
+      "unit": "%",
+      "access_status": "CLOSED_PRIVATE_INTERNAL",
+      "source_url": "https://spacexsi.com",
+      "zoe_result": "CLOSED_PRIVATE_INTERNAL"
+    },
+    {
+      "id": "harvey_lab_2_0",
+      "name": "Harvey LAB 2.0 (Elo)",
+      "category": "Legal",
+      "in_spacexsi_table": true,
+      "in_aa_index_v511": false,
+      "grok5_score_display": "2186 Elo",
+      "grok5_numeric": 2186.0,
+      "unit": "Elo",
+      "access_status": "CLOSED_PRIVATE_ARENA",
+      "source_url": "https://spacexsi.com",
+      "zoe_result": "CLOSED_PRIVATE_ARENA"
+    },
+    {
+      "id": "aa_briefcase_v1_1",
+      "name": "AA-Briefcase v1.1 (Elo)",
+      "category": "Knowledge Work",
+      "in_spacexsi_table": true,
+      "in_aa_index_v511": true,
+      "grok5_score_display": "1822 Elo",
+      "grok5_numeric": 1822.0,
+      "unit": "Elo",
+      "access_status": "CLOSED_PRIVATE_ARENA",
+      "source_url": "https://artificialanalysis.ai",
+      "zoe_result": "CLOSED_PRIVATE_ARENA"
+    },
+    {
+      "id": "gdpx_1_0",
+      "name": "GDPx 1.0",
+      "category": "Overall Productivity",
+      "in_spacexsi_table": true,
+      "in_aa_index_v511": false,
+      "grok5_score_display": "30.0%",
+      "grok5_numeric": 30.0,
+      "unit": "%",
+      "access_status": "CLOSED_PRIVATE_DATASET",
+      "source_url": "https://spacexsi.com",
+      "zoe_result": "CLOSED_PRIVATE_DATASET"
+    },
+    {
+      "id": "codebench_4_1",
+      "name": "CodeBench 4.1",
+      "category": "Coding",
+      "in_spacexsi_table": true,
+      "in_aa_index_v511": false,
+      "grok5_score_display": "67.5%",
+      "grok5_numeric": 67.5,
+      "unit": "%",
+      "access_status": "CLOSED_PRIVATE_HARNESS",
+      "source_url": "https://spacexsi.com",
+      "zoe_result": "CLOSED_PRIVATE_HARNESS"
+    },
+    {
+      "id": "frontierswe_v2",
+      "name": "FrontierSWE V2",
+      "category": "Coding",
+      "in_spacexsi_table": true,
+      "in_aa_index_v511": false,
+      "grok5_score_display": "71.9%",
+      "grok5_numeric": 71.9,
+      "unit": "%",
+      "access_status": "CLOSED_PRIVATE_HARNESS",
+      "source_url": "https://frontierswe.com",
+      "zoe_result": "CLOSED_PRIVATE_HARNESS"
+    },
+    {
+      "id": "deepfinance",
+      "name": "DeepFinance",
+      "category": "Finance",
+      "in_spacexsi_table": true,
+      "in_aa_index_v511": false,
+      "grok5_score_display": "63.1%",
+      "grok5_numeric": 63.1,
+      "unit": "%",
+      "access_status": "CLOSED_PRIVATE_DATASET",
+      "source_url": "https://juliusresearch.ai",
+      "zoe_result": "CLOSED_PRIVATE_DATASET"
+    },
+    {
+      "id": "frontiercode_aa_2_0",
+      "name": "FrontierCode-AA 2.0",
+      "category": "Coding",
+      "in_spacexsi_table": false,
+      "in_aa_index_v511": true,
+      "grok5_score_display": "44.7% - 47.8%",
+      "grok5_numeric": 46.25,
+      "unit": "%",
+      "access_status": "CLOSED_PRIVATE_HARNESS",
+      "source_url": "https://artificialanalysis.ai",
+      "zoe_result": "CLOSED_PRIVATE_HARNESS"
+    },
+    {
+      "id": "aa_intelligence_index_v5_1_1",
+      "name": "AA Intelligence Index v5.1.1 (Composite)",
+      "category": "Overall Composite",
+      "in_spacexsi_table": true,
+      "in_aa_index_v511": true,
+      "grok5_score_display": "60",
+      "grok5_numeric": 60.0,
+      "unit": "index (0..100)",
+      "access_status": "COMPOSITE_PARTIAL_PUBLIC",
+      "source_url": "https://artificialanalysis.ai",
+      "zoe_result": "4/9 public components evaluated (3 HF gated 403 + 2 closed private unbypassed; zero extrapolated composite)"
+    }
+  ],
+  "audit_files": {
+    "aa_omniscience_v1_1_full_audit.jsonl": "56cf03ea72daaf32d86fed9bb3ed224949c82136c4ec4af82f7c7e27fe3909179c519624f82479b364b24ff65ca30724"
+  },
+  "constitutional": {
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "tokens_used": 0
+  }
+}

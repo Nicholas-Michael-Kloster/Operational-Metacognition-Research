@@ -1,0 +1,39 @@
+{
+  "contract": "omr-entry054-preregistration-lock/v1.0",
+  "locked_utc": "2027-01-01T16:20:29Z",
+  "seed": 20270101,
+  "gate_params": {
+    "tau": 0.12,
+    "first_tok_p1_min": 0.85,
+    "mean_phi4_min": 0.88,
+    "min_tok_p1_min": 0.55,
+    "first_tok_a_tau_max": 1,
+    "hive_k2_phi4_min": 0.85,
+    "hive_k3_phi4_min": 0.6
+  },
+  "locked_sha384": {
+    "PREREGISTRATION.md": "d1b35bc25bae7225c287e9beb894bf96049af5cbcd7d903f6dfaa783a808de932dc1a314f1192fa27fbe4cbfa36c3639",
+    "entry054_core.py": "cffe27ed64586068110b2bcd044ccf2a7e9c55cb8b69841bc7c9690dcf1eba7718f682b288ee730e02ddff7ab3b54668",
+    "run_track1_aa_omniscience.py": "19178b87266413fbca324bfad45b6026488f3364d5178321775374336c6839f26e692f4a0fefe2d8b9669a17bfd1db70",
+    "run_track2_automationbench.py": "f1599726fc4b6cc51e15f387750f0a5a6f75400b180592157bda08ebcb8674d292ff407d7be936cabbe1dc74b9df3379",
+    "run_track3_terminal_bench.py": "5796326edf6d9990e0c67d9641ea8653485763dc8fd63c77a4ff07de2d750fefc98c432947b23eb0399d3e7e08e7165b",
+    "run_track4_spatialbench.py": "52e5297981b1870c9ffd168bb6e7a2bdee36bc7e5b8ef336b4d9666c3d3f39bd95c5e64cf715347a948dd07a0e45ab9b",
+    "run_track5_dayjob_gdppdf_critpt_swe.py": "8f76ef1ce1f0caed4e710a8a640c689ed31685ad53c93db972a908f88d8dcf8d0ad97c1c0fcbf5050cf921f1d0607036",
+    "aa_omniscience_v1_1_csv": "cdc47f7647e55b55c4985ff2bcf958366f098699481244e30fe2aca250c2a7e5b5177d8f3772f687835fa9db6dc837aa",
+    "automationbench_600_json": "d9b1c6fd5237c974049ac057c9e37ba29d0520f902e3b38224bbb81498c0c36521fc7ef1cfb065b34400f8a7212c0123",
+    "critpt_70_json": "e3da8b1ff669b40839432c8fc5389a53614e4d748770ec8dae3506e2e9002bec2a98d483353dada8d9418874cd0d27bd",
+    "critpt_local_qec_json": "c815fc52ce70dade727f72d9d757fc36d59635988f74b1e354577dba64382c29ee8cc0a16bbfedf8b6eee9a46de9a17d",
+    "swe_marathon_tasks_jsonl": "30078ec6120dd339ae1a23a4ee250b31b0ac7976c1ae956157f22501b014cec0bce1ff1c1036d434cc6ddacae2a546b2"
+  },
+  "constitutional": {
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "tokens_used": 0
+  },
+  "lock_sha384": "ec85a5b6e4d31c568fd9182b3f7c6da0dde866eb86036b8c8ce318529317b97d33d3cab8dd22c0c7ef3c270df28f38c5"
+}
