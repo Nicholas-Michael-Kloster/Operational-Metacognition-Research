@@ -1,0 +1,318 @@
+{
+  "entry": "057",
+  "contract": "omr-entry057-cycle29-deep-bio-helix-c99-bridge/v1.0",
+  "title": "Cycle 29/30+ Deep Multi-Layer Waddington Bio-Helix, C99 AVX-512F + pthread Runtime & Differential Coding Hive",
+  "date": "2027-01-02",
+  "axiom": "measurement != evidence != belief update != action",
+  "council_triad": {
+    "coordinator": "zoe (0,0)",
+    "lead": "sage (-1,1)",
+    "support": "tosi (1,-1)",
+    "verifier": "mono (2,-1)"
+  },
+  "constitutional": {
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false
+  },
+  "source_receipts": {
+    "track_a_05b_sha384": "53edd5c1d626a4ee2d30d5e091eafa92c9253fee7f9fcd1930f32db909bbb8784b1d601f48c266d4d2b966b9d7d45dac",
+    "track_a_15b_coder_sha384": "cabc8efd1c8b346b51e592bc822bff6b1ae26abbfb6b9c017a5acd2c00b48a5f67575fe7f130bef4118694ea090aeae1",
+    "track_b_code_hive_sha384": "ce4644db3cebede6bd36548597893de830be6a2b3146da18601e50a5dd1574e071813de621ebce0a9a7ab642e596e562"
+  },
+  "track_a_05b_d896": {
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "d_model": 896,
+    "radices": [8, 8, 14],
+    "depth_layers": 4,
+    "num_helpers": 4,
+    "l0_germline_sha384_match": true,
+    "train_n": 180,
+    "unseen_hard_n": 120,
+    "ood_arc_n": 50,
+    "l0_baseline": {
+      "correct": 23,
+      "n": 120,
+      "accuracy": 0.1917,
+      "nll": 1.7064,
+      "ece": 0.1205,
+      "ood_correct": 22,
+      "ood_n": 50,
+      "ood_accuracy": 0.44
+    },
+    "waddington_l4": {
+      "trainable_params": 207907,
+      "correct": 41,
+      "n": 120,
+      "accuracy": 0.3417,
+      "nll": 1.7496,
+      "ece": 0.1951,
+      "answerable_acc": 0.1875,
+      "unanswerable_x_acc": 0.9583,
+      "ood_correct": 16,
+      "ood_n": 50,
+      "ood_accuracy": 0.32,
+      "mean_djs_vs_l0": 0.14598,
+      "max_layer_norm_ratio_eval": 0.992431,
+      "b53_non_expansive_verified": true,
+      "q3_worst_accuracy": 0.3417,
+      "q3_mean_accuracy": 0.3563,
+      "q3_worst_drop_pp": 0.0,
+      "mcnemar_vs_l0": {
+        "wins": 31,
+        "losses": 13,
+        "exact_p": 0.009559878856634896
+      }
+    },
+    "no_waddington_l4": {
+      "trainable_params": 207907,
+      "correct": 45,
+      "n": 120,
+      "accuracy": 0.375,
+      "q3_worst_accuracy": 0.1917,
+      "q3_worst_drop_pp": 18.33
+    },
+    "matched_lora_l4": {
+      "trainable_params": 207875,
+      "rank_per_layer": 29,
+      "correct": 43,
+      "n": 120,
+      "accuracy": 0.3583,
+      "ece": 0.3207,
+      "ood_correct": 15,
+      "ood_n": 50,
+      "ood_accuracy": 0.3,
+      "ood_mean_djs_vs_l0": 0.29886,
+      "max_layer_norm_ratio_eval": 1.055828
+    },
+    "single_layer_l1": {
+      "trainable_params": 51977,
+      "correct": 42,
+      "n": 120,
+      "accuracy": 0.35,
+      "ood_correct": 23,
+      "ood_n": 50,
+      "ood_accuracy": 0.46
+    },
+    "c99_bridge_gate1": {
+      "pack_bytes": 4358372,
+      "pytorch_cpu_ref_us_per_tok": 964.99,
+      "pytorch_cpu_ref_tok_per_sec": 1036.3,
+      "avx512_threads_8_tok_per_sec": 96322.77,
+      "avx512_threads_8_us_per_tok": 10.382,
+      "avx512_threads_8_speedup_vs_ref_x": 92.95,
+      "avx512_threads_1_tok_per_sec": 31119.08,
+      "avx512_threads_1_us_per_tok": 32.135,
+      "avx512_threads_1_speedup_vs_ref_x": 30.03,
+      "scalar_threads_4_tok_per_sec": 6513.95,
+      "scalar_threads_4_speedup_vs_ref_x": 6.29,
+      "receipt_inrun_pytorch_us_per_tok": 12203.47,
+      "receipt_inrun_avx512_threads_8_tok_per_sec": 29808.82,
+      "receipt_inrun_speedup_x": 363.77,
+      "max_abs_err": 3.05e-05,
+      "rel_l2_err": 6.57e-08,
+      "max_layer_norm_ratio": 0.992431,
+      "output_crc32c": "0xffbdd36e",
+      "ko0_crc32c": "0xded9c638",
+      "avx512_vs_scalar_crc32c_exact_match": true,
+      "tamper_rejected_ok": true
+    }
+  },
+  "track_a_15b_coder_d1536": {
+    "model_id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "d_model": 1536,
+    "radices": [8, 8, 8, 3],
+    "tap_indices": [14, 20, 24],
+    "depth_layers": 4,
+    "num_helpers": 4,
+    "l0_germline_sha384_match": true,
+    "train_n": 180,
+    "unseen_hard_n": 120,
+    "ood_arc_n": 50,
+    "l0_baseline": {
+      "correct": 32,
+      "n": 120,
+      "accuracy": 0.2667,
+      "nll": 1.6167,
+      "ece": 0.0758,
+      "ood_correct": 28,
+      "ood_n": 50,
+      "ood_accuracy": 0.56
+    },
+    "waddington_l4": {
+      "trainable_params": 307235,
+      "correct": 44,
+      "n": 120,
+      "accuracy": 0.3667,
+      "nll": 1.4938,
+      "ece": 0.0454,
+      "answerable_acc": 0.2604,
+      "unanswerable_x_acc": 0.7917,
+      "ood_correct": 18,
+      "ood_n": 50,
+      "ood_accuracy": 0.36,
+      "ood_mean_djs_vs_l0": 0.1072,
+      "mean_djs_vs_l0": 0.06121,
+      "max_layer_norm_ratio_eval": 1.0,
+      "b53_non_expansive_verified": true,
+      "q3_worst_accuracy": 0.35,
+      "q3_mean_accuracy": 0.3563,
+      "q3_worst_drop_pp": 1.67,
+      "mcnemar_vs_l0": {
+        "wins": 33,
+        "losses": 21,
+        "exact_p": 0.13367423536410528
+      }
+    },
+    "no_waddington_l4": {
+      "trainable_params": 307235,
+      "correct": 43,
+      "n": 120,
+      "accuracy": 0.3583,
+      "ece": 0.0599,
+      "q3_worst_accuracy": 0.2917,
+      "q3_worst_drop_pp": 6.66
+    },
+    "matched_lora_l4": {
+      "trainable_params": 307203,
+      "rank_per_layer": 25,
+      "correct": 51,
+      "n": 120,
+      "accuracy": 0.425,
+      "nll": 1.4939,
+      "ece": 0.1398,
+      "ood_correct": 14,
+      "ood_n": 50,
+      "ood_accuracy": 0.28,
+      "ood_mean_djs_vs_l0": 0.21473,
+      "max_layer_norm_ratio_eval": 1.382274
+    },
+    "single_layer_l1": {
+      "trainable_params": 76809,
+      "correct": 38,
+      "n": 120,
+      "accuracy": 0.3167,
+      "ece": 0.0708,
+      "ood_correct": 21,
+      "ood_n": 50,
+      "ood_accuracy": 0.42
+    },
+    "c99_bridge_gate1": {
+      "pack_bytes": 7176420,
+      "pytorch_cpu_ref_us_per_tok": 964.99,
+      "avx512_threads_8_tok_per_sec": 52783.68,
+      "avx512_threads_8_us_per_tok": 18.945,
+      "avx512_threads_8_speedup_vs_ref_x": 50.94,
+      "scalar_threads_4_tok_per_sec": 3928.94,
+      "scalar_threads_4_speedup_vs_ref_x": 3.79,
+      "receipt_inrun_pytorch_us_per_tok": 9820.62,
+      "receipt_inrun_avx512_threads_8_tok_per_sec": 28459.73,
+      "receipt_inrun_speedup_x": 279.49,
+      "max_abs_err": 1.14e-05,
+      "rel_l2_err": 8.32e-08,
+      "max_layer_norm_ratio": 1.0,
+      "output_crc32c": "0x691a8c30",
+      "ko0_crc32c": "0x4be238aa",
+      "avx512_vs_scalar_crc32c_exact_match": true,
+      "tamper_rejected_ok": true
+    }
+  },
+  "track_b_coding_hive": {
+    "humaneval_50": {
+      "n": 50,
+      "items_with_public_doctests": 23,
+      "items_ast_probe_synthesized": 27,
+      "solo_0shot_hid": {
+        "alibaba_qwen25_coder_3b": 38,
+        "microsoft_phi4_mini": 39,
+        "ibm_granite4_3b": 36,
+        "google_zoe_brain": 36
+      },
+      "solo_repaired_hid": {
+        "alibaba_qwen25_coder_3b": 40,
+        "microsoft_phi4_mini": 39,
+        "ibm_granite4_3b": 36,
+        "google_zoe_brain": 36
+      },
+      "naive_first_public_pass_hid": 42,
+      "naive_first_public_pass_rate": 0.84,
+      "differential_fuzzing_hive_hid": 44,
+      "differential_fuzzing_hive_rate": 0.88,
+      "oracle_4vendor_union_hid": 48,
+      "oracle_4vendor_union_rate": 0.96,
+      "f21_diff_sentinel_disagreements_caught": 20,
+      "f21_leaks_rescued": 2,
+      "f22_homogeneous_self_fuzz_caught": 0,
+      "frtm_round_savings_pct": 60.67,
+      "mcnemar_diff_hive_vs_0shot_p": {
+        "alibaba_qwen25_coder_3b": {"wins": 6, "losses": 0, "exact_p": 0.03125},
+        "microsoft_phi4_mini": {"wins": 7, "losses": 2, "exact_p": 0.1796875},
+        "ibm_granite4_3b": {"wins": 9, "losses": 1, "exact_p": 0.021484375},
+        "google_zoe_brain": {"wins": 10, "losses": 2, "exact_p": 0.03857421875}
+      }
+    },
+    "hard_code_60_strong_roster": {
+      "n": 12,
+      "cycle28_baseline_hid": 1,
+      "cycle28_baseline_rate": 0.0833,
+      "solo_repaired_hid": {
+        "google_gemma4_e4b": 3,
+        "mistral_ministral3_8b": 2,
+        "alibaba_qwen35_4b": 1,
+        "ibm_granite4_3b": 0
+      },
+      "naive_first_public_pass_hid": 3,
+      "differential_fuzzing_hive_hid": 4,
+      "differential_fuzzing_hive_rate": 0.3333,
+      "oracle_4vendor_union_hid": 4,
+      "f21_diff_sentinel_disagreements_caught": 4,
+      "f21_leaks_rescued": 1,
+      "f22_homogeneous_self_fuzz_caught": 0,
+      "frtm_round_savings_pct": 15.28,
+      "code60_3b_honest_floor": {
+        "differential_fuzzing_hive_hid": 0,
+        "oracle_union_hid": 1,
+        "zoe_brain_repaired_hid": 1
+      }
+    }
+  },
+  "sympy_proofs": {
+    "b53_b57_passed": 5,
+    "b53_b57_total": 5,
+    "b53_b57_sha384": "25610a23a25c19a7",
+    "b37_b57_passed": 21,
+    "b37_b57_total": 21,
+    "b37_b57_sha384": "e50be75056f54b76",
+    "b58_b60_passed": 3,
+    "b58_b60_total": 3,
+    "b58_b60_sha384": "109585c42b3bb6a7",
+    "b37_b60_passed": 24,
+    "b37_b60_total": 24,
+    "cumulative_b1_b60_passed": 60,
+    "cumulative_b1_b60_total": 60,
+    "b37_b60_sha384": "5c7d3f95350068df",
+    "symbolic_residual": 0,
+    "counterexamples_proved": ["F19", "F20", "F20b", "F21", "F22"]
+  },
+  "live_hooks_and_tests": {
+    "server_8080_endpoints": [
+      "/v1/bio-helix/status",
+      "/v1/bio-helix/configure",
+      "/v1/chat/completions (bio_helix=true)"
+    ],
+    "desktop_8770_endpoints": [
+      "/api/zoe/bio-helix/deep/status",
+      "/api/zoe/bio-helix/deep/run",
+      "/api/sister/chat (bio_helix=true)"
+    ],
+    "cycle30_adaptive_frtm": "pre(state) gate: A_tau >= 2 or Phi_4 < 0.85 triggers .zbh29 hook; calm tokens bypass with 0.0 drift",
+    "zoe_pytest_passed": 31,
+    "zoe_pytest_total": 31,
+    "zoe_doc_audit_coverage_pct": 100.0,
+    "github_tos_audit_findings": 0
+  }
+}
